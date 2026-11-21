@@ -13,8 +13,8 @@ public readonly partial record struct PolicyType(string Value) : IStringEnumValu
         return new PolicyType(value);
     }
 
-    public static PolicyType INLINE { get; } = new("INLINE");
-    public static PolicyType MANAGED { get; } = new("MANAGED");
+    public static PolicyType Inline { get; } = new("INLINE");
+    public static PolicyType Managed { get; } = new("MANAGED");
 
     public override string ToString()
     {

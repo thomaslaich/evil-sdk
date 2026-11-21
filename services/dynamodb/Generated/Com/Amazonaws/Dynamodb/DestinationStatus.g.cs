@@ -14,12 +14,12 @@ public readonly partial record struct DestinationStatus(string Value)
         return new DestinationStatus(value);
     }
 
-    public static DestinationStatus ACTIVE { get; } = new("ACTIVE");
-    public static DestinationStatus DISABLED { get; } = new("DISABLED");
-    public static DestinationStatus DISABLING { get; } = new("DISABLING");
-    public static DestinationStatus ENABLEFAILED { get; } = new("ENABLE_FAILED");
-    public static DestinationStatus ENABLING { get; } = new("ENABLING");
-    public static DestinationStatus UPDATING { get; } = new("UPDATING");
+    public static DestinationStatus Active { get; } = new("ACTIVE");
+    public static DestinationStatus Disabled { get; } = new("DISABLED");
+    public static DestinationStatus Disabling { get; } = new("DISABLING");
+    public static DestinationStatus EnableFailed { get; } = new("ENABLE_FAILED");
+    public static DestinationStatus Enabling { get; } = new("ENABLING");
+    public static DestinationStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

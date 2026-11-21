@@ -14,7 +14,7 @@ public readonly partial record struct ReusableDelegationSetLimitType(string Valu
         return new ReusableDelegationSetLimitType(value);
     }
 
-    public static ReusableDelegationSetLimitType MAXZONESBYREUSABLEDELEGATIONSET { get; } =
+    public static ReusableDelegationSetLimitType MaxZonesByReusableDelegationSet { get; } =
         new("MAX_ZONES_BY_REUSABLE_DELEGATION_SET");
 
     public override string ToString()

@@ -13,8 +13,8 @@ public readonly partial record struct ExportType(string Value) : IStringEnumValu
         return new ExportType(value);
     }
 
-    public static ExportType FULLEXPORT { get; } = new("FULL_EXPORT");
-    public static ExportType INCREMENTALEXPORT { get; } = new("INCREMENTAL_EXPORT");
+    public static ExportType FullExport { get; } = new("FULL_EXPORT");
+    public static ExportType IncrementalExport { get; } = new("INCREMENTAL_EXPORT");
 
     public override string ToString()
     {

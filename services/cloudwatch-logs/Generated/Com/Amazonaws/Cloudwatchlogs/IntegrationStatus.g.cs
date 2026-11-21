@@ -14,9 +14,9 @@ public readonly partial record struct IntegrationStatus(string Value)
         return new IntegrationStatus(value);
     }
 
-    public static IntegrationStatus ACTIVE { get; } = new("ACTIVE");
-    public static IntegrationStatus FAILED { get; } = new("FAILED");
-    public static IntegrationStatus PROVISIONING { get; } = new("PROVISIONING");
+    public static IntegrationStatus Active { get; } = new("ACTIVE");
+    public static IntegrationStatus Failed { get; } = new("FAILED");
+    public static IntegrationStatus Provisioning { get; } = new("PROVISIONING");
 
     public override string ToString()
     {

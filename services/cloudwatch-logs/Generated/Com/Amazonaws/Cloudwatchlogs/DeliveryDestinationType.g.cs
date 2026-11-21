@@ -14,10 +14,10 @@ public readonly partial record struct DeliveryDestinationType(string Value)
         return new DeliveryDestinationType(value);
     }
 
-    public static DeliveryDestinationType CWL { get; } = new("CWL");
-    public static DeliveryDestinationType FH { get; } = new("FH");
+    public static DeliveryDestinationType Cwl { get; } = new("CWL");
+    public static DeliveryDestinationType Fh { get; } = new("FH");
     public static DeliveryDestinationType S3 { get; } = new("S3");
-    public static DeliveryDestinationType XRAY { get; } = new("XRAY");
+    public static DeliveryDestinationType Xray { get; } = new("XRAY");
 
     public override string ToString()
     {

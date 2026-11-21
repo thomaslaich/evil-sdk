@@ -14,10 +14,10 @@ public readonly partial record struct DataProtectionStatus(string Value)
         return new DataProtectionStatus(value);
     }
 
-    public static DataProtectionStatus ACTIVATED { get; } = new("ACTIVATED");
-    public static DataProtectionStatus ARCHIVED { get; } = new("ARCHIVED");
-    public static DataProtectionStatus DELETED { get; } = new("DELETED");
-    public static DataProtectionStatus DISABLED { get; } = new("DISABLED");
+    public static DataProtectionStatus Activated { get; } = new("ACTIVATED");
+    public static DataProtectionStatus Archived { get; } = new("ARCHIVED");
+    public static DataProtectionStatus Deleted { get; } = new("DELETED");
+    public static DataProtectionStatus Disabled { get; } = new("DISABLED");
 
     public override string ToString()
     {

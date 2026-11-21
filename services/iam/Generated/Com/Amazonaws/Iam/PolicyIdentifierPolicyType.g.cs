@@ -14,13 +14,13 @@ public readonly partial record struct PolicyIdentifierPolicyType(string Value)
         return new PolicyIdentifierPolicyType(value);
     }
 
-    public static PolicyIdentifierPolicyType AWSMANAGED { get; } = new("aws-managed");
-    public static PolicyIdentifierPolicyType INLINE { get; } = new("inline");
-    public static PolicyIdentifierPolicyType PERMISSIONBOUNDARY { get; } =
+    public static PolicyIdentifierPolicyType AwsManaged { get; } = new("aws-managed");
+    public static PolicyIdentifierPolicyType Inline { get; } = new("inline");
+    public static PolicyIdentifierPolicyType PermissionBoundary { get; } =
         new("permission-boundary");
-    public static PolicyIdentifierPolicyType RCP { get; } = new("rcp");
-    public static PolicyIdentifierPolicyType SCP { get; } = new("scp");
-    public static PolicyIdentifierPolicyType USERMANAGED { get; } = new("user-managed");
+    public static PolicyIdentifierPolicyType Rcp { get; } = new("rcp");
+    public static PolicyIdentifierPolicyType Scp { get; } = new("scp");
+    public static PolicyIdentifierPolicyType UserManaged { get; } = new("user-managed");
 
     public override string ToString()
     {

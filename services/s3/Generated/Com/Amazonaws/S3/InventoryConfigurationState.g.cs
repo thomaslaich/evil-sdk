@@ -14,8 +14,8 @@ public readonly partial record struct InventoryConfigurationState(string Value)
         return new InventoryConfigurationState(value);
     }
 
-    public static InventoryConfigurationState DISABLED { get; } = new("DISABLED");
-    public static InventoryConfigurationState ENABLED { get; } = new("ENABLED");
+    public static InventoryConfigurationState Disabled { get; } = new("DISABLED");
+    public static InventoryConfigurationState Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

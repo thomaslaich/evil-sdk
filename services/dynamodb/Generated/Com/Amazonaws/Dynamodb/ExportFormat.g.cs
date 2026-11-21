@@ -13,8 +13,8 @@ public readonly partial record struct ExportFormat(string Value) : IStringEnumVa
         return new ExportFormat(value);
     }
 
-    public static ExportFormat DYNAMODBJSON { get; } = new("DYNAMODB_JSON");
-    public static ExportFormat ION { get; } = new("ION");
+    public static ExportFormat DynamodbJson { get; } = new("DYNAMODB_JSON");
+    public static ExportFormat Ion { get; } = new("ION");
 
     public override string ToString()
     {

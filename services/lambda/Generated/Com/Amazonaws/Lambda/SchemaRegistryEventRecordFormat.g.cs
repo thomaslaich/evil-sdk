@@ -14,8 +14,8 @@ public readonly partial record struct SchemaRegistryEventRecordFormat(string Val
         return new SchemaRegistryEventRecordFormat(value);
     }
 
-    public static SchemaRegistryEventRecordFormat JSON { get; } = new("JSON");
-    public static SchemaRegistryEventRecordFormat SOURCE { get; } = new("SOURCE");
+    public static SchemaRegistryEventRecordFormat Json { get; } = new("JSON");
+    public static SchemaRegistryEventRecordFormat Source { get; } = new("SOURCE");
 
     public override string ToString()
     {

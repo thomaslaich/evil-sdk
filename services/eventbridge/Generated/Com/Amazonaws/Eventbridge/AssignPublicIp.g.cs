@@ -14,8 +14,8 @@ public readonly partial record struct AssignPublicIp(string Value)
         return new AssignPublicIp(value);
     }
 
-    public static AssignPublicIp DISABLED { get; } = new("DISABLED");
-    public static AssignPublicIp ENABLED { get; } = new("ENABLED");
+    public static AssignPublicIp Disabled { get; } = new("DISABLED");
+    public static AssignPublicIp Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

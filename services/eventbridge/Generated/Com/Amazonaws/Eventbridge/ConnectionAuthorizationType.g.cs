@@ -14,9 +14,9 @@ public readonly partial record struct ConnectionAuthorizationType(string Value)
         return new ConnectionAuthorizationType(value);
     }
 
-    public static ConnectionAuthorizationType APIKEY { get; } = new("API_KEY");
-    public static ConnectionAuthorizationType BASIC { get; } = new("BASIC");
-    public static ConnectionAuthorizationType OAUTHCLIENTCREDENTIALS { get; } =
+    public static ConnectionAuthorizationType ApiKey { get; } = new("API_KEY");
+    public static ConnectionAuthorizationType Basic { get; } = new("BASIC");
+    public static ConnectionAuthorizationType OauthClientCredentials { get; } =
         new("OAUTH_CLIENT_CREDENTIALS");
 
     public override string ToString()

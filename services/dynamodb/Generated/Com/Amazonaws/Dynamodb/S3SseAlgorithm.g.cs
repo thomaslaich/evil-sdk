@@ -14,8 +14,8 @@ public readonly partial record struct S3SseAlgorithm(string Value)
         return new S3SseAlgorithm(value);
     }
 
-    public static S3SseAlgorithm AES256 { get; } = new("AES256");
-    public static S3SseAlgorithm KMS { get; } = new("KMS");
+    public static S3SseAlgorithm Aes256 { get; } = new("AES256");
+    public static S3SseAlgorithm Kms { get; } = new("KMS");
 
     public override string ToString()
     {

@@ -13,8 +13,8 @@ public readonly partial record struct BillingMode(string Value) : IStringEnumVal
         return new BillingMode(value);
     }
 
-    public static BillingMode PAYPERREQUEST { get; } = new("PAY_PER_REQUEST");
-    public static BillingMode PROVISIONED { get; } = new("PROVISIONED");
+    public static BillingMode PayPerRequest { get; } = new("PAY_PER_REQUEST");
+    public static BillingMode Provisioned { get; } = new("PROVISIONED");
 
     public override string ToString()
     {

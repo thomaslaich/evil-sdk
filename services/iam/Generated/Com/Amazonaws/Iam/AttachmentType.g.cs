@@ -14,9 +14,9 @@ public readonly partial record struct AttachmentType(string Value)
         return new AttachmentType(value);
     }
 
-    public static AttachmentType GROUP { get; } = new("group");
-    public static AttachmentType ROLE { get; } = new("role");
-    public static AttachmentType USER { get; } = new("user");
+    public static AttachmentType Group { get; } = new("group");
+    public static AttachmentType Role { get; } = new("role");
+    public static AttachmentType User { get; } = new("user");
 
     public override string ToString()
     {

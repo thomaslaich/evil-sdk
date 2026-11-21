@@ -14,8 +14,8 @@ public readonly partial record struct IntelligentTieringAccessTier(string Value)
         return new IntelligentTieringAccessTier(value);
     }
 
-    public static IntelligentTieringAccessTier ARCHIVEACCESS { get; } = new("ARCHIVE_ACCESS");
-    public static IntelligentTieringAccessTier DEEPARCHIVEACCESS { get; } =
+    public static IntelligentTieringAccessTier ArchiveAccess { get; } = new("ARCHIVE_ACCESS");
+    public static IntelligentTieringAccessTier DeepArchiveAccess { get; } =
         new("DEEP_ARCHIVE_ACCESS");
 
     public override string ToString()

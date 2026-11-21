@@ -14,9 +14,9 @@ public readonly partial record struct CompressionType(string Value)
         return new CompressionType(value);
     }
 
-    public static CompressionType BZIP2 { get; } = new("BZIP2");
-    public static CompressionType GZIP { get; } = new("GZIP");
-    public static CompressionType NONE { get; } = new("NONE");
+    public static CompressionType Bzip2 { get; } = new("BZIP2");
+    public static CompressionType Gzip { get; } = new("GZIP");
+    public static CompressionType None { get; } = new("NONE");
 
     public override string ToString()
     {

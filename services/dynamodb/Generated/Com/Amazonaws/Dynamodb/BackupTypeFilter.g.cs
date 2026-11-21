@@ -14,10 +14,10 @@ public readonly partial record struct BackupTypeFilter(string Value)
         return new BackupTypeFilter(value);
     }
 
-    public static BackupTypeFilter ALL { get; } = new("ALL");
-    public static BackupTypeFilter AWSBACKUP { get; } = new("AWS_BACKUP");
-    public static BackupTypeFilter SYSTEM { get; } = new("SYSTEM");
-    public static BackupTypeFilter USER { get; } = new("USER");
+    public static BackupTypeFilter All { get; } = new("ALL");
+    public static BackupTypeFilter AwsBackup { get; } = new("AWS_BACKUP");
+    public static BackupTypeFilter System { get; } = new("SYSTEM");
+    public static BackupTypeFilter User { get; } = new("USER");
 
     public override string ToString()
     {

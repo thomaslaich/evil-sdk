@@ -13,9 +13,9 @@ public readonly partial record struct DirectS3Read(string Value) : IStringEnumVa
         return new DirectS3Read(value);
     }
 
-    public static DirectS3Read AUTO { get; } = new("AUTO");
-    public static DirectS3Read DISABLED { get; } = new("DISABLED");
-    public static DirectS3Read ENABLED { get; } = new("ENABLED");
+    public static DirectS3Read Auto { get; } = new("AUTO");
+    public static DirectS3Read Disabled { get; } = new("DISABLED");
+    public static DirectS3Read Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

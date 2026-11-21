@@ -14,9 +14,9 @@ public readonly partial record struct FileHeaderInfo(string Value)
         return new FileHeaderInfo(value);
     }
 
-    public static FileHeaderInfo IGNORE { get; } = new("IGNORE");
-    public static FileHeaderInfo NONE { get; } = new("NONE");
-    public static FileHeaderInfo USE { get; } = new("USE");
+    public static FileHeaderInfo Ignore { get; } = new("IGNORE");
+    public static FileHeaderInfo None { get; } = new("NONE");
+    public static FileHeaderInfo Use { get; } = new("USE");
 
     public override string ToString()
     {

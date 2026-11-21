@@ -13,8 +13,8 @@ public readonly partial record struct IncludeDetail(string Value) : IStringEnumV
         return new IncludeDetail(value);
     }
 
-    public static IncludeDetail FULL { get; } = new("FULL");
-    public static IncludeDetail NONE { get; } = new("NONE");
+    public static IncludeDetail Full { get; } = new("FULL");
+    public static IncludeDetail None { get; } = new("NONE");
 
     public override string ToString()
     {

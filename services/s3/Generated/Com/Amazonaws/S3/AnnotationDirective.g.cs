@@ -14,8 +14,8 @@ public readonly partial record struct AnnotationDirective(string Value)
         return new AnnotationDirective(value);
     }
 
-    public static AnnotationDirective COPY { get; } = new("COPY");
-    public static AnnotationDirective EXCLUDE { get; } = new("EXCLUDE");
+    public static AnnotationDirective Copy { get; } = new("COPY");
+    public static AnnotationDirective Exclude { get; } = new("EXCLUDE");
 
     public override string ToString()
     {

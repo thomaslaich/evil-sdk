@@ -14,7 +14,7 @@ public readonly partial record struct DeliverySourceStatusReason(string Value)
         return new DeliverySourceStatusReason(value);
     }
 
-    public static DeliverySourceStatusReason RESOURCEDELETED { get; } = new("RESOURCE_DELETED");
+    public static DeliverySourceStatusReason ResourceDeleted { get; } = new("RESOURCE_DELETED");
 
     public override string ToString()
     {

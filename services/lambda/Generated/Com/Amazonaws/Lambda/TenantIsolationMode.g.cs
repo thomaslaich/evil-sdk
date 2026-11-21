@@ -14,7 +14,7 @@ public readonly partial record struct TenantIsolationMode(string Value)
         return new TenantIsolationMode(value);
     }
 
-    public static TenantIsolationMode PERTENANT { get; } = new("PER_TENANT");
+    public static TenantIsolationMode PerTenant { get; } = new("PER_TENANT");
 
     public override string ToString()
     {

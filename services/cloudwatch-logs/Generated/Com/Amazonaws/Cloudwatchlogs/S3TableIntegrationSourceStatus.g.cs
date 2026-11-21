@@ -14,11 +14,11 @@ public readonly partial record struct S3TableIntegrationSourceStatus(string Valu
         return new S3TableIntegrationSourceStatus(value);
     }
 
-    public static S3TableIntegrationSourceStatus ACTIVE { get; } = new("ACTIVE");
-    public static S3TableIntegrationSourceStatus DATASOURCEDELETEINPROGRESS { get; } =
+    public static S3TableIntegrationSourceStatus Active { get; } = new("ACTIVE");
+    public static S3TableIntegrationSourceStatus DataSourceDeleteInProgress { get; } =
         new("DATA_SOURCE_DELETE_IN_PROGRESS");
-    public static S3TableIntegrationSourceStatus FAILED { get; } = new("FAILED");
-    public static S3TableIntegrationSourceStatus UNHEALTHY { get; } = new("UNHEALTHY");
+    public static S3TableIntegrationSourceStatus Failed { get; } = new("FAILED");
+    public static S3TableIntegrationSourceStatus Unhealthy { get; } = new("UNHEALTHY");
 
     public override string ToString()
     {

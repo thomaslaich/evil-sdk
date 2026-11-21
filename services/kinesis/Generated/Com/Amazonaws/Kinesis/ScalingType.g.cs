@@ -13,7 +13,7 @@ public readonly partial record struct ScalingType(string Value) : IStringEnumVal
         return new ScalingType(value);
     }
 
-    public static ScalingType UNIFORMSCALING { get; } = new("UNIFORM_SCALING");
+    public static ScalingType UniformScaling { get; } = new("UNIFORM_SCALING");
 
     public override string ToString()
     {

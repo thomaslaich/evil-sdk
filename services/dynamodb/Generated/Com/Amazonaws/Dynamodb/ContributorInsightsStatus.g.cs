@@ -14,11 +14,11 @@ public readonly partial record struct ContributorInsightsStatus(string Value)
         return new ContributorInsightsStatus(value);
     }
 
-    public static ContributorInsightsStatus DISABLED { get; } = new("DISABLED");
-    public static ContributorInsightsStatus DISABLING { get; } = new("DISABLING");
-    public static ContributorInsightsStatus ENABLED { get; } = new("ENABLED");
-    public static ContributorInsightsStatus ENABLING { get; } = new("ENABLING");
-    public static ContributorInsightsStatus FAILED { get; } = new("FAILED");
+    public static ContributorInsightsStatus Disabled { get; } = new("DISABLED");
+    public static ContributorInsightsStatus Disabling { get; } = new("DISABLING");
+    public static ContributorInsightsStatus Enabled { get; } = new("ENABLED");
+    public static ContributorInsightsStatus Enabling { get; } = new("ENABLING");
+    public static ContributorInsightsStatus Failed { get; } = new("FAILED");
 
     public override string ToString()
     {

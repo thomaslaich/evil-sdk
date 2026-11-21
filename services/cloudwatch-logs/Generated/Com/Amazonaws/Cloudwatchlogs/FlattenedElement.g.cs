@@ -14,8 +14,8 @@ public readonly partial record struct FlattenedElement(string Value)
         return new FlattenedElement(value);
     }
 
-    public static FlattenedElement FIRST { get; } = new("first");
-    public static FlattenedElement LAST { get; } = new("last");
+    public static FlattenedElement First { get; } = new("first");
+    public static FlattenedElement Last { get; } = new("last");
 
     public override string ToString()
     {

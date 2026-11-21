@@ -14,8 +14,8 @@ public readonly partial record struct EncryptionType(string Value)
         return new EncryptionType(value);
     }
 
-    public static EncryptionType KMS { get; } = new("KMS");
-    public static EncryptionType NONE { get; } = new("NONE");
+    public static EncryptionType Kms { get; } = new("KMS");
+    public static EncryptionType None { get; } = new("NONE");
 
     public override string ToString()
     {

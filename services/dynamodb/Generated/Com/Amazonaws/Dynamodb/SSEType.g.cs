@@ -13,8 +13,8 @@ public readonly partial record struct SSEType(string Value) : IStringEnumValue<S
         return new SSEType(value);
     }
 
-    public static SSEType AES256 { get; } = new("AES256");
-    public static SSEType KMS { get; } = new("KMS");
+    public static SSEType Aes256 { get; } = new("AES256");
+    public static SSEType Kms { get; } = new("KMS");
 
     public override string ToString()
     {

@@ -14,8 +14,8 @@ public readonly partial record struct ReplicationState(string Value)
         return new ReplicationState(value);
     }
 
-    public static ReplicationState DISABLED { get; } = new("DISABLED");
-    public static ReplicationState ENABLED { get; } = new("ENABLED");
+    public static ReplicationState Disabled { get; } = new("DISABLED");
+    public static ReplicationState Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

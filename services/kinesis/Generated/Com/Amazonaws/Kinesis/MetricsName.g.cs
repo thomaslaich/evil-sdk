@@ -13,15 +13,15 @@ public readonly partial record struct MetricsName(string Value) : IStringEnumVal
         return new MetricsName(value);
     }
 
-    public static MetricsName ALL { get; } = new("ALL");
-    public static MetricsName INCOMINGBYTES { get; } = new("IncomingBytes");
-    public static MetricsName INCOMINGRECORDS { get; } = new("IncomingRecords");
-    public static MetricsName ITERATORAGEMILLISECONDS { get; } = new("IteratorAgeMilliseconds");
-    public static MetricsName OUTGOINGBYTES { get; } = new("OutgoingBytes");
-    public static MetricsName OUTGOINGRECORDS { get; } = new("OutgoingRecords");
-    public static MetricsName READPROVISIONEDTHROUGHPUTEXCEEDED { get; } =
+    public static MetricsName All { get; } = new("ALL");
+    public static MetricsName IncomingBytes { get; } = new("IncomingBytes");
+    public static MetricsName IncomingRecords { get; } = new("IncomingRecords");
+    public static MetricsName IteratorAgeMilliseconds { get; } = new("IteratorAgeMilliseconds");
+    public static MetricsName OutgoingBytes { get; } = new("OutgoingBytes");
+    public static MetricsName OutgoingRecords { get; } = new("OutgoingRecords");
+    public static MetricsName ReadProvisionedThroughputExceeded { get; } =
         new("ReadProvisionedThroughputExceeded");
-    public static MetricsName WRITEPROVISIONEDTHROUGHPUTEXCEEDED { get; } =
+    public static MetricsName WriteProvisionedThroughputExceeded { get; } =
         new("WriteProvisionedThroughputExceeded");
 
     public override string ToString()

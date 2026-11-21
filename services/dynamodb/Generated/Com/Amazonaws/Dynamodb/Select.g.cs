@@ -13,10 +13,10 @@ public readonly partial record struct Select(string Value) : IStringEnumValue<Se
         return new Select(value);
     }
 
-    public static Select ALLATTRIBUTES { get; } = new("ALL_ATTRIBUTES");
-    public static Select ALLPROJECTEDATTRIBUTES { get; } = new("ALL_PROJECTED_ATTRIBUTES");
-    public static Select COUNT { get; } = new("COUNT");
-    public static Select SPECIFICATTRIBUTES { get; } = new("SPECIFIC_ATTRIBUTES");
+    public static Select AllAttributes { get; } = new("ALL_ATTRIBUTES");
+    public static Select AllProjectedAttributes { get; } = new("ALL_PROJECTED_ATTRIBUTES");
+    public static Select Count { get; } = new("COUNT");
+    public static Select SpecificAttributes { get; } = new("SPECIFIC_ATTRIBUTES");
 
     public override string ToString()
     {

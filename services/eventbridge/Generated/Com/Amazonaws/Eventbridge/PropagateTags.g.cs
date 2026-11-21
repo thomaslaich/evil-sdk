@@ -13,7 +13,7 @@ public readonly partial record struct PropagateTags(string Value) : IStringEnumV
         return new PropagateTags(value);
     }
 
-    public static PropagateTags TASKDEFINITION { get; } = new("TASK_DEFINITION");
+    public static PropagateTags TaskDefinition { get; } = new("TASK_DEFINITION");
 
     public override string ToString()
     {

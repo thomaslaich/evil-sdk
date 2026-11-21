@@ -13,7 +13,7 @@ public readonly partial record struct EndPointType(string Value) : IStringEnumVa
         return new EndPointType(value);
     }
 
-    public static EndPointType KAFKABOOTSTRAPSERVERS { get; } = new("KAFKA_BOOTSTRAP_SERVERS");
+    public static EndPointType KafkaBootstrapServers { get; } = new("KAFKA_BOOTSTRAP_SERVERS");
 
     public override string ToString()
     {

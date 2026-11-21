@@ -14,7 +14,7 @@ public readonly partial record struct ObjectVersionStorageClass(string Value)
         return new ObjectVersionStorageClass(value);
     }
 
-    public static ObjectVersionStorageClass STANDARD { get; } = new("STANDARD");
+    public static ObjectVersionStorageClass Standard { get; } = new("STANDARD");
 
     public override string ToString()
     {

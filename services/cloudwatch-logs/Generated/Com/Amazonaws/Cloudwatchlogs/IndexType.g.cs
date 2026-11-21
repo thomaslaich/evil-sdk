@@ -13,8 +13,8 @@ public readonly partial record struct IndexType(string Value) : IStringEnumValue
         return new IndexType(value);
     }
 
-    public static IndexType FACET { get; } = new("FACET");
-    public static IndexType FIELDINDEX { get; } = new("FIELD_INDEX");
+    public static IndexType Facet { get; } = new("FACET");
+    public static IndexType FieldIndex { get; } = new("FIELD_INDEX");
 
     public override string ToString()
     {

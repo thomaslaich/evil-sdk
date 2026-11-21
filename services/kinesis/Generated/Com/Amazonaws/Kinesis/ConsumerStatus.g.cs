@@ -14,9 +14,9 @@ public readonly partial record struct ConsumerStatus(string Value)
         return new ConsumerStatus(value);
     }
 
-    public static ConsumerStatus ACTIVE { get; } = new("ACTIVE");
-    public static ConsumerStatus CREATING { get; } = new("CREATING");
-    public static ConsumerStatus DELETING { get; } = new("DELETING");
+    public static ConsumerStatus Active { get; } = new("ACTIVE");
+    public static ConsumerStatus Creating { get; } = new("CREATING");
+    public static ConsumerStatus Deleting { get; } = new("DELETING");
 
     public override string ToString()
     {

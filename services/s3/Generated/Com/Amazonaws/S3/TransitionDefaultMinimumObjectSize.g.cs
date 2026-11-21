@@ -14,7 +14,7 @@ public readonly partial record struct TransitionDefaultMinimumObjectSize(string 
         return new TransitionDefaultMinimumObjectSize(value);
     }
 
-    public static TransitionDefaultMinimumObjectSize AllStorageClasses128K { get; } =
+    public static TransitionDefaultMinimumObjectSize AllStorageClasses128k { get; } =
         new("all_storage_classes_128K");
     public static TransitionDefaultMinimumObjectSize VariesByStorageClass { get; } =
         new("varies_by_storage_class");

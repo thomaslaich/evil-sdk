@@ -14,11 +14,11 @@ public readonly partial record struct KafkaSchemaRegistryAuthType(string Value)
         return new KafkaSchemaRegistryAuthType(value);
     }
 
-    public static KafkaSchemaRegistryAuthType BASICAUTH { get; } = new("BASIC_AUTH");
-    public static KafkaSchemaRegistryAuthType CLIENTCERTIFICATETLSAUTH { get; } =
+    public static KafkaSchemaRegistryAuthType BasicAuth { get; } = new("BASIC_AUTH");
+    public static KafkaSchemaRegistryAuthType ClientCertificateTlsAuth { get; } =
         new("CLIENT_CERTIFICATE_TLS_AUTH");
-    public static KafkaSchemaRegistryAuthType OAUTHBEARERAUTH { get; } = new("OAUTHBEARER_AUTH");
-    public static KafkaSchemaRegistryAuthType SERVERROOTCACERTIFICATE { get; } =
+    public static KafkaSchemaRegistryAuthType OauthbearerAuth { get; } = new("OAUTHBEARER_AUTH");
+    public static KafkaSchemaRegistryAuthType ServerRootCaCertificate { get; } =
         new("SERVER_ROOT_CA_CERTIFICATE");
 
     public override string ToString()

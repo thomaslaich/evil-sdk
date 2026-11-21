@@ -14,9 +14,9 @@ public readonly partial record struct S3TablesCompressionType(string Value)
         return new S3TablesCompressionType(value);
     }
 
-    public static S3TablesCompressionType NONE { get; } = new("NONE");
-    public static S3TablesCompressionType SNAPPY { get; } = new("SNAPPY");
-    public static S3TablesCompressionType ZSTD { get; } = new("ZSTD");
+    public static S3TablesCompressionType None { get; } = new("NONE");
+    public static S3TablesCompressionType Snappy { get; } = new("SNAPPY");
+    public static S3TablesCompressionType Zstd { get; } = new("ZSTD");
 
     public override string ToString()
     {

@@ -13,11 +13,11 @@ public readonly partial record struct EventSource(string Value) : IStringEnumVal
         return new EventSource(value);
     }
 
-    public static EventSource AWSWAF { get; } = new("AWSWAF");
-    public static EventSource CLOUDTRAIL { get; } = new("CloudTrail");
-    public static EventSource EKSAUDIT { get; } = new("EKSAudit");
-    public static EventSource ROUTE53RESOLVER { get; } = new("Route53Resolver");
-    public static EventSource VPCFLOW { get; } = new("VPCFlow");
+    public static EventSource Awswaf { get; } = new("AWSWAF");
+    public static EventSource CloudTrail { get; } = new("CloudTrail");
+    public static EventSource EksAudit { get; } = new("EKSAudit");
+    public static EventSource Route53Resolver { get; } = new("Route53Resolver");
+    public static EventSource VpcFlow { get; } = new("VPCFlow");
 
     public override string ToString()
     {

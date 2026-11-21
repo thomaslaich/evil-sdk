@@ -14,10 +14,10 @@ public readonly partial record struct DeletionTaskStatusType(string Value)
         return new DeletionTaskStatusType(value);
     }
 
-    public static DeletionTaskStatusType FAILED { get; } = new("FAILED");
-    public static DeletionTaskStatusType INPROGRESS { get; } = new("IN_PROGRESS");
-    public static DeletionTaskStatusType NOTSTARTED { get; } = new("NOT_STARTED");
-    public static DeletionTaskStatusType SUCCEEDED { get; } = new("SUCCEEDED");
+    public static DeletionTaskStatusType Failed { get; } = new("FAILED");
+    public static DeletionTaskStatusType InProgress { get; } = new("IN_PROGRESS");
+    public static DeletionTaskStatusType NotStarted { get; } = new("NOT_STARTED");
+    public static DeletionTaskStatusType Succeeded { get; } = new("SUCCEEDED");
 
     public override string ToString()
     {

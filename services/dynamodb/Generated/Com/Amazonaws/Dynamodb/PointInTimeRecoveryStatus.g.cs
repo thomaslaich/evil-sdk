@@ -14,8 +14,8 @@ public readonly partial record struct PointInTimeRecoveryStatus(string Value)
         return new PointInTimeRecoveryStatus(value);
     }
 
-    public static PointInTimeRecoveryStatus DISABLED { get; } = new("DISABLED");
-    public static PointInTimeRecoveryStatus ENABLED { get; } = new("ENABLED");
+    public static PointInTimeRecoveryStatus Disabled { get; } = new("DISABLED");
+    public static PointInTimeRecoveryStatus Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

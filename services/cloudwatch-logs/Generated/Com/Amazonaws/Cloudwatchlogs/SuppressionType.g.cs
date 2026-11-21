@@ -14,8 +14,8 @@ public readonly partial record struct SuppressionType(string Value)
         return new SuppressionType(value);
     }
 
-    public static SuppressionType INFINITE { get; } = new("INFINITE");
-    public static SuppressionType LIMITED { get; } = new("LIMITED");
+    public static SuppressionType Infinite { get; } = new("INFINITE");
+    public static SuppressionType Limited { get; } = new("LIMITED");
 
     public override string ToString()
     {

@@ -14,9 +14,9 @@ public readonly partial record struct ConnectionOAuthHttpMethod(string Value)
         return new ConnectionOAuthHttpMethod(value);
     }
 
-    public static ConnectionOAuthHttpMethod GET { get; } = new("GET");
-    public static ConnectionOAuthHttpMethod POST { get; } = new("POST");
-    public static ConnectionOAuthHttpMethod PUT { get; } = new("PUT");
+    public static ConnectionOAuthHttpMethod Get { get; } = new("GET");
+    public static ConnectionOAuthHttpMethod Post { get; } = new("POST");
+    public static ConnectionOAuthHttpMethod Put { get; } = new("PUT");
 
     public override string ToString()
     {

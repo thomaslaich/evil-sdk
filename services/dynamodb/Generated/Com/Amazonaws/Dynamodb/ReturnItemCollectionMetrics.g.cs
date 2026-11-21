@@ -14,8 +14,8 @@ public readonly partial record struct ReturnItemCollectionMetrics(string Value)
         return new ReturnItemCollectionMetrics(value);
     }
 
-    public static ReturnItemCollectionMetrics NONE { get; } = new("NONE");
-    public static ReturnItemCollectionMetrics SIZE { get; } = new("SIZE");
+    public static ReturnItemCollectionMetrics None { get; } = new("NONE");
+    public static ReturnItemCollectionMetrics Size { get; } = new("SIZE");
 
     public override string ToString()
     {

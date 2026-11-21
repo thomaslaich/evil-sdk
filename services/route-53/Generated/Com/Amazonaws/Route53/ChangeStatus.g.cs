@@ -13,8 +13,8 @@ public readonly partial record struct ChangeStatus(string Value) : IStringEnumVa
         return new ChangeStatus(value);
     }
 
-    public static ChangeStatus INSYNC { get; } = new("INSYNC");
-    public static ChangeStatus PENDING { get; } = new("PENDING");
+    public static ChangeStatus Insync { get; } = new("INSYNC");
+    public static ChangeStatus Pending { get; } = new("PENDING");
 
     public override string ToString()
     {

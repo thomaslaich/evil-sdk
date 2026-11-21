@@ -14,8 +14,8 @@ public readonly partial record struct ObjectLockMode(string Value)
         return new ObjectLockMode(value);
     }
 
-    public static ObjectLockMode COMPLIANCE { get; } = new("COMPLIANCE");
-    public static ObjectLockMode GOVERNANCE { get; } = new("GOVERNANCE");
+    public static ObjectLockMode Compliance { get; } = new("COMPLIANCE");
+    public static ObjectLockMode Governance { get; } = new("GOVERNANCE");
 
     public override string ToString()
     {

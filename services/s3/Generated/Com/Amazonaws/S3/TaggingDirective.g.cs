@@ -14,8 +14,8 @@ public readonly partial record struct TaggingDirective(string Value)
         return new TaggingDirective(value);
     }
 
-    public static TaggingDirective COPY { get; } = new("COPY");
-    public static TaggingDirective REPLACE { get; } = new("REPLACE");
+    public static TaggingDirective Copy { get; } = new("COPY");
+    public static TaggingDirective Replace { get; } = new("REPLACE");
 
     public override string ToString()
     {

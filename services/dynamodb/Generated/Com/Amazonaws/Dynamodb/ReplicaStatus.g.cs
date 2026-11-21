@@ -13,18 +13,18 @@ public readonly partial record struct ReplicaStatus(string Value) : IStringEnumV
         return new ReplicaStatus(value);
     }
 
-    public static ReplicaStatus ACTIVE { get; } = new("ACTIVE");
-    public static ReplicaStatus ARCHIVED { get; } = new("ARCHIVED");
-    public static ReplicaStatus ARCHIVING { get; } = new("ARCHIVING");
-    public static ReplicaStatus CREATING { get; } = new("CREATING");
-    public static ReplicaStatus CREATIONFAILED { get; } = new("CREATION_FAILED");
-    public static ReplicaStatus DELETING { get; } = new("DELETING");
-    public static ReplicaStatus INACCESSIBLEENCRYPTIONCREDENTIALS { get; } =
+    public static ReplicaStatus Active { get; } = new("ACTIVE");
+    public static ReplicaStatus Archived { get; } = new("ARCHIVED");
+    public static ReplicaStatus Archiving { get; } = new("ARCHIVING");
+    public static ReplicaStatus Creating { get; } = new("CREATING");
+    public static ReplicaStatus CreationFailed { get; } = new("CREATION_FAILED");
+    public static ReplicaStatus Deleting { get; } = new("DELETING");
+    public static ReplicaStatus InaccessibleEncryptionCredentials { get; } =
         new("INACCESSIBLE_ENCRYPTION_CREDENTIALS");
-    public static ReplicaStatus REGIONDISABLED { get; } = new("REGION_DISABLED");
-    public static ReplicaStatus REPLICATIONNOTAUTHORIZED { get; } =
+    public static ReplicaStatus RegionDisabled { get; } = new("REGION_DISABLED");
+    public static ReplicaStatus ReplicationNotAuthorized { get; } =
         new("REPLICATION_NOT_AUTHORIZED");
-    public static ReplicaStatus UPDATING { get; } = new("UPDATING");
+    public static ReplicaStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

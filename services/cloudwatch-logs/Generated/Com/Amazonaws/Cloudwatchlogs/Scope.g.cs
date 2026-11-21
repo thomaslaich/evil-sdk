@@ -13,7 +13,7 @@ public readonly partial record struct Scope(string Value) : IStringEnumValue<Sco
         return new Scope(value);
     }
 
-    public static Scope ALL { get; } = new("ALL");
+    public static Scope All { get; } = new("ALL");
 
     public override string ToString()
     {

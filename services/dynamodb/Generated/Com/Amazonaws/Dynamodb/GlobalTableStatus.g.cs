@@ -14,10 +14,10 @@ public readonly partial record struct GlobalTableStatus(string Value)
         return new GlobalTableStatus(value);
     }
 
-    public static GlobalTableStatus ACTIVE { get; } = new("ACTIVE");
-    public static GlobalTableStatus CREATING { get; } = new("CREATING");
-    public static GlobalTableStatus DELETING { get; } = new("DELETING");
-    public static GlobalTableStatus UPDATING { get; } = new("UPDATING");
+    public static GlobalTableStatus Active { get; } = new("ACTIVE");
+    public static GlobalTableStatus Creating { get; } = new("CREATING");
+    public static GlobalTableStatus Deleting { get; } = new("DELETING");
+    public static GlobalTableStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

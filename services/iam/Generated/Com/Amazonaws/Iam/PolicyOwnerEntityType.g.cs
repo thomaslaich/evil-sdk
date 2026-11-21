@@ -14,9 +14,9 @@ public readonly partial record struct PolicyOwnerEntityType(string Value)
         return new PolicyOwnerEntityType(value);
     }
 
-    public static PolicyOwnerEntityType GROUP { get; } = new("GROUP");
-    public static PolicyOwnerEntityType ROLE { get; } = new("ROLE");
-    public static PolicyOwnerEntityType USER { get; } = new("USER");
+    public static PolicyOwnerEntityType Group { get; } = new("GROUP");
+    public static PolicyOwnerEntityType Role { get; } = new("ROLE");
+    public static PolicyOwnerEntityType User { get; } = new("USER");
 
     public override string ToString()
     {

@@ -13,8 +13,8 @@ public readonly partial record struct StreamMode(string Value) : IStringEnumValu
         return new StreamMode(value);
     }
 
-    public static StreamMode ONDEMAND { get; } = new("ON_DEMAND");
-    public static StreamMode PROVISIONED { get; } = new("PROVISIONED");
+    public static StreamMode OnDemand { get; } = new("ON_DEMAND");
+    public static StreamMode Provisioned { get; } = new("PROVISIONED");
 
     public override string ToString()
     {

@@ -13,11 +13,11 @@ public readonly partial record struct ReturnValue(string Value) : IStringEnumVal
         return new ReturnValue(value);
     }
 
-    public static ReturnValue ALLNEW { get; } = new("ALL_NEW");
-    public static ReturnValue ALLOLD { get; } = new("ALL_OLD");
-    public static ReturnValue NONE { get; } = new("NONE");
-    public static ReturnValue UPDATEDNEW { get; } = new("UPDATED_NEW");
-    public static ReturnValue UPDATEDOLD { get; } = new("UPDATED_OLD");
+    public static ReturnValue AllNew { get; } = new("ALL_NEW");
+    public static ReturnValue AllOld { get; } = new("ALL_OLD");
+    public static ReturnValue None { get; } = new("NONE");
+    public static ReturnValue UpdatedNew { get; } = new("UPDATED_NEW");
+    public static ReturnValue UpdatedOld { get; } = new("UPDATED_OLD");
 
     public override string ToString()
     {

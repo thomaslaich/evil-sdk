@@ -14,8 +14,8 @@ public readonly partial record struct RecordDistributionStrategy(string Value)
         return new RecordDistributionStrategy(value);
     }
 
-    public static RecordDistributionStrategy AUTO { get; } = new("AUTO");
-    public static RecordDistributionStrategy USERPARTITIONKEY { get; } = new("USER_PARTITION_KEY");
+    public static RecordDistributionStrategy Auto { get; } = new("AUTO");
+    public static RecordDistributionStrategy UserPartitionKey { get; } = new("USER_PARTITION_KEY");
 
     public override string ToString()
     {

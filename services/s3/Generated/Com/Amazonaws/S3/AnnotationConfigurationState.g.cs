@@ -14,8 +14,8 @@ public readonly partial record struct AnnotationConfigurationState(string Value)
         return new AnnotationConfigurationState(value);
     }
 
-    public static AnnotationConfigurationState DISABLED { get; } = new("DISABLED");
-    public static AnnotationConfigurationState ENABLED { get; } = new("ENABLED");
+    public static AnnotationConfigurationState Disabled { get; } = new("DISABLED");
+    public static AnnotationConfigurationState Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

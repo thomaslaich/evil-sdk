@@ -14,25 +14,25 @@ public readonly partial record struct SourceAccessType(string Value)
         return new SourceAccessType(value);
     }
 
-    public static SourceAccessType BASICAUTH { get; } = new("BASIC_AUTH");
-    public static SourceAccessType CLIENTCERTIFICATETLSAUTH { get; } =
+    public static SourceAccessType BasicAuth { get; } = new("BASIC_AUTH");
+    public static SourceAccessType ClientCertificateTlsAuth { get; } =
         new("CLIENT_CERTIFICATE_TLS_AUTH");
-    public static SourceAccessType IAMAUTH { get; } = new("IAM_AUTH");
-    public static SourceAccessType IAMOAUTHBEARERAUTH { get; } = new("IAM_OAUTHBEARER_AUTH");
-    public static SourceAccessType OAUTHBEARERAUDIENCE { get; } = new("OAUTHBEARER_AUDIENCE");
-    public static SourceAccessType OAUTHBEARERAUTH { get; } = new("OAUTHBEARER_AUTH");
-    public static SourceAccessType OAUTHBEARERIDENTITYPOOL { get; } =
+    public static SourceAccessType IamAuth { get; } = new("IAM_AUTH");
+    public static SourceAccessType IamOauthbearerAuth { get; } = new("IAM_OAUTHBEARER_AUTH");
+    public static SourceAccessType OauthbearerAudience { get; } = new("OAUTHBEARER_AUDIENCE");
+    public static SourceAccessType OauthbearerAuth { get; } = new("OAUTHBEARER_AUTH");
+    public static SourceAccessType OauthbearerIdentityPool { get; } =
         new("OAUTHBEARER_IDENTITY_POOL");
-    public static SourceAccessType OAUTHBEARERLOGICALCLUSTER { get; } =
+    public static SourceAccessType OauthbearerLogicalCluster { get; } =
         new("OAUTHBEARER_LOGICAL_CLUSTER");
-    public static SourceAccessType OAUTHBEARERSCOPE { get; } = new("OAUTHBEARER_SCOPE");
-    public static SourceAccessType SASLSCRAM256AUTH { get; } = new("SASL_SCRAM_256_AUTH");
-    public static SourceAccessType SASLSCRAM512AUTH { get; } = new("SASL_SCRAM_512_AUTH");
-    public static SourceAccessType SERVERROOTCACERTIFICATE { get; } =
+    public static SourceAccessType OauthbearerScope { get; } = new("OAUTHBEARER_SCOPE");
+    public static SourceAccessType SaslScram256Auth { get; } = new("SASL_SCRAM_256_AUTH");
+    public static SourceAccessType SaslScram512Auth { get; } = new("SASL_SCRAM_512_AUTH");
+    public static SourceAccessType ServerRootCaCertificate { get; } =
         new("SERVER_ROOT_CA_CERTIFICATE");
-    public static SourceAccessType VIRTUALHOST { get; } = new("VIRTUAL_HOST");
-    public static SourceAccessType VPCSECURITYGROUP { get; } = new("VPC_SECURITY_GROUP");
-    public static SourceAccessType VPCSUBNET { get; } = new("VPC_SUBNET");
+    public static SourceAccessType VirtualHost { get; } = new("VIRTUAL_HOST");
+    public static SourceAccessType VpcSecurityGroup { get; } = new("VPC_SECURITY_GROUP");
+    public static SourceAccessType VpcSubnet { get; } = new("VPC_SUBNET");
 
     public override string ToString()
     {

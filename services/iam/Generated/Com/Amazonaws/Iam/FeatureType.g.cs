@@ -13,8 +13,8 @@ public readonly partial record struct FeatureType(string Value) : IStringEnumVal
         return new FeatureType(value);
     }
 
-    public static FeatureType ROOTCREDENTIALSMANAGEMENT { get; } = new("RootCredentialsManagement");
-    public static FeatureType ROOTSESSIONS { get; } = new("RootSessions");
+    public static FeatureType RootCredentialsManagement { get; } = new("RootCredentialsManagement");
+    public static FeatureType RootSessions { get; } = new("RootSessions");
 
     public override string ToString()
     {

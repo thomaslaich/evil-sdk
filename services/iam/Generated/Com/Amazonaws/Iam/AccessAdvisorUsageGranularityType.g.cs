@@ -14,8 +14,8 @@ public readonly partial record struct AccessAdvisorUsageGranularityType(string V
         return new AccessAdvisorUsageGranularityType(value);
     }
 
-    public static AccessAdvisorUsageGranularityType ACTIONLEVEL { get; } = new("ACTION_LEVEL");
-    public static AccessAdvisorUsageGranularityType SERVICELEVEL { get; } = new("SERVICE_LEVEL");
+    public static AccessAdvisorUsageGranularityType ActionLevel { get; } = new("ACTION_LEVEL");
+    public static AccessAdvisorUsageGranularityType ServiceLevel { get; } = new("SERVICE_LEVEL");
 
     public override string ToString()
     {

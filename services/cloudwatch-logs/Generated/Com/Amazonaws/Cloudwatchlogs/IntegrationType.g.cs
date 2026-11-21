@@ -14,7 +14,7 @@ public readonly partial record struct IntegrationType(string Value)
         return new IntegrationType(value);
     }
 
-    public static IntegrationType OPENSEARCH { get; } = new("OPENSEARCH");
+    public static IntegrationType Opensearch { get; } = new("OPENSEARCH");
 
     public override string ToString()
     {

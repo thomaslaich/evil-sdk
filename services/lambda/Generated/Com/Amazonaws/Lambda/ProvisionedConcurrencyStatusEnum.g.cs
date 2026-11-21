@@ -14,9 +14,9 @@ public readonly partial record struct ProvisionedConcurrencyStatusEnum(string Va
         return new ProvisionedConcurrencyStatusEnum(value);
     }
 
-    public static ProvisionedConcurrencyStatusEnum FAILED { get; } = new("FAILED");
-    public static ProvisionedConcurrencyStatusEnum INPROGRESS { get; } = new("IN_PROGRESS");
-    public static ProvisionedConcurrencyStatusEnum READY { get; } = new("READY");
+    public static ProvisionedConcurrencyStatusEnum Failed { get; } = new("FAILED");
+    public static ProvisionedConcurrencyStatusEnum InProgress { get; } = new("IN_PROGRESS");
+    public static ProvisionedConcurrencyStatusEnum Ready { get; } = new("READY");
 
     public override string ToString()
     {

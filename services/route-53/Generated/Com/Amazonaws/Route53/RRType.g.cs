@@ -14,22 +14,22 @@ public readonly partial record struct RRType(string Value) : IStringEnumValue<RR
     }
 
     public static RRType A { get; } = new("A");
-    public static RRType AAAA { get; } = new("AAAA");
-    public static RRType CAA { get; } = new("CAA");
-    public static RRType CNAME { get; } = new("CNAME");
-    public static RRType DS { get; } = new("DS");
-    public static RRType HTTPS { get; } = new("HTTPS");
-    public static RRType MX { get; } = new("MX");
-    public static RRType NAPTR { get; } = new("NAPTR");
-    public static RRType NS { get; } = new("NS");
-    public static RRType PTR { get; } = new("PTR");
-    public static RRType SOA { get; } = new("SOA");
-    public static RRType SPF { get; } = new("SPF");
-    public static RRType SRV { get; } = new("SRV");
-    public static RRType SSHFP { get; } = new("SSHFP");
-    public static RRType SVCB { get; } = new("SVCB");
-    public static RRType TLSA { get; } = new("TLSA");
-    public static RRType TXT { get; } = new("TXT");
+    public static RRType Aaaa { get; } = new("AAAA");
+    public static RRType Caa { get; } = new("CAA");
+    public static RRType Cname { get; } = new("CNAME");
+    public static RRType Ds { get; } = new("DS");
+    public static RRType Https { get; } = new("HTTPS");
+    public static RRType Mx { get; } = new("MX");
+    public static RRType Naptr { get; } = new("NAPTR");
+    public static RRType Ns { get; } = new("NS");
+    public static RRType Ptr { get; } = new("PTR");
+    public static RRType Soa { get; } = new("SOA");
+    public static RRType Spf { get; } = new("SPF");
+    public static RRType Srv { get; } = new("SRV");
+    public static RRType Sshfp { get; } = new("SSHFP");
+    public static RRType Svcb { get; } = new("SVCB");
+    public static RRType Tlsa { get; } = new("TLSA");
+    public static RRType Txt { get; } = new("TXT");
 
     public override string ToString()
     {

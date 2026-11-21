@@ -14,8 +14,8 @@ public readonly partial record struct ObjectLockEventHold(string Value)
         return new ObjectLockEventHold(value);
     }
 
-    public static ObjectLockEventHold OFF { get; } = new("OFF");
-    public static ObjectLockEventHold ON { get; } = new("ON");
+    public static ObjectLockEventHold Off { get; } = new("OFF");
+    public static ObjectLockEventHold On { get; } = new("ON");
 
     public override string ToString()
     {

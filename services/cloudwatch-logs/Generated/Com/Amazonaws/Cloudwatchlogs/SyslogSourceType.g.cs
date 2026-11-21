@@ -14,7 +14,7 @@ public readonly partial record struct SyslogSourceType(string Value)
         return new SyslogSourceType(value);
     }
 
-    public static SyslogSourceType VPCE { get; } = new("VPCE");
+    public static SyslogSourceType Vpce { get; } = new("VPCE");
 
     public override string ToString()
     {

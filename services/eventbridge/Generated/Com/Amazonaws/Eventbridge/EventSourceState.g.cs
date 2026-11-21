@@ -14,9 +14,9 @@ public readonly partial record struct EventSourceState(string Value)
         return new EventSourceState(value);
     }
 
-    public static EventSourceState ACTIVE { get; } = new("ACTIVE");
-    public static EventSourceState DELETED { get; } = new("DELETED");
-    public static EventSourceState PENDING { get; } = new("PENDING");
+    public static EventSourceState Active { get; } = new("ACTIVE");
+    public static EventSourceState Deleted { get; } = new("DELETED");
+    public static EventSourceState Pending { get; } = new("PENDING");
 
     public override string ToString()
     {

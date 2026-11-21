@@ -13,9 +13,9 @@ public readonly partial record struct ChangeAction(string Value) : IStringEnumVa
         return new ChangeAction(value);
     }
 
-    public static ChangeAction CREATE { get; } = new("CREATE");
-    public static ChangeAction DELETE { get; } = new("DELETE");
-    public static ChangeAction UPSERT { get; } = new("UPSERT");
+    public static ChangeAction Create { get; } = new("CREATE");
+    public static ChangeAction Delete { get; } = new("DELETE");
+    public static ChangeAction Upsert { get; } = new("UPSERT");
 
     public override string ToString()
     {

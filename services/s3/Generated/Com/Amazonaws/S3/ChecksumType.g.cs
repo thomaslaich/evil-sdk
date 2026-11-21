@@ -13,8 +13,8 @@ public readonly partial record struct ChecksumType(string Value) : IStringEnumVa
         return new ChecksumType(value);
     }
 
-    public static ChecksumType COMPOSITE { get; } = new("COMPOSITE");
-    public static ChecksumType FULLOBJECT { get; } = new("FULL_OBJECT");
+    public static ChecksumType Composite { get; } = new("COMPOSITE");
+    public static ChecksumType FullObject { get; } = new("FULL_OBJECT");
 
     public override string ToString()
     {

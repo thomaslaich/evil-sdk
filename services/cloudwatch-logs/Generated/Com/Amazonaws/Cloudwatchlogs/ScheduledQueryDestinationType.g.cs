@@ -14,7 +14,7 @@ public readonly partial record struct ScheduledQueryDestinationType(string Value
         return new ScheduledQueryDestinationType(value);
     }
 
-    public static ScheduledQueryDestinationType LOOKUPTABLE { get; } = new("LOOKUP_TABLE");
+    public static ScheduledQueryDestinationType LookupTable { get; } = new("LOOKUP_TABLE");
     public static ScheduledQueryDestinationType S3 { get; } = new("S3");
 
     public override string ToString()

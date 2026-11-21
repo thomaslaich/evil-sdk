@@ -13,10 +13,10 @@ public readonly partial record struct Type(string Value) : IStringEnumValue<Type
         return new Type(value);
     }
 
-    public static Type BOOLEAN { get; } = new("boolean");
-    public static Type DOUBLE { get; } = new("double");
-    public static Type INTEGER { get; } = new("integer");
-    public static Type STRING { get; } = new("string");
+    public static Type Boolean { get; } = new("boolean");
+    public static Type Double { get; } = new("double");
+    public static Type Integer { get; } = new("integer");
+    public static Type String { get; } = new("string");
 
     public override string ToString()
     {

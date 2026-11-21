@@ -14,15 +14,15 @@ public readonly partial record struct EntityRejectionErrorType(string Value)
         return new EntityRejectionErrorType(value);
     }
 
-    public static EntityRejectionErrorType ENTITYSIZETOOLARGE { get; } = new("EntitySizeTooLarge");
-    public static EntityRejectionErrorType INVALIDATTRIBUTES { get; } = new("InvalidAttributes");
-    public static EntityRejectionErrorType INVALIDENTITY { get; } = new("InvalidEntity");
-    public static EntityRejectionErrorType INVALIDKEYATTRIBUTE { get; } =
+    public static EntityRejectionErrorType EntitySizeTooLarge { get; } = new("EntitySizeTooLarge");
+    public static EntityRejectionErrorType InvalidAttributes { get; } = new("InvalidAttributes");
+    public static EntityRejectionErrorType InvalidEntity { get; } = new("InvalidEntity");
+    public static EntityRejectionErrorType InvalidKeyAttribute { get; } =
         new("InvalidKeyAttributes");
-    public static EntityRejectionErrorType INVALIDTYPEVALUE { get; } = new("InvalidTypeValue");
-    public static EntityRejectionErrorType MISSINGREQUIREDFIELDS { get; } =
+    public static EntityRejectionErrorType InvalidTypeValue { get; } = new("InvalidTypeValue");
+    public static EntityRejectionErrorType MissingRequiredFields { get; } =
         new("MissingRequiredFields");
-    public static EntityRejectionErrorType UNSUPPORTEDLOGGROUPTYPE { get; } =
+    public static EntityRejectionErrorType UnsupportedLogGroupType { get; } =
         new("UnsupportedLogGroupType");
 
     public override string ToString()

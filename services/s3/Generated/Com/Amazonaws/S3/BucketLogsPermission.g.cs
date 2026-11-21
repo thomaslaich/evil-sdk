@@ -14,9 +14,9 @@ public readonly partial record struct BucketLogsPermission(string Value)
         return new BucketLogsPermission(value);
     }
 
-    public static BucketLogsPermission FULLCONTROL { get; } = new("FULL_CONTROL");
-    public static BucketLogsPermission READ { get; } = new("READ");
-    public static BucketLogsPermission WRITE { get; } = new("WRITE");
+    public static BucketLogsPermission FullControl { get; } = new("FULL_CONTROL");
+    public static BucketLogsPermission Read { get; } = new("READ");
+    public static BucketLogsPermission Write { get; } = new("WRITE");
 
     public override string ToString()
     {

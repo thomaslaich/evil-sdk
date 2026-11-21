@@ -14,11 +14,11 @@ public readonly partial record struct ShardIteratorType(string Value)
         return new ShardIteratorType(value);
     }
 
-    public static ShardIteratorType AFTERSEQUENCENUMBER { get; } = new("AFTER_SEQUENCE_NUMBER");
-    public static ShardIteratorType ATSEQUENCENUMBER { get; } = new("AT_SEQUENCE_NUMBER");
-    public static ShardIteratorType ATTIMESTAMP { get; } = new("AT_TIMESTAMP");
-    public static ShardIteratorType LATEST { get; } = new("LATEST");
-    public static ShardIteratorType TRIMHORIZON { get; } = new("TRIM_HORIZON");
+    public static ShardIteratorType AfterSequenceNumber { get; } = new("AFTER_SEQUENCE_NUMBER");
+    public static ShardIteratorType AtSequenceNumber { get; } = new("AT_SEQUENCE_NUMBER");
+    public static ShardIteratorType AtTimestamp { get; } = new("AT_TIMESTAMP");
+    public static ShardIteratorType Latest { get; } = new("LATEST");
+    public static ShardIteratorType TrimHorizon { get; } = new("TRIM_HORIZON");
 
     public override string ToString()
     {

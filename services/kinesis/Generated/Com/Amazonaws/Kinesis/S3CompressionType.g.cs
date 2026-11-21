@@ -14,9 +14,9 @@ public readonly partial record struct S3CompressionType(string Value)
         return new S3CompressionType(value);
     }
 
-    public static S3CompressionType GZIP { get; } = new("GZIP");
-    public static S3CompressionType NONE { get; } = new("NONE");
-    public static S3CompressionType ZSTD { get; } = new("ZSTD");
+    public static S3CompressionType Gzip { get; } = new("GZIP");
+    public static S3CompressionType None { get; } = new("NONE");
+    public static S3CompressionType Zstd { get; } = new("ZSTD");
 
     public override string ToString()
     {

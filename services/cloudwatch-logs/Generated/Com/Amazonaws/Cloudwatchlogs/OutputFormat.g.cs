@@ -13,11 +13,11 @@ public readonly partial record struct OutputFormat(string Value) : IStringEnumVa
         return new OutputFormat(value);
     }
 
-    public static OutputFormat JSON { get; } = new("json");
-    public static OutputFormat PARQUET { get; } = new("parquet");
-    public static OutputFormat PLAIN { get; } = new("plain");
-    public static OutputFormat RAW { get; } = new("raw");
-    public static OutputFormat W3C { get; } = new("w3c");
+    public static OutputFormat Json { get; } = new("json");
+    public static OutputFormat Parquet { get; } = new("parquet");
+    public static OutputFormat Plain { get; } = new("plain");
+    public static OutputFormat Raw { get; } = new("raw");
+    public static OutputFormat W3c { get; } = new("w3c");
 
     public override string ToString()
     {

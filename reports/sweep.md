@@ -1,15 +1,16 @@
 # Sweep report
 
-NSmithy `0.21.0`, Smithy `1.74.1`, 436 services.
+NSmithy `0.22.0`, Smithy `1.75.0`, 436 services.
 
 | Stage | Services |
 | --- | --- |
-| ok | 436 |
+| compile | 2 |
+| ok | 434 |
 
 | Protocol | Compiling |
 | --- | --- |
-| awsJson1_0 | 51/51 |
-| awsJson1_1 | 102/102 |
+| awsJson1_0 | 50/51 |
+| awsJson1_1 | 101/102 |
 | awsQuery | 16/16 |
 | ec2Query | 1/1 |
 | restJson1 | 260/260 |
@@ -20,6 +21,7 @@ NSmithy `0.21.0`, Smithy `1.74.1`, 436 services.
 
 | Code | Count |
 | --- | --- |
+| CS8859 | 2 |
 
 ## Services
 
@@ -194,7 +196,7 @@ NSmithy `0.21.0`, Smithy `1.74.1`, 436 services.
 | forecastquery | awsJson1_1 | ok | 0 | 0 |  |
 | frauddetector | awsJson1_1 | ok | 0 | 0 |  |
 | freetier | awsJson1_0 | ok | 0 | 0 |  |
-| fsx | awsJson1_1 | ok | 0 | 0 |  |
+| fsx | awsJson1_1 | compile | 1 | 0 | CS8859: Members named 'Clone' are disallowed in records. |
 | gamelift | awsJson1_1, rpcv2Cbor | ok | 0 | 0 |  |
 | gameliftstreams | restJson1 | ok | 0 | 0 |  |
 | geo-maps | restJson1 | ok | 0 | 0 |  |
@@ -314,7 +316,7 @@ NSmithy `0.21.0`, Smithy `1.74.1`, 436 services.
 | nova-act | restJson1 | ok | 0 | 0 |  |
 | oam | restJson1 | ok | 0 | 0 |  |
 | observabilityadmin | restJson1 | ok | 0 | 0 |  |
-| odb | awsJson1_0 | ok | 0 | 0 |  |
+| odb | awsJson1_0 | compile | 1 | 0 | CS8859: Members named 'Clone' are disallowed in records. |
 | omics | restJson1 | ok | 0 | 0 |  |
 | opensearch | restJson1 | ok | 0 | 0 |  |
 | opensearchserverless | awsJson1_0 | ok | 0 | 0 |  |

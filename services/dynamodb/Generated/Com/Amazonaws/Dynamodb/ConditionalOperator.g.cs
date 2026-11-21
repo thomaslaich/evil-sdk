@@ -14,8 +14,8 @@ public readonly partial record struct ConditionalOperator(string Value)
         return new ConditionalOperator(value);
     }
 
-    public static ConditionalOperator AND { get; } = new("AND");
-    public static ConditionalOperator OR { get; } = new("OR");
+    public static ConditionalOperator And { get; } = new("AND");
+    public static ConditionalOperator Or { get; } = new("OR");
 
     public override string ToString()
     {

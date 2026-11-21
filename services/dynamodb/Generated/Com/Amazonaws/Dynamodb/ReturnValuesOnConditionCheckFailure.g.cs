@@ -14,8 +14,8 @@ public readonly partial record struct ReturnValuesOnConditionCheckFailure(string
         return new ReturnValuesOnConditionCheckFailure(value);
     }
 
-    public static ReturnValuesOnConditionCheckFailure ALLOLD { get; } = new("ALL_OLD");
-    public static ReturnValuesOnConditionCheckFailure NONE { get; } = new("NONE");
+    public static ReturnValuesOnConditionCheckFailure AllOld { get; } = new("ALL_OLD");
+    public static ReturnValuesOnConditionCheckFailure None { get; } = new("NONE");
 
     public override string ToString()
     {

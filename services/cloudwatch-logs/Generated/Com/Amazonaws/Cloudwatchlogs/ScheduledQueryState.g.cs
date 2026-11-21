@@ -14,8 +14,8 @@ public readonly partial record struct ScheduledQueryState(string Value)
         return new ScheduledQueryState(value);
     }
 
-    public static ScheduledQueryState DISABLED { get; } = new("DISABLED");
-    public static ScheduledQueryState ENABLED { get; } = new("ENABLED");
+    public static ScheduledQueryState Disabled { get; } = new("DISABLED");
+    public static ScheduledQueryState Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

@@ -13,10 +13,10 @@ public readonly partial record struct IndexCategory(string Value) : IStringEnumV
         return new IndexCategory(value);
     }
 
-    public static IndexCategory AUTO { get; } = new("AUTO");
-    public static IndexCategory CUSTOM { get; } = new("CUSTOM");
-    public static IndexCategory DEFAULT { get; } = new("DEFAULT");
-    public static IndexCategory INACTIVE { get; } = new("INACTIVE");
+    public static IndexCategory Auto { get; } = new("AUTO");
+    public static IndexCategory Custom { get; } = new("CUSTOM");
+    public static IndexCategory Default { get; } = new("DEFAULT");
+    public static IndexCategory Inactive { get; } = new("INACTIVE");
 
     public override string ToString()
     {

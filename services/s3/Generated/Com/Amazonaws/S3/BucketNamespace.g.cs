@@ -14,8 +14,8 @@ public readonly partial record struct BucketNamespace(string Value)
         return new BucketNamespace(value);
     }
 
-    public static BucketNamespace ACCOUNTREGIONAL { get; } = new("account-regional");
-    public static BucketNamespace GLOBAL { get; } = new("global");
+    public static BucketNamespace AccountRegional { get; } = new("account-regional");
+    public static BucketNamespace Global { get; } = new("global");
 
     public override string ToString()
     {

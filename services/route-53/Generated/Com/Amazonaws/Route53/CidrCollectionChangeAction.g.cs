@@ -14,8 +14,8 @@ public readonly partial record struct CidrCollectionChangeAction(string Value)
         return new CidrCollectionChangeAction(value);
     }
 
-    public static CidrCollectionChangeAction DELETEIFEXISTS { get; } = new("DELETE_IF_EXISTS");
-    public static CidrCollectionChangeAction PUT { get; } = new("PUT");
+    public static CidrCollectionChangeAction DeleteIfExists { get; } = new("DELETE_IF_EXISTS");
+    public static CidrCollectionChangeAction Put { get; } = new("PUT");
 
     public override string ToString()
     {

@@ -14,7 +14,7 @@ public readonly partial record struct OptionalObjectAttributes(string Value)
         return new OptionalObjectAttributes(value);
     }
 
-    public static OptionalObjectAttributes RESTORESTATUS { get; } = new("RestoreStatus");
+    public static OptionalObjectAttributes RestoreStatus { get; } = new("RestoreStatus");
 
     public override string ToString()
     {

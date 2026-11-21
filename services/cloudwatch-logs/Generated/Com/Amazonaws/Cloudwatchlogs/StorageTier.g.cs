@@ -13,8 +13,8 @@ public readonly partial record struct StorageTier(string Value) : IStringEnumVal
         return new StorageTier(value);
     }
 
-    public static StorageTier INTELLIGENTTIERING { get; } = new("INTELLIGENT_TIERING");
-    public static StorageTier STANDARD { get; } = new("STANDARD");
+    public static StorageTier IntelligentTiering { get; } = new("INTELLIGENT_TIERING");
+    public static StorageTier Standard { get; } = new("STANDARD");
 
     public override string ToString()
     {

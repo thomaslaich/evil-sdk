@@ -14,11 +14,11 @@ public readonly partial record struct ReplicationStatus(string Value)
         return new ReplicationStatus(value);
     }
 
-    public static ReplicationStatus COMPLETE { get; } = new("COMPLETE");
-    public static ReplicationStatus COMPLETED { get; } = new("COMPLETED");
-    public static ReplicationStatus FAILED { get; } = new("FAILED");
-    public static ReplicationStatus PENDING { get; } = new("PENDING");
-    public static ReplicationStatus REPLICA { get; } = new("REPLICA");
+    public static ReplicationStatus Complete { get; } = new("COMPLETE");
+    public static ReplicationStatus Completed { get; } = new("COMPLETED");
+    public static ReplicationStatus Failed { get; } = new("FAILED");
+    public static ReplicationStatus Pending { get; } = new("PENDING");
+    public static ReplicationStatus Replica { get; } = new("REPLICA");
 
     public override string ToString()
     {

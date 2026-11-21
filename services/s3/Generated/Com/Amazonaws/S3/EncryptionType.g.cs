@@ -14,8 +14,8 @@ public readonly partial record struct EncryptionType(string Value)
         return new EncryptionType(value);
     }
 
-    public static EncryptionType NONE { get; } = new("NONE");
-    public static EncryptionType SSEC { get; } = new("SSE-C");
+    public static EncryptionType None { get; } = new("NONE");
+    public static EncryptionType SseC { get; } = new("SSE-C");
 
     public override string ToString()
     {

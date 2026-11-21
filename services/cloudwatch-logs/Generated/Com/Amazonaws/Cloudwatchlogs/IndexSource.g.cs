@@ -13,8 +13,8 @@ public readonly partial record struct IndexSource(string Value) : IStringEnumVal
         return new IndexSource(value);
     }
 
-    public static IndexSource ACCOUNT { get; } = new("ACCOUNT");
-    public static IndexSource LOGGROUP { get; } = new("LOG_GROUP");
+    public static IndexSource Account { get; } = new("ACCOUNT");
+    public static IndexSource LogGroup { get; } = new("LOG_GROUP");
 
     public override string ToString()
     {

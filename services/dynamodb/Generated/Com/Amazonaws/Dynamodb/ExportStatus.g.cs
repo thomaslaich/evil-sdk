@@ -13,9 +13,9 @@ public readonly partial record struct ExportStatus(string Value) : IStringEnumVa
         return new ExportStatus(value);
     }
 
-    public static ExportStatus COMPLETED { get; } = new("COMPLETED");
-    public static ExportStatus FAILED { get; } = new("FAILED");
-    public static ExportStatus INPROGRESS { get; } = new("IN_PROGRESS");
+    public static ExportStatus Completed { get; } = new("COMPLETED");
+    public static ExportStatus Failed { get; } = new("FAILED");
+    public static ExportStatus InProgress { get; } = new("IN_PROGRESS");
 
     public override string ToString()
     {

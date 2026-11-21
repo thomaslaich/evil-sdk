@@ -13,12 +13,12 @@ public readonly partial record struct ReplayState(string Value) : IStringEnumVal
         return new ReplayState(value);
     }
 
-    public static ReplayState CANCELLED { get; } = new("CANCELLED");
-    public static ReplayState CANCELLING { get; } = new("CANCELLING");
-    public static ReplayState COMPLETED { get; } = new("COMPLETED");
-    public static ReplayState FAILED { get; } = new("FAILED");
-    public static ReplayState RUNNING { get; } = new("RUNNING");
-    public static ReplayState STARTING { get; } = new("STARTING");
+    public static ReplayState Cancelled { get; } = new("CANCELLED");
+    public static ReplayState Cancelling { get; } = new("CANCELLING");
+    public static ReplayState Completed { get; } = new("COMPLETED");
+    public static ReplayState Failed { get; } = new("FAILED");
+    public static ReplayState Running { get; } = new("RUNNING");
+    public static ReplayState Starting { get; } = new("STARTING");
 
     public override string ToString()
     {

@@ -13,13 +13,13 @@ public readonly partial record struct EndpointState(string Value) : IStringEnumV
         return new EndpointState(value);
     }
 
-    public static EndpointState ACTIVE { get; } = new("ACTIVE");
-    public static EndpointState CREATEFAILED { get; } = new("CREATE_FAILED");
-    public static EndpointState CREATING { get; } = new("CREATING");
-    public static EndpointState DELETEFAILED { get; } = new("DELETE_FAILED");
-    public static EndpointState DELETING { get; } = new("DELETING");
-    public static EndpointState UPDATEFAILED { get; } = new("UPDATE_FAILED");
-    public static EndpointState UPDATING { get; } = new("UPDATING");
+    public static EndpointState Active { get; } = new("ACTIVE");
+    public static EndpointState CreateFailed { get; } = new("CREATE_FAILED");
+    public static EndpointState Creating { get; } = new("CREATING");
+    public static EndpointState DeleteFailed { get; } = new("DELETE_FAILED");
+    public static EndpointState Deleting { get; } = new("DELETING");
+    public static EndpointState UpdateFailed { get; } = new("UPDATE_FAILED");
+    public static EndpointState Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

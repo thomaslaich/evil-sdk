@@ -14,9 +14,9 @@ public readonly partial record struct GlobalTableSettingsReplicationMode(string 
         return new GlobalTableSettingsReplicationMode(value);
     }
 
-    public static GlobalTableSettingsReplicationMode DISABLED { get; } = new("DISABLED");
-    public static GlobalTableSettingsReplicationMode ENABLED { get; } = new("ENABLED");
-    public static GlobalTableSettingsReplicationMode ENABLEDWITHOVERRIDES { get; } =
+    public static GlobalTableSettingsReplicationMode Disabled { get; } = new("DISABLED");
+    public static GlobalTableSettingsReplicationMode Enabled { get; } = new("ENABLED");
+    public static GlobalTableSettingsReplicationMode EnabledWithOverrides { get; } =
         new("ENABLED_WITH_OVERRIDES");
 
     public override string ToString()

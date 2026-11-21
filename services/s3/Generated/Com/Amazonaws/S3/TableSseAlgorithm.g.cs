@@ -14,7 +14,7 @@ public readonly partial record struct TableSseAlgorithm(string Value)
         return new TableSseAlgorithm(value);
     }
 
-    public static TableSseAlgorithm AES256 { get; } = new("AES256");
+    public static TableSseAlgorithm Aes256 { get; } = new("AES256");
     public static TableSseAlgorithm AwsKms { get; } = new("aws:kms");
 
     public override string ToString()

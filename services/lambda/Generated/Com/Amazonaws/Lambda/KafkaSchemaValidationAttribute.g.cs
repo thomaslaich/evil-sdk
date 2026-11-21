@@ -14,8 +14,8 @@ public readonly partial record struct KafkaSchemaValidationAttribute(string Valu
         return new KafkaSchemaValidationAttribute(value);
     }
 
-    public static KafkaSchemaValidationAttribute KEY { get; } = new("KEY");
-    public static KafkaSchemaValidationAttribute VALUE { get; } = new("VALUE");
+    public static KafkaSchemaValidationAttribute Key { get; } = new("KEY");
+    public static KafkaSchemaValidationAttribute ValueValue { get; } = new("VALUE");
 
     public override string ToString()
     {

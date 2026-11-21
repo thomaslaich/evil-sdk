@@ -45,9 +45,9 @@ public readonly partial record struct ReturnConsumedCapacity(string Value)
         return new ReturnConsumedCapacity(value);
     }
 
-    public static ReturnConsumedCapacity INDEXES { get; } = new("INDEXES");
-    public static ReturnConsumedCapacity NONE { get; } = new("NONE");
-    public static ReturnConsumedCapacity TOTAL { get; } = new("TOTAL");
+    public static ReturnConsumedCapacity Indexes { get; } = new("INDEXES");
+    public static ReturnConsumedCapacity None { get; } = new("NONE");
+    public static ReturnConsumedCapacity Total { get; } = new("TOTAL");
 
     public override string ToString()
     {

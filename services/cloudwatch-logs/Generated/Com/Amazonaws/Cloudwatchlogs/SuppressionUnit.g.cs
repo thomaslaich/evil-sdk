@@ -14,9 +14,9 @@ public readonly partial record struct SuppressionUnit(string Value)
         return new SuppressionUnit(value);
     }
 
-    public static SuppressionUnit HOURS { get; } = new("HOURS");
-    public static SuppressionUnit MINUTES { get; } = new("MINUTES");
-    public static SuppressionUnit SECONDS { get; } = new("SECONDS");
+    public static SuppressionUnit Hours { get; } = new("HOURS");
+    public static SuppressionUnit Minutes { get; } = new("MINUTES");
+    public static SuppressionUnit Seconds { get; } = new("SECONDS");
 
     public override string ToString()
     {

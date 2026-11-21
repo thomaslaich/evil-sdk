@@ -14,9 +14,9 @@ public readonly partial record struct PermissionCheckResultType(string Value)
         return new PermissionCheckResultType(value);
     }
 
-    public static PermissionCheckResultType ALLOWED { get; } = new("ALLOWED");
-    public static PermissionCheckResultType DENIED { get; } = new("DENIED");
-    public static PermissionCheckResultType UNSURE { get; } = new("UNSURE");
+    public static PermissionCheckResultType Allowed { get; } = new("ALLOWED");
+    public static PermissionCheckResultType Denied { get; } = new("DENIED");
+    public static PermissionCheckResultType Unsure { get; } = new("UNSURE");
 
     public override string ToString()
     {

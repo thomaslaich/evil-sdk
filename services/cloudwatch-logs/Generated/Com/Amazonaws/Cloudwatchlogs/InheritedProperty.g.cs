@@ -14,7 +14,7 @@ public readonly partial record struct InheritedProperty(string Value)
         return new InheritedProperty(value);
     }
 
-    public static InheritedProperty ACCOUNTDATAPROTECTION { get; } = new("ACCOUNT_DATA_PROTECTION");
+    public static InheritedProperty AccountDataProtection { get; } = new("ACCOUNT_DATA_PROTECTION");
 
     public override string ToString()
     {

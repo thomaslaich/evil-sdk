@@ -14,8 +14,8 @@ public readonly partial record struct FunctionUrlAuthType(string Value)
         return new FunctionUrlAuthType(value);
     }
 
-    public static FunctionUrlAuthType AWSIAM { get; } = new("AWS_IAM");
-    public static FunctionUrlAuthType NONE { get; } = new("NONE");
+    public static FunctionUrlAuthType AwsIam { get; } = new("AWS_IAM");
+    public static FunctionUrlAuthType None { get; } = new("NONE");
 
     public override string ToString()
     {

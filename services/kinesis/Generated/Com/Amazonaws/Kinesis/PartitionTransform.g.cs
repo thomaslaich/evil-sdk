@@ -14,7 +14,7 @@ public readonly partial record struct PartitionTransform(string Value)
         return new PartitionTransform(value);
     }
 
-    public static PartitionTransform TIMEHOUR { get; } = new("TIME_HOUR");
+    public static PartitionTransform TimeHour { get; } = new("TIME_HOUR");
 
     public override string ToString()
     {

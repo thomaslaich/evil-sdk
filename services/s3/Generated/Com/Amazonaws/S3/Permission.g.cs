@@ -13,11 +13,11 @@ public readonly partial record struct Permission(string Value) : IStringEnumValu
         return new Permission(value);
     }
 
-    public static Permission FULLCONTROL { get; } = new("FULL_CONTROL");
-    public static Permission READ { get; } = new("READ");
-    public static Permission READACP { get; } = new("READ_ACP");
-    public static Permission WRITE { get; } = new("WRITE");
-    public static Permission WRITEACP { get; } = new("WRITE_ACP");
+    public static Permission FullControl { get; } = new("FULL_CONTROL");
+    public static Permission Read { get; } = new("READ");
+    public static Permission ReadAcp { get; } = new("READ_ACP");
+    public static Permission Write { get; } = new("WRITE");
+    public static Permission WriteAcp { get; } = new("WRITE_ACP");
 
     public override string ToString()
     {

@@ -14,14 +14,14 @@ public readonly partial record struct HealthCheckType(string Value)
         return new HealthCheckType(value);
     }
 
-    public static HealthCheckType CALCULATED { get; } = new("CALCULATED");
-    public static HealthCheckType CLOUDWATCHMETRIC { get; } = new("CLOUDWATCH_METRIC");
-    public static HealthCheckType HTTP { get; } = new("HTTP");
-    public static HealthCheckType HTTPS { get; } = new("HTTPS");
-    public static HealthCheckType HTTPSSTRMATCH { get; } = new("HTTPS_STR_MATCH");
-    public static HealthCheckType HTTPSTRMATCH { get; } = new("HTTP_STR_MATCH");
-    public static HealthCheckType RECOVERYCONTROL { get; } = new("RECOVERY_CONTROL");
-    public static HealthCheckType TCP { get; } = new("TCP");
+    public static HealthCheckType Calculated { get; } = new("CALCULATED");
+    public static HealthCheckType CloudwatchMetric { get; } = new("CLOUDWATCH_METRIC");
+    public static HealthCheckType Http { get; } = new("HTTP");
+    public static HealthCheckType Https { get; } = new("HTTPS");
+    public static HealthCheckType HttpsStrMatch { get; } = new("HTTPS_STR_MATCH");
+    public static HealthCheckType HttpStrMatch { get; } = new("HTTP_STR_MATCH");
+    public static HealthCheckType RecoveryControl { get; } = new("RECOVERY_CONTROL");
+    public static HealthCheckType Tcp { get; } = new("TCP");
 
     public override string ToString()
     {

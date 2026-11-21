@@ -14,8 +14,8 @@ public readonly partial record struct SuppressionState(string Value)
         return new SuppressionState(value);
     }
 
-    public static SuppressionState SUPPRESSED { get; } = new("SUPPRESSED");
-    public static SuppressionState UNSUPPRESSED { get; } = new("UNSUPPRESSED");
+    public static SuppressionState Suppressed { get; } = new("SUPPRESSED");
+    public static SuppressionState Unsuppressed { get; } = new("UNSUPPRESSED");
 
     public override string ToString()
     {

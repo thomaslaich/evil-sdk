@@ -14,8 +14,8 @@ public readonly partial record struct ContinuousBackupsStatus(string Value)
         return new ContinuousBackupsStatus(value);
     }
 
-    public static ContinuousBackupsStatus DISABLED { get; } = new("DISABLED");
-    public static ContinuousBackupsStatus ENABLED { get; } = new("ENABLED");
+    public static ContinuousBackupsStatus Disabled { get; } = new("DISABLED");
+    public static ContinuousBackupsStatus Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

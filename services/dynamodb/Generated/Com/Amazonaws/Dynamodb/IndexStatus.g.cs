@@ -13,10 +13,10 @@ public readonly partial record struct IndexStatus(string Value) : IStringEnumVal
         return new IndexStatus(value);
     }
 
-    public static IndexStatus ACTIVE { get; } = new("ACTIVE");
-    public static IndexStatus CREATING { get; } = new("CREATING");
-    public static IndexStatus DELETING { get; } = new("DELETING");
-    public static IndexStatus UPDATING { get; } = new("UPDATING");
+    public static IndexStatus Active { get; } = new("ACTIVE");
+    public static IndexStatus Creating { get; } = new("CREATING");
+    public static IndexStatus Deleting { get; } = new("DELETING");
+    public static IndexStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

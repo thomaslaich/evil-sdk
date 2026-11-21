@@ -14,9 +14,9 @@ public readonly partial record struct AttributeAction(string Value)
         return new AttributeAction(value);
     }
 
-    public static AttributeAction ADD { get; } = new("ADD");
-    public static AttributeAction DELETE { get; } = new("DELETE");
-    public static AttributeAction PUT { get; } = new("PUT");
+    public static AttributeAction Add { get; } = new("ADD");
+    public static AttributeAction Delete { get; } = new("DELETE");
+    public static AttributeAction Put { get; } = new("PUT");
 
     public override string ToString()
     {

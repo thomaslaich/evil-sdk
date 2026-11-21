@@ -13,9 +13,9 @@ public readonly partial record struct InputFormat(string Value) : IStringEnumVal
         return new InputFormat(value);
     }
 
-    public static InputFormat CSV { get; } = new("CSV");
-    public static InputFormat DYNAMODBJSON { get; } = new("DYNAMODB_JSON");
-    public static InputFormat ION { get; } = new("ION");
+    public static InputFormat Csv { get; } = new("CSV");
+    public static InputFormat DynamodbJson { get; } = new("DYNAMODB_JSON");
+    public static InputFormat Ion { get; } = new("ION");
 
     public override string ToString()
     {

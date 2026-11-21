@@ -13,8 +13,8 @@ public readonly partial record struct JSONType(string Value) : IStringEnumValue<
         return new JSONType(value);
     }
 
-    public static JSONType DOCUMENT { get; } = new("DOCUMENT");
-    public static JSONType LINES { get; } = new("LINES");
+    public static JSONType Document { get; } = new("DOCUMENT");
+    public static JSONType Lines { get; } = new("LINES");
 
     public override string ToString()
     {

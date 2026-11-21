@@ -13,8 +13,8 @@ public readonly partial record struct PolicyScope(string Value) : IStringEnumVal
         return new PolicyScope(value);
     }
 
-    public static PolicyScope ACCOUNT { get; } = new("ACCOUNT");
-    public static PolicyScope RESOURCE { get; } = new("RESOURCE");
+    public static PolicyScope Account { get; } = new("ACCOUNT");
+    public static PolicyScope Resource { get; } = new("RESOURCE");
 
     public override string ToString()
     {

@@ -13,10 +13,10 @@ public readonly partial record struct Level(string Value) : IStringEnumValue<Lev
         return new Level(value);
     }
 
-    public static Level ERROR { get; } = new("ERROR");
-    public static Level INFO { get; } = new("INFO");
-    public static Level OFF { get; } = new("OFF");
-    public static Level TRACE { get; } = new("TRACE");
+    public static Level Error { get; } = new("ERROR");
+    public static Level Info { get; } = new("INFO");
+    public static Level Off { get; } = new("OFF");
+    public static Level Trace { get; } = new("TRACE");
 
     public override string ToString()
     {

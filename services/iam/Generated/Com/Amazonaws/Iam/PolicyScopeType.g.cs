@@ -14,7 +14,7 @@ public readonly partial record struct PolicyScopeType(string Value)
         return new PolicyScopeType(value);
     }
 
-    public static PolicyScopeType AWS { get; } = new("AWS");
+    public static PolicyScopeType Aws { get; } = new("AWS");
     public static PolicyScopeType All { get; } = new("All");
     public static PolicyScopeType Local { get; } = new("Local");
 

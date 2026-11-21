@@ -14,8 +14,8 @@ public readonly partial record struct MetadataDirective(string Value)
         return new MetadataDirective(value);
     }
 
-    public static MetadataDirective COPY { get; } = new("COPY");
-    public static MetadataDirective REPLACE { get; } = new("REPLACE");
+    public static MetadataDirective Copy { get; } = new("COPY");
+    public static MetadataDirective Replace { get; } = new("REPLACE");
 
     public override string ToString()
     {

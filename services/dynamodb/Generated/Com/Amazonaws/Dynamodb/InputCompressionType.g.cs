@@ -14,9 +14,9 @@ public readonly partial record struct InputCompressionType(string Value)
         return new InputCompressionType(value);
     }
 
-    public static InputCompressionType GZIP { get; } = new("GZIP");
-    public static InputCompressionType NONE { get; } = new("NONE");
-    public static InputCompressionType ZSTD { get; } = new("ZSTD");
+    public static InputCompressionType Gzip { get; } = new("GZIP");
+    public static InputCompressionType None { get; } = new("NONE");
+    public static InputCompressionType Zstd { get; } = new("ZSTD");
 
     public override string ToString()
     {

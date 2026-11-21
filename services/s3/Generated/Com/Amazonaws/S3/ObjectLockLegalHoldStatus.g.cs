@@ -14,8 +14,8 @@ public readonly partial record struct ObjectLockLegalHoldStatus(string Value)
         return new ObjectLockLegalHoldStatus(value);
     }
 
-    public static ObjectLockLegalHoldStatus OFF { get; } = new("OFF");
-    public static ObjectLockLegalHoldStatus ON { get; } = new("ON");
+    public static ObjectLockLegalHoldStatus Off { get; } = new("OFF");
+    public static ObjectLockLegalHoldStatus On { get; } = new("ON");
 
     public override string ToString()
     {

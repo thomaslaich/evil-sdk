@@ -14,19 +14,19 @@ public readonly partial record struct ComparisonOperator(string Value)
         return new ComparisonOperator(value);
     }
 
-    public static ComparisonOperator BEGINSWITH { get; } = new("BEGINS_WITH");
-    public static ComparisonOperator BETWEEN { get; } = new("BETWEEN");
-    public static ComparisonOperator CONTAINS { get; } = new("CONTAINS");
-    public static ComparisonOperator EQ { get; } = new("EQ");
-    public static ComparisonOperator GE { get; } = new("GE");
-    public static ComparisonOperator GT { get; } = new("GT");
-    public static ComparisonOperator IN { get; } = new("IN");
-    public static ComparisonOperator LE { get; } = new("LE");
-    public static ComparisonOperator LT { get; } = new("LT");
-    public static ComparisonOperator NE { get; } = new("NE");
-    public static ComparisonOperator NOTCONTAINS { get; } = new("NOT_CONTAINS");
-    public static ComparisonOperator NOTNULL { get; } = new("NOT_NULL");
-    public static ComparisonOperator NULL { get; } = new("NULL");
+    public static ComparisonOperator BeginsWith { get; } = new("BEGINS_WITH");
+    public static ComparisonOperator Between { get; } = new("BETWEEN");
+    public static ComparisonOperator Contains { get; } = new("CONTAINS");
+    public static ComparisonOperator Eq { get; } = new("EQ");
+    public static ComparisonOperator Ge { get; } = new("GE");
+    public static ComparisonOperator Gt { get; } = new("GT");
+    public static ComparisonOperator In { get; } = new("IN");
+    public static ComparisonOperator Le { get; } = new("LE");
+    public static ComparisonOperator Lt { get; } = new("LT");
+    public static ComparisonOperator Ne { get; } = new("NE");
+    public static ComparisonOperator NotContains { get; } = new("NOT_CONTAINS");
+    public static ComparisonOperator NotNull { get; } = new("NOT_NULL");
+    public static ComparisonOperator Null { get; } = new("NULL");
 
     public override string ToString()
     {

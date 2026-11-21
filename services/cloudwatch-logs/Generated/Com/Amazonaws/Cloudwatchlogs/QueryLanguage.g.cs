@@ -13,9 +13,9 @@ public readonly partial record struct QueryLanguage(string Value) : IStringEnumV
         return new QueryLanguage(value);
     }
 
-    public static QueryLanguage CWLI { get; } = new("CWLI");
-    public static QueryLanguage PPL { get; } = new("PPL");
-    public static QueryLanguage SQL { get; } = new("SQL");
+    public static QueryLanguage Cwli { get; } = new("CWLI");
+    public static QueryLanguage Ppl { get; } = new("PPL");
+    public static QueryLanguage Sql { get; } = new("SQL");
 
     public override string ToString()
     {

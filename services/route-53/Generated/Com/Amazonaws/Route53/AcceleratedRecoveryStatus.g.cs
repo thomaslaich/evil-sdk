@@ -14,15 +14,15 @@ public readonly partial record struct AcceleratedRecoveryStatus(string Value)
         return new AcceleratedRecoveryStatus(value);
     }
 
-    public static AcceleratedRecoveryStatus DISABLED { get; } = new("DISABLED");
-    public static AcceleratedRecoveryStatus DISABLEFAILED { get; } = new("DISABLE_FAILED");
-    public static AcceleratedRecoveryStatus DISABLING { get; } = new("DISABLING");
-    public static AcceleratedRecoveryStatus DISABLINGHOSTEDZONELOCKED { get; } =
+    public static AcceleratedRecoveryStatus Disabled { get; } = new("DISABLED");
+    public static AcceleratedRecoveryStatus DisableFailed { get; } = new("DISABLE_FAILED");
+    public static AcceleratedRecoveryStatus Disabling { get; } = new("DISABLING");
+    public static AcceleratedRecoveryStatus DisablingHostedZoneLocked { get; } =
         new("DISABLING_HOSTED_ZONE_LOCKED");
-    public static AcceleratedRecoveryStatus ENABLED { get; } = new("ENABLED");
-    public static AcceleratedRecoveryStatus ENABLEFAILED { get; } = new("ENABLE_FAILED");
-    public static AcceleratedRecoveryStatus ENABLING { get; } = new("ENABLING");
-    public static AcceleratedRecoveryStatus ENABLINGHOSTEDZONELOCKED { get; } =
+    public static AcceleratedRecoveryStatus Enabled { get; } = new("ENABLED");
+    public static AcceleratedRecoveryStatus EnableFailed { get; } = new("ENABLE_FAILED");
+    public static AcceleratedRecoveryStatus Enabling { get; } = new("ENABLING");
+    public static AcceleratedRecoveryStatus EnablingHostedZoneLocked { get; } =
         new("ENABLING_HOSTED_ZONE_LOCKED");
 
     public override string ToString()

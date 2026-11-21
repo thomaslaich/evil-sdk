@@ -14,10 +14,10 @@ public readonly partial record struct RecordFormatType(string Value)
         return new RecordFormatType(value);
     }
 
-    public static RecordFormatType BYTEARRAY { get; } = new("BYTE_ARRAY");
-    public static RecordFormatType GSRJSON { get; } = new("GSR_JSON");
-    public static RecordFormatType JSON { get; } = new("JSON");
-    public static RecordFormatType STRING { get; } = new("STRING");
+    public static RecordFormatType ByteArray { get; } = new("BYTE_ARRAY");
+    public static RecordFormatType GsrJson { get; } = new("GSR_JSON");
+    public static RecordFormatType Json { get; } = new("JSON");
+    public static RecordFormatType String { get; } = new("STRING");
 
     public override string ToString()
     {

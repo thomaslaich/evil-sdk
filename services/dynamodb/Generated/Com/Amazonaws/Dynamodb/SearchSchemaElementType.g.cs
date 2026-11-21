@@ -14,8 +14,8 @@ public readonly partial record struct SearchSchemaElementType(string Value)
         return new SearchSchemaElementType(value);
     }
 
-    public static SearchSchemaElementType HASH { get; } = new("HASH");
-    public static SearchSchemaElementType INLINEFILTER { get; } = new("INLINE_FILTER");
+    public static SearchSchemaElementType Hash { get; } = new("HASH");
+    public static SearchSchemaElementType InlineFilter { get; } = new("INLINE_FILTER");
 
     public override string ToString()
     {

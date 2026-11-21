@@ -14,7 +14,7 @@ public readonly partial record struct ExpressionType(string Value)
         return new ExpressionType(value);
     }
 
-    public static ExpressionType SQL { get; } = new("SQL");
+    public static ExpressionType Sql { get; } = new("SQL");
 
     public override string ToString()
     {

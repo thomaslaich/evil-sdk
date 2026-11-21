@@ -14,12 +14,12 @@ public readonly partial record struct TransitionStorageClass(string Value)
         return new TransitionStorageClass(value);
     }
 
-    public static TransitionStorageClass DEEPARCHIVE { get; } = new("DEEP_ARCHIVE");
-    public static TransitionStorageClass GLACIER { get; } = new("GLACIER");
-    public static TransitionStorageClass GLACIERIR { get; } = new("GLACIER_IR");
-    public static TransitionStorageClass INTELLIGENTTIERING { get; } = new("INTELLIGENT_TIERING");
-    public static TransitionStorageClass ONEZONEIA { get; } = new("ONEZONE_IA");
-    public static TransitionStorageClass STANDARDIA { get; } = new("STANDARD_IA");
+    public static TransitionStorageClass DeepArchive { get; } = new("DEEP_ARCHIVE");
+    public static TransitionStorageClass Glacier { get; } = new("GLACIER");
+    public static TransitionStorageClass GlacierIr { get; } = new("GLACIER_IR");
+    public static TransitionStorageClass IntelligentTiering { get; } = new("INTELLIGENT_TIERING");
+    public static TransitionStorageClass OnezoneIa { get; } = new("ONEZONE_IA");
+    public static TransitionStorageClass StandardIa { get; } = new("STANDARD_IA");
 
     public override string ToString()
     {

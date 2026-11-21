@@ -13,13 +13,13 @@ public readonly partial record struct StateType(string Value) : IStringEnumValue
         return new StateType(value);
     }
 
-    public static StateType ACCEPTED { get; } = new("ACCEPTED");
-    public static StateType ASSIGNED { get; } = new("ASSIGNED");
-    public static StateType EXPIRED { get; } = new("EXPIRED");
-    public static StateType FINALIZED { get; } = new("FINALIZED");
-    public static StateType PENDINGAPPROVAL { get; } = new("PENDING_APPROVAL");
-    public static StateType REJECTED { get; } = new("REJECTED");
-    public static StateType UNASSIGNED { get; } = new("UNASSIGNED");
+    public static StateType Accepted { get; } = new("ACCEPTED");
+    public static StateType Assigned { get; } = new("ASSIGNED");
+    public static StateType Expired { get; } = new("EXPIRED");
+    public static StateType Finalized { get; } = new("FINALIZED");
+    public static StateType PendingApproval { get; } = new("PENDING_APPROVAL");
+    public static StateType Rejected { get; } = new("REJECTED");
+    public static StateType Unassigned { get; } = new("UNASSIGNED");
 
     public override string ToString()
     {

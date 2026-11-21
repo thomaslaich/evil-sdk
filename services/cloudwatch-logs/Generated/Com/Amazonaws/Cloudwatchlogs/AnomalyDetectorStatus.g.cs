@@ -14,12 +14,12 @@ public readonly partial record struct AnomalyDetectorStatus(string Value)
         return new AnomalyDetectorStatus(value);
     }
 
-    public static AnomalyDetectorStatus ANALYZING { get; } = new("ANALYZING");
-    public static AnomalyDetectorStatus DELETED { get; } = new("DELETED");
-    public static AnomalyDetectorStatus FAILED { get; } = new("FAILED");
-    public static AnomalyDetectorStatus INITIALIZING { get; } = new("INITIALIZING");
-    public static AnomalyDetectorStatus PAUSED { get; } = new("PAUSED");
-    public static AnomalyDetectorStatus TRAINING { get; } = new("TRAINING");
+    public static AnomalyDetectorStatus Analyzing { get; } = new("ANALYZING");
+    public static AnomalyDetectorStatus Deleted { get; } = new("DELETED");
+    public static AnomalyDetectorStatus Failed { get; } = new("FAILED");
+    public static AnomalyDetectorStatus Initializing { get; } = new("INITIALIZING");
+    public static AnomalyDetectorStatus Paused { get; } = new("PAUSED");
+    public static AnomalyDetectorStatus Training { get; } = new("TRAINING");
 
     public override string ToString()
     {

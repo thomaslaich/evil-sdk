@@ -13,15 +13,15 @@ public readonly partial record struct TableStatus(string Value) : IStringEnumVal
         return new TableStatus(value);
     }
 
-    public static TableStatus ACTIVE { get; } = new("ACTIVE");
-    public static TableStatus ARCHIVED { get; } = new("ARCHIVED");
-    public static TableStatus ARCHIVING { get; } = new("ARCHIVING");
-    public static TableStatus CREATING { get; } = new("CREATING");
-    public static TableStatus DELETING { get; } = new("DELETING");
-    public static TableStatus INACCESSIBLEENCRYPTIONCREDENTIALS { get; } =
+    public static TableStatus Active { get; } = new("ACTIVE");
+    public static TableStatus Archived { get; } = new("ARCHIVED");
+    public static TableStatus Archiving { get; } = new("ARCHIVING");
+    public static TableStatus Creating { get; } = new("CREATING");
+    public static TableStatus Deleting { get; } = new("DELETING");
+    public static TableStatus InaccessibleEncryptionCredentials { get; } =
         new("INACCESSIBLE_ENCRYPTION_CREDENTIALS");
-    public static TableStatus REPLICATIONNOTAUTHORIZED { get; } = new("REPLICATION_NOT_AUTHORIZED");
-    public static TableStatus UPDATING { get; } = new("UPDATING");
+    public static TableStatus ReplicationNotAuthorized { get; } = new("REPLICATION_NOT_AUTHORIZED");
+    public static TableStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

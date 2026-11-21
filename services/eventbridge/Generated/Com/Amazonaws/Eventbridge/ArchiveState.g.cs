@@ -13,12 +13,12 @@ public readonly partial record struct ArchiveState(string Value) : IStringEnumVa
         return new ArchiveState(value);
     }
 
-    public static ArchiveState CREATEFAILED { get; } = new("CREATE_FAILED");
-    public static ArchiveState CREATING { get; } = new("CREATING");
-    public static ArchiveState DISABLED { get; } = new("DISABLED");
-    public static ArchiveState ENABLED { get; } = new("ENABLED");
-    public static ArchiveState UPDATEFAILED { get; } = new("UPDATE_FAILED");
-    public static ArchiveState UPDATING { get; } = new("UPDATING");
+    public static ArchiveState CreateFailed { get; } = new("CREATE_FAILED");
+    public static ArchiveState Creating { get; } = new("CREATING");
+    public static ArchiveState Disabled { get; } = new("DISABLED");
+    public static ArchiveState Enabled { get; } = new("ENABLED");
+    public static ArchiveState UpdateFailed { get; } = new("UPDATE_FAILED");
+    public static ArchiveState Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

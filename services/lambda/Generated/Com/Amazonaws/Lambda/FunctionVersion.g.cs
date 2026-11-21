@@ -14,7 +14,7 @@ public readonly partial record struct FunctionVersion(string Value)
         return new FunctionVersion(value);
     }
 
-    public static FunctionVersion ALL { get; } = new("ALL");
+    public static FunctionVersion All { get; } = new("ALL");
 
     public override string ToString()
     {

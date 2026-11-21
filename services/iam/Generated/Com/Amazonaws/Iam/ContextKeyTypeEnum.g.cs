@@ -14,18 +14,18 @@ public readonly partial record struct ContextKeyTypeEnum(string Value)
         return new ContextKeyTypeEnum(value);
     }
 
-    public static ContextKeyTypeEnum BINARY { get; } = new("binary");
-    public static ContextKeyTypeEnum BINARYLIST { get; } = new("binaryList");
-    public static ContextKeyTypeEnum BOOLEAN { get; } = new("boolean");
-    public static ContextKeyTypeEnum BOOLEANLIST { get; } = new("booleanList");
-    public static ContextKeyTypeEnum DATE { get; } = new("date");
-    public static ContextKeyTypeEnum DATELIST { get; } = new("dateList");
-    public static ContextKeyTypeEnum IP { get; } = new("ip");
-    public static ContextKeyTypeEnum IPLIST { get; } = new("ipList");
-    public static ContextKeyTypeEnum NUMERIC { get; } = new("numeric");
-    public static ContextKeyTypeEnum NUMERICLIST { get; } = new("numericList");
-    public static ContextKeyTypeEnum STRING { get; } = new("string");
-    public static ContextKeyTypeEnum STRINGLIST { get; } = new("stringList");
+    public static ContextKeyTypeEnum Binary { get; } = new("binary");
+    public static ContextKeyTypeEnum BinaryList { get; } = new("binaryList");
+    public static ContextKeyTypeEnum Boolean { get; } = new("boolean");
+    public static ContextKeyTypeEnum BooleanList { get; } = new("booleanList");
+    public static ContextKeyTypeEnum Date { get; } = new("date");
+    public static ContextKeyTypeEnum DateList { get; } = new("dateList");
+    public static ContextKeyTypeEnum Ip { get; } = new("ip");
+    public static ContextKeyTypeEnum IpList { get; } = new("ipList");
+    public static ContextKeyTypeEnum Numeric { get; } = new("numeric");
+    public static ContextKeyTypeEnum NumericList { get; } = new("numericList");
+    public static ContextKeyTypeEnum String { get; } = new("string");
+    public static ContextKeyTypeEnum StringList { get; } = new("stringList");
 
     public override string ToString()
     {

@@ -14,9 +14,9 @@ public readonly partial record struct ProjectionType(string Value)
         return new ProjectionType(value);
     }
 
-    public static ProjectionType ALL { get; } = new("ALL");
-    public static ProjectionType INCLUDE { get; } = new("INCLUDE");
-    public static ProjectionType KEYSONLY { get; } = new("KEYS_ONLY");
+    public static ProjectionType All { get; } = new("ALL");
+    public static ProjectionType Include { get; } = new("INCLUDE");
+    public static ProjectionType KeysOnly { get; } = new("KEYS_ONLY");
 
     public override string ToString()
     {

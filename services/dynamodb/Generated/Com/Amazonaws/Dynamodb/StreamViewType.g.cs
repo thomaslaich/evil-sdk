@@ -14,10 +14,10 @@ public readonly partial record struct StreamViewType(string Value)
         return new StreamViewType(value);
     }
 
-    public static StreamViewType KEYSONLY { get; } = new("KEYS_ONLY");
-    public static StreamViewType NEWANDOLDIMAGES { get; } = new("NEW_AND_OLD_IMAGES");
-    public static StreamViewType NEWIMAGE { get; } = new("NEW_IMAGE");
-    public static StreamViewType OLDIMAGE { get; } = new("OLD_IMAGE");
+    public static StreamViewType KeysOnly { get; } = new("KEYS_ONLY");
+    public static StreamViewType NewAndOldImages { get; } = new("NEW_AND_OLD_IMAGES");
+    public static StreamViewType NewImage { get; } = new("NEW_IMAGE");
+    public static StreamViewType OldImage { get; } = new("OLD_IMAGE");
 
     public override string ToString()
     {

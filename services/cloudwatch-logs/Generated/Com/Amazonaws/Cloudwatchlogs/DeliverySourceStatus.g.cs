@@ -14,8 +14,8 @@ public readonly partial record struct DeliverySourceStatus(string Value)
         return new DeliverySourceStatus(value);
     }
 
-    public static DeliverySourceStatus ACTIVE { get; } = new("ACTIVE");
-    public static DeliverySourceStatus INACTIVE { get; } = new("INACTIVE");
+    public static DeliverySourceStatus Active { get; } = new("ACTIVE");
+    public static DeliverySourceStatus Inactive { get; } = new("INACTIVE");
 
     public override string ToString()
     {

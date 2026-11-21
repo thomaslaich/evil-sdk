@@ -13,11 +13,11 @@ public readonly partial record struct PolicyType(string Value) : IStringEnumValu
         return new PolicyType(value);
     }
 
-    public static PolicyType DATAPROTECTIONPOLICY { get; } = new("DATA_PROTECTION_POLICY");
-    public static PolicyType FIELDINDEXPOLICY { get; } = new("FIELD_INDEX_POLICY");
-    public static PolicyType METRICEXTRACTIONPOLICY { get; } = new("METRIC_EXTRACTION_POLICY");
-    public static PolicyType SUBSCRIPTIONFILTERPOLICY { get; } = new("SUBSCRIPTION_FILTER_POLICY");
-    public static PolicyType TRANSFORMERPOLICY { get; } = new("TRANSFORMER_POLICY");
+    public static PolicyType DataProtectionPolicy { get; } = new("DATA_PROTECTION_POLICY");
+    public static PolicyType FieldIndexPolicy { get; } = new("FIELD_INDEX_POLICY");
+    public static PolicyType MetricExtractionPolicy { get; } = new("METRIC_EXTRACTION_POLICY");
+    public static PolicyType SubscriptionFilterPolicy { get; } = new("SUBSCRIPTION_FILTER_POLICY");
+    public static PolicyType TransformerPolicy { get; } = new("TRANSFORMER_POLICY");
 
     public override string ToString()
     {

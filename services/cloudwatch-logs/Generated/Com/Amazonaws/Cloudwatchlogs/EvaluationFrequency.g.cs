@@ -14,12 +14,12 @@ public readonly partial record struct EvaluationFrequency(string Value)
         return new EvaluationFrequency(value);
     }
 
-    public static EvaluationFrequency FIFTEENMIN { get; } = new("FIFTEEN_MIN");
-    public static EvaluationFrequency FIVEMIN { get; } = new("FIVE_MIN");
-    public static EvaluationFrequency ONEHOUR { get; } = new("ONE_HOUR");
-    public static EvaluationFrequency ONEMIN { get; } = new("ONE_MIN");
-    public static EvaluationFrequency TENMIN { get; } = new("TEN_MIN");
-    public static EvaluationFrequency THIRTYMIN { get; } = new("THIRTY_MIN");
+    public static EvaluationFrequency FifteenMin { get; } = new("FIFTEEN_MIN");
+    public static EvaluationFrequency FiveMin { get; } = new("FIVE_MIN");
+    public static EvaluationFrequency OneHour { get; } = new("ONE_HOUR");
+    public static EvaluationFrequency OneMin { get; } = new("ONE_MIN");
+    public static EvaluationFrequency TenMin { get; } = new("TEN_MIN");
+    public static EvaluationFrequency ThirtyMin { get; } = new("THIRTY_MIN");
 
     public override string ToString()
     {

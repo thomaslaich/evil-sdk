@@ -14,9 +14,9 @@ public readonly partial record struct ListAggregateLogGroupSummariesGroupBy(stri
         return new ListAggregateLogGroupSummariesGroupBy(value);
     }
 
-    public static ListAggregateLogGroupSummariesGroupBy DATASOURCENAMEANDTYPE { get; } =
+    public static ListAggregateLogGroupSummariesGroupBy DataSourceNameAndType { get; } =
         new("DATA_SOURCE_NAME_AND_TYPE");
-    public static ListAggregateLogGroupSummariesGroupBy DATASOURCENAMETYPEANDFORMAT { get; } =
+    public static ListAggregateLogGroupSummariesGroupBy DataSourceNameTypeAndFormat { get; } =
         new("DATA_SOURCE_NAME_TYPE_AND_FORMAT");
 
     public override string ToString()

@@ -14,7 +14,7 @@ public readonly partial record struct HostedZoneType(string Value)
         return new HostedZoneType(value);
     }
 
-    public static HostedZoneType PRIVATEHOSTEDZONE { get; } = new("PrivateHostedZone");
+    public static HostedZoneType PrivateHostedZone { get; } = new("PrivateHostedZone");
 
     public override string ToString()
     {

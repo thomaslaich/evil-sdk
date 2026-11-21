@@ -14,8 +14,8 @@ public readonly partial record struct ExpirationState(string Value)
         return new ExpirationState(value);
     }
 
-    public static ExpirationState DISABLED { get; } = new("DISABLED");
-    public static ExpirationState ENABLED { get; } = new("ENABLED");
+    public static ExpirationState Disabled { get; } = new("DISABLED");
+    public static ExpirationState Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

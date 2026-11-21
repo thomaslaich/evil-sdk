@@ -14,8 +14,8 @@ public readonly partial record struct ApiDestinationState(string Value)
         return new ApiDestinationState(value);
     }
 
-    public static ApiDestinationState ACTIVE { get; } = new("ACTIVE");
-    public static ApiDestinationState INACTIVE { get; } = new("INACTIVE");
+    public static ApiDestinationState Active { get; } = new("ACTIVE");
+    public static ApiDestinationState Inactive { get; } = new("INACTIVE");
 
     public override string ToString()
     {

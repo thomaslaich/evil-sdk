@@ -13,9 +13,9 @@ public readonly partial record struct BackupStatus(string Value) : IStringEnumVa
         return new BackupStatus(value);
     }
 
-    public static BackupStatus AVAILABLE { get; } = new("AVAILABLE");
-    public static BackupStatus CREATING { get; } = new("CREATING");
-    public static BackupStatus DELETED { get; } = new("DELETED");
+    public static BackupStatus Available { get; } = new("AVAILABLE");
+    public static BackupStatus Creating { get; } = new("CREATING");
+    public static BackupStatus Deleted { get; } = new("DELETED");
 
     public override string ToString()
     {

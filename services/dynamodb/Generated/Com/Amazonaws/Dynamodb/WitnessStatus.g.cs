@@ -13,9 +13,9 @@ public readonly partial record struct WitnessStatus(string Value) : IStringEnumV
         return new WitnessStatus(value);
     }
 
-    public static WitnessStatus ACTIVE { get; } = new("ACTIVE");
-    public static WitnessStatus CREATING { get; } = new("CREATING");
-    public static WitnessStatus DELETING { get; } = new("DELETING");
+    public static WitnessStatus Active { get; } = new("ACTIVE");
+    public static WitnessStatus Creating { get; } = new("CREATING");
+    public static WitnessStatus Deleting { get; } = new("DELETING");
 
     public override string ToString()
     {

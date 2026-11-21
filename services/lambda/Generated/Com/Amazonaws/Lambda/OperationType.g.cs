@@ -13,12 +13,12 @@ public readonly partial record struct OperationType(string Value) : IStringEnumV
         return new OperationType(value);
     }
 
-    public static OperationType CALLBACK { get; } = new("CALLBACK");
-    public static OperationType CHAINEDINVOKE { get; } = new("CHAINED_INVOKE");
-    public static OperationType CONTEXT { get; } = new("CONTEXT");
-    public static OperationType EXECUTION { get; } = new("EXECUTION");
-    public static OperationType STEP { get; } = new("STEP");
-    public static OperationType WAIT { get; } = new("WAIT");
+    public static OperationType Callback { get; } = new("CALLBACK");
+    public static OperationType ChainedInvoke { get; } = new("CHAINED_INVOKE");
+    public static OperationType Context { get; } = new("CONTEXT");
+    public static OperationType Execution { get; } = new("EXECUTION");
+    public static OperationType Step { get; } = new("STEP");
+    public static OperationType Wait { get; } = new("WAIT");
 
     public override string ToString()
     {

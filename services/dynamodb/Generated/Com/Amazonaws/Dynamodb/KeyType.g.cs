@@ -13,8 +13,8 @@ public readonly partial record struct KeyType(string Value) : IStringEnumValue<K
         return new KeyType(value);
     }
 
-    public static KeyType HASH { get; } = new("HASH");
-    public static KeyType RANGE { get; } = new("RANGE");
+    public static KeyType Hash { get; } = new("HASH");
+    public static KeyType Range { get; } = new("RANGE");
 
     public override string ToString()
     {

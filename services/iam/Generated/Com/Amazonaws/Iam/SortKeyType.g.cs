@@ -13,13 +13,13 @@ public readonly partial record struct SortKeyType(string Value) : IStringEnumVal
         return new SortKeyType(value);
     }
 
-    public static SortKeyType LASTAUTHENTICATEDTIMEASCENDING { get; } =
+    public static SortKeyType LastAuthenticatedTimeAscending { get; } =
         new("LAST_AUTHENTICATED_TIME_ASCENDING");
-    public static SortKeyType LASTAUTHENTICATEDTIMEDESCENDING { get; } =
+    public static SortKeyType LastAuthenticatedTimeDescending { get; } =
         new("LAST_AUTHENTICATED_TIME_DESCENDING");
-    public static SortKeyType SERVICENAMESPACEASCENDING { get; } =
+    public static SortKeyType ServiceNamespaceAscending { get; } =
         new("SERVICE_NAMESPACE_ASCENDING");
-    public static SortKeyType SERVICENAMESPACEDESCENDING { get; } =
+    public static SortKeyType ServiceNamespaceDescending { get; } =
         new("SERVICE_NAMESPACE_DESCENDING");
 
     public override string ToString()

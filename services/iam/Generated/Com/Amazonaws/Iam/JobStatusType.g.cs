@@ -13,9 +13,9 @@ public readonly partial record struct JobStatusType(string Value) : IStringEnumV
         return new JobStatusType(value);
     }
 
-    public static JobStatusType COMPLETED { get; } = new("COMPLETED");
-    public static JobStatusType FAILED { get; } = new("FAILED");
-    public static JobStatusType INPROGRESS { get; } = new("IN_PROGRESS");
+    public static JobStatusType Completed { get; } = new("COMPLETED");
+    public static JobStatusType Failed { get; } = new("FAILED");
+    public static JobStatusType InProgress { get; } = new("IN_PROGRESS");
 
     public override string ToString()
     {

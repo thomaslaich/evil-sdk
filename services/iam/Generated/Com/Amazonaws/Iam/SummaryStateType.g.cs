@@ -14,10 +14,10 @@ public readonly partial record struct SummaryStateType(string Value)
         return new SummaryStateType(value);
     }
 
-    public static SummaryStateType AVAILABLE { get; } = new("AVAILABLE");
-    public static SummaryStateType FAILED { get; } = new("FAILED");
-    public static SummaryStateType NOTAVAILABLE { get; } = new("NOT_AVAILABLE");
-    public static SummaryStateType NOTSUPPORTED { get; } = new("NOT_SUPPORTED");
+    public static SummaryStateType Available { get; } = new("AVAILABLE");
+    public static SummaryStateType Failed { get; } = new("FAILED");
+    public static SummaryStateType NotAvailable { get; } = new("NOT_AVAILABLE");
+    public static SummaryStateType NotSupported { get; } = new("NOT_SUPPORTED");
 
     public override string ToString()
     {

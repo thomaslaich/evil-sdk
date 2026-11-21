@@ -14,8 +14,8 @@ public readonly partial record struct HostedZoneLimitType(string Value)
         return new HostedZoneLimitType(value);
     }
 
-    public static HostedZoneLimitType MAXRRSETSBYZONE { get; } = new("MAX_RRSETS_BY_ZONE");
-    public static HostedZoneLimitType MAXVPCSASSOCIATEDBYZONE { get; } =
+    public static HostedZoneLimitType MaxRrsetsByZone { get; } = new("MAX_RRSETS_BY_ZONE");
+    public static HostedZoneLimitType MaxVpcsAssociatedByZone { get; } =
         new("MAX_VPCS_ASSOCIATED_BY_ZONE");
 
     public override string ToString()

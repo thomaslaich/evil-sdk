@@ -13,8 +13,8 @@ public readonly partial record struct QuoteFields(string Value) : IStringEnumVal
         return new QuoteFields(value);
     }
 
-    public static QuoteFields ALWAYS { get; } = new("ALWAYS");
-    public static QuoteFields ASNEEDED { get; } = new("ASNEEDED");
+    public static QuoteFields Always { get; } = new("ALWAYS");
+    public static QuoteFields Asneeded { get; } = new("ASNEEDED");
 
     public override string ToString()
     {

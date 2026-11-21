@@ -14,8 +14,8 @@ public readonly partial record struct MinimumThroughputBillingCommitmentInputSta
         return new MinimumThroughputBillingCommitmentInputStatus(value);
     }
 
-    public static MinimumThroughputBillingCommitmentInputStatus DISABLED { get; } = new("DISABLED");
-    public static MinimumThroughputBillingCommitmentInputStatus ENABLED { get; } = new("ENABLED");
+    public static MinimumThroughputBillingCommitmentInputStatus Disabled { get; } = new("DISABLED");
+    public static MinimumThroughputBillingCommitmentInputStatus Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

@@ -14,16 +14,16 @@ public readonly partial record struct ChecksumAlgorithm(string Value)
         return new ChecksumAlgorithm(value);
     }
 
-    public static ChecksumAlgorithm CRC32 { get; } = new("CRC32");
-    public static ChecksumAlgorithm CRC32C { get; } = new("CRC32C");
-    public static ChecksumAlgorithm CRC64NVME { get; } = new("CRC64NVME");
-    public static ChecksumAlgorithm MD5 { get; } = new("MD5");
-    public static ChecksumAlgorithm SHA1 { get; } = new("SHA1");
-    public static ChecksumAlgorithm SHA256 { get; } = new("SHA256");
-    public static ChecksumAlgorithm SHA512 { get; } = new("SHA512");
-    public static ChecksumAlgorithm XXHASH128 { get; } = new("XXHASH128");
-    public static ChecksumAlgorithm XXHASH3 { get; } = new("XXHASH3");
-    public static ChecksumAlgorithm XXHASH64 { get; } = new("XXHASH64");
+    public static ChecksumAlgorithm Crc32 { get; } = new("CRC32");
+    public static ChecksumAlgorithm Crc32c { get; } = new("CRC32C");
+    public static ChecksumAlgorithm Crc64nvme { get; } = new("CRC64NVME");
+    public static ChecksumAlgorithm Md5 { get; } = new("MD5");
+    public static ChecksumAlgorithm Sha1 { get; } = new("SHA1");
+    public static ChecksumAlgorithm Sha256 { get; } = new("SHA256");
+    public static ChecksumAlgorithm Sha512 { get; } = new("SHA512");
+    public static ChecksumAlgorithm Xxhash128 { get; } = new("XXHASH128");
+    public static ChecksumAlgorithm Xxhash3 { get; } = new("XXHASH3");
+    public static ChecksumAlgorithm Xxhash64 { get; } = new("XXHASH64");
 
     public override string ToString()
     {

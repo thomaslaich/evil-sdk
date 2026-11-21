@@ -13,11 +13,11 @@ public readonly partial record struct ImportStatus(string Value) : IStringEnumVa
         return new ImportStatus(value);
     }
 
-    public static ImportStatus CANCELLED { get; } = new("CANCELLED");
-    public static ImportStatus CANCELLING { get; } = new("CANCELLING");
-    public static ImportStatus COMPLETED { get; } = new("COMPLETED");
-    public static ImportStatus FAILED { get; } = new("FAILED");
-    public static ImportStatus INPROGRESS { get; } = new("IN_PROGRESS");
+    public static ImportStatus Cancelled { get; } = new("CANCELLED");
+    public static ImportStatus Cancelling { get; } = new("CANCELLING");
+    public static ImportStatus Completed { get; } = new("COMPLETED");
+    public static ImportStatus Failed { get; } = new("FAILED");
+    public static ImportStatus InProgress { get; } = new("IN_PROGRESS");
 
     public override string ToString()
     {

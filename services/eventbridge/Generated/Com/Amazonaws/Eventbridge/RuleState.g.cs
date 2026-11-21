@@ -13,9 +13,9 @@ public readonly partial record struct RuleState(string Value) : IStringEnumValue
         return new RuleState(value);
     }
 
-    public static RuleState DISABLED { get; } = new("DISABLED");
-    public static RuleState ENABLED { get; } = new("ENABLED");
-    public static RuleState ENABLEDWITHALLCLOUDTRAILMANAGEMENTEVENTS { get; } =
+    public static RuleState Disabled { get; } = new("DISABLED");
+    public static RuleState Enabled { get; } = new("ENABLED");
+    public static RuleState EnabledWithAllCloudtrailManagementEvents { get; } =
         new("ENABLED_WITH_ALL_CLOUDTRAIL_MANAGEMENT_EVENTS");
 
     public override string ToString()

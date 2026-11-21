@@ -13,9 +13,9 @@ public readonly partial record struct BackupType(string Value) : IStringEnumValu
         return new BackupType(value);
     }
 
-    public static BackupType AWSBACKUP { get; } = new("AWS_BACKUP");
-    public static BackupType SYSTEM { get; } = new("SYSTEM");
-    public static BackupType USER { get; } = new("USER");
+    public static BackupType AwsBackup { get; } = new("AWS_BACKUP");
+    public static BackupType System { get; } = new("SYSTEM");
+    public static BackupType User { get; } = new("USER");
 
     public override string ToString()
     {

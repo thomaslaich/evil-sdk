@@ -13,8 +13,8 @@ public readonly partial record struct EncodingType(string Value) : IStringEnumVa
         return new EncodingType(value);
     }
 
-    public static EncodingType PEM { get; } = new("PEM");
-    public static EncodingType SSH { get; } = new("SSH");
+    public static EncodingType Pem { get; } = new("PEM");
+    public static EncodingType Ssh { get; } = new("SSH");
 
     public override string ToString()
     {

@@ -14,7 +14,7 @@ public readonly partial record struct ChannelEncryptionType(string Value)
         return new ChannelEncryptionType(value);
     }
 
-    public static ChannelEncryptionType KMS { get; } = new("KMS");
+    public static ChannelEncryptionType Kms { get; } = new("KMS");
 
     public override string ToString()
     {

@@ -14,11 +14,11 @@ public readonly partial record struct OperationAction(string Value)
         return new OperationAction(value);
     }
 
-    public static OperationAction CANCEL { get; } = new("CANCEL");
-    public static OperationAction FAIL { get; } = new("FAIL");
-    public static OperationAction RETRY { get; } = new("RETRY");
-    public static OperationAction START { get; } = new("START");
-    public static OperationAction SUCCEED { get; } = new("SUCCEED");
+    public static OperationAction Cancel { get; } = new("CANCEL");
+    public static OperationAction Fail { get; } = new("FAIL");
+    public static OperationAction Retry { get; } = new("RETRY");
+    public static OperationAction Start { get; } = new("START");
+    public static OperationAction Succeed { get; } = new("SUCCEED");
 
     public override string ToString()
     {

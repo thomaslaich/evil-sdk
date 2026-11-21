@@ -13,7 +13,7 @@ public readonly partial record struct ChecksumMode(string Value) : IStringEnumVa
         return new ChecksumMode(value);
     }
 
-    public static ChecksumMode ENABLED { get; } = new("ENABLED");
+    public static ChecksumMode Enabled { get; } = new("ENABLED");
 
     public override string ToString()
     {

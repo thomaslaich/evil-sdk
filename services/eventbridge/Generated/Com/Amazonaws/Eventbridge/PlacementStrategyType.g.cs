@@ -14,9 +14,9 @@ public readonly partial record struct PlacementStrategyType(string Value)
         return new PlacementStrategyType(value);
     }
 
-    public static PlacementStrategyType BINPACK { get; } = new("binpack");
-    public static PlacementStrategyType RANDOM { get; } = new("random");
-    public static PlacementStrategyType SPREAD { get; } = new("spread");
+    public static PlacementStrategyType Binpack { get; } = new("binpack");
+    public static PlacementStrategyType Random { get; } = new("random");
+    public static PlacementStrategyType Spread { get; } = new("spread");
 
     public override string ToString()
     {

@@ -14,12 +14,12 @@ public readonly partial record struct ExportTaskStatusCode(string Value)
         return new ExportTaskStatusCode(value);
     }
 
-    public static ExportTaskStatusCode CANCELLED { get; } = new("CANCELLED");
-    public static ExportTaskStatusCode COMPLETED { get; } = new("COMPLETED");
-    public static ExportTaskStatusCode FAILED { get; } = new("FAILED");
-    public static ExportTaskStatusCode PENDING { get; } = new("PENDING");
-    public static ExportTaskStatusCode PENDINGCANCEL { get; } = new("PENDING_CANCEL");
-    public static ExportTaskStatusCode RUNNING { get; } = new("RUNNING");
+    public static ExportTaskStatusCode Cancelled { get; } = new("CANCELLED");
+    public static ExportTaskStatusCode Completed { get; } = new("COMPLETED");
+    public static ExportTaskStatusCode Failed { get; } = new("FAILED");
+    public static ExportTaskStatusCode Pending { get; } = new("PENDING");
+    public static ExportTaskStatusCode PendingCancel { get; } = new("PENDING_CANCEL");
+    public static ExportTaskStatusCode Running { get; } = new("RUNNING");
 
     public override string ToString()
     {

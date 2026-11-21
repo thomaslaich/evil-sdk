@@ -14,7 +14,7 @@ public readonly partial record struct ServerSideEncryption(string Value)
         return new ServerSideEncryption(value);
     }
 
-    public static ServerSideEncryption AES256 { get; } = new("AES256");
+    public static ServerSideEncryption Aes256 { get; } = new("AES256");
     public static ServerSideEncryption AwsBackup { get; } = new("aws:backup");
     public static ServerSideEncryption AwsFsx { get; } = new("aws:fsx");
     public static ServerSideEncryption AwsKms { get; } = new("aws:kms");

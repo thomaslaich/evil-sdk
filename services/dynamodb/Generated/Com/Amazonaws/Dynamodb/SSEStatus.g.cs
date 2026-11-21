@@ -13,11 +13,11 @@ public readonly partial record struct SSEStatus(string Value) : IStringEnumValue
         return new SSEStatus(value);
     }
 
-    public static SSEStatus DISABLED { get; } = new("DISABLED");
-    public static SSEStatus DISABLING { get; } = new("DISABLING");
-    public static SSEStatus ENABLED { get; } = new("ENABLED");
-    public static SSEStatus ENABLING { get; } = new("ENABLING");
-    public static SSEStatus UPDATING { get; } = new("UPDATING");
+    public static SSEStatus Disabled { get; } = new("DISABLED");
+    public static SSEStatus Disabling { get; } = new("DISABLING");
+    public static SSEStatus Enabled { get; } = new("ENABLED");
+    public static SSEStatus Enabling { get; } = new("ENABLING");
+    public static SSEStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

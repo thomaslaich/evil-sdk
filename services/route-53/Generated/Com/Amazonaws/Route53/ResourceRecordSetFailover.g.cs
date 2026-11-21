@@ -14,8 +14,8 @@ public readonly partial record struct ResourceRecordSetFailover(string Value)
         return new ResourceRecordSetFailover(value);
     }
 
-    public static ResourceRecordSetFailover PRIMARY { get; } = new("PRIMARY");
-    public static ResourceRecordSetFailover SECONDARY { get; } = new("SECONDARY");
+    public static ResourceRecordSetFailover Primary { get; } = new("PRIMARY");
+    public static ResourceRecordSetFailover Secondary { get; } = new("SECONDARY");
 
     public override string ToString()
     {

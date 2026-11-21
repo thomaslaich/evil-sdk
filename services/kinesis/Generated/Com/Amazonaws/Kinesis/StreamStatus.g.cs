@@ -13,10 +13,10 @@ public readonly partial record struct StreamStatus(string Value) : IStringEnumVa
         return new StreamStatus(value);
     }
 
-    public static StreamStatus ACTIVE { get; } = new("ACTIVE");
-    public static StreamStatus CREATING { get; } = new("CREATING");
-    public static StreamStatus DELETING { get; } = new("DELETING");
-    public static StreamStatus UPDATING { get; } = new("UPDATING");
+    public static StreamStatus Active { get; } = new("ACTIVE");
+    public static StreamStatus Creating { get; } = new("CREATING");
+    public static StreamStatus Deleting { get; } = new("DELETING");
+    public static StreamStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

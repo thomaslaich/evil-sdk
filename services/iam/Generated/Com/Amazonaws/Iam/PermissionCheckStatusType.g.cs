@@ -14,9 +14,9 @@ public readonly partial record struct PermissionCheckStatusType(string Value)
         return new PermissionCheckStatusType(value);
     }
 
-    public static PermissionCheckStatusType COMPLETE { get; } = new("COMPLETE");
-    public static PermissionCheckStatusType FAILED { get; } = new("FAILED");
-    public static PermissionCheckStatusType INPROGRESS { get; } = new("IN_PROGRESS");
+    public static PermissionCheckStatusType Complete { get; } = new("COMPLETE");
+    public static PermissionCheckStatusType Failed { get; } = new("FAILED");
+    public static PermissionCheckStatusType InProgress { get; } = new("IN_PROGRESS");
 
     public override string ToString()
     {

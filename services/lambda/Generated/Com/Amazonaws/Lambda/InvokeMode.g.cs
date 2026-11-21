@@ -13,8 +13,8 @@ public readonly partial record struct InvokeMode(string Value) : IStringEnumValu
         return new InvokeMode(value);
     }
 
-    public static InvokeMode BUFFERED { get; } = new("BUFFERED");
-    public static InvokeMode RESPONSESTREAM { get; } = new("RESPONSE_STREAM");
+    public static InvokeMode Buffered { get; } = new("BUFFERED");
+    public static InvokeMode ResponseStream { get; } = new("RESPONSE_STREAM");
 
     public override string ToString()
     {

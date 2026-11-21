@@ -14,9 +14,9 @@ public readonly partial record struct EventSourcePosition(string Value)
         return new EventSourcePosition(value);
     }
 
-    public static EventSourcePosition ATTIMESTAMP { get; } = new("AT_TIMESTAMP");
-    public static EventSourcePosition LATEST { get; } = new("LATEST");
-    public static EventSourcePosition TRIMHORIZON { get; } = new("TRIM_HORIZON");
+    public static EventSourcePosition AtTimestamp { get; } = new("AT_TIMESTAMP");
+    public static EventSourcePosition Latest { get; } = new("LATEST");
+    public static EventSourcePosition TrimHorizon { get; } = new("TRIM_HORIZON");
 
     public override string ToString()
     {

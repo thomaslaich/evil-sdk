@@ -14,11 +14,11 @@ public readonly partial record struct ObjectAttributes(string Value)
         return new ObjectAttributes(value);
     }
 
-    public static ObjectAttributes CHECKSUM { get; } = new("Checksum");
-    public static ObjectAttributes ETAG { get; } = new("ETag");
-    public static ObjectAttributes OBJECTPARTS { get; } = new("ObjectParts");
-    public static ObjectAttributes OBJECTSIZE { get; } = new("ObjectSize");
-    public static ObjectAttributes STORAGECLASS { get; } = new("StorageClass");
+    public static ObjectAttributes Checksum { get; } = new("Checksum");
+    public static ObjectAttributes Etag { get; } = new("ETag");
+    public static ObjectAttributes ObjectParts { get; } = new("ObjectParts");
+    public static ObjectAttributes ObjectSize { get; } = new("ObjectSize");
+    public static ObjectAttributes StorageClass { get; } = new("StorageClass");
 
     public override string ToString()
     {

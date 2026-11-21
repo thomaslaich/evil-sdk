@@ -13,10 +13,10 @@ public readonly partial record struct ActionStatus(string Value) : IStringEnumVa
         return new ActionStatus(value);
     }
 
-    public static ActionStatus CLIENTERROR { get; } = new("CLIENT_ERROR");
-    public static ActionStatus COMPLETE { get; } = new("COMPLETE");
-    public static ActionStatus FAILED { get; } = new("FAILED");
-    public static ActionStatus INPROGRESS { get; } = new("IN_PROGRESS");
+    public static ActionStatus ClientError { get; } = new("CLIENT_ERROR");
+    public static ActionStatus Complete { get; } = new("COMPLETE");
+    public static ActionStatus Failed { get; } = new("FAILED");
+    public static ActionStatus InProgress { get; } = new("IN_PROGRESS");
 
     public override string ToString()
     {

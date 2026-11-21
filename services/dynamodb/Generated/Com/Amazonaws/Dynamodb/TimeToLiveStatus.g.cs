@@ -14,10 +14,10 @@ public readonly partial record struct TimeToLiveStatus(string Value)
         return new TimeToLiveStatus(value);
     }
 
-    public static TimeToLiveStatus DISABLED { get; } = new("DISABLED");
-    public static TimeToLiveStatus DISABLING { get; } = new("DISABLING");
-    public static TimeToLiveStatus ENABLED { get; } = new("ENABLED");
-    public static TimeToLiveStatus ENABLING { get; } = new("ENABLING");
+    public static TimeToLiveStatus Disabled { get; } = new("DISABLED");
+    public static TimeToLiveStatus Disabling { get; } = new("DISABLING");
+    public static TimeToLiveStatus Enabled { get; } = new("ENABLED");
+    public static TimeToLiveStatus Enabling { get; } = new("ENABLING");
 
     public override string ToString()
     {

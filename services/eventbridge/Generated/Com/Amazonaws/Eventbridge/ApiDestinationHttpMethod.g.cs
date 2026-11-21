@@ -14,13 +14,13 @@ public readonly partial record struct ApiDestinationHttpMethod(string Value)
         return new ApiDestinationHttpMethod(value);
     }
 
-    public static ApiDestinationHttpMethod DELETE { get; } = new("DELETE");
-    public static ApiDestinationHttpMethod GET { get; } = new("GET");
-    public static ApiDestinationHttpMethod HEAD { get; } = new("HEAD");
-    public static ApiDestinationHttpMethod OPTIONS { get; } = new("OPTIONS");
-    public static ApiDestinationHttpMethod PATCH { get; } = new("PATCH");
-    public static ApiDestinationHttpMethod POST { get; } = new("POST");
-    public static ApiDestinationHttpMethod PUT { get; } = new("PUT");
+    public static ApiDestinationHttpMethod Delete { get; } = new("DELETE");
+    public static ApiDestinationHttpMethod Get { get; } = new("GET");
+    public static ApiDestinationHttpMethod Head { get; } = new("HEAD");
+    public static ApiDestinationHttpMethod Options { get; } = new("OPTIONS");
+    public static ApiDestinationHttpMethod Patch { get; } = new("PATCH");
+    public static ApiDestinationHttpMethod Post { get; } = new("POST");
+    public static ApiDestinationHttpMethod Put { get; } = new("PUT");
 
     public override string ToString()
     {

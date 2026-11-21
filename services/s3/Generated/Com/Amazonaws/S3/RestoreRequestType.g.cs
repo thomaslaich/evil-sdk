@@ -14,7 +14,7 @@ public readonly partial record struct RestoreRequestType(string Value)
         return new RestoreRequestType(value);
     }
 
-    public static RestoreRequestType SELECT { get; } = new("SELECT");
+    public static RestoreRequestType Select { get; } = new("SELECT");
 
     public override string ToString()
     {

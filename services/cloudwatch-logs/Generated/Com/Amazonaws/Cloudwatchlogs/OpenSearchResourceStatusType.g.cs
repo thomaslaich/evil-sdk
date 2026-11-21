@@ -14,9 +14,9 @@ public readonly partial record struct OpenSearchResourceStatusType(string Value)
         return new OpenSearchResourceStatusType(value);
     }
 
-    public static OpenSearchResourceStatusType ACTIVE { get; } = new("ACTIVE");
-    public static OpenSearchResourceStatusType ERROR { get; } = new("ERROR");
-    public static OpenSearchResourceStatusType NOTFOUND { get; } = new("NOT_FOUND");
+    public static OpenSearchResourceStatusType Active { get; } = new("ACTIVE");
+    public static OpenSearchResourceStatusType Error { get; } = new("ERROR");
+    public static OpenSearchResourceStatusType NotFound { get; } = new("NOT_FOUND");
 
     public override string ToString()
     {

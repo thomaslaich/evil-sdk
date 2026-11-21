@@ -13,8 +13,8 @@ public readonly partial record struct ScheduleType(string Value) : IStringEnumVa
         return new ScheduleType(value);
     }
 
-    public static ScheduleType AWSMANAGED { get; } = new("AWS_MANAGED");
-    public static ScheduleType CUSTOMERMANAGED { get; } = new("CUSTOMER_MANAGED");
+    public static ScheduleType AwsManaged { get; } = new("AWS_MANAGED");
+    public static ScheduleType CustomerManaged { get; } = new("CUSTOMER_MANAGED");
 
     public override string ToString()
     {

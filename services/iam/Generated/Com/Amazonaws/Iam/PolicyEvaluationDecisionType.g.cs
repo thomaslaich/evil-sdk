@@ -14,9 +14,9 @@ public readonly partial record struct PolicyEvaluationDecisionType(string Value)
         return new PolicyEvaluationDecisionType(value);
     }
 
-    public static PolicyEvaluationDecisionType ALLOWED { get; } = new("allowed");
-    public static PolicyEvaluationDecisionType EXPLICITDENY { get; } = new("explicitDeny");
-    public static PolicyEvaluationDecisionType IMPLICITDENY { get; } = new("implicitDeny");
+    public static PolicyEvaluationDecisionType Allowed { get; } = new("allowed");
+    public static PolicyEvaluationDecisionType ExplicitDeny { get; } = new("explicitDeny");
+    public static PolicyEvaluationDecisionType ImplicitDeny { get; } = new("implicitDeny");
 
     public override string ToString()
     {

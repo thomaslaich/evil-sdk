@@ -14,7 +14,7 @@ public readonly partial record struct AnalyticsS3ExportFileFormat(string Value)
         return new AnalyticsS3ExportFileFormat(value);
     }
 
-    public static AnalyticsS3ExportFileFormat CSV { get; } = new("CSV");
+    public static AnalyticsS3ExportFileFormat Csv { get; } = new("CSV");
 
     public override string ToString()
     {

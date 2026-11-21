@@ -13,11 +13,11 @@ public readonly partial record struct ChannelStatus(string Value) : IStringEnumV
         return new ChannelStatus(value);
     }
 
-    public static ChannelStatus ACTIVE { get; } = new("ACTIVE");
-    public static ChannelStatus CREATING { get; } = new("CREATING");
-    public static ChannelStatus DELETING { get; } = new("DELETING");
-    public static ChannelStatus FAILED { get; } = new("FAILED");
-    public static ChannelStatus UPDATING { get; } = new("UPDATING");
+    public static ChannelStatus Active { get; } = new("ACTIVE");
+    public static ChannelStatus Creating { get; } = new("CREATING");
+    public static ChannelStatus Deleting { get; } = new("DELETING");
+    public static ChannelStatus Failed { get; } = new("FAILED");
+    public static ChannelStatus Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

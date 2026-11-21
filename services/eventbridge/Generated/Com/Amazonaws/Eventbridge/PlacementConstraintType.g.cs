@@ -14,8 +14,8 @@ public readonly partial record struct PlacementConstraintType(string Value)
         return new PlacementConstraintType(value);
     }
 
-    public static PlacementConstraintType DISTINCTINSTANCE { get; } = new("distinctInstance");
-    public static PlacementConstraintType MEMBEROF { get; } = new("memberOf");
+    public static PlacementConstraintType DistinctInstance { get; } = new("distinctInstance");
+    public static PlacementConstraintType MemberOf { get; } = new("memberOf");
 
     public override string ToString()
     {

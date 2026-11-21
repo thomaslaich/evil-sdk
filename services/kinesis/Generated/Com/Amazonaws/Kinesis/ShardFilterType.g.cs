@@ -14,12 +14,12 @@ public readonly partial record struct ShardFilterType(string Value)
         return new ShardFilterType(value);
     }
 
-    public static ShardFilterType AFTERSHARDID { get; } = new("AFTER_SHARD_ID");
-    public static ShardFilterType ATLATEST { get; } = new("AT_LATEST");
-    public static ShardFilterType ATTIMESTAMP { get; } = new("AT_TIMESTAMP");
-    public static ShardFilterType ATTRIMHORIZON { get; } = new("AT_TRIM_HORIZON");
-    public static ShardFilterType FROMTIMESTAMP { get; } = new("FROM_TIMESTAMP");
-    public static ShardFilterType FROMTRIMHORIZON { get; } = new("FROM_TRIM_HORIZON");
+    public static ShardFilterType AfterShardId { get; } = new("AFTER_SHARD_ID");
+    public static ShardFilterType AtLatest { get; } = new("AT_LATEST");
+    public static ShardFilterType AtTimestamp { get; } = new("AT_TIMESTAMP");
+    public static ShardFilterType AtTrimHorizon { get; } = new("AT_TRIM_HORIZON");
+    public static ShardFilterType FromTimestamp { get; } = new("FROM_TIMESTAMP");
+    public static ShardFilterType FromTrimHorizon { get; } = new("FROM_TRIM_HORIZON");
 
     public override string ToString()
     {

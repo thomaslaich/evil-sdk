@@ -14,10 +14,10 @@ public readonly partial record struct MinimumThroughputBillingCommitmentOutputSt
         return new MinimumThroughputBillingCommitmentOutputStatus(value);
     }
 
-    public static MinimumThroughputBillingCommitmentOutputStatus DISABLED { get; } =
+    public static MinimumThroughputBillingCommitmentOutputStatus Disabled { get; } =
         new("DISABLED");
-    public static MinimumThroughputBillingCommitmentOutputStatus ENABLED { get; } = new("ENABLED");
-    public static MinimumThroughputBillingCommitmentOutputStatus ENABLEDUNTILEARLIESTALLOWEDEND { get; } =
+    public static MinimumThroughputBillingCommitmentOutputStatus Enabled { get; } = new("ENABLED");
+    public static MinimumThroughputBillingCommitmentOutputStatus EnabledUntilEarliestAllowedEnd { get; } =
         new("ENABLED_UNTIL_EARLIEST_ALLOWED_END");
 
     public override string ToString()

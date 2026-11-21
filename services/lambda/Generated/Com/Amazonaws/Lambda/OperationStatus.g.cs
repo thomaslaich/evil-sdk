@@ -14,14 +14,14 @@ public readonly partial record struct OperationStatus(string Value)
         return new OperationStatus(value);
     }
 
-    public static OperationStatus CANCELLED { get; } = new("CANCELLED");
-    public static OperationStatus FAILED { get; } = new("FAILED");
-    public static OperationStatus PENDING { get; } = new("PENDING");
-    public static OperationStatus READY { get; } = new("READY");
-    public static OperationStatus STARTED { get; } = new("STARTED");
-    public static OperationStatus STOPPED { get; } = new("STOPPED");
-    public static OperationStatus SUCCEEDED { get; } = new("SUCCEEDED");
-    public static OperationStatus TIMEDOUT { get; } = new("TIMED_OUT");
+    public static OperationStatus Cancelled { get; } = new("CANCELLED");
+    public static OperationStatus Failed { get; } = new("FAILED");
+    public static OperationStatus Pending { get; } = new("PENDING");
+    public static OperationStatus Ready { get; } = new("READY");
+    public static OperationStatus Started { get; } = new("STARTED");
+    public static OperationStatus Stopped { get; } = new("STOPPED");
+    public static OperationStatus Succeeded { get; } = new("SUCCEEDED");
+    public static OperationStatus TimedOut { get; } = new("TIMED_OUT");
 
     public override string ToString()
     {

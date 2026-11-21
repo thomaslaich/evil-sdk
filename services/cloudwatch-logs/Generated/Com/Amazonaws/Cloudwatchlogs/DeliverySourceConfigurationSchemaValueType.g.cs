@@ -14,11 +14,11 @@ public readonly partial record struct DeliverySourceConfigurationSchemaValueType
         return new DeliverySourceConfigurationSchemaValueType(value);
     }
 
-    public static DeliverySourceConfigurationSchemaValueType BOOLEAN { get; } = new("boolean");
-    public static DeliverySourceConfigurationSchemaValueType DOUBLE { get; } = new("double");
-    public static DeliverySourceConfigurationSchemaValueType INT { get; } = new("int");
-    public static DeliverySourceConfigurationSchemaValueType LONG { get; } = new("long");
-    public static DeliverySourceConfigurationSchemaValueType STRING { get; } = new("string");
+    public static DeliverySourceConfigurationSchemaValueType Boolean { get; } = new("boolean");
+    public static DeliverySourceConfigurationSchemaValueType Double { get; } = new("double");
+    public static DeliverySourceConfigurationSchemaValueType Int { get; } = new("int");
+    public static DeliverySourceConfigurationSchemaValueType Long { get; } = new("long");
+    public static DeliverySourceConfigurationSchemaValueType String { get; } = new("string");
 
     public override string ToString()
     {

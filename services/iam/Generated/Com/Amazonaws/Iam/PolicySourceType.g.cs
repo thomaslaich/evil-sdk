@@ -14,13 +14,13 @@ public readonly partial record struct PolicySourceType(string Value)
         return new PolicySourceType(value);
     }
 
-    public static PolicySourceType AWSMANAGED { get; } = new("aws-managed");
-    public static PolicySourceType GROUP { get; } = new("group");
-    public static PolicySourceType NONE { get; } = new("none");
-    public static PolicySourceType RESOURCE { get; } = new("resource");
-    public static PolicySourceType ROLE { get; } = new("role");
-    public static PolicySourceType USER { get; } = new("user");
-    public static PolicySourceType USERMANAGED { get; } = new("user-managed");
+    public static PolicySourceType AwsManaged { get; } = new("aws-managed");
+    public static PolicySourceType Group { get; } = new("group");
+    public static PolicySourceType None { get; } = new("none");
+    public static PolicySourceType Resource { get; } = new("resource");
+    public static PolicySourceType Role { get; } = new("role");
+    public static PolicySourceType User { get; } = new("user");
+    public static PolicySourceType UserManaged { get; } = new("user-managed");
 
     public override string ToString()
     {

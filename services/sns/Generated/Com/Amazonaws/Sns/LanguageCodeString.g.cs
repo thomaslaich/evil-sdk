@@ -17,19 +17,19 @@ public readonly partial record struct LanguageCodeString(string Value)
         return new LanguageCodeString(value);
     }
 
-    public static LanguageCodeString DeDE { get; } = new("de-DE");
-    public static LanguageCodeString EnGB { get; } = new("en-GB");
-    public static LanguageCodeString EnUS { get; } = new("en-US");
+    public static LanguageCodeString DeDe { get; } = new("de-DE");
+    public static LanguageCodeString EnGb { get; } = new("en-GB");
+    public static LanguageCodeString EnUs { get; } = new("en-US");
     public static LanguageCodeString Es419 { get; } = new("es-419");
-    public static LanguageCodeString EsES { get; } = new("es-ES");
-    public static LanguageCodeString FrCA { get; } = new("fr-CA");
-    public static LanguageCodeString FrFR { get; } = new("fr-FR");
-    public static LanguageCodeString ItIT { get; } = new("it-IT");
-    public static LanguageCodeString JpJP { get; } = new("ja-JP");
-    public static LanguageCodeString KrKR { get; } = new("kr-KR");
-    public static LanguageCodeString PtBR { get; } = new("pt-BR");
-    public static LanguageCodeString ZhCN { get; } = new("zh-CN");
-    public static LanguageCodeString ZhTW { get; } = new("zh-TW");
+    public static LanguageCodeString EsEs { get; } = new("es-ES");
+    public static LanguageCodeString FrCa { get; } = new("fr-CA");
+    public static LanguageCodeString FrFr { get; } = new("fr-FR");
+    public static LanguageCodeString ItIt { get; } = new("it-IT");
+    public static LanguageCodeString JpJp { get; } = new("ja-JP");
+    public static LanguageCodeString KrKr { get; } = new("kr-KR");
+    public static LanguageCodeString PtBr { get; } = new("pt-BR");
+    public static LanguageCodeString ZhCn { get; } = new("zh-CN");
+    public static LanguageCodeString ZhTw { get; } = new("zh-TW");
 
     public override string ToString()
     {

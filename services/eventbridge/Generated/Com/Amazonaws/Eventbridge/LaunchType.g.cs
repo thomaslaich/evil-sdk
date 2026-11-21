@@ -13,9 +13,9 @@ public readonly partial record struct LaunchType(string Value) : IStringEnumValu
         return new LaunchType(value);
     }
 
-    public static LaunchType EC2 { get; } = new("EC2");
-    public static LaunchType EXTERNAL { get; } = new("EXTERNAL");
-    public static LaunchType FARGATE { get; } = new("FARGATE");
+    public static LaunchType Ec2 { get; } = new("EC2");
+    public static LaunchType External { get; } = new("EXTERNAL");
+    public static LaunchType Fargate { get; } = new("FARGATE");
 
     public override string ToString()
     {

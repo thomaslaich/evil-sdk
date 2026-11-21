@@ -14,8 +14,8 @@ public readonly partial record struct MultiRegionConsistency(string Value)
         return new MultiRegionConsistency(value);
     }
 
-    public static MultiRegionConsistency EVENTUAL { get; } = new("EVENTUAL");
-    public static MultiRegionConsistency STRONG { get; } = new("STRONG");
+    public static MultiRegionConsistency Eventual { get; } = new("EVENTUAL");
+    public static MultiRegionConsistency Strong { get; } = new("STRONG");
 
     public override string ToString()
     {

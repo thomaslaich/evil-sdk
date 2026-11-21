@@ -14,15 +14,15 @@ public readonly partial record struct AccountLimitType(string Value)
         return new AccountLimitType(value);
     }
 
-    public static AccountLimitType MAXHEALTHCHECKSBYOWNER { get; } =
+    public static AccountLimitType MaxHealthChecksByOwner { get; } =
         new("MAX_HEALTH_CHECKS_BY_OWNER");
-    public static AccountLimitType MAXHOSTEDZONESBYOWNER { get; } =
+    public static AccountLimitType MaxHostedZonesByOwner { get; } =
         new("MAX_HOSTED_ZONES_BY_OWNER");
-    public static AccountLimitType MAXREUSABLEDELEGATIONSETSBYOWNER { get; } =
+    public static AccountLimitType MaxReusableDelegationSetsByOwner { get; } =
         new("MAX_REUSABLE_DELEGATION_SETS_BY_OWNER");
-    public static AccountLimitType MAXTRAFFICPOLICIESBYOWNER { get; } =
+    public static AccountLimitType MaxTrafficPoliciesByOwner { get; } =
         new("MAX_TRAFFIC_POLICIES_BY_OWNER");
-    public static AccountLimitType MAXTRAFFICPOLICYINSTANCESBYOWNER { get; } =
+    public static AccountLimitType MaxTrafficPolicyInstancesByOwner { get; } =
         new("MAX_TRAFFIC_POLICY_INSTANCES_BY_OWNER");
 
     public override string ToString()

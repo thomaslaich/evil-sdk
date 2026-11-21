@@ -13,9 +13,9 @@ public readonly partial record struct LogGroupClass(string Value) : IStringEnumV
         return new LogGroupClass(value);
     }
 
-    public static LogGroupClass DELIVERY { get; } = new("DELIVERY");
-    public static LogGroupClass INFREQUENTACCESS { get; } = new("INFREQUENT_ACCESS");
-    public static LogGroupClass STANDARD { get; } = new("STANDARD");
+    public static LogGroupClass Delivery { get; } = new("DELIVERY");
+    public static LogGroupClass InfrequentAccess { get; } = new("INFREQUENT_ACCESS");
+    public static LogGroupClass Standard { get; } = new("STANDARD");
 
     public override string ToString()
     {

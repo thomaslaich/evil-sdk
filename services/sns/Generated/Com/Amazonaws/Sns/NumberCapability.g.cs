@@ -17,9 +17,9 @@ public readonly partial record struct NumberCapability(string Value)
         return new NumberCapability(value);
     }
 
-    public static NumberCapability MMS { get; } = new("MMS");
-    public static NumberCapability SMS { get; } = new("SMS");
-    public static NumberCapability VOICE { get; } = new("VOICE");
+    public static NumberCapability Mms { get; } = new("MMS");
+    public static NumberCapability Sms { get; } = new("SMS");
+    public static NumberCapability Voice { get; } = new("VOICE");
 
     public override string ToString()
     {

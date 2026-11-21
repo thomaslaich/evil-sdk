@@ -14,15 +14,15 @@ public readonly partial record struct ConnectionState(string Value)
         return new ConnectionState(value);
     }
 
-    public static ConnectionState ACTIVE { get; } = new("ACTIVE");
-    public static ConnectionState AUTHORIZED { get; } = new("AUTHORIZED");
-    public static ConnectionState AUTHORIZING { get; } = new("AUTHORIZING");
-    public static ConnectionState CREATING { get; } = new("CREATING");
-    public static ConnectionState DEAUTHORIZED { get; } = new("DEAUTHORIZED");
-    public static ConnectionState DEAUTHORIZING { get; } = new("DEAUTHORIZING");
-    public static ConnectionState DELETING { get; } = new("DELETING");
-    public static ConnectionState FAILEDCONNECTIVITY { get; } = new("FAILED_CONNECTIVITY");
-    public static ConnectionState UPDATING { get; } = new("UPDATING");
+    public static ConnectionState Active { get; } = new("ACTIVE");
+    public static ConnectionState Authorized { get; } = new("AUTHORIZED");
+    public static ConnectionState Authorizing { get; } = new("AUTHORIZING");
+    public static ConnectionState Creating { get; } = new("CREATING");
+    public static ConnectionState Deauthorized { get; } = new("DEAUTHORIZED");
+    public static ConnectionState Deauthorizing { get; } = new("DEAUTHORIZING");
+    public static ConnectionState Deleting { get; } = new("DELETING");
+    public static ConnectionState FailedConnectivity { get; } = new("FAILED_CONNECTIVITY");
+    public static ConnectionState Updating { get; } = new("UPDATING");
 
     public override string ToString()
     {

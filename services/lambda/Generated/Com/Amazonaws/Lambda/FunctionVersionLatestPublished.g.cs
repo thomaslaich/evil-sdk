@@ -14,7 +14,7 @@ public readonly partial record struct FunctionVersionLatestPublished(string Valu
         return new FunctionVersionLatestPublished(value);
     }
 
-    public static FunctionVersionLatestPublished LATESTPUBLISHED { get; } = new("LATEST_PUBLISHED");
+    public static FunctionVersionLatestPublished LatestPublished { get; } = new("LATEST_PUBLISHED");
 
     public override string ToString()
     {

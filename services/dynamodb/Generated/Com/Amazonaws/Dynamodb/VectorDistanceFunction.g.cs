@@ -14,9 +14,9 @@ public readonly partial record struct VectorDistanceFunction(string Value)
         return new VectorDistanceFunction(value);
     }
 
-    public static VectorDistanceFunction COSINE { get; } = new("COSINE");
-    public static VectorDistanceFunction DOTPRODUCT { get; } = new("DOT_PRODUCT");
-    public static VectorDistanceFunction EUCLIDEAN { get; } = new("EUCLIDEAN");
+    public static VectorDistanceFunction Cosine { get; } = new("COSINE");
+    public static VectorDistanceFunction DotProduct { get; } = new("DOT_PRODUCT");
+    public static VectorDistanceFunction Euclidean { get; } = new("EUCLIDEAN");
 
     public override string ToString()
     {

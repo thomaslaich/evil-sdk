@@ -14,9 +14,9 @@ public readonly partial record struct ReportStateType(string Value)
         return new ReportStateType(value);
     }
 
-    public static ReportStateType COMPLETE { get; } = new("COMPLETE");
-    public static ReportStateType INPROGRESS { get; } = new("INPROGRESS");
-    public static ReportStateType STARTED { get; } = new("STARTED");
+    public static ReportStateType Complete { get; } = new("COMPLETE");
+    public static ReportStateType Inprogress { get; } = new("INPROGRESS");
+    public static ReportStateType Started { get; } = new("STARTED");
 
     public override string ToString()
     {

@@ -13,21 +13,21 @@ public readonly partial record struct StorageClass(string Value) : IStringEnumVa
         return new StorageClass(value);
     }
 
-    public static StorageClass AWSBACKUPLOWCOSTWARM { get; } = new("AWS_BACKUP_LOW_COST_WARM");
-    public static StorageClass AWSBACKUPWARM { get; } = new("AWS_BACKUP_WARM");
-    public static StorageClass DEEPARCHIVE { get; } = new("DEEP_ARCHIVE");
-    public static StorageClass EXPRESSONEZONE { get; } = new("EXPRESS_ONEZONE");
-    public static StorageClass FSXONTAP { get; } = new("FSX_ONTAP");
-    public static StorageClass FSXOPENZFS { get; } = new("FSX_OPENZFS");
-    public static StorageClass GLACIER { get; } = new("GLACIER");
-    public static StorageClass GLACIERIR { get; } = new("GLACIER_IR");
-    public static StorageClass INTELLIGENTTIERING { get; } = new("INTELLIGENT_TIERING");
-    public static StorageClass ONEZONEIA { get; } = new("ONEZONE_IA");
-    public static StorageClass OUTPOSTS { get; } = new("OUTPOSTS");
-    public static StorageClass REDUCEDREDUNDANCY { get; } = new("REDUCED_REDUNDANCY");
-    public static StorageClass SNOW { get; } = new("SNOW");
-    public static StorageClass STANDARD { get; } = new("STANDARD");
-    public static StorageClass STANDARDIA { get; } = new("STANDARD_IA");
+    public static StorageClass AwsBackupLowCostWarm { get; } = new("AWS_BACKUP_LOW_COST_WARM");
+    public static StorageClass AwsBackupWarm { get; } = new("AWS_BACKUP_WARM");
+    public static StorageClass DeepArchive { get; } = new("DEEP_ARCHIVE");
+    public static StorageClass ExpressOnezone { get; } = new("EXPRESS_ONEZONE");
+    public static StorageClass FsxOntap { get; } = new("FSX_ONTAP");
+    public static StorageClass FsxOpenzfs { get; } = new("FSX_OPENZFS");
+    public static StorageClass Glacier { get; } = new("GLACIER");
+    public static StorageClass GlacierIr { get; } = new("GLACIER_IR");
+    public static StorageClass IntelligentTiering { get; } = new("INTELLIGENT_TIERING");
+    public static StorageClass OnezoneIa { get; } = new("ONEZONE_IA");
+    public static StorageClass Outposts { get; } = new("OUTPOSTS");
+    public static StorageClass ReducedRedundancy { get; } = new("REDUCED_REDUNDANCY");
+    public static StorageClass Snow { get; } = new("SNOW");
+    public static StorageClass Standard { get; } = new("STANDARD");
+    public static StorageClass StandardIa { get; } = new("STANDARD_IA");
 
     public override string ToString()
     {

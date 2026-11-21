@@ -14,9 +14,9 @@ public readonly partial record struct ContributorInsightsMode(string Value)
         return new ContributorInsightsMode(value);
     }
 
-    public static ContributorInsightsMode ACCESSEDANDTHROTTLEDKEYS { get; } =
+    public static ContributorInsightsMode AccessedAndThrottledKeys { get; } =
         new("ACCESSED_AND_THROTTLED_KEYS");
-    public static ContributorInsightsMode THROTTLEDKEYS { get; } = new("THROTTLED_KEYS");
+    public static ContributorInsightsMode ThrottledKeys { get; } = new("THROTTLED_KEYS");
 
     public override string ToString()
     {

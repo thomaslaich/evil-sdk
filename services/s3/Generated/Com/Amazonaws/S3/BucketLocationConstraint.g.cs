@@ -14,7 +14,7 @@ public readonly partial record struct BucketLocationConstraint(string Value)
         return new BucketLocationConstraint(value);
     }
 
-    public static BucketLocationConstraint EU { get; } = new("EU");
+    public static BucketLocationConstraint Eu { get; } = new("EU");
     public static BucketLocationConstraint AfSouth1 { get; } = new("af-south-1");
     public static BucketLocationConstraint ApEast1 { get; } = new("ap-east-1");
     public static BucketLocationConstraint ApEast2 { get; } = new("ap-east-2");

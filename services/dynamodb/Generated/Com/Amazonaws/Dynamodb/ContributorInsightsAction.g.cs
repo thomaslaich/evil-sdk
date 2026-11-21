@@ -14,8 +14,8 @@ public readonly partial record struct ContributorInsightsAction(string Value)
         return new ContributorInsightsAction(value);
     }
 
-    public static ContributorInsightsAction DISABLE { get; } = new("DISABLE");
-    public static ContributorInsightsAction ENABLE { get; } = new("ENABLE");
+    public static ContributorInsightsAction Disable { get; } = new("DISABLE");
+    public static ContributorInsightsAction Enable { get; } = new("ENABLE");
 
     public override string ToString()
     {

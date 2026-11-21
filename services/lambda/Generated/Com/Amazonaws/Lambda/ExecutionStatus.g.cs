@@ -14,11 +14,11 @@ public readonly partial record struct ExecutionStatus(string Value)
         return new ExecutionStatus(value);
     }
 
-    public static ExecutionStatus FAILED { get; } = new("FAILED");
-    public static ExecutionStatus RUNNING { get; } = new("RUNNING");
-    public static ExecutionStatus STOPPED { get; } = new("STOPPED");
-    public static ExecutionStatus SUCCEEDED { get; } = new("SUCCEEDED");
-    public static ExecutionStatus TIMEDOUT { get; } = new("TIMED_OUT");
+    public static ExecutionStatus Failed { get; } = new("FAILED");
+    public static ExecutionStatus Running { get; } = new("RUNNING");
+    public static ExecutionStatus Stopped { get; } = new("STOPPED");
+    public static ExecutionStatus Succeeded { get; } = new("SUCCEEDED");
+    public static ExecutionStatus TimedOut { get; } = new("TIMED_OUT");
 
     public override string ToString()
     {

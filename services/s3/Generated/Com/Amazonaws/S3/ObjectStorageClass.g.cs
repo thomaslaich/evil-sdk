@@ -14,22 +14,22 @@ public readonly partial record struct ObjectStorageClass(string Value)
         return new ObjectStorageClass(value);
     }
 
-    public static ObjectStorageClass AWSBACKUPLOWCOSTWARM { get; } =
+    public static ObjectStorageClass AwsBackupLowCostWarm { get; } =
         new("AWS_BACKUP_LOW_COST_WARM");
-    public static ObjectStorageClass AWSBACKUPWARM { get; } = new("AWS_BACKUP_WARM");
-    public static ObjectStorageClass DEEPARCHIVE { get; } = new("DEEP_ARCHIVE");
-    public static ObjectStorageClass EXPRESSONEZONE { get; } = new("EXPRESS_ONEZONE");
-    public static ObjectStorageClass FSXONTAP { get; } = new("FSX_ONTAP");
-    public static ObjectStorageClass FSXOPENZFS { get; } = new("FSX_OPENZFS");
-    public static ObjectStorageClass GLACIER { get; } = new("GLACIER");
-    public static ObjectStorageClass GLACIERIR { get; } = new("GLACIER_IR");
-    public static ObjectStorageClass INTELLIGENTTIERING { get; } = new("INTELLIGENT_TIERING");
-    public static ObjectStorageClass ONEZONEIA { get; } = new("ONEZONE_IA");
-    public static ObjectStorageClass OUTPOSTS { get; } = new("OUTPOSTS");
-    public static ObjectStorageClass REDUCEDREDUNDANCY { get; } = new("REDUCED_REDUNDANCY");
-    public static ObjectStorageClass SNOW { get; } = new("SNOW");
-    public static ObjectStorageClass STANDARD { get; } = new("STANDARD");
-    public static ObjectStorageClass STANDARDIA { get; } = new("STANDARD_IA");
+    public static ObjectStorageClass AwsBackupWarm { get; } = new("AWS_BACKUP_WARM");
+    public static ObjectStorageClass DeepArchive { get; } = new("DEEP_ARCHIVE");
+    public static ObjectStorageClass ExpressOnezone { get; } = new("EXPRESS_ONEZONE");
+    public static ObjectStorageClass FsxOntap { get; } = new("FSX_ONTAP");
+    public static ObjectStorageClass FsxOpenzfs { get; } = new("FSX_OPENZFS");
+    public static ObjectStorageClass Glacier { get; } = new("GLACIER");
+    public static ObjectStorageClass GlacierIr { get; } = new("GLACIER_IR");
+    public static ObjectStorageClass IntelligentTiering { get; } = new("INTELLIGENT_TIERING");
+    public static ObjectStorageClass OnezoneIa { get; } = new("ONEZONE_IA");
+    public static ObjectStorageClass Outposts { get; } = new("OUTPOSTS");
+    public static ObjectStorageClass ReducedRedundancy { get; } = new("REDUCED_REDUNDANCY");
+    public static ObjectStorageClass Snow { get; } = new("SNOW");
+    public static ObjectStorageClass Standard { get; } = new("STANDARD");
+    public static ObjectStorageClass StandardIa { get; } = new("STANDARD_IA");
 
     public override string ToString()
     {

@@ -14,8 +14,8 @@ public readonly partial record struct InventoryFormat(string Value)
         return new InventoryFormat(value);
     }
 
-    public static InventoryFormat CSV { get; } = new("CSV");
-    public static InventoryFormat ORC { get; } = new("ORC");
+    public static InventoryFormat Csv { get; } = new("CSV");
+    public static InventoryFormat Orc { get; } = new("ORC");
     public static InventoryFormat Parquet { get; } = new("Parquet");
 
     public override string ToString()

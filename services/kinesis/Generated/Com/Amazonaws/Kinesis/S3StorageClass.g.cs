@@ -14,9 +14,9 @@ public readonly partial record struct S3StorageClass(string Value)
         return new S3StorageClass(value);
     }
 
-    public static S3StorageClass GLACIERIR { get; } = new("GLACIER_IR");
-    public static S3StorageClass INTELLIGENTTIERING { get; } = new("INTELLIGENT_TIERING");
-    public static S3StorageClass STANDARD { get; } = new("STANDARD");
+    public static S3StorageClass GlacierIr { get; } = new("GLACIER_IR");
+    public static S3StorageClass IntelligentTiering { get; } = new("INTELLIGENT_TIERING");
+    public static S3StorageClass Standard { get; } = new("STANDARD");
 
     public override string ToString()
     {

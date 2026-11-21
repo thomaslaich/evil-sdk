@@ -15,7 +15,7 @@ public readonly partial record struct ChannelDestinationType(string Value)
     }
 
     public static ChannelDestinationType S3 { get; } = new("S3");
-    public static ChannelDestinationType S3TABLES { get; } = new("S3_TABLES");
+    public static ChannelDestinationType S3Tables { get; } = new("S3_TABLES");
 
     public override string ToString()
     {

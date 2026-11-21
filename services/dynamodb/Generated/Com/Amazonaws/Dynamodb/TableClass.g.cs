@@ -13,8 +13,8 @@ public readonly partial record struct TableClass(string Value) : IStringEnumValu
         return new TableClass(value);
     }
 
-    public static TableClass STANDARD { get; } = new("STANDARD");
-    public static TableClass STANDARDINFREQUENTACCESS { get; } = new("STANDARD_INFREQUENT_ACCESS");
+    public static TableClass Standard { get; } = new("STANDARD");
+    public static TableClass StandardInfrequentAccess { get; } = new("STANDARD_INFREQUENT_ACCESS");
 
     public override string ToString()
     {

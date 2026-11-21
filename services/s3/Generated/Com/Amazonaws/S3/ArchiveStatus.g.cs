@@ -13,8 +13,8 @@ public readonly partial record struct ArchiveStatus(string Value) : IStringEnumV
         return new ArchiveStatus(value);
     }
 
-    public static ArchiveStatus ARCHIVEACCESS { get; } = new("ARCHIVE_ACCESS");
-    public static ArchiveStatus DEEPARCHIVEACCESS { get; } = new("DEEP_ARCHIVE_ACCESS");
+    public static ArchiveStatus ArchiveAccess { get; } = new("ARCHIVE_ACCESS");
+    public static ArchiveStatus DeepArchiveAccess { get; } = new("DEEP_ARCHIVE_ACCESS");
 
     public override string ToString()
     {

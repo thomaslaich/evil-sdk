@@ -14,8 +14,8 @@ public readonly partial record struct ApproximateCreationDateTimePrecision(strin
         return new ApproximateCreationDateTimePrecision(value);
     }
 
-    public static ApproximateCreationDateTimePrecision MICROSECOND { get; } = new("MICROSECOND");
-    public static ApproximateCreationDateTimePrecision MILLISECOND { get; } = new("MILLISECOND");
+    public static ApproximateCreationDateTimePrecision Microsecond { get; } = new("MICROSECOND");
+    public static ApproximateCreationDateTimePrecision Millisecond { get; } = new("MILLISECOND");
 
     public override string ToString()
     {

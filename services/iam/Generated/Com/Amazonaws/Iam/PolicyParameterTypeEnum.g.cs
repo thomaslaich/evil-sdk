@@ -14,8 +14,8 @@ public readonly partial record struct PolicyParameterTypeEnum(string Value)
         return new PolicyParameterTypeEnum(value);
     }
 
-    public static PolicyParameterTypeEnum STRING { get; } = new("string");
-    public static PolicyParameterTypeEnum STRINGLIST { get; } = new("stringList");
+    public static PolicyParameterTypeEnum String { get; } = new("string");
+    public static PolicyParameterTypeEnum StringList { get; } = new("stringList");
 
     public override string ToString()
     {

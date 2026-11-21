@@ -14,8 +14,8 @@ public readonly partial record struct ExportViewType(string Value)
         return new ExportViewType(value);
     }
 
-    public static ExportViewType NEWANDOLDIMAGES { get; } = new("NEW_AND_OLD_IMAGES");
-    public static ExportViewType NEWIMAGE { get; } = new("NEW_IMAGE");
+    public static ExportViewType NewAndOldImages { get; } = new("NEW_AND_OLD_IMAGES");
+    public static ExportViewType NewImage { get; } = new("NEW_IMAGE");
 
     public override string ToString()
     {
