@@ -18,4 +18,8 @@ namespace Com.Amazonaws.S3;
 /// <param name="Id">
 /// The ID that identifies the analytics configuration.
 /// </param>
-public sealed record class GetBucketAnalyticsConfigurationInput(string? Bucket = null, string? ExpectedBucketOwner = null, string? Id = null);
+public sealed record class GetBucketAnalyticsConfigurationInput(
+    string? Bucket = null,
+    string? ExpectedBucketOwner = null,
+    string? Id = null
+);

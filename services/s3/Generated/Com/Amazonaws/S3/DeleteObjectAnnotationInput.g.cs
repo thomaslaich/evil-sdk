@@ -31,4 +31,12 @@ namespace Com.Amazonaws.S3;
 /// <param name="VersionId">
 /// The version ID of the object.
 /// </param>
-public sealed record class DeleteObjectAnnotationInput(string? AnnotationName = null, string? Bucket = null, string? ExpectedBucketOwner = null, string? Key = null, string? ObjectIfMatch = null, global::Com.Amazonaws.S3.RequestPayer? RequestPayer = null, string? VersionId = null);
+public sealed record class DeleteObjectAnnotationInput(
+    string? AnnotationName = null,
+    string? Bucket = null,
+    string? ExpectedBucketOwner = null,
+    string? Key = null,
+    string? ObjectIfMatch = null,
+    global::Com.Amazonaws.S3.RequestPayer? RequestPayer = null,
+    string? VersionId = null
+);

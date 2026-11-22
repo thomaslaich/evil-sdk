@@ -21,14 +21,18 @@ public static partial class OwnerSchema
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.S3.Owner, Builder>(
             ShapeId.Parse("com.amazonaws.s3#Owner"),
-            [
-                new("DisplayName", Target0),
-                new("ID", Target1),
-            ],
-            null)
+            [new("DisplayName", Target0), new("ID", Target1)],
+            null
+        )
     {
-        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target0 = global::NSmithy.Core.Serde.Schemas.NullableReference(global::NSmithy.Core.Serde.Schemas.String);
-        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target1 = global::NSmithy.Core.Serde.Schemas.NullableReference(global::NSmithy.Core.Serde.Schemas.String);
+        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target0 =
+            global::NSmithy.Core.Serde.Schemas.NullableReference(
+                global::NSmithy.Core.Serde.Schemas.String
+            );
+        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target1 =
+            global::NSmithy.Core.Serde.Schemas.NullableReference(
+                global::NSmithy.Core.Serde.Schemas.String
+            );
 
         public override Builder CreateTypedBuilder() => new();
 
@@ -37,7 +41,8 @@ public static partial class OwnerSchema
 
         public override void SerializeMembers<TSerializer>(
             global::Com.Amazonaws.S3.Owner value,
-            ref TSerializer serializer)
+            ref TSerializer serializer
+        )
         {
             if (value.DisplayName is { } value0)
             {
@@ -60,7 +65,8 @@ public static partial class OwnerSchema
         protected override void DeserializeMember<TDeserializer>(
             Builder builder,
             int index,
-            ref TDeserializer deserializer)
+            ref TDeserializer deserializer
+        )
         {
             switch (index)
             {

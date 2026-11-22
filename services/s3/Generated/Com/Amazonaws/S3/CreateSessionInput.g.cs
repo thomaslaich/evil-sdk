@@ -97,4 +97,11 @@ namespace Com.Amazonaws.S3;
 /// <c>HeadObject</c>, <c>ListObjectsV2</c>, <c>GetObjectAttributes</c>, <c>ListParts</c>, and
 /// <c>ListMultipartUploads</c>.
 /// </param>
-public sealed record class CreateSessionInput(string? Bucket = null, bool? BucketKeyEnabled = null, string? SSEKMSEncryptionContext = null, string? SSEKMSKeyId = null, global::Com.Amazonaws.S3.ServerSideEncryption? ServerSideEncryption = null, global::Com.Amazonaws.S3.SessionMode? SessionMode = null);
+public sealed record class CreateSessionInput(
+    string? Bucket = null,
+    bool? BucketKeyEnabled = null,
+    string? SSEKMSEncryptionContext = null,
+    string? SSEKMSKeyId = null,
+    global::Com.Amazonaws.S3.ServerSideEncryption? ServerSideEncryption = null,
+    global::Com.Amazonaws.S3.SessionMode? SessionMode = null
+);

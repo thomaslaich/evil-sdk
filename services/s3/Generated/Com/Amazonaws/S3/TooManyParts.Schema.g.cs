@@ -9,10 +9,7 @@ namespace Com.Amazonaws.S3.Schemas;
 
 public static partial class TooManyPartsSchema
 {
-    public sealed class Builder : StructBuilder
-    {
-
-    }
+    public sealed class Builder : StructBuilder { }
 
     public static StructSchema<global::Com.Amazonaws.S3.TooManyParts, Builder> Schema { get; } =
         new GeneratedSchema();
@@ -20,12 +17,13 @@ public static partial class TooManyPartsSchema
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.S3.TooManyParts, Builder>(
             ShapeId.Parse("com.amazonaws.s3#TooManyParts"),
+            [],
             [
-
-            ],
-            [new Trait(ShapeId.Parse("smithy.api#error"), Document.From("client")), new Trait(ShapeId.Parse("smithy.api#httpError"), Document.From(400m))])
+                new Trait(ShapeId.Parse("smithy.api#error"), Document.From("client")),
+                new Trait(ShapeId.Parse("smithy.api#httpError"), Document.From(400m)),
+            ]
+        )
     {
-
         public override Builder CreateTypedBuilder() => new();
 
         public override global::Com.Amazonaws.S3.TooManyParts Build(Builder builder) =>
@@ -33,17 +31,13 @@ public static partial class TooManyPartsSchema
 
         public override void SerializeMembers<TSerializer>(
             global::Com.Amazonaws.S3.TooManyParts value,
-            ref TSerializer serializer)
-        {
-
-        }
+            ref TSerializer serializer
+        ) { }
 
         protected override void DeserializeMember<TDeserializer>(
             Builder builder,
             int index,
-            ref TDeserializer deserializer)
-        {
-
-        }
+            ref TDeserializer deserializer
+        ) { }
     }
 }

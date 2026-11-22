@@ -44,4 +44,9 @@ namespace Com.Amazonaws.S3;
 /// <param name="VersionId">
 /// The versionId of the object that the tag-set will be removed from.
 /// </param>
-public sealed record class DeleteObjectTaggingInput(string? Bucket = null, string? ExpectedBucketOwner = null, string? Key = null, string? VersionId = null);
+public sealed record class DeleteObjectTaggingInput(
+    string? Bucket = null,
+    string? ExpectedBucketOwner = null,
+    string? Key = null,
+    string? VersionId = null
+);

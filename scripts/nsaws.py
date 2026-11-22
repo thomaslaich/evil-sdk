@@ -117,7 +117,38 @@ def enabled_ids() -> list[str]:
     return [line.strip() for line in lines if line.strip() and not line.startswith("#")]
 
 
+def tool_version(cmd: str) -> str:
+    try:
+        return subprocess.run([cmd, "--version"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as e:
+        sys.exit(f"cannot run {cmd}: {e}; run inside `pixi shell`")
+
+
+def check_tools() -> None:
+    """Fail fast unless the Smithy CLI and csharpier match the versions pinned in pixi.toml."""
+    smithy = os.environ.get("SMITHY", "smithy")
+    if (found := tool_version(smithy)) != SMITHY_VERSION:
+        sys.exit(
+            f"Smithy CLI {smithy} is {found}, but SMITHY_VERSION is {SMITHY_VERSION}; "
+            "run inside `pixi shell`, or bump both pixi.toml and SMITHY_VERSION"
+        )
+    # The codegen plugin formats its output with the first `csharpier` on PATH and silently
+    # leaves it unformatted if that fails. conda-forge ships the pinned one as `dotnet-csharpier`,
+    # so expose it as `csharpier` ahead of any other install.
+    pinned = re.search(r'^csharpier\s*=\s*"==([^"]+)"', (ROOT / "pixi.toml").read_text(), re.M).group(1)
+    formatter = shutil.which("dotnet-csharpier")
+    if formatter is None or (found := tool_version(formatter)) != pinned:
+        sys.exit(f"csharpier {pinned} (dotnet-csharpier) not found; run inside `pixi shell`")
+    shim = SWEEP / "bin"
+    shim.mkdir(parents=True, exist_ok=True)
+    link = shim / "csharpier"
+    link.unlink(missing_ok=True)
+    link.symlink_to(formatter)
+    os.environ["PATH"] = f"{shim}{os.pathsep}{os.environ['PATH']}"
+
+
 def toolchain(local: Path | None) -> Toolchain:
+    check_tools()
     if local is None:
         props = (ROOT / "Directory.Build.props").read_text()
         version = re.search(r"<NSmithyVersion[^>]*>([^<]+)<", props).group(1)

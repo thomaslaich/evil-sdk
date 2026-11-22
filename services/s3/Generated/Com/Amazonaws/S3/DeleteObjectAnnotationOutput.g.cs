@@ -10,4 +10,7 @@ namespace Com.Amazonaws.S3;
 /// <param name="ObjectVersionId">
 /// The version ID of the object that the annotation was deleted from.
 /// </param>
-public sealed record class DeleteObjectAnnotationOutput(string? ObjectVersionId = null, global::Com.Amazonaws.S3.RequestCharged? RequestCharged = null);
+public sealed record class DeleteObjectAnnotationOutput(
+    string? ObjectVersionId = null,
+    global::Com.Amazonaws.S3.RequestCharged? RequestCharged = null
+);

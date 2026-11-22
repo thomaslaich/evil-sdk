@@ -6,8 +6,7 @@ using NSmithy.Core.Serde;
 
 namespace Com.Amazonaws.S3;
 
-public readonly partial record struct Payer(string Value)
-    : IStringEnumValue<Payer>
+public readonly partial record struct Payer(string Value) : IStringEnumValue<Payer>
 {
     public static Payer FromValue(string value)
     {

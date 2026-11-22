@@ -23,11 +23,18 @@ is not affiliated with or supported by AWS; for production use, see the
 
 ## Usage
 
-Requires .NET 10, Java 17+, Python 3.11+, the Smithy CLI 1.75.0 on `PATH`
-(or `SMITHY=/path/to/smithy`), and [`just`](https://github.com/casey/just).
+The toolchain (.NET 10, Python, the Smithy CLI, csharpier and
+[`just`](https://github.com/casey/just)) is pinned in `pixi.toml`; install
+[pixi](https://pixi.sh) and run everything inside `pixi shell` (or prefix with
+`pixi run`). `scripts/nsaws.py` refuses to run if the Smithy CLI or csharpier
+does not match the pinned version: the Smithy dependency JARs are pinned to
+`SMITHY_VERSION`, and the codegen plugin formats its output with whichever
+csharpier it finds. To bump Smithy, change `pixi.toml` and `SMITHY_VERSION`
+together.
 
 ```sh
 git submodule update --init --depth 1
+pixi shell
 just generate          # regenerate services/ from services.txt
 just generate s3 ec2   # regenerate specific services
 just build             # compile the checked-in services

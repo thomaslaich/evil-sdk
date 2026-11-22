@@ -30,4 +30,11 @@ namespace Com.Amazonaws.S3;
 /// <param name="ReplicationStatus">
 /// The replication status of the annotation.
 /// </param>
-public sealed record class AnnotationEntry(string AnnotationName, DateTimeOffset LastModified, long Size, IReadOnlyList<global::Com.Amazonaws.S3.ChecksumAlgorithm>? ChecksumAlgorithm = null, string? ETag = null, global::Com.Amazonaws.S3.ReplicationStatus? ReplicationStatus = null);
+public sealed record class AnnotationEntry(
+    string AnnotationName,
+    DateTimeOffset LastModified,
+    long Size,
+    IReadOnlyList<global::Com.Amazonaws.S3.ChecksumAlgorithm>? ChecksumAlgorithm = null,
+    string? ETag = null,
+    global::Com.Amazonaws.S3.ReplicationStatus? ReplicationStatus = null
+);

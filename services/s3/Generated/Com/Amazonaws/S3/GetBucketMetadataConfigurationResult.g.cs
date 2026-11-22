@@ -10,4 +10,6 @@ namespace Com.Amazonaws.S3;
 /// <param name="MetadataConfigurationResult">
 /// The metadata configuration for a general purpose bucket.
 /// </param>
-public sealed record class GetBucketMetadataConfigurationResult(global::Com.Amazonaws.S3.MetadataConfigurationResult MetadataConfigurationResult);
+public sealed record class GetBucketMetadataConfigurationResult(
+    global::Com.Amazonaws.S3.MetadataConfigurationResult MetadataConfigurationResult
+);

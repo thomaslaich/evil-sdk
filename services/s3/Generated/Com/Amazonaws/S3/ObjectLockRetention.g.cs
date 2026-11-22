@@ -23,4 +23,9 @@ namespace Com.Amazonaws.S3;
 /// <param name="RetainUntilDate">
 /// The date on which this Object Lock Retention will expire.
 /// </param>
-public sealed record class ObjectLockRetention(ObjectLockEventHold? EventHold = null, global::Com.Amazonaws.S3.EventHoldDuration? EventHoldDuration = null, ObjectLockRetentionMode? Mode = null, DateTimeOffset? RetainUntilDate = null);
+public sealed record class ObjectLockRetention(
+    ObjectLockEventHold? EventHold = null,
+    global::Com.Amazonaws.S3.EventHoldDuration? EventHoldDuration = null,
+    ObjectLockRetentionMode? Mode = null,
+    DateTimeOffset? RetainUntilDate = null
+);

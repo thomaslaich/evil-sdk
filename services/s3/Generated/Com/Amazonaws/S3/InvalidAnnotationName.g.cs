@@ -15,7 +15,5 @@ public sealed partial class InvalidAnnotationName : Exception
     /// The annotation name you provided is invalid.
     /// </summary>
     public InvalidAnnotationName(string? message = null)
-        : base(message)
-    { }
-
+        : base(message) { }
 }

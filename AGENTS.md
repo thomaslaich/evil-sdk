@@ -12,4 +12,6 @@ Generated AWS clients from NSmithy; see `README.md` for commands.
   it needs no change when `services.txt` changes.
 - `reports/` is overwritten by `just sweep` and `just smoke`; commit it when it
   changes.
+- Run `just` and `scripts/nsaws.py` inside `pixi shell` (or `pixi run`); the
+  Smithy CLI and csharpier versions are pinned in `pixi.toml`.
 - `generate` and `sweep` share `.sweep/work/`; do not run them concurrently.

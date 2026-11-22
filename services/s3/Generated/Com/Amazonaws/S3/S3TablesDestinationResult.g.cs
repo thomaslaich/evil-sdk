@@ -36,4 +36,9 @@ namespace Com.Amazonaws.S3;
 /// The table bucket namespace for the metadata table in your metadata table configuration. This value
 /// is always <c>aws_s3_metadata</c>.
 /// </param>
-public sealed record class S3TablesDestinationResult(string TableArn, string TableBucketArn, string TableName, string TableNamespace);
+public sealed record class S3TablesDestinationResult(
+    string TableArn,
+    string TableBucketArn,
+    string TableName,
+    string TableNamespace
+);

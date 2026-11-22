@@ -39,4 +39,8 @@ namespace Com.Amazonaws.S3;
 /// The ID used to identify the metrics configuration. The ID has a 64 character limit and can only
 /// contain letters, numbers, periods, dashes, and underscores.
 /// </param>
-public sealed record class DeleteBucketMetricsConfigurationInput(string? Bucket = null, string? ExpectedBucketOwner = null, string? Id = null);
+public sealed record class DeleteBucketMetricsConfigurationInput(
+    string? Bucket = null,
+    string? ExpectedBucketOwner = null,
+    string? Id = null
+);

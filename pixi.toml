@@ -1,0 +1,18 @@
+[workspace]
+authors = ["Thomas Laich <thomaslaich@gmail.com>"]
+channels = ["conda-forge"]
+name = "evil-sdk"
+platforms = ["osx-arm64", "linux-64", "linux-aarch64", "osx-64", "win-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+python = ">=3.15.0,<3.16"
+dotnet = ">=10.0.401,<11"
+just = ">=1.58.0,<2"
+# Must equal SMITHY_VERSION in scripts/nsaws.py, which pins the Smithy dependency JARs.
+smithy = "==1.75.0"
+# The codegen plugin formats its output with csharpier when it finds it on PATH; pin it so
+# output does not depend on the machine (1.3.0 overflows its stack on S3).
+csharpier = "==1.2.1"

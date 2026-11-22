@@ -16,4 +16,8 @@ namespace Com.Amazonaws.S3;
 /// <param name="BytesScanned">
 /// The current number of object bytes scanned.
 /// </param>
-public sealed record class Progress(long? BytesProcessed = null, long? BytesReturned = null, long? BytesScanned = null);
+public sealed record class Progress(
+    long? BytesProcessed = null,
+    long? BytesReturned = null,
+    long? BytesScanned = null
+);

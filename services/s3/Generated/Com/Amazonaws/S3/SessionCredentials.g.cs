@@ -33,4 +33,9 @@ namespace Com.Amazonaws.S3;
 /// A part of the temporary security credentials. The session token is used to validate the temporary
 /// security credentials.
 /// </param>
-public sealed record class SessionCredentials(string AccessKeyId, DateTimeOffset Expiration, string SecretAccessKey, string SessionToken);
+public sealed record class SessionCredentials(
+    string AccessKeyId,
+    DateTimeOffset Expiration,
+    string SecretAccessKey,
+    string SessionToken
+);

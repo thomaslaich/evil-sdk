@@ -36,4 +36,15 @@ namespace Com.Amazonaws.S3;
 /// <param name="ObjectVersionId">
 /// The version ID of the object.
 /// </param>
-public sealed record class ListObjectAnnotationsOutput(int? AnnotationCount = null, string? AnnotationPrefix = null, IReadOnlyList<AnnotationEntry>? Annotations = null, string? Bucket = null, string? ContinuationToken = null, string? Key = null, int? MaxAnnotationResults = null, string? NextContinuationToken = null, string? ObjectVersionId = null, global::Com.Amazonaws.S3.RequestCharged? RequestCharged = null);
+public sealed record class ListObjectAnnotationsOutput(
+    int? AnnotationCount = null,
+    string? AnnotationPrefix = null,
+    IReadOnlyList<AnnotationEntry>? Annotations = null,
+    string? Bucket = null,
+    string? ContinuationToken = null,
+    string? Key = null,
+    int? MaxAnnotationResults = null,
+    string? NextContinuationToken = null,
+    string? ObjectVersionId = null,
+    global::Com.Amazonaws.S3.RequestCharged? RequestCharged = null
+);

@@ -41,4 +41,9 @@ namespace Com.Amazonaws.S3;
 /// <b>Note:</b> This functionality is not supported for directory buckets.
 /// </para>
 /// </param>
-public sealed record class DeletedObject(bool? DeleteMarker = null, string? DeleteMarkerVersionId = null, string? Key = null, string? VersionId = null);
+public sealed record class DeletedObject(
+    bool? DeleteMarker = null,
+    string? DeleteMarkerVersionId = null,
+    string? Key = null,
+    string? VersionId = null
+);
