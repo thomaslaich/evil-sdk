@@ -15,5 +15,7 @@ public sealed partial class InvalidWriteOffset : Exception
     /// The write offset value that you specified does not match the current object size.
     /// </summary>
     public InvalidWriteOffset(string? message = null)
-        : base(message) { }
+        : base(message)
+    { }
+
 }

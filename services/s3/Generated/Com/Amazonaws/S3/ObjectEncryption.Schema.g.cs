@@ -9,27 +9,17 @@ namespace Com.Amazonaws.S3.Schemas;
 
 public static partial class ObjectEncryptionSchema
 {
-    public static UnionSchema<global::Com.Amazonaws.S3.ObjectEncryption> Schema { get; } =
-        new GeneratedSchema();
+    public static UnionSchema<global::Com.Amazonaws.S3.ObjectEncryption> Schema { get; } = new GeneratedSchema();
 
     private sealed class GeneratedSchema()
         : UnionSchema<global::Com.Amazonaws.S3.ObjectEncryption>(
             ShapeId.Parse("com.amazonaws.s3#ObjectEncryption"),
             [
-                new(
-                    "SSEKMS",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("SSE-KMS")),
-                    ]
-                ),
+                new("SSEKMS", Target0, traits: [new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("SSE-KMS"))]),
             ],
-            null
-        )
+            null)
     {
-        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.SSEKMSEncryption> Target0 =
-            global::NSmithy.Core.Serde.Schemas.Lazy(() => SSEKMSEncryptionSchema.Schema!);
+        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.SSEKMSEncryption> Target0 = global::NSmithy.Core.Serde.Schemas.Lazy(() => SSEKMSEncryptionSchema.Schema!);
 
         public override int CaseOf(global::Com.Amazonaws.S3.ObjectEncryption value) =>
             value switch
@@ -40,8 +30,7 @@ public static partial class ObjectEncryptionSchema
 
         public override void SerializeCase<TSerializer>(
             global::Com.Amazonaws.S3.ObjectEncryption value,
-            ref TSerializer serializer
-        )
+            ref TSerializer serializer)
         {
             switch (value)
             {
@@ -62,13 +51,10 @@ public static partial class ObjectEncryptionSchema
 
         public override global::Com.Amazonaws.S3.ObjectEncryption DeserializeCase<TDeserializer>(
             int index,
-            ref TDeserializer deserializer
-        ) =>
+            ref TDeserializer deserializer) =>
             index switch
             {
-                0 => new global::Com.Amazonaws.S3.ObjectEncryption.SSEKMS(
-                    (deserializer.ReadStruct(SSEKMSEncryptionSchema.Schema))!
-                ),
+                0 => new global::Com.Amazonaws.S3.ObjectEncryption.SSEKMS((deserializer.ReadStruct(SSEKMSEncryptionSchema.Schema))!),
                 _ => throw NoCaseMatched(),
             };
     }

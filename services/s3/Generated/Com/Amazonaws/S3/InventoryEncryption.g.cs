@@ -13,7 +13,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="SSES3">
 /// Specifies the use of SSE-S3 to encrypt delivered inventory reports.
 /// </param>
-public sealed record class InventoryEncryption(
-    global::Com.Amazonaws.S3.SSEKMS? SSEKMS = null,
-    global::Com.Amazonaws.S3.SSES3? SSES3 = null
-);
+public sealed record class InventoryEncryption(global::Com.Amazonaws.S3.SSEKMS? SSEKMS = null, global::Com.Amazonaws.S3.SSES3? SSES3 = null);

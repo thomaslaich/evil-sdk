@@ -24,10 +24,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="InventoryTableConfiguration">
 /// The contents of your inventory table configuration.
 /// </param>
-public sealed record class UpdateBucketMetadataInventoryTableConfigurationInput(
-    string? Bucket = null,
-    global::Com.Amazonaws.S3.ChecksumAlgorithm? ChecksumAlgorithm = null,
-    string? ContentMD5 = null,
-    string? ExpectedBucketOwner = null,
-    InventoryTableConfigurationUpdates? InventoryTableConfiguration = null
-);
+public sealed record class UpdateBucketMetadataInventoryTableConfigurationInput(string? Bucket = null, global::Com.Amazonaws.S3.ChecksumAlgorithm? ChecksumAlgorithm = null, string? ContentMD5 = null, string? ExpectedBucketOwner = null, InventoryTableConfigurationUpdates? InventoryTableConfiguration = null);

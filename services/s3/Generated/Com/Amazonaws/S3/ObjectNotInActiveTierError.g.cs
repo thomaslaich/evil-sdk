@@ -17,5 +17,7 @@ public sealed partial class ObjectNotInActiveTierError : Exception
     /// Glacier.
     /// </summary>
     public ObjectNotInActiveTierError(string? message = null)
-        : base(message) { }
+        : base(message)
+    { }
+
 }

@@ -25,9 +25,4 @@ namespace Com.Amazonaws.S3;
 /// <c>NextContinuationToken</c> from this response to continue the listing in a subsequent request. The
 /// continuation token is an opaque value that Amazon S3 understands.
 /// </param>
-public sealed record class ListBucketInventoryConfigurationsOutput(
-    string? ContinuationToken = null,
-    IReadOnlyList<InventoryConfiguration>? InventoryConfigurationList = null,
-    bool? IsTruncated = null,
-    string? NextContinuationToken = null
-);
+public sealed record class ListBucketInventoryConfigurationsOutput(string? ContinuationToken = null, IReadOnlyList<InventoryConfiguration>? InventoryConfigurationList = null, bool? IsTruncated = null, string? NextContinuationToken = null);

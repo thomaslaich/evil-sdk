@@ -38,8 +38,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="Id">
 /// The ID used to identify the inventory configuration.
 /// </param>
-public sealed record class DeleteBucketInventoryConfigurationInput(
-    string? Bucket = null,
-    string? ExpectedBucketOwner = null,
-    string? Id = null
-);
+public sealed record class DeleteBucketInventoryConfigurationInput(string? Bucket = null, string? ExpectedBucketOwner = null, string? Id = null);

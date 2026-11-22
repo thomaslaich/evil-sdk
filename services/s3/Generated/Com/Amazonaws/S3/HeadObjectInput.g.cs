@@ -257,26 +257,4 @@ namespace Com.Amazonaws.S3;
 /// ID is supported.
 /// </para>
 /// </param>
-public sealed record class HeadObjectInput(
-    string? Bucket = null,
-    global::Com.Amazonaws.S3.ChecksumMode? ChecksumMode = null,
-    string? ExpectedBucketOwner = null,
-    string? IfMatch = null,
-    DateTimeOffset? IfModifiedSince = null,
-    string? IfNoneMatch = null,
-    DateTimeOffset? IfUnmodifiedSince = null,
-    string? Key = null,
-    int? PartNumber = null,
-    string? Range = null,
-    global::Com.Amazonaws.S3.RequestPayer? RequestPayer = null,
-    string? ResponseCacheControl = null,
-    string? ResponseContentDisposition = null,
-    string? ResponseContentEncoding = null,
-    string? ResponseContentLanguage = null,
-    string? ResponseContentType = null,
-    DateTimeOffset? ResponseExpires = null,
-    string? SSECustomerAlgorithm = null,
-    string? SSECustomerKey = null,
-    string? SSECustomerKeyMD5 = null,
-    string? VersionId = null
-);
+public sealed record class HeadObjectInput(string? Bucket = null, global::Com.Amazonaws.S3.ChecksumMode? ChecksumMode = null, string? ExpectedBucketOwner = null, string? IfMatch = null, DateTimeOffset? IfModifiedSince = null, string? IfNoneMatch = null, DateTimeOffset? IfUnmodifiedSince = null, string? Key = null, int? PartNumber = null, string? Range = null, global::Com.Amazonaws.S3.RequestPayer? RequestPayer = null, string? ResponseCacheControl = null, string? ResponseContentDisposition = null, string? ResponseContentEncoding = null, string? ResponseContentLanguage = null, string? ResponseContentType = null, DateTimeOffset? ResponseExpires = null, string? SSECustomerAlgorithm = null, string? SSECustomerKey = null, string? SSECustomerKeyMD5 = null, string? VersionId = null);

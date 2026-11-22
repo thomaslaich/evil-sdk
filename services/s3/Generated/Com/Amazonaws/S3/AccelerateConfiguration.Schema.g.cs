@@ -14,20 +14,18 @@ public static partial class AccelerateConfigurationSchema
         public global::Com.Amazonaws.S3.BucketAccelerateStatus? Status { get; set; }
     }
 
-    public static StructSchema<
-        global::Com.Amazonaws.S3.AccelerateConfiguration,
-        Builder
-    > Schema { get; } = new GeneratedSchema();
+    public static StructSchema<global::Com.Amazonaws.S3.AccelerateConfiguration, Builder> Schema { get; } =
+        new GeneratedSchema();
 
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.S3.AccelerateConfiguration, Builder>(
             ShapeId.Parse("com.amazonaws.s3#AccelerateConfiguration"),
-            [new("Status", Target0)],
-            null
-        )
+            [
+                new("Status", Target0),
+            ],
+            null)
     {
-        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.BucketAccelerateStatus?> Target0 =
-            global::NSmithy.Core.Serde.Schemas.Nullable(BucketAccelerateStatusSchema.Schema);
+        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.BucketAccelerateStatus?> Target0 = global::NSmithy.Core.Serde.Schemas.Nullable(BucketAccelerateStatusSchema.Schema);
 
         public override Builder CreateTypedBuilder() => new();
 
@@ -36,8 +34,7 @@ public static partial class AccelerateConfigurationSchema
 
         public override void SerializeMembers<TSerializer>(
             global::Com.Amazonaws.S3.AccelerateConfiguration value,
-            ref TSerializer serializer
-        )
+            ref TSerializer serializer)
         {
             if (value.Status is { } value0)
             {
@@ -52,19 +49,12 @@ public static partial class AccelerateConfigurationSchema
         protected override void DeserializeMember<TDeserializer>(
             Builder builder,
             int index,
-            ref TDeserializer deserializer
-        )
+            ref TDeserializer deserializer)
         {
             switch (index)
             {
                 case 0:
-                    builder.Status = deserializer.TryReadNull()
-                        ? null
-                        : (
-                            deserializer.ReadStringEnum() is { } value0
-                                ? global::Com.Amazonaws.S3.BucketAccelerateStatus.FromValue(value0)
-                                : default(global::Com.Amazonaws.S3.BucketAccelerateStatus)
-                        );
+                    builder.Status = deserializer.TryReadNull() ? null : (deserializer.ReadStringEnum() is { } value0 ? global::Com.Amazonaws.S3.BucketAccelerateStatus.FromValue(value0) : default(global::Com.Amazonaws.S3.BucketAccelerateStatus));
                     break;
             }
         }

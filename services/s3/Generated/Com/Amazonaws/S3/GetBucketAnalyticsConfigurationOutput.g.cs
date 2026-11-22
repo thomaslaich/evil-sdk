@@ -10,6 +10,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="AnalyticsConfiguration">
 /// The configuration and any analyses for the analytics filter.
 /// </param>
-public sealed record class GetBucketAnalyticsConfigurationOutput(
-    global::Com.Amazonaws.S3.AnalyticsConfiguration? AnalyticsConfiguration = null
-);
+public sealed record class GetBucketAnalyticsConfigurationOutput(global::Com.Amazonaws.S3.AnalyticsConfiguration? AnalyticsConfiguration = null);

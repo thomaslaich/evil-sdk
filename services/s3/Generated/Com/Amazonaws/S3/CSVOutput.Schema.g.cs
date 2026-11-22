@@ -31,43 +31,22 @@ public static partial class CSVOutputSchema
                 new("FieldDelimiter", Target3),
                 new("QuoteCharacter", Target4),
             ],
-            null
-        )
+            null)
     {
-        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.QuoteFields?> Target0 =
-            global::NSmithy.Core.Serde.Schemas.Nullable(QuoteFieldsSchema.Schema);
-        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target1 =
-            global::NSmithy.Core.Serde.Schemas.NullableReference(
-                global::NSmithy.Core.Serde.Schemas.String
-            );
-        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target2 =
-            global::NSmithy.Core.Serde.Schemas.NullableReference(
-                global::NSmithy.Core.Serde.Schemas.String
-            );
-        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target3 =
-            global::NSmithy.Core.Serde.Schemas.NullableReference(
-                global::NSmithy.Core.Serde.Schemas.String
-            );
-        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target4 =
-            global::NSmithy.Core.Serde.Schemas.NullableReference(
-                global::NSmithy.Core.Serde.Schemas.String
-            );
+        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.QuoteFields?> Target0 = global::NSmithy.Core.Serde.Schemas.Nullable(QuoteFieldsSchema.Schema);
+        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target1 = global::NSmithy.Core.Serde.Schemas.NullableReference(global::NSmithy.Core.Serde.Schemas.String);
+        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target2 = global::NSmithy.Core.Serde.Schemas.NullableReference(global::NSmithy.Core.Serde.Schemas.String);
+        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target3 = global::NSmithy.Core.Serde.Schemas.NullableReference(global::NSmithy.Core.Serde.Schemas.String);
+        private static readonly global::NSmithy.Core.Serde.Schema<string?> Target4 = global::NSmithy.Core.Serde.Schemas.NullableReference(global::NSmithy.Core.Serde.Schemas.String);
 
         public override Builder CreateTypedBuilder() => new();
 
         public override global::Com.Amazonaws.S3.CSVOutput Build(Builder builder) =>
-            new global::Com.Amazonaws.S3.CSVOutput(
-                builder.FieldDelimiter,
-                builder.QuoteCharacter,
-                builder.QuoteEscapeCharacter,
-                builder.QuoteFields,
-                builder.RecordDelimiter
-            );
+            new global::Com.Amazonaws.S3.CSVOutput(builder.FieldDelimiter, builder.QuoteCharacter, builder.QuoteEscapeCharacter, builder.QuoteFields, builder.RecordDelimiter);
 
         public override void SerializeMembers<TSerializer>(
             global::Com.Amazonaws.S3.CSVOutput value,
-            ref TSerializer serializer
-        )
+            ref TSerializer serializer)
         {
             if (value.QuoteFields is { } value0)
             {
@@ -114,19 +93,12 @@ public static partial class CSVOutputSchema
         protected override void DeserializeMember<TDeserializer>(
             Builder builder,
             int index,
-            ref TDeserializer deserializer
-        )
+            ref TDeserializer deserializer)
         {
             switch (index)
             {
                 case 0:
-                    builder.QuoteFields = deserializer.TryReadNull()
-                        ? null
-                        : (
-                            deserializer.ReadStringEnum() is { } value0
-                                ? global::Com.Amazonaws.S3.QuoteFields.FromValue(value0)
-                                : default(global::Com.Amazonaws.S3.QuoteFields)
-                        );
+                    builder.QuoteFields = deserializer.TryReadNull() ? null : (deserializer.ReadStringEnum() is { } value0 ? global::Com.Amazonaws.S3.QuoteFields.FromValue(value0) : default(global::Com.Amazonaws.S3.QuoteFields));
                     break;
                 case 1:
                     builder.QuoteEscapeCharacter = deserializer.ReadString();

@@ -21,7 +21,4 @@ namespace Com.Amazonaws.S3;
 /// directory bucket lifecycle configurations.
 /// </para>
 /// </param>
-public sealed record class GetBucketLifecycleConfigurationInput(
-    string? Bucket = null,
-    string? ExpectedBucketOwner = null
-);
+public sealed record class GetBucketLifecycleConfigurationInput(string? Bucket = null, string? ExpectedBucketOwner = null);

@@ -17,9 +17,4 @@ namespace Com.Amazonaws.S3;
 /// The Amazon Resource Name (ARN) of the Amazon SQS queue to which Amazon S3 publishes a message when
 /// it detects events of the specified type.
 /// </param>
-public sealed record class QueueConfiguration(
-    IReadOnlyList<Event> Events,
-    string QueueArn,
-    NotificationConfigurationFilter? Filter = null,
-    string? Id = null
-);
+public sealed record class QueueConfiguration(IReadOnlyList<Event> Events, string QueueArn, NotificationConfigurationFilter? Filter = null, string? Id = null);

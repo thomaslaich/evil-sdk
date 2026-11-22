@@ -162,12 +162,4 @@ namespace Com.Amazonaws.S3;
 /// <b>Note:</b> This functionality is not supported for directory buckets.
 /// </para>
 /// </param>
-public sealed record class DeleteObjectsInput(
-    string? Bucket = null,
-    bool? BypassGovernanceRetention = null,
-    global::Com.Amazonaws.S3.ChecksumAlgorithm? ChecksumAlgorithm = null,
-    global::Com.Amazonaws.S3.Delete? Delete = null,
-    string? ExpectedBucketOwner = null,
-    string? MFA = null,
-    global::Com.Amazonaws.S3.RequestPayer? RequestPayer = null
-);
+public sealed record class DeleteObjectsInput(string? Bucket = null, bool? BypassGovernanceRetention = null, global::Com.Amazonaws.S3.ChecksumAlgorithm? ChecksumAlgorithm = null, global::Com.Amazonaws.S3.Delete? Delete = null, string? ExpectedBucketOwner = null, string? MFA = null, global::Com.Amazonaws.S3.RequestPayer? RequestPayer = null);

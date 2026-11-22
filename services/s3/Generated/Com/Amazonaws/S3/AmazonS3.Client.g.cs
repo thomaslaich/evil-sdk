@@ -32657,7 +32657,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
         var output = await ListBucketsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.ContinuationToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { ContinuationToken = token };
             output = await ListBucketsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -32822,7 +32822,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
         var output = await ListDirectoryBucketsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.ContinuationToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { ContinuationToken = token };
             output = await ListDirectoryBucketsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -33176,7 +33176,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
         var output = await ListObjectAnnotationsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextContinuationToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { ContinuationToken = token };
             output = await ListObjectAnnotationsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -33680,7 +33680,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
         var output = await ListObjectsV2Async(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextContinuationToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { ContinuationToken = token };
             output = await ListObjectsV2Async(input, cancellationToken).ConfigureAwait(false);
@@ -33962,7 +33962,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
         var output = await ListPartsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextPartNumberMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { PartNumberMarker = token };
             output = await ListPartsAsync(input, cancellationToken).ConfigureAwait(false);

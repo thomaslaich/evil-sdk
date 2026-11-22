@@ -12,6 +12,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="Payload">
 /// The array of results.
 /// </param>
-public sealed record class SelectObjectContentOutput(
-    IAsyncEnumerable<SelectObjectContentEventStream>? Payload = null
-);
+public sealed record class SelectObjectContentOutput(IAsyncEnumerable<SelectObjectContentEventStream>? Payload = null);

@@ -6561,7 +6561,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
         var output = await ListChannelsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListChannelsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -6673,7 +6673,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
         var output = await ListStreamConsumersAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListStreamConsumersAsync(input, cancellationToken).ConfigureAwait(false);
@@ -6748,7 +6748,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
         var output = await ListStreamsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListStreamsAsync(input, cancellationToken).ConfigureAwait(false);

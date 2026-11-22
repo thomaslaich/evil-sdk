@@ -16002,7 +16002,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeConfigurationTemplatesAsync(input, cancellationToken)
@@ -16095,7 +16095,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         var output = await DescribeDeliveriesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeDeliveriesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -16169,7 +16169,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeDeliveryDestinationsAsync(input, cancellationToken)
@@ -16229,7 +16229,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeDeliverySourcesAsync(input, cancellationToken)
@@ -16289,7 +16289,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeDestinationsAsync(input, cancellationToken)
@@ -16472,7 +16472,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         var output = await DescribeLogGroupsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeLogGroupsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -16579,7 +16579,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         var output = await DescribeLogStreamsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeLogStreamsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -16668,7 +16668,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeMetricFiltersAsync(input, cancellationToken)
@@ -16784,7 +16784,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await DescribeSubscriptionFiltersAsync(input, cancellationToken)
@@ -17034,7 +17034,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         var output = await FilterLogEventsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await FilterLogEventsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -17257,7 +17257,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         var output = await GetLogEventsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextForwardToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await GetLogEventsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -17541,7 +17541,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await GetScheduledQueryHistoryAsync(input, cancellationToken)
@@ -17659,7 +17659,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListAggregateLogGroupSummariesAsync(input, cancellationToken)
@@ -17733,7 +17733,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         var output = await ListAnomaliesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListAnomaliesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -17806,7 +17806,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListLogAnomalyDetectorsAsync(input, cancellationToken)
@@ -17912,7 +17912,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListLogGroupsForQueryAsync(input, cancellationToken)
@@ -17983,7 +17983,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListScheduledQueriesAsync(input, cancellationToken)
@@ -18050,7 +18050,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListSourcesForS3TableIntegrationAsync(input, cancellationToken)

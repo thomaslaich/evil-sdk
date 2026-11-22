@@ -93,14 +93,4 @@ namespace Com.Amazonaws.S3;
 /// Zone-Infrequent Access storage class) in Dedicated Local Zones.
 /// </para>
 /// </param>
-public sealed record class Object(
-    IReadOnlyList<global::Com.Amazonaws.S3.ChecksumAlgorithm>? ChecksumAlgorithm = null,
-    global::Com.Amazonaws.S3.ChecksumType? ChecksumType = null,
-    string? ETag = null,
-    string? Key = null,
-    DateTimeOffset? LastModified = null,
-    global::Com.Amazonaws.S3.Owner? Owner = null,
-    global::Com.Amazonaws.S3.RestoreStatus? RestoreStatus = null,
-    long? Size = null,
-    ObjectStorageClass? StorageClass = null
-);
+public sealed record class Object(IReadOnlyList<global::Com.Amazonaws.S3.ChecksumAlgorithm>? ChecksumAlgorithm = null, global::Com.Amazonaws.S3.ChecksumType? ChecksumType = null, string? ETag = null, string? Key = null, DateTimeOffset? LastModified = null, global::Com.Amazonaws.S3.Owner? Owner = null, global::Com.Amazonaws.S3.RestoreStatus? RestoreStatus = null, long? Size = null, ObjectStorageClass? StorageClass = null);

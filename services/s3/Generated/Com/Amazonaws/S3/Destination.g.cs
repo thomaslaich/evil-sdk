@@ -51,12 +51,4 @@ namespace Com.Amazonaws.S3;
 /// <c>FSX_OPENZFS</c> is not an accepted value when replicating objects.
 /// </para>
 /// </param>
-public sealed record class Destination(
-    string Bucket,
-    global::Com.Amazonaws.S3.AccessControlTranslation? AccessControlTranslation = null,
-    string? Account = null,
-    global::Com.Amazonaws.S3.EncryptionConfiguration? EncryptionConfiguration = null,
-    global::Com.Amazonaws.S3.Metrics? Metrics = null,
-    global::Com.Amazonaws.S3.ReplicationTime? ReplicationTime = null,
-    global::Com.Amazonaws.S3.StorageClass? StorageClass = null
-);
+public sealed record class Destination(string Bucket, global::Com.Amazonaws.S3.AccessControlTranslation? AccessControlTranslation = null, string? Account = null, global::Com.Amazonaws.S3.EncryptionConfiguration? EncryptionConfiguration = null, global::Com.Amazonaws.S3.Metrics? Metrics = null, global::Com.Amazonaws.S3.ReplicationTime? ReplicationTime = null, global::Com.Amazonaws.S3.StorageClass? StorageClass = null);

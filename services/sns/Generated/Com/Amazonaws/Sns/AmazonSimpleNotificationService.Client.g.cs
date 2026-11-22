@@ -5019,7 +5019,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListEndpointsByPlatformApplicationAsync(input, cancellationToken)
@@ -5101,7 +5101,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListOriginationNumbersAsync(input, cancellationToken)
@@ -5188,7 +5188,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListPhoneNumbersOptedOutAsync(input, cancellationToken)
@@ -5290,7 +5290,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListPlatformApplicationsAsync(input, cancellationToken)
@@ -5391,7 +5391,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListSMSSandboxPhoneNumbersAsync(input, cancellationToken)
@@ -5483,7 +5483,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
         var output = await ListSubscriptionsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListSubscriptionsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -5571,7 +5571,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListSubscriptionsByTopicAsync(input, cancellationToken)
@@ -5668,7 +5668,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
         var output = await ListTopicsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListTopicsAsync(input, cancellationToken).ConfigureAwait(false);

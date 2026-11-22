@@ -24679,7 +24679,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await GetAccountAuthorizationDetailsAsync(input, cancellationToken)
@@ -24908,7 +24908,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await GetGroupAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await GetGroupAsync(input, cancellationToken).ConfigureAwait(false);
@@ -25900,7 +25900,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListAccessKeysAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListAccessKeysAsync(input, cancellationToken).ConfigureAwait(false);
@@ -26000,7 +26000,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListAccountAliasesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListAccountAliasesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -26093,7 +26093,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListAttachedGroupPoliciesAsync(input, cancellationToken)
@@ -26201,7 +26201,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListAttachedRolePoliciesAsync(input, cancellationToken)
@@ -26309,7 +26309,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListAttachedUserPoliciesAsync(input, cancellationToken)
@@ -26428,7 +26428,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListEntitiesForPolicyAsync(input, cancellationToken)
@@ -26505,7 +26505,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListGroupPoliciesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListGroupPoliciesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -26601,7 +26601,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListGroupsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListGroupsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -26688,7 +26688,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListGroupsForUserAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListGroupsForUserAsync(input, cancellationToken).ConfigureAwait(false);
@@ -26757,7 +26757,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListInstanceProfileTagsAsync(input, cancellationToken)
@@ -26848,7 +26848,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListInstanceProfilesAsync(input, cancellationToken)
@@ -26938,7 +26938,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListInstanceProfilesForRoleAsync(input, cancellationToken)
@@ -27011,7 +27011,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListMFADeviceTagsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListMFADeviceTagsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27087,7 +27087,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListMFADevicesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListMFADevicesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27173,7 +27173,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListOpenIDConnectProviderTagsAsync(input, cancellationToken)
@@ -27338,7 +27338,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListPoliciesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListPoliciesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27504,7 +27504,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListPolicyTagsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListPolicyTagsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27580,7 +27580,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListPolicyVersionsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListPolicyVersionsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27673,7 +27673,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListRolePoliciesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListRolePoliciesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27765,7 +27765,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListRoleTagsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListRoleTagsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -27893,7 +27893,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListRolesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListRolesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -28005,7 +28005,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListSAMLProviderTagsAsync(input, cancellationToken)
@@ -28125,7 +28125,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListSSHPublicKeysAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListSSHPublicKeysAsync(input, cancellationToken).ConfigureAwait(false);
@@ -28221,7 +28221,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListServerCertificateTagsAsync(input, cancellationToken)
@@ -28329,7 +28329,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListServerCertificatesAsync(input, cancellationToken)
@@ -28492,7 +28492,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListSigningCertificatesAsync(input, cancellationToken)
@@ -28593,7 +28593,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListUserPoliciesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListUserPoliciesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -28685,7 +28685,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListUserTagsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListUserTagsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -28816,7 +28816,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         var output = await ListUsersAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListUsersAsync(input, cancellationToken).ConfigureAwait(false);
@@ -28943,7 +28943,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListVirtualMFADevicesAsync(input, cancellationToken)
@@ -29560,7 +29560,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await SimulateCustomPolicyAsync(input, cancellationToken)
@@ -29759,7 +29759,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
             .ConfigureAwait(false);
         yield return output;
         var token = output.Marker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await SimulatePrincipalPolicyAsync(input, cancellationToken)

@@ -9179,7 +9179,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListContributorInsightsAsync(input, cancellationToken)
@@ -9213,7 +9213,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         var output = await ListExportsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListExportsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -9275,7 +9275,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         var output = await ListImportsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListImportsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -9331,7 +9331,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         var output = await ListTablesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.LastEvaluatedTableName;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { ExclusiveStartTableName = token };
             output = await ListTablesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -9635,7 +9635,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         var output = await QueryAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.LastEvaluatedKey;
-        while (token is not null)
+        while (token is { Count: > 0 })
         {
             input = input with { ExclusiveStartKey = token };
             output = await QueryAsync(input, cancellationToken).ConfigureAwait(false);
@@ -10008,7 +10008,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         var output = await ScanAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.LastEvaluatedKey;
-        while (token is not null)
+        while (token is { Count: > 0 })
         {
             input = input with { ExclusiveStartKey = token };
             output = await ScanAsync(input, cancellationToken).ConfigureAwait(false);

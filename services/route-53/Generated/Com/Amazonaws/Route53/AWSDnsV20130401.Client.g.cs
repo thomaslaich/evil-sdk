@@ -10445,7 +10445,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
         var output = await ListCidrBlocksAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListCidrBlocksAsync(input, cancellationToken).ConfigureAwait(false);
@@ -10502,7 +10502,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
         var output = await ListCidrCollectionsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListCidrCollectionsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -10562,7 +10562,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
         var output = await ListCidrLocationsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListCidrLocationsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -10662,7 +10662,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
         var output = await ListHealthChecksAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListHealthChecksAsync(input, cancellationToken).ConfigureAwait(false);
@@ -10746,7 +10746,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
         var output = await ListHostedZonesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListHostedZonesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -10994,7 +10994,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListQueryLoggingConfigsAsync(input, cancellationToken)

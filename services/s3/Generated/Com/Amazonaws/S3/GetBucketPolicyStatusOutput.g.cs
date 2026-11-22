@@ -10,6 +10,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="PolicyStatus">
 /// The policy status for the specified bucket.
 /// </param>
-public sealed record class GetBucketPolicyStatusOutput(
-    global::Com.Amazonaws.S3.PolicyStatus? PolicyStatus = null
-);
+public sealed record class GetBucketPolicyStatusOutput(global::Com.Amazonaws.S3.PolicyStatus? PolicyStatus = null);

@@ -6,7 +6,8 @@ using NSmithy.Core.Serde;
 
 namespace Com.Amazonaws.S3;
 
-public readonly partial record struct OwnerOverride(string Value) : IStringEnumValue<OwnerOverride>
+public readonly partial record struct OwnerOverride(string Value)
+    : IStringEnumValue<OwnerOverride>
 {
     public static OwnerOverride FromValue(string value)
     {

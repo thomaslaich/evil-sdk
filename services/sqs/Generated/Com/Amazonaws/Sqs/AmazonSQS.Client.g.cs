@@ -3674,7 +3674,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListDeadLetterSourceQueuesAsync(input, cancellationToken)
@@ -3841,7 +3841,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
         var output = await ListQueuesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListQueuesAsync(input, cancellationToken).ConfigureAwait(false);

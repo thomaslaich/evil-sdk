@@ -15,32 +15,20 @@ public static partial class VersioningConfigurationSchema
         public global::Com.Amazonaws.S3.BucketVersioningStatus? Status { get; set; }
     }
 
-    public static StructSchema<
-        global::Com.Amazonaws.S3.VersioningConfiguration,
-        Builder
-    > Schema { get; } = new GeneratedSchema();
+    public static StructSchema<global::Com.Amazonaws.S3.VersioningConfiguration, Builder> Schema { get; } =
+        new GeneratedSchema();
 
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.S3.VersioningConfiguration, Builder>(
             ShapeId.Parse("com.amazonaws.s3#VersioningConfiguration"),
             [
-                new(
-                    "MFADelete",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("MfaDelete")),
-                    ]
-                ),
+                new("MFADelete", Target0, traits: [new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("MfaDelete"))]),
                 new("Status", Target1),
             ],
-            null
-        )
+            null)
     {
-        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.MFADelete?> Target0 =
-            global::NSmithy.Core.Serde.Schemas.Nullable(MFADeleteSchema.Schema);
-        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.BucketVersioningStatus?> Target1 =
-            global::NSmithy.Core.Serde.Schemas.Nullable(BucketVersioningStatusSchema.Schema);
+        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.MFADelete?> Target0 = global::NSmithy.Core.Serde.Schemas.Nullable(MFADeleteSchema.Schema);
+        private static readonly global::NSmithy.Core.Serde.Schema<global::Com.Amazonaws.S3.BucketVersioningStatus?> Target1 = global::NSmithy.Core.Serde.Schemas.Nullable(BucketVersioningStatusSchema.Schema);
 
         public override Builder CreateTypedBuilder() => new();
 
@@ -49,8 +37,7 @@ public static partial class VersioningConfigurationSchema
 
         public override void SerializeMembers<TSerializer>(
             global::Com.Amazonaws.S3.VersioningConfiguration value,
-            ref TSerializer serializer
-        )
+            ref TSerializer serializer)
         {
             if (value.MFADelete is { } value0)
             {
@@ -73,28 +60,15 @@ public static partial class VersioningConfigurationSchema
         protected override void DeserializeMember<TDeserializer>(
             Builder builder,
             int index,
-            ref TDeserializer deserializer
-        )
+            ref TDeserializer deserializer)
         {
             switch (index)
             {
                 case 0:
-                    builder.MFADelete = deserializer.TryReadNull()
-                        ? null
-                        : (
-                            deserializer.ReadStringEnum() is { } value0
-                                ? global::Com.Amazonaws.S3.MFADelete.FromValue(value0)
-                                : default(global::Com.Amazonaws.S3.MFADelete)
-                        );
+                    builder.MFADelete = deserializer.TryReadNull() ? null : (deserializer.ReadStringEnum() is { } value0 ? global::Com.Amazonaws.S3.MFADelete.FromValue(value0) : default(global::Com.Amazonaws.S3.MFADelete));
                     break;
                 case 1:
-                    builder.Status = deserializer.TryReadNull()
-                        ? null
-                        : (
-                            deserializer.ReadStringEnum() is { } value1
-                                ? global::Com.Amazonaws.S3.BucketVersioningStatus.FromValue(value1)
-                                : default(global::Com.Amazonaws.S3.BucketVersioningStatus)
-                        );
+                    builder.Status = deserializer.TryReadNull() ? null : (deserializer.ReadStringEnum() is { } value1 ? global::Com.Amazonaws.S3.BucketVersioningStatus.FromValue(value1) : default(global::Com.Amazonaws.S3.BucketVersioningStatus));
                     break;
             }
         }

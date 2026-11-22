@@ -13,7 +13,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="OutputSchemaVersion">
 /// The version of the output schema to use when exporting data. Must be <c>V_1</c>.
 /// </param>
-public sealed record class StorageClassAnalysisDataExport(
-    AnalyticsExportDestination Destination,
-    StorageClassAnalysisSchemaVersion OutputSchemaVersion
-);
+public sealed record class StorageClassAnalysisDataExport(AnalyticsExportDestination Destination, StorageClassAnalysisSchemaVersion OutputSchemaVersion);

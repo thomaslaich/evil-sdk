@@ -18,7 +18,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="Tags">
 /// The list of tags to use when evaluating an AND predicate.
 /// </param>
-public sealed record class AnalyticsAndOperator(
-    string? Prefix = null,
-    IReadOnlyList<global::Com.Amazonaws.S3.Tag>? Tags = null
-);
+public sealed record class AnalyticsAndOperator(string? Prefix = null, IReadOnlyList<global::Com.Amazonaws.S3.Tag>? Tags = null);

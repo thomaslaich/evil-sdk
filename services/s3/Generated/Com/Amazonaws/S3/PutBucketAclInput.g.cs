@@ -68,16 +68,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="GrantWriteACP">
 /// Allows grantee to write the ACL for the applicable bucket.
 /// </param>
-public sealed record class PutBucketAclInput(
-    BucketCannedACL? ACL = null,
-    global::Com.Amazonaws.S3.AccessControlPolicy? AccessControlPolicy = null,
-    string? Bucket = null,
-    global::Com.Amazonaws.S3.ChecksumAlgorithm? ChecksumAlgorithm = null,
-    string? ContentMD5 = null,
-    string? ExpectedBucketOwner = null,
-    string? GrantFullControl = null,
-    string? GrantRead = null,
-    string? GrantReadACP = null,
-    string? GrantWrite = null,
-    string? GrantWriteACP = null
-);
+public sealed record class PutBucketAclInput(BucketCannedACL? ACL = null, global::Com.Amazonaws.S3.AccessControlPolicy? AccessControlPolicy = null, string? Bucket = null, global::Com.Amazonaws.S3.ChecksumAlgorithm? ChecksumAlgorithm = null, string? ContentMD5 = null, string? ExpectedBucketOwner = null, string? GrantFullControl = null, string? GrantRead = null, string? GrantReadACP = null, string? GrantWrite = null, string? GrantWriteACP = null);

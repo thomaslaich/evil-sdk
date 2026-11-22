@@ -3892,7 +3892,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         var output = await BatchGetSecretValueAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await BatchGetSecretValueAsync(input, cancellationToken).ConfigureAwait(false);
@@ -4414,7 +4414,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListSecretVersionIdsAsync(input, cancellationToken)
@@ -4529,7 +4529,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         var output = await ListSecretsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextToken;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { NextToken = token };
             output = await ListSecretsAsync(input, cancellationToken).ConfigureAwait(false);

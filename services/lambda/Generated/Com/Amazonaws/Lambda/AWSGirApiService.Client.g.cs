@@ -10790,7 +10790,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await GetDurableExecutionHistoryAsync(input, cancellationToken)
@@ -10880,7 +10880,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await GetDurableExecutionStateAsync(input, cancellationToken)
@@ -11812,7 +11812,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
         var output = await ListAliasesAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListAliasesAsync(input, cancellationToken).ConfigureAwait(false);
@@ -11872,7 +11872,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListCapacityProvidersAsync(input, cancellationToken)
@@ -11938,7 +11938,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListCodeSigningConfigsAsync(input, cancellationToken)
@@ -12011,7 +12011,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListDurableExecutionsByFunctionAsync(input, cancellationToken)
@@ -12091,7 +12091,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListEventSourceMappingsAsync(input, cancellationToken)
@@ -12177,7 +12177,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListFunctionEventInvokeConfigsAsync(input, cancellationToken)
@@ -12242,7 +12242,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListFunctionUrlConfigsAsync(input, cancellationToken)
@@ -12306,7 +12306,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListFunctionVersionsByCapacityProviderAsync(input, cancellationToken)
@@ -12406,7 +12406,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
         var output = await ListFunctionsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListFunctionsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -12483,7 +12483,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListFunctionsByCodeSigningConfigAsync(input, cancellationToken)
@@ -12570,7 +12570,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
         var output = await ListLayerVersionsAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListLayerVersionsAsync(input, cancellationToken).ConfigureAwait(false);
@@ -12660,7 +12660,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
         var output = await ListLayersAsync(input, cancellationToken).ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListLayersAsync(input, cancellationToken).ConfigureAwait(false);
@@ -12743,7 +12743,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListProvisionedConcurrencyConfigsAsync(input, cancellationToken)
@@ -12851,7 +12851,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
             .ConfigureAwait(false);
         yield return output;
         var token = output.NextMarker;
-        while (token is not null)
+        while (!string.IsNullOrEmpty(token))
         {
             input = input with { Marker = token };
             output = await ListVersionsByFunctionAsync(input, cancellationToken)

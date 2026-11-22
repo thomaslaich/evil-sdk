@@ -10,6 +10,4 @@ namespace Com.Amazonaws.S3;
 /// <param name="PublicAccessBlockConfiguration">
 /// The <c>PublicAccessBlock</c> configuration currently in effect for this Amazon S3 bucket.
 /// </param>
-public sealed record class GetPublicAccessBlockOutput(
-    global::Com.Amazonaws.S3.PublicAccessBlockConfiguration? PublicAccessBlockConfiguration = null
-);
+public sealed record class GetPublicAccessBlockOutput(global::Com.Amazonaws.S3.PublicAccessBlockConfiguration? PublicAccessBlockConfiguration = null);
