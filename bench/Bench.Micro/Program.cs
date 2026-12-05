@@ -53,6 +53,15 @@ if (client is not null)
     Console.WriteLine($"wrote {path}");
 }
 
+// A run that measured nothing (a filter that matched no benchmark) must not look like success, or
+// automation would take the previous report for this run's. Listing and help are not runs.
+string[] informational = ["--list", "--help", "-h", "-?", "--version", "--info"];
+if (!args.Any(a => informational.Contains(a, StringComparer.OrdinalIgnoreCase)) && summaries.Sum(s => s.Reports.Length) == 0)
+{
+    Console.Error.WriteLine("No benchmark ran (does the filter match anything?); no report was written.");
+    return 4;
+}
+
 return summaries.Any(s => s.HasCriticalValidationErrors || s.Reports.Any(r => !r.Success)) ? 1 : 0;
 
 internal static class Ratios

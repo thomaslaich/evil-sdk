@@ -22,18 +22,29 @@ public static class ParityGate
         return results;
     }
 
-    public static async Task<Result> CheckAsync(Scenario scenario)
+    public static Task<Result> CheckAsync(Scenario scenario) => CheckAsync(scenario, Golden.Load(scenario.Name));
+
+    /// <summary>Checks <paramref name="scenario"/> against a given capture, which tests use to feed it bad ones.</summary>
+    public static async Task<Result> CheckAsync(Scenario scenario, Golden golden)
     {
-        var golden = Golden.Load(scenario.Name);
+        // The capture must really be this scenario's workload before anything is compared with it:
+        // otherwise a swapped file would pass parity and be measured under the wrong name.
+        var failures = Expectations.Check(scenario.Name, golden).Select(f => $"golden: {f}").ToList();
+        if (failures.Count > 0)
+            return new Result(scenario.Name, failures);
+
         var expected = Outputs.FromWire(golden.Response);
-        var failures = new List<string>();
 
         using var awsTransport = new ReplayTransport(golden.Response, record: true);
         using (var aws = Clients.CreateAws(awsTransport))
         {
             var call = scenario.PrepareAws(aws);
             for (var i = 1; i <= Calls; i++)
-                Compare($"{Clients.AwsSdk} call {i}", Outputs.FromAws(await call()));
+            {
+                var result = await call();
+                CheckKind($"{Clients.AwsSdk} call {i}", result, typeof(Amazon.DynamoDBv2.Model.ResourceNotFoundException));
+                Compare($"{Clients.AwsSdk} call {i}", Outputs.FromAws(result));
+            }
         }
 
         using var nsTransport = new ReplayTransport(golden.Response, record: true);
@@ -41,7 +52,11 @@ public static class ParityGate
         {
             var call = scenario.PrepareNSmithy(ns.Client);
             for (var i = 1; i <= Calls; i++)
-                Compare($"{Clients.NSmithy} call {i}", Outputs.FromNs(await call()));
+            {
+                var result = await call();
+                CheckKind($"{Clients.NSmithy} call {i}", result, typeof(Com.Amazonaws.Dynamodb.ResourceNotFoundException));
+                Compare($"{Clients.NSmithy} call {i}", Outputs.FromNs(result));
+            }
         }
 
         CheckRequests(Clients.AwsSdk, awsTransport.Captures);
@@ -53,6 +68,15 @@ public static class ParityGate
             failures.Add($"endpoint host: {Clients.AwsSdk} sent to '{awsHost}', {Clients.NSmithy} to '{nsHost}'");
 
         return new Result(scenario.Name, failures);
+
+        // The error scenario must surface the SDK's modeled exception; every other one an output.
+        void CheckKind(string who, object result, Type modeledError)
+        {
+            if (scenario.ExpectsModeledError && result.GetType() != modeledError)
+                failures.Add($"{who}: expected {modeledError.FullName}, got {result.GetType().FullName}");
+            else if (!scenario.ExpectsModeledError && result is Exception)
+                failures.Add($"{who}: expected an output, got {result.GetType().FullName}");
+        }
 
         void Compare(string who, System.Text.Json.Nodes.JsonObject actual)
         {

@@ -35,7 +35,20 @@ using (var probe = new HttpClient { Timeout = TimeSpan.FromSeconds(5) })
 using var recorder = new RecordingHandler(new SocketsHttpHandler());
 using var client = Clients.CreateAws(recorder, endpoint);
 
-await RecreateTableAsync(client);
+try
+{
+    await RecreateTableAsync(client);
+}
+catch (TableNotOwnedException e)
+{
+    Console.Error.WriteLine(
+        $"A table named '{Data.Table}' already exists at {endpoint} ({e.Arn}) without the tag "
+            + $"{OwnerTag.Key}={OwnerTag.Value}, so it was not created by this harness. Not touching it: "
+            + "use a fresh LocalStack (`just localstack`) or remove that table yourself."
+    );
+    return 3;
+}
+
 await SeedAsync(client);
 
 foreach (var scenario in Scenarios.All)
@@ -57,10 +70,24 @@ foreach (var scenario in Scenarios.All)
 Console.WriteLine($"wrote {Golden.Directory}");
 return 0;
 
+// The harness only ever deletes a table it created: one carrying this tag. Any other table named
+// `bench` (another project's, on a shared or persistent LocalStack) is left alone and the capture
+// stops instead.
 static async Task RecreateTableAsync(IAmazonDynamoDB client)
 {
+    TableDescription? existing = null;
     try
     {
+        existing = (await client.DescribeTableAsync(Data.Table)).Table;
+    }
+    catch (ResourceNotFoundException) { }
+
+    if (existing is not null)
+    {
+        var tags = await client.ListTagsOfResourceAsync(new ListTagsOfResourceRequest { ResourceArn = existing.TableArn });
+        if (tags.Tags?.Any(t => t.Key == OwnerTag.Key && t.Value == OwnerTag.Value) != true)
+            throw new TableNotOwnedException(existing.TableArn);
+
         await client.DeleteTableAsync(Data.Table);
         await WaitAsync(async () =>
         {
@@ -75,7 +102,6 @@ static async Task RecreateTableAsync(IAmazonDynamoDB client)
             }
         });
     }
-    catch (ResourceNotFoundException) { }
 
     await client.CreateTableAsync(
         new CreateTableRequest
@@ -88,6 +114,7 @@ static async Task RecreateTableAsync(IAmazonDynamoDB client)
                 new AttributeDefinition(Data.SortKey, ScalarAttributeType.N),
             ],
             KeySchema = [new KeySchemaElement(Data.PartitionKey, KeyType.HASH), new KeySchemaElement(Data.SortKey, KeyType.RANGE)],
+            Tags = [new Tag { Key = OwnerTag.Key, Value = OwnerTag.Value }],
         }
     );
     await WaitAsync(async () => (await client.DescribeTableAsync(Data.Table)).Table.TableStatus == TableStatus.ACTIVE);
@@ -122,28 +149,28 @@ static async Task WaitAsync(Func<Task<bool>> done)
     throw new TimeoutException("LocalStack did not settle the table in 30 s.");
 }
 
-// What each capture must look like before it is worth keeping.
+// What each capture must look like before it is worth keeping: the same expectations the parity
+// gate applies on replay, plus the reference SDK's own parse agreeing with the wire.
 static void Check(string scenario, Golden golden, JsonObject parsed)
 {
-    var body = golden.Response.ParsedBody;
-    bool ok = scenario switch
-    {
-        "get-item-hit" => body?["Item"] is JsonObject,
-        "get-item-miss" => body is JsonObject { Count: 0 },
-        "put-item" => golden.Response.Status == 200,
-        "batch-get-item" => body?["Responses"]?[Data.Table]?.AsArray().Count == Data.BatchGetKeys,
-        "error-not-found" => golden.Response.Status == 400 && parsed["__type"]?.GetValue<string>() == "ResourceNotFoundException",
-        _ when scenario.StartsWith("query-", StringComparison.Ordinal) => body?["Count"]?.GetValue<int>()
-            == int.Parse(scenario["query-".Length..], System.Globalization.CultureInfo.InvariantCulture)
-            && body?["LastEvaluatedKey"] is null,
-        _ => throw new InvalidOperationException($"No capture check for '{scenario}'."),
-    };
-    if (!ok)
-        throw new InvalidOperationException($"{scenario}: unexpected response {golden.Response.Status}: {golden.Response.Body[..Math.Min(300, golden.Response.Body.Length)]}");
+    var failures = Expectations.Check(scenario, golden);
+    if (failures.Count > 0)
+        throw new InvalidOperationException($"{scenario}: unexpected response:\n  " + string.Join("\n  ", failures));
 
     var diffs = JsonDiff.Compare(Outputs.FromWire(golden.Response), parsed, "result");
     if (diffs.Count > 0)
         throw new InvalidOperationException($"{scenario}: the AWS SDK's parse differs from the wire:\n  " + string.Join("\n  ", diffs));
+}
+
+static class OwnerTag
+{
+    public const string Key = "evil-sdk:owner";
+    public const string Value = "bench-capture";
+}
+
+sealed class TableNotOwnedException(string arn) : Exception($"{arn} is not owned by bench-capture")
+{
+    public string Arn { get; } = arn;
 }
 
 /// <summary>Passes requests to LocalStack and keeps a copy of each exchange.</summary>
