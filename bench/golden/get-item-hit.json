@@ -1,0 +1,30 @@
+{
+  "scenario": "get-item-hit",
+  "request": {
+    "method": "POST",
+    "path": "/",
+    "query": "",
+    "target": "DynamoDB_20120810.GetItem",
+    "contentType": "application/x-amz-json-1.0",
+    "body": {
+      "Key": {
+        "pk": {
+          "S": "q100"
+        },
+        "sk": {
+          "N": "42"
+        }
+      },
+      "TableName": "bench"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/x-amz-json-1.0",
+      "x-amz-crc32": "3779422997",
+      "x-amzn-RequestId": "04aeaf50-5c4a-4c78-aa16-55077270dbc0"
+    },
+    "body": "{\"Item\": {\"blob\": {\"B\": \"Fh0kKzI5QEdOVVxjanF4f4aNlJuiqbC3vsXM09rh6O8=\"}, \"dims\": {\"L\": [{\"N\": \"42\"}, {\"N\": \"84\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"15.54\"}, \"sk\": {\"N\": \"42\"}, \"name\": {\"S\": \"item-00042 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t0\", \"t16\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"blue\"}, \"size\": {\"N\": \"2\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L3\"}}}}}}}"
+  }
+}
