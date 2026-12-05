@@ -8,4 +8,14 @@
     <PackageVersion Include="NSmithy.Protocols.RestXml" Version="$(NSmithyVersion)" />
     <PackageVersion Include="NSmithy.Protocols.RpcV2Cbor" Version="$(NSmithyVersion)" />
   </ItemGroup>
+
+  <!-- bench/ only: the official SDK the generated DynamoDB client is compared against, and the
+       benchmark and test tooling. Not referenced by services/ or smoke/. -->
+  <ItemGroup>
+    <PackageVersion Include="AWSSDK.DynamoDBv2" Version="4.1.0.4" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+  </ItemGroup>
 </Project>

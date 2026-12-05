@@ -18,6 +18,8 @@ is not affiliated with or supported by AWS; for production use, see the
   plugin, writes each service project, and sweeps the catalog.
 - `smoke/`: a console runner for the smoke tests NSmithy generates from the
   models' `@smokeTests` traits, against LocalStack or AWS.
+- `bench/`: a performance comparison of the DynamoDB client with the official
+  AWS SDK (`just bench`); see `bench/README.md`.
 - `reports/`: the latest sweep result (`sweep.md`, `sweep.json`) and smoke
   test results (`smoke-<target>.md`).
 

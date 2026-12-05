@@ -1,0 +1,82 @@
+{
+  "scenario": "put-item",
+  "request": {
+    "method": "POST",
+    "path": "/",
+    "query": "",
+    "target": "DynamoDB_20120810.PutItem",
+    "contentType": "application/x-amz-json-1.0",
+    "body": {
+      "Item": {
+        "pk": {
+          "S": "put"
+        },
+        "sk": {
+          "N": "1"
+        },
+        "name": {
+          "S": "item-00001 — widget"
+        },
+        "price": {
+          "N": "0.37"
+        },
+        "blob": {
+          "B": "HyYtNDtCSVBXXmVsc3qBiI+WnaSrsrnAx87V3OPq8fg="
+        },
+        "active": {
+          "BOOL": false
+        },
+        "tags": {
+          "SS": [
+            "t1",
+            "t8",
+            "common"
+          ]
+        },
+        "dims": {
+          "L": [
+            {
+              "N": "1"
+            },
+            {
+              "N": "2"
+            },
+            {
+              "S": "cm"
+            }
+          ]
+        },
+        "attrs": {
+          "M": {
+            "color": {
+              "S": "green"
+            },
+            "size": {
+              "N": "1"
+            },
+            "nested": {
+              "M": {
+                "flag": {
+                  "BOOL": false
+                },
+                "label": {
+                  "S": "L1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TableName": "bench"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/x-amz-json-1.0",
+      "x-amz-crc32": "2745614147",
+      "x-amzn-RequestId": "73c7350d-6a96-453e-aedd-633ee1cb3265"
+    },
+    "body": "{}"
+  }
+}

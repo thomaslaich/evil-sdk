@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Cold-start probe: one process, one client, one GetItem over the replay transport. It
+       references only its own SDK, so its publish output measures that SDK's footprint. Runtime
+       settings are left at the .NET defaults, as a user's app would have them. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bench.ColdStart</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.DynamoDBv2" />
+  </ItemGroup>
+
+  <!-- The same replay transport and client settings the benchmarks use, linked rather than
+       referenced so the other SDK stays out of this probe. -->
+  <ItemGroup>
+    <Compile Include="../Bench.Core/Clients.cs" Link="Shared/Clients.cs" />
+    <Compile Include="../Bench.Core/Clients.Aws.cs" Link="Shared/Clients.Aws.cs" />
+    <Compile Include="../Bench.Core/Golden.cs" Link="Shared/Golden.cs" />
+    <Compile Include="../Bench.Core/JsonDiff.cs" Link="Shared/JsonDiff.cs" />
+    <Compile Include="../Bench.Core/ReplayTransport.cs" Link="Shared/ReplayTransport.cs" />
+    <Compile Include="../Bench.Core/WireRequest.cs" Link="Shared/WireRequest.cs" />
+    <Compile Include="../Bench.ColdStart/Probe.cs" Link="Shared/Probe.cs" />
+  </ItemGroup>
+</Project>

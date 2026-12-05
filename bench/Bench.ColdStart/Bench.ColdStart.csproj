@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the published cold-start probes as fresh processes and writes the report. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bench.ColdStart</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Linked into the probes, not part of the runner. -->
+    <Compile Remove="Probe.cs" />
+    <None Include="Probe.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Bench.Core/Bench.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything both SDKs share in the harness: golden files, the replay transport, the
+       scenarios, client construction with the equal-work settings, and the parity check. -->
+  <PropertyGroup>
+    <RootNamespace>Bench</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../services/dynamodb/NSmithy.Aws.Dynamodb.csproj" />
+    <PackageReference Include="NSmithy.Aws" />
+    <PackageReference Include="AWSSDK.DynamoDBv2" />
+  </ItemGroup>
+</Project>
