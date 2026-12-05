@@ -1,0 +1,10 @@
+<Project>
+  <!-- MSBuild stops at the first Directory.Build.props it finds walking up, so import the
+       repo-root one to keep the NSmithy version, TFM and nullable settings in step. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+  </PropertyGroup>
+</Project>

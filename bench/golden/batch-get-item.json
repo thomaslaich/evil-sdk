@@ -1,0 +1,227 @@
+{
+  "scenario": "batch-get-item",
+  "request": {
+    "method": "POST",
+    "path": "/",
+    "query": "",
+    "target": "DynamoDB_20120810.BatchGetItem",
+    "contentType": "application/x-amz-json-1.0",
+    "body": {
+      "RequestItems": {
+        "bench": {
+          "Keys": [
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "0"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "1"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "2"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "3"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "4"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "5"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "6"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "7"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "8"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "9"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "10"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "11"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "12"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "13"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "14"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "15"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "16"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "17"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "18"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "19"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "20"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "21"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "22"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "23"
+              }
+            },
+            {
+              "pk": {
+                "S": "q100"
+              },
+              "sk": {
+                "N": "24"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/x-amz-json-1.0",
+      "x-amz-crc32": "1522921086",
+      "x-amzn-RequestId": "194e7d97-df5c-410c-87a0-815644e891a1"
+    },
+    "body": "{\"Responses\": {\"bench\": [{\"blob\": {\"B\": \"2eDn7vX8AwoRGB8mLTQ7QklQV15lbHN6gYiPlp2kq7I=\"}, \"dims\": {\"L\": [{\"N\": \"7\"}, {\"N\": \"14\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"2.59\"}, \"sk\": {\"N\": \"7\"}, \"name\": {\"S\": \"item-00007 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t0\", \"t14\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"blue\"}, \"size\": {\"N\": \"2\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L7\"}}}}}}, {\"blob\": {\"B\": \"+P8GDRQbIikwNz5FTFNaYWhvdn2Ei5KZoKeutbzDytE=\"}, \"dims\": {\"L\": [{\"N\": \"8\"}, {\"N\": \"16\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"2.96\"}, \"sk\": {\"N\": \"8\"}, \"name\": {\"S\": \"item-00008 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t1\", \"t15\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"black\"}, \"size\": {\"N\": \"3\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L8\"}}}}}}, {\"blob\": {\"B\": \"LjU8Q0pRWF9mbXR7gomQl56lrLO6wcjP1t3k6/L5AAc=\"}, \"dims\": {\"L\": [{\"N\": \"18\"}, {\"N\": \"36\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"6.66\"}, \"sk\": {\"N\": \"18\"}, \"name\": {\"S\": \"item-00018 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t14\", \"t4\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"black\"}, \"size\": {\"N\": \"3\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L5\"}}}}}}, {\"blob\": {\"B\": \"i5KZoKeutbzDytHY3+bt9PsCCRAXHiUsMzpBSE9WXWQ=\"}, \"dims\": {\"L\": [{\"N\": \"21\"}, {\"N\": \"42\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"7.77\"}, \"sk\": {\"N\": \"21\"}, \"name\": {\"S\": \"item-00021 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t0\", \"t17\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"green\"}, \"size\": {\"N\": \"1\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L8\"}}}}}}, {\"blob\": {\"B\": \"qrG4v8bN1Nvi6fD3/gUMExohKC82PURLUllgZ251fIM=\"}, \"dims\": {\"L\": [{\"N\": \"22\"}, {\"N\": \"44\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"8.14\"}, \"sk\": {\"N\": \"22\"}, \"name\": {\"S\": \"item-00022 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t1\", \"t7\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"blue\"}, \"size\": {\"N\": \"2\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L9\"}}}}}}, {\"blob\": {\"B\": \"DxYdJCsyOUBHTlVcY2pxeH+GjZSboqmwt77FzNPa4eg=\"}, \"dims\": {\"L\": [{\"N\": \"17\"}, {\"N\": \"34\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"6.29\"}, \"sk\": {\"N\": \"17\"}, \"name\": {\"S\": \"item-00017 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t13\", \"t3\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"blue\"}, \"size\": {\"N\": \"2\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L4\"}}}}}}, {\"blob\": {\"B\": \"0djf5u30+wIJEBceJSwzOkFIT1ZdZGtyeYCHjpWco6o=\"}, \"dims\": {\"L\": [{\"N\": \"15\"}, {\"N\": \"30\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"5.55\"}, \"sk\": {\"N\": \"15\"}, \"name\": {\"S\": \"item-00015 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t1\", \"t11\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"red\"}, \"size\": {\"N\": \"0\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L2\"}}}}}}, {\"blob\": {\"B\": \"AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tk=\"}, \"dims\": {\"L\": [{\"N\": \"0\"}, {\"N\": \"0\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"0\"}, \"sk\": {\"N\": \"0\"}, \"name\": {\"S\": \"item-00000 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t0\", \"t7\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"red\"}, \"size\": {\"N\": \"0\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L0\"}}}}}}, {\"blob\": {\"B\": \"TVRbYmlwd36FjJOaoaivtr3Ey9LZ4Ofu9fwDChEYHyY=\"}, \"dims\": {\"L\": [{\"N\": \"19\"}, {\"N\": \"38\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"7.03\"}, \"sk\": {\"N\": \"19\"}, \"name\": {\"S\": \"item-00019 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t15\", \"t5\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"white\"}, \"size\": {\"N\": \"4\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L6\"}}}}}}, {\"blob\": {\"B\": \"HyYtNDtCSVBXXmVsc3qBiI+WnaSrsrnAx87V3OPq8fg=\"}, \"dims\": {\"L\": [{\"N\": \"1\"}, {\"N\": \"2\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"0.37\"}, \"sk\": {\"N\": \"1\"}, \"name\": {\"S\": \"item-00001 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t1\", \"t8\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"green\"}, \"size\": {\"N\": \"1\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L1\"}}}}}}, {\"blob\": {\"B\": \"8Pf+BQwTGiEoLzY9REtSWWBnbnV8g4qRmJ+mrbS7wsk=\"}, \"dims\": {\"L\": [{\"N\": \"16\"}, {\"N\": \"32\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"5.92\"}, \"sk\": {\"N\": \"16\"}, \"name\": {\"S\": \"item-00016 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t12\", \"t2\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"green\"}, \"size\": {\"N\": \"1\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L3\"}}}}}}, {\"blob\": {\"B\": \"PkVMU1phaG92fYSLkpmgp661vMPK0djf5u30+wIJEBc=\"}, \"dims\": {\"L\": [{\"N\": \"2\"}, {\"N\": \"4\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"0.74\"}, \"sk\": {\"N\": \"2\"}, \"name\": {\"S\": \"item-00002 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t2\", \"t9\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"blue\"}, \"size\": {\"N\": \"2\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L2\"}}}}}}, {\"blob\": {\"B\": \"k5qhqK+2vcTL0tng5+71/AMKERgfJi00O0JJUFdeZWw=\"}, \"dims\": {\"L\": [{\"N\": \"13\"}, {\"N\": \"26\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"4.81\"}, \"sk\": {\"N\": \"13\"}, \"name\": {\"S\": \"item-00013 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t6\", \"t9\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"black\"}, \"size\": {\"N\": \"3\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L0\"}}}}}}, {\"blob\": {\"B\": \"dHuCiZCXnqWss7rByM/W3eTr8vkABw4VHCMqMTg/Rk0=\"}, \"dims\": {\"L\": [{\"N\": \"12\"}, {\"N\": \"24\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"4.44\"}, \"sk\": {\"N\": \"12\"}, \"name\": {\"S\": \"item-00012 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t5\", \"t8\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"blue\"}, \"size\": {\"N\": \"2\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L12\"}}}}}}, {\"blob\": {\"B\": \"fIOKkZifpq20u8LJ0Nfe5ezz+gEIDxYdJCsyOUBHTlU=\"}, \"dims\": {\"L\": [{\"N\": \"4\"}, {\"N\": \"8\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"1.48\"}, \"sk\": {\"N\": \"4\"}, \"name\": {\"S\": \"item-00004 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t11\", \"t4\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"white\"}, \"size\": {\"N\": \"4\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L4\"}}}}}}, {\"blob\": {\"B\": \"srnAx87V3OPq8fj/Bg0UGyIpMDc+RUxTWmFob3Z9hIs=\"}, \"dims\": {\"L\": [{\"N\": \"14\"}, {\"N\": \"28\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"5.18\"}, \"sk\": {\"N\": \"14\"}, \"name\": {\"S\": \"item-00014 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t0\", \"t10\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"white\"}, \"size\": {\"N\": \"4\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L1\"}}}}}}, {\"blob\": {\"B\": \"XWRrcnmAh46VnKOqsbi/xs3U2+Lp8Pf+BQwTGiEoLzY=\"}, \"dims\": {\"L\": [{\"N\": \"3\"}, {\"N\": \"6\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"1.11\"}, \"sk\": {\"N\": \"3\"}, \"name\": {\"S\": \"item-00003 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t10\", \"t3\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"black\"}, \"size\": {\"N\": \"3\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L3\"}}}}}}, {\"blob\": {\"B\": \"6O/2/QQLEhkgJy41PENKUVhfZm10e4KJkJeepayzusE=\"}, \"dims\": {\"L\": [{\"N\": \"24\"}, {\"N\": \"48\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"8.88\"}, \"sk\": {\"N\": \"24\"}, \"name\": {\"S\": \"item-00024 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t3\", \"t9\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"white\"}, \"size\": {\"N\": \"4\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L11\"}}}}}}, {\"blob\": {\"B\": \"bHN6gYiPlp2kq7K5wMfO1dzj6vH4/wYNFBsiKTA3PkU=\"}, \"dims\": {\"L\": [{\"N\": \"20\"}, {\"N\": \"40\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"7.4\"}, \"sk\": {\"N\": \"20\"}, \"name\": {\"S\": \"item-00020 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t16\", \"t6\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"red\"}, \"size\": {\"N\": \"0\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L7\"}}}}}}, {\"blob\": {\"B\": \"ydDX3uXs8/oBCA8WHSQrMjlAR05VXGNqcXh/ho2Um6I=\"}, \"dims\": {\"L\": [{\"N\": \"23\"}, {\"N\": \"46\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"8.51\"}, \"sk\": {\"N\": \"23\"}, \"name\": {\"S\": \"item-00023 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t2\", \"t8\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"black\"}, \"size\": {\"N\": \"3\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L10\"}}}}}}, {\"blob\": {\"B\": \"Nj1ES1JZYGdudXyDipGYn6attLvCydDX3uXs8/oBCA8=\"}, \"dims\": {\"L\": [{\"N\": \"10\"}, {\"N\": \"20\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"3.7\"}, \"sk\": {\"N\": \"10\"}, \"name\": {\"S\": \"item-00010 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t17\", \"t3\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"red\"}, \"size\": {\"N\": \"0\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L10\"}}}}}}, {\"blob\": {\"B\": \"m6KpsLe+xczT2uHo7/b9BAsSGSAnLjU8Q0pRWF9mbXQ=\"}, \"dims\": {\"L\": [{\"N\": \"5\"}, {\"N\": \"10\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"1.85\"}, \"sk\": {\"N\": \"5\"}, \"name\": {\"S\": \"item-00005 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t12\", \"t5\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"red\"}, \"size\": {\"N\": \"0\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L5\"}}}}}}, {\"blob\": {\"B\": \"VVxjanF4f4aNlJuiqbC3vsXM09rh6O/2/QQLEhkgJy4=\"}, \"dims\": {\"L\": [{\"N\": \"11\"}, {\"N\": \"22\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"4.07\"}, \"sk\": {\"N\": \"11\"}, \"name\": {\"S\": \"item-00011 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t4\", \"t7\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"green\"}, \"size\": {\"N\": \"1\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": false}, \"label\": {\"S\": \"L11\"}}}}}}, {\"blob\": {\"B\": \"usHIz9bd5Ovy+QAHDhUcIyoxOD9GTVRbYmlwd36FjJM=\"}, \"dims\": {\"L\": [{\"N\": \"6\"}, {\"N\": \"12\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"2.22\"}, \"sk\": {\"N\": \"6\"}, \"name\": {\"S\": \"item-00006 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t13\", \"t6\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"green\"}, \"size\": {\"N\": \"1\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L6\"}}}}}}, {\"blob\": {\"B\": \"Fx4lLDM6QUhPVl1ka3J5gIeOlZyjqrG4v8bN1Nvi6fA=\"}, \"dims\": {\"L\": [{\"N\": \"9\"}, {\"N\": \"18\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"3.33\"}, \"sk\": {\"N\": \"9\"}, \"name\": {\"S\": \"item-00009 \\u2014 widget\"}, \"active\": {\"BOOL\": false}, \"pk\": {\"S\": \"q100\"}, \"tags\": {\"SS\": [\"common\", \"t16\", \"t2\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"white\"}, \"size\": {\"N\": \"4\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L9\"}}}}}}]}, \"UnprocessedKeys\": {}}"
+  }
+}

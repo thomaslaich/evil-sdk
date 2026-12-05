@@ -34,3 +34,27 @@ smoke target="localstack" *ids:
 # Pull the latest AWS models
 update-models:
     git submodule update --remote --depth 1 aws-models
+
+# Record bench/golden/ from LocalStack (`just localstack` first); review the diff
+bench-capture:
+    dotnet run --project bench/Bench.Capture/Bench.Capture.csproj -c Release {{ build_props }}
+
+# Check both DynamoDB clients send and parse the same over the captured exchanges
+bench-parity:
+    dotnet test bench/Bench.Parity/Bench.Parity.csproj -c Release {{ build_props }}
+
+# Per-call time and allocations, AWS SDK vs NSmithy (refuses to run unless parity passes)
+bench-micro *filter="*":
+    dotnet run --project bench/Bench.Micro/Bench.Micro.csproj -c Release {{ build_props }} -- \
+        --filter '{{ filter }}' --inProcess --exporters GitHub --artifacts bench/results/micro
+
+# Cold start (new process, construct, first call) and published assembly sizes
+bench-coldstart runs="30":
+    dotnet publish bench/Bench.ColdStart.Aws/Bench.ColdStart.Aws.csproj -c Release {{ build_props }} -o bench/.artifacts/coldstart/aws
+    dotnet publish bench/Bench.ColdStart.NSmithy/Bench.ColdStart.NSmithy.csproj -c Release {{ build_props }} -o bench/.artifacts/coldstart/nsmithy
+    dotnet run --project bench/Bench.ColdStart/Bench.ColdStart.csproj -c Release {{ build_props }} -- \
+        --runs {{ runs }} --aws bench/.artifacts/coldstart/aws --nsmithy bench/.artifacts/coldstart/nsmithy \
+        --out bench/results/coldstart.md
+
+# The DynamoDB comparison: parity gate, then per-call benchmarks, then cold start; writes bench/results/
+bench: bench-parity bench-micro bench-coldstart

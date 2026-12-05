@@ -6,3 +6,7 @@ build.log
 .vs/
 *.user
 .pixi/
+bench/.artifacts/
+bench/results/**/*.log
+bench/results/**/*.csv
+bench/results/**/*.html
