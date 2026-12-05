@@ -59,8 +59,15 @@ an N and a nested M with a BOOL and an S (`Bench.Core/Data.cs`).
 4.14, using the AWS SDK as the reference client. A golden file keeps the
 request reduced to what parity compares and the response exactly as received:
 status, body bytes, `Content-Type`, `x-amz-crc32` and `x-amzn-RequestId`. The
-capture refuses to write a scenario that does not look right (for example, a
-query that did not return all its items in one page). LocalStack returns errors
+capture refuses to write a scenario that does not meet its expectations
+(`Bench.Core/Expectations.cs`): for example, `query-1000` must return 1000
+`Items` with `Count` 1000 in one page, and `error-not-found` must be an HTTP 400
+`ResourceNotFoundException`.
+
+The capture only ever deletes a `bench` table it created itself, which it marks
+with the tag `evil-sdk:owner=bench-capture`. If LocalStack already has a `bench`
+table without that tag (another project's, on a shared or persistent instance),
+the capture stops with exit code 3 and leaves it alone. LocalStack returns errors
 as `application/json` where DynamoDB uses `application/x-amz-json-1.0`; both
 SDKs accept either, and the capture keeps what LocalStack sent.
 
@@ -76,6 +83,11 @@ production, and sign every request with SigV4.
 **Parity gate.** For every scenario, `ParityGate` runs each SDK twice over the
 replay transport with recording on and checks:
 
+- the golden file meets the scenario's expectations (the same ones the capture
+  applies), so a swapped or edited file cannot be measured under the wrong
+  name;
+- the error scenario surfaced each SDK's modeled `ResourceNotFoundException`,
+  and every other scenario an output;
 - each call put exactly one request on the wire (no retries, no extra calls);
 - each request matches the golden request in method, path, query,
   `X-Amz-Target`, `Content-Type` media type, and the body compared as parsed
@@ -89,9 +101,12 @@ replay transport with recording on and checks:
 
 The second call reuses the request object from the first, which proves it is
 safe for the benchmark to build requests once. `just bench-parity` runs the
-gate as tests; `Bench.Micro` also runs it at start-up and exits without
-benchmarking if any scenario fails, so the numbers cannot be produced from
-unequal work.
+gate as tests, including negative ones that feed it substituted captures.
+`Bench.Micro` and the cold-start runner also run it at start-up (the runner in
+the parent process, outside the timed probes) and exit with code 1 without
+measuring if any scenario fails, so no numbers come from unequal work.
+`Bench.Micro` exits with code 4 when a filter selects no benchmark, so an old
+report cannot pass for a new run.
 
 **Per-call benchmarks.** `ClientBenchmarks.Call` runs one prepared call: build
 and sign the request, pass it through the transport, parse the response into a
@@ -119,6 +134,7 @@ Every setting that differs from an SDK's defaults, and why:
 | Credentials | `BasicAWSCredentials("test", "test")` | `StaticAwsCredentialsProvider(new AwsCredentials("test", "test"))` | No credential chain lookup (environment, profile files, IMDS) on either side. Both still sign every request with SigV4. |
 | Region | `RegionEndpoint = us-east-1` | `Region = "us-east-1"` | Explicit, so neither reads the environment or profile for it. Both resolve the endpoint from the rules. |
 | Retries | `MaxErrorRetry = 0`, `RetryMode = Standard` | `RetryStrategy = null` (NSmithy's default, which means no retries) | The replayed responses never fail transiently; retry bookkeeping is not part of the comparison. `NeitherSdkRetries` checks that a 500 reaches the caller after one request on both. |
+| Stale-connection retries | `MaxStaleConnectionRetries = 0` | — (no such budget) | The AWS SDK retries connection-reset style transport errors from a separate budget (default 10) that `MaxErrorRetry` does not cover. The replay never raises them, but the setting keeps "retries off" true on every path; `AwsSdkSendsOnceOnConnectionReset` and `NSmithySendsOnceOnConnectionReset` check one send each. |
 | `x-amz-crc32` | Not replayed | Not replayed (NSmithy ignores it) | The AWS SDK validates DynamoDB's `x-amz-crc32` response header whenever it is present, and has no setting to turn it off. NSmithy has no httpChecksum support yet, so the replay leaves the header out. `AwsSdkValidatesCrc32WhenTheHeaderIsReplayed` proves the check is real (a wrong checksum fails the call) and `AwsSdkAcceptsTheCapturedCrc32` that the captured one is valid. |
 | Flexible checksums | `ResponseChecksumValidation = WHEN_REQUIRED` | — | DynamoDB models no `httpChecksum`, so this is the default made explicit. |
 | HTTP client | `HttpClientFactory` returning one `HttpClient` over the replay handler | `new DynamoDB20120810Client(httpClient, config)` | The supported way to supply a handler on each side. |

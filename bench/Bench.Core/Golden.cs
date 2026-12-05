@@ -60,13 +60,16 @@ public sealed record Golden(
                     path
                 );
 
-            var golden =
-                JsonSerializer.Deserialize<Golden>(File.ReadAllText(path), JsonOptions)
-                ?? throw new InvalidOperationException($"{path} deserialized to null.");
+            var golden = LoadFrom(path);
             Cache[scenario] = golden;
             return golden;
         }
     }
+
+    /// <summary>Reads a golden file from any path, uncached.</summary>
+    public static Golden LoadFrom(string path) =>
+        JsonSerializer.Deserialize<Golden>(File.ReadAllText(path), JsonOptions)
+        ?? throw new InvalidOperationException($"{path} deserialized to null.");
 
     public void Save()
     {

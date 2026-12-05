@@ -52,6 +52,19 @@ var probes = new[]
     new ProbeApp(Clients.NSmithy, nsDir, "Bench.ColdStart.NSmithy"),
 };
 
+// Same gate as Bench.Micro, run here in the parent so its work stays out of the timed child
+// processes: no cold-start numbers unless both SDKs do the same work on every scenario.
+var failed = (await ParityGate.CheckAllAsync()).Where(r => !r.Passed).ToList();
+if (failed.Count > 0)
+{
+    Console.Error.WriteLine("Parity failed; not measuring cold start.");
+    foreach (var result in failed)
+        Console.Error.WriteLine($"  {result.Scenario}:\n    " + string.Join("\n    ", result.Failures));
+    return 1;
+}
+
+Console.WriteLine($"Parity passed for {Scenarios.All.Count} scenarios.");
+
 // The probes replay the captured GetItem hit, from a plain file so reading it costs them nothing
 // SDK-specific.
 var bodyFile = Path.Combine(Path.GetTempPath(), $"bench-coldstart-{Environment.ProcessId}.json");
