@@ -19,7 +19,8 @@ public sealed record Scenario(
     string Name,
     string Description,
     Func<IAmazonDynamoDB, Func<Task<object>>> PrepareAws,
-    Func<IDynamoDB20120810Client, Func<Task<object>>> PrepareNSmithy
+    Func<IDynamoDB20120810Client, Func<Task<object>>> PrepareNSmithy,
+    bool ExpectsModeledError = false
 )
 {
     public override string ToString() => Name;
@@ -75,7 +76,8 @@ public static class Scenarios
                         return e;
                     }
                 };
-            }
+            },
+            ExpectsModeledError: true
         ),
     ];
 

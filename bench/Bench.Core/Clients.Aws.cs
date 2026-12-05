@@ -13,6 +13,9 @@ public static partial class Clients
         {
             // Retries off: the stub never fails transiently, but the retry machinery is not free.
             MaxErrorRetry = 0,
+            // A separate budget (default 10) for connection-reset style transport errors, which
+            // does not count against MaxErrorRetry. Zero, so a transport failure is one send.
+            MaxStaleConnectionRetries = 0,
             RetryMode = RequestRetryMode.Standard,
             // DynamoDB models no httpChecksum, so this is the default behaviour made explicit.
             // The x-amz-crc32 check is a separate, unconditional one; see ReplayTransport.
