@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="../services/dynamodb/NSmithy.Aws.Dynamodb.csproj" />
+  <Project Path="Bench.Core/Bench.Core.csproj" />
+  <Project Path="Bench.Capture/Bench.Capture.csproj" />
+  <Project Path="Bench.Parity/Bench.Parity.csproj" />
+  <Project Path="Bench.Micro/Bench.Micro.csproj" />
+  <Folder Name="/coldstart/">
+    <Project Path="Bench.ColdStart/Bench.ColdStart.csproj" />
+    <Project Path="Bench.ColdStart.Aws/Bench.ColdStart.Aws.csproj" />
+    <Project Path="Bench.ColdStart.NSmithy/Bench.ColdStart.NSmithy.csproj" />
+  </Folder>
+</Solution>

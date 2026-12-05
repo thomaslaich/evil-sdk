@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Per-call time and allocations for both SDKs over the replay transport. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Bench.Micro</RootNamespace>
+    <AssemblyName>Bench.Micro</AssemblyName>
+
+    <!-- Same runtime knobs as smithy-dotnet's benchmarks/Benchmarks.Micro, pinned rather than left
+         to defaults because they move the numbers. Workstation non-concurrent GC keeps run-to-run
+         variance low; TieredPGO off keeps the JIT from specialising differently between runs.
+         Every recipe runs BenchmarkDotNet in-process, so these apply to the measured code;
+         Program.cs refuses to start if they did not take. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <Optimize>true</Optimize>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Bench.Core/Bench.Core.csproj" />
+  </ItemGroup>
+</Project>

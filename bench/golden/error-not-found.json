@@ -1,0 +1,30 @@
+{
+  "scenario": "error-not-found",
+  "request": {
+    "method": "POST",
+    "path": "/",
+    "query": "",
+    "target": "DynamoDB_20120810.GetItem",
+    "contentType": "application/x-amz-json-1.0",
+    "body": {
+      "Key": {
+        "pk": {
+          "S": "q100"
+        },
+        "sk": {
+          "N": "42"
+        }
+      },
+      "TableName": "bench-missing"
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json",
+      "x-amz-crc32": "137764666",
+      "x-amzn-RequestId": "50ea35f6-a638-4108-8b84-c1e1e5b3ffa8"
+    },
+    "body": "{\"__type\": \"ResourceNotFoundException\", \"message\": \"Cannot do operations on a non-existent table\"}"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "scenario": "query-1",
+  "request": {
+    "method": "POST",
+    "path": "/",
+    "query": "",
+    "target": "DynamoDB_20120810.Query",
+    "contentType": "application/x-amz-json-1.0",
+    "body": {
+      "ExpressionAttributeValues": {
+        ":pk": {
+          "S": "q1"
+        }
+      },
+      "KeyConditionExpression": "pk = :pk",
+      "TableName": "bench"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/x-amz-json-1.0",
+      "x-amz-crc32": "3265167227",
+      "x-amzn-RequestId": "bdc5a175-44a8-4edf-8675-04959b384adb"
+    },
+    "body": "{\"Items\": [{\"blob\": {\"B\": \"AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tk=\"}, \"dims\": {\"L\": [{\"N\": \"0\"}, {\"N\": \"0\"}, {\"S\": \"cm\"}]}, \"price\": {\"N\": \"0\"}, \"sk\": {\"N\": \"0\"}, \"name\": {\"S\": \"item-00000 \\u2014 widget\"}, \"active\": {\"BOOL\": true}, \"pk\": {\"S\": \"q1\"}, \"tags\": {\"SS\": [\"common\", \"t0\", \"t7\"]}, \"attrs\": {\"M\": {\"color\": {\"S\": \"red\"}, \"size\": {\"N\": \"0\"}, \"nested\": {\"M\": {\"flag\": {\"BOOL\": true}, \"label\": {\"S\": \"L0\"}}}}}}], \"Count\": 1, \"ScannedCount\": 1}"
+  }
+}

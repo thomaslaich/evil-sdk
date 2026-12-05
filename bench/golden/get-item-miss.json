@@ -1,0 +1,30 @@
+{
+  "scenario": "get-item-miss",
+  "request": {
+    "method": "POST",
+    "path": "/",
+    "query": "",
+    "target": "DynamoDB_20120810.GetItem",
+    "contentType": "application/x-amz-json-1.0",
+    "body": {
+      "Key": {
+        "pk": {
+          "S": "q100"
+        },
+        "sk": {
+          "N": "100000"
+        }
+      },
+      "TableName": "bench"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/x-amz-json-1.0",
+      "x-amz-crc32": "2745614147",
+      "x-amzn-RequestId": "7d6ad69c-e291-4fc5-9037-d768a59ed958"
+    },
+    "body": "{}"
+  }
+}
