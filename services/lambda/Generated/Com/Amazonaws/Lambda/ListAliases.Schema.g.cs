@@ -61,12 +61,6 @@ public static partial class ListAliasesSchema
                     )
                 ),
                 new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document> { { "items", Document.From("Aliases") } }
-                    )
-                ),
-                new Trait(
                     ShapeId.Parse("smithy.api#readonly"),
                     Document.From(new Dictionary<string, Document> { })
                 ),

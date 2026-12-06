@@ -5147,7 +5147,8 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
             modeledEndpointResolver: endpoint => new DynamoDB20120810EndpointResolver(
                 config,
                 endpoint
-            )
+            ),
+            serviceInterceptors: ServiceInterceptors(config)
         );
         this.runtime = environment.Runtime;
         var serviceProtocol = environment.ServiceProtocol;
@@ -5998,7 +5999,8 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
             modeledEndpointResolver: endpoint => new DynamoDB20120810EndpointResolver(
                 config,
                 endpoint
-            )
+            ),
+            serviceInterceptors: ServiceInterceptors(config)
         );
         this.runtime = environment.Runtime;
         var serviceProtocol = environment.ServiceProtocol;
@@ -7687,6 +7689,18 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
             : new DynamoDB20120810ClientConfig(config);
         copy.Endpoint = endpoint;
         return copy;
+    }
+
+    private static IReadOnlyList<IClientInterceptor> ServiceInterceptors(
+        DynamoDB20120810ClientConfig config
+    )
+    {
+        var interceptors = new List<IClientInterceptor>();
+        if (!config.DisableResponseCrc32Validation)
+        {
+            interceptors.Add(new AwsResponseCrc32Interceptor());
+        }
+        return interceptors;
     }
 
     private static readonly IReadOnlyList<string> ModeledAuthSchemes = new string[]
@@ -10676,7 +10690,13 @@ public sealed class DynamoDB20120810ClientConfig : SmithyClientConfig
         UseFips = source.UseFips;
         AccountId = source.AccountId;
         AccountIdEndpointMode = source.AccountIdEndpointMode;
+        DisableResponseCrc32Validation = source.DisableResponseCrc32Validation;
     }
+
+    /// <summary>
+    /// Disables validating responses against the CRC32 checksum DynamoDB sends in the x-amz-crc32 header. Set it when a handler decompresses responses, since the checksum covers the body as sent.
+    /// </summary>
+    public bool DisableResponseCrc32Validation { get; set; }
 
     /// <summary>
     /// The AWS region requests are sent to, such as us-east-1.

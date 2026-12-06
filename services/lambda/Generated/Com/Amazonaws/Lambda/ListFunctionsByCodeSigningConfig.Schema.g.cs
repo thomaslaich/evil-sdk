@@ -60,15 +60,6 @@ public static partial class ListFunctionsByCodeSigningConfigSchema
                     )
                 ),
                 new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "items", Document.From("FunctionArns") },
-                        }
-                    )
-                ),
-                new Trait(
                     ShapeId.Parse("smithy.api#readonly"),
                     Document.From(new Dictionary<string, Document> { })
                 ),

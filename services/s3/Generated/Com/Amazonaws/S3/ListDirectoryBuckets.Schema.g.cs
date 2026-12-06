@@ -31,35 +31,6 @@ public static partial class ListDirectoryBucketsSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("ContinuationToken") },
-                            { "outputToken", Document.From("ContinuationToken") },
-                            { "items", Document.From("Buckets") },
-                            { "pageSize", Document.From("MaxDirectoryBuckets") },
-                        }
-                    )
-                ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#staticContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "UseS3ExpressControlEndpoint",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "value", Document.From(true) },
-                                    }
-                                )
-                            },
-                        }
-                    )
-                ),
             ]
         );
 }

@@ -31,17 +31,7 @@ public static partial class ReplicationRuleSchema
             ShapeId.Parse("com.amazonaws.s3#ReplicationRule"),
             [
                 new("ID", Target0),
-                new(
-                    "Priority",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Priority", Target1),
                 new("Prefix", Target2),
                 new("Filter", Target3),
                 new(

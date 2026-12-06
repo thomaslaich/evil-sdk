@@ -58,40 +58,10 @@ public static partial class GlobalSecondaryIndexDescriptionSchema
                 new("KeySchema", Target1),
                 new("Projection", Target2),
                 new("IndexStatus", Target3),
-                new(
-                    "Backfilling",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Backfilling", Target4),
                 new("ProvisionedThroughput", Target5),
-                new(
-                    "IndexSizeBytes",
-                    Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ItemCount",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IndexSizeBytes", Target6),
+                new("ItemCount", Target7),
                 new("IndexArn", Target8),
                 new("OnDemandThroughput", Target9),
                 new("WarmThroughput", Target10),

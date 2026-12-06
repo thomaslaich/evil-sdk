@@ -57,15 +57,6 @@ public static partial class CreateTableInputSchema
                                 }
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceArn") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new("KeySchema", Target2),
@@ -77,17 +68,7 @@ public static partial class CreateTableInputSchema
                 new("SSESpecification", Target8),
                 new("Tags", Target9),
                 new("TableClass", Target10),
-                new(
-                    "DeletionProtectionEnabled",
-                    Target11,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DeletionProtectionEnabled", Target11),
                 new("WarmThroughput", Target12),
                 new("ResourcePolicy", Target13),
                 new("OnDemandThroughput", Target14),

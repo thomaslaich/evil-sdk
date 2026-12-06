@@ -77,39 +77,9 @@ public static partial class ReceiveMessageInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "MaxNumberOfMessages",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "VisibilityTimeout",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "WaitTimeSeconds",
-                    Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxNumberOfMessages", Target4),
+                new("VisibilityTimeout", Target5),
+                new("WaitTimeSeconds", Target6),
                 new("ReceiveRequestAttemptId", Target7),
             ],
             [

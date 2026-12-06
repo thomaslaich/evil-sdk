@@ -93,28 +93,9 @@ public static partial class RestoreTableToPointInTimeInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^[a-zA-Z0-9_.-]+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceArn") },
-                                }
-                            )
-                        ),
                     ]
                 ),
-                new(
-                    "UseLatestRestorableTime",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("UseLatestRestorableTime", Target3),
                 new("RestoreDateTime", Target4),
                 new("BillingModeOverride", Target5),
                 new("GlobalSecondaryIndexOverride", Target6),

@@ -40,17 +40,7 @@ public static partial class DeleteSchema
                         new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("Object")),
                     ]
                 ),
-                new(
-                    "Quiet",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Quiet", Target1),
             ],
             null
         )

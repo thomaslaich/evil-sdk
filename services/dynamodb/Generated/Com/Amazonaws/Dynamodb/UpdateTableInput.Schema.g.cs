@@ -55,15 +55,6 @@ public static partial class UpdateTableInputSchema
                                 }
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceArn") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new("BillingMode", Target2),
@@ -73,17 +64,7 @@ public static partial class UpdateTableInputSchema
                 new("SSESpecification", Target6),
                 new("ReplicaUpdates", Target7),
                 new("TableClass", Target8),
-                new(
-                    "DeletionProtectionEnabled",
-                    Target9,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DeletionProtectionEnabled", Target9),
                 new("MultiRegionConsistency", Target10),
                 new("GlobalTableWitnessUpdates", Target11),
                 new("OnDemandThroughput", Target12),

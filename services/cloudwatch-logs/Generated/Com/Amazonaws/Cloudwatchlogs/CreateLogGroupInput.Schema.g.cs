@@ -68,17 +68,7 @@ public static partial class CreateLogGroupInputSchema
                 ),
                 new("tags", Target2),
                 new("logGroupClass", Target3),
-                new(
-                    "deletionProtectionEnabled",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("deletionProtectionEnabled", Target4),
             ],
             [
                 new Trait(

@@ -26,17 +26,7 @@ public static partial class VpcConfigSchema
             [
                 new("SubnetIds", Target0),
                 new("SecurityGroupIds", Target1),
-                new(
-                    "Ipv6AllowedForDualStack",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Ipv6AllowedForDualStack", Target2),
             ],
             null
         )

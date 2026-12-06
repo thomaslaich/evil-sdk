@@ -40,15 +40,6 @@ public static partial class ListTagsOfResourceInputSchema
                                 }
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceArn") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new("NextToken", Target1),

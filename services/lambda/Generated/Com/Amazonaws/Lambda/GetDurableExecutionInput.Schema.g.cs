@@ -57,10 +57,6 @@ public static partial class GetDurableExecutionInputSchema
                     Target1,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(ShapeId.Parse("smithy.api#default"), Document.From(true)),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpQuery"),

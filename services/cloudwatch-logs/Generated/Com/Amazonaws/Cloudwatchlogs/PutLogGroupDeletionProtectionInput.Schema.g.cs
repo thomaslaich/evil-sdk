@@ -49,17 +49,7 @@ public static partial class PutLogGroupDeletionProtectionInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "deletionProtectionEnabled",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("deletionProtectionEnabled", Target1),
             ],
             [
                 new Trait(

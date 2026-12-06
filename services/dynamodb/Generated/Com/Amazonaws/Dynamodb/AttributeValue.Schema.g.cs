@@ -18,33 +18,13 @@ public static partial class AttributeValueSchema
             ShapeId.Parse("com.amazonaws.dynamodb#AttributeValue"),
             [
                 new("B", Target0),
-                new(
-                    "BOOL",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("BOOL", Target1),
                 new("BS", Target2),
                 new("L", Target3),
                 new("M", Target4),
                 new("N", Target5),
                 new("NS", Target6),
-                new(
-                    "NULL",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("NULL", Target7),
                 new("S", Target8),
                 new("SS", Target9),
             ],

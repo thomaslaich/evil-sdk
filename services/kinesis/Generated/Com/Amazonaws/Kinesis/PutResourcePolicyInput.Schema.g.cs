@@ -45,15 +45,6 @@ public static partial class PutResourcePolicyInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceARN") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -74,15 +65,6 @@ public static partial class PutResourcePolicyInputSchema
                         new Trait(
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^[a-z0-9]{20}-[a-z0-9]{3}$")
-                        ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("StreamId") },
-                                }
-                            )
                         ),
                     ]
                 ),

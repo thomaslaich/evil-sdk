@@ -43,15 +43,6 @@ public static partial class ListObjectsV2InputSchema
                             ShapeId.Parse("smithy.api#httpLabel"),
                             Document.From(new Dictionary<string, Document> { })
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Bucket") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -81,10 +72,6 @@ public static partial class ListObjectsV2InputSchema
                     Target3,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(ShapeId.Parse("smithy.api#httpQuery"), Document.From("max-keys")),
                     ]
                 ),
@@ -94,15 +81,6 @@ public static partial class ListObjectsV2InputSchema
                     traits:
                     [
                         new Trait(ShapeId.Parse("smithy.api#httpQuery"), Document.From("prefix")),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Prefix") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -121,10 +99,6 @@ public static partial class ListObjectsV2InputSchema
                     Target6,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpQuery"),
                             Document.From("fetch-owner")

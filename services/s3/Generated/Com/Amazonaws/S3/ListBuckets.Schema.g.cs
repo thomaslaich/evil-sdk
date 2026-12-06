@@ -31,18 +31,6 @@ public static partial class ListBucketsSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("ContinuationToken") },
-                            { "outputToken", Document.From("ContinuationToken") },
-                            { "items", Document.From("Buckets") },
-                            { "pageSize", Document.From("MaxBuckets") },
-                        }
-                    )
-                ),
             ]
         );
 }

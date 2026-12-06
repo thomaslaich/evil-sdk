@@ -55,17 +55,7 @@ public static partial class SSEKMSEncryptionSchema
                         ),
                     ]
                 ),
-                new(
-                    "BucketKeyEnabled",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("BucketKeyEnabled", Target1),
             ],
             [new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("SSE-KMS"))]
         )

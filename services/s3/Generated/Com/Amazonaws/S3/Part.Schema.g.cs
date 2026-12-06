@@ -3,7 +3,6 @@
 #nullable enable
 
 using System;
-using System.Collections.Generic;
 using NSmithy.Core;
 using NSmithy.Core.Serde;
 
@@ -36,30 +35,10 @@ public static partial class PartSchema
         : StructSchema<global::Com.Amazonaws.S3.Part, Builder>(
             ShapeId.Parse("com.amazonaws.s3#Part"),
             [
-                new(
-                    "PartNumber",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("PartNumber", Target0),
                 new("LastModified", Target1),
                 new("ETag", Target2),
-                new(
-                    "Size",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Size", Target3),
                 new("ChecksumCRC32", Target4),
                 new("ChecksumCRC32C", Target5),
                 new("ChecksumCRC64NVME", Target6),

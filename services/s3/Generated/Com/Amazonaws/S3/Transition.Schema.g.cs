@@ -3,7 +3,6 @@
 #nullable enable
 
 using System;
-using System.Collections.Generic;
 using NSmithy.Core;
 using NSmithy.Core.Serde;
 
@@ -36,17 +35,7 @@ public static partial class TransitionSchema
                         ),
                     ]
                 ),
-                new(
-                    "Days",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Days", Target1),
                 new("StorageClass", Target2),
             ],
             null

@@ -49,17 +49,7 @@ public static partial class PutBearerTokenAuthenticationInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "bearerTokenAuthenticationEnabled",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("bearerTokenAuthenticationEnabled", Target1),
             ],
             [
                 new Trait(

@@ -28,17 +28,7 @@ public static partial class StartMessageMoveTaskInputSchema
             [
                 new("SourceArn", Target0),
                 new("DestinationArn", Target1),
-                new(
-                    "MaxNumberOfMessagesPerSecond",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxNumberOfMessagesPerSecond", Target2),
             ],
             [
                 new Trait(

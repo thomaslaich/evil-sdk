@@ -97,17 +97,7 @@ public static partial class MetricTransformationSchema
                         ),
                     ]
                 ),
-                new(
-                    "defaultValue",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("defaultValue", Target3),
                 new("dimensions", Target4),
                 new("unit", Target5),
             ],

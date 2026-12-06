@@ -86,17 +86,7 @@ public static partial class AccessDetailSchema
                     ]
                 ),
                 new("LastAuthenticatedTime", Target4),
-                new(
-                    "TotalAuthenticatedEntities",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("TotalAuthenticatedEntities", Target5),
             ],
             null
         )

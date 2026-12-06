@@ -34,17 +34,7 @@ public static partial class ListObjectsOutputSchema
         : StructSchema<global::Com.Amazonaws.S3.ListObjectsOutput, Builder>(
             ShapeId.Parse("com.amazonaws.s3#ListObjectsOutput"),
             [
-                new(
-                    "IsTruncated",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsTruncated", Target0),
                 new("Marker", Target1),
                 new("NextMarker", Target2),
                 new(
@@ -61,17 +51,7 @@ public static partial class ListObjectsOutputSchema
                 new("Name", Target4),
                 new("Prefix", Target5),
                 new("Delimiter", Target6),
-                new(
-                    "MaxKeys",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxKeys", Target7),
                 new(
                     "CommonPrefixes",
                     Target8,

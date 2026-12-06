@@ -35,17 +35,7 @@ public static partial class ListAggregateLogGroupSummariesInputSchema
             ShapeId.Parse("com.amazonaws.cloudwatchlogs#ListAggregateLogGroupSummariesInput"),
             [
                 new("accountIdentifiers", Target0),
-                new(
-                    "includeLinkedAccounts",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("includeLinkedAccounts", Target1),
                 new("logGroupClass", Target2),
                 new(
                     "logGroupNamePattern",
@@ -90,10 +80,6 @@ public static partial class ListAggregateLogGroupSummariesInputSchema
                     Target7,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

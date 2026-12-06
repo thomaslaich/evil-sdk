@@ -79,28 +79,8 @@ public static partial class TableDescriptionSchema
                 new("TableStatus", Target3),
                 new("CreationDateTime", Target4),
                 new("ProvisionedThroughput", Target5),
-                new(
-                    "TableSizeBytes",
-                    Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ItemCount",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("TableSizeBytes", Target6),
+                new("ItemCount", Target7),
                 new("TableArn", Target8),
                 new(
                     "TableId",
@@ -145,17 +125,7 @@ public static partial class TableDescriptionSchema
                 new("SSEDescription", Target21),
                 new("ArchivalSummary", Target22),
                 new("TableClassSummary", Target23),
-                new(
-                    "DeletionProtectionEnabled",
-                    Target24,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DeletionProtectionEnabled", Target24),
                 new("OnDemandThroughput", Target25),
                 new("WarmThroughput", Target26),
                 new("MultiRegionConsistency", Target27),

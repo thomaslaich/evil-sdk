@@ -55,10 +55,6 @@ public static partial class ListTrafficPolicyInstancesByPolicyInputSchema
                     Target1,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(ShapeId.Parse("smithy.api#httpQuery"), Document.From("version")),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),

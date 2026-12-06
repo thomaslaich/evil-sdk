@@ -37,17 +37,7 @@ public static partial class ListObjectVersionsOutputSchema
         : StructSchema<global::Com.Amazonaws.S3.ListObjectVersionsOutput, Builder>(
             ShapeId.Parse("com.amazonaws.s3#ListObjectVersionsOutput"),
             [
-                new(
-                    "IsTruncated",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsTruncated", Target0),
                 new("KeyMarker", Target1),
                 new("VersionIdMarker", Target2),
                 new("NextKeyMarker", Target3),
@@ -82,17 +72,7 @@ public static partial class ListObjectVersionsOutputSchema
                 new("Name", Target7),
                 new("Prefix", Target8),
                 new("Delimiter", Target9),
-                new(
-                    "MaxKeys",
-                    Target10,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxKeys", Target10),
                 new(
                     "CommonPrefixes",
                     Target11,

@@ -72,17 +72,7 @@ public static partial class UpdateLoginProfileInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "PasswordResetRequired",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("PasswordResetRequired", Target2),
             ],
             [
                 new Trait(

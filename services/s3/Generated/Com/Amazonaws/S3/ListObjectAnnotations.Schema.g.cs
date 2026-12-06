@@ -52,18 +52,6 @@ public static partial class ListObjectAnnotationsSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("ContinuationToken") },
-                            { "outputToken", Document.From("NextContinuationToken") },
-                            { "items", Document.From("Annotations") },
-                            { "pageSize", Document.From("MaxAnnotationResults") },
-                        }
-                    )
-                ),
             ]
         );
 }

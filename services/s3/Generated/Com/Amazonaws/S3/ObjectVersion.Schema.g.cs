@@ -46,17 +46,7 @@ public static partial class ObjectVersionSchema
                     ]
                 ),
                 new("ChecksumType", Target2),
-                new(
-                    "Size",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Size", Target3),
                 new("StorageClass", Target4),
                 new(
                     "Key",
@@ -72,17 +62,7 @@ public static partial class ObjectVersionSchema
                     ]
                 ),
                 new("VersionId", Target6),
-                new(
-                    "IsLatest",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsLatest", Target7),
                 new("LastModified", Target8),
                 new("Owner", Target9),
                 new("RestoreStatus", Target10),

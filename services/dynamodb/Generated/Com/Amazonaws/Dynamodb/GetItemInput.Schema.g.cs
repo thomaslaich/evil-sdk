@@ -48,30 +48,11 @@ public static partial class GetItemInputSchema
                                 }
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceArn") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new("Key", Target1),
                 new("AttributesToGet", Target2),
-                new(
-                    "ConsistentRead",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ConsistentRead", Target3),
                 new("ReturnConsumedCapacity", Target4),
                 new("ProjectionExpression", Target5),
                 new("ExpressionAttributeNames", Target6),

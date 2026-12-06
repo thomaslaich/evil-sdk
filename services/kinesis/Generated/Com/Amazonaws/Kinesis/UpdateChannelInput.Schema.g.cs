@@ -46,15 +46,6 @@ public static partial class UpdateChannelInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^arn:aws.*:kinesis:.*:\\d{12}:channel/\\S+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ChannelARN") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new("S3DestinationConfiguration", Target1),

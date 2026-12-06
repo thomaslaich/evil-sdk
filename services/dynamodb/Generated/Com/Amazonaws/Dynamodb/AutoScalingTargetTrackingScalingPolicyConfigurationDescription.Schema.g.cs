@@ -32,49 +32,15 @@ public static partial class AutoScalingTargetTrackingScalingPolicyConfigurationD
                 "com.amazonaws.dynamodb#AutoScalingTargetTrackingScalingPolicyConfigurationDescription"
             ),
             [
-                new(
-                    "DisableScaleIn",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ScaleInCooldown",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ScaleOutCooldown",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DisableScaleIn", Target0),
+                new("ScaleInCooldown", Target1),
+                new("ScaleOutCooldown", Target2),
                 new(
                     "TargetValue",
                     Target3,
                     isRequired: true,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#required"),
                             Document.From(new Dictionary<string, Document> { })

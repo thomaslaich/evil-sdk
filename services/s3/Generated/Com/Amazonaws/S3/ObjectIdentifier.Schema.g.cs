@@ -58,17 +58,7 @@ public static partial class ObjectIdentifierSchema
                         ),
                     ]
                 ),
-                new(
-                    "Size",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Size", Target4),
             ],
             null
         )

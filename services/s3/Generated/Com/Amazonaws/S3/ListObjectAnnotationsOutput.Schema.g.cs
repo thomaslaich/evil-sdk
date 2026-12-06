@@ -66,10 +66,6 @@ public static partial class ListObjectAnnotationsOutputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -81,17 +77,7 @@ public static partial class ListObjectAnnotationsOutputSchema
                         ),
                     ]
                 ),
-                new(
-                    "AnnotationCount",
-                    Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("AnnotationCount", Target6),
                 new("ContinuationToken", Target7),
                 new("NextContinuationToken", Target8),
                 new(

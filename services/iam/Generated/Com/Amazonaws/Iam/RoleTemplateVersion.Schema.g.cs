@@ -126,28 +126,8 @@ public static partial class RoleTemplateVersionSchema
                         ),
                     ]
                 ),
-                new(
-                    "MajorVersion",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "DefaultMinorVersion",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MajorVersion", Target4),
+                new("DefaultMinorVersion", Target5),
                 new("ManagedByType", Target6),
                 new(
                     "ManagedByValue",
@@ -171,17 +151,7 @@ public static partial class RoleTemplateVersionSchema
                     Target8,
                     traits: [new Trait(ShapeId.Parse("smithy.api#default"), Document.From(false))]
                 ),
-                new(
-                    "MinorVersion",
-                    Target9,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MinorVersion", Target9),
                 new(
                     "RoleNamePattern",
                     Target10,
@@ -286,10 +256,6 @@ public static partial class RoleTemplateVersionSchema
                     Target19,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

@@ -30,17 +30,7 @@ public static partial class ListBucketIntelligentTieringConfigurationsOutputSche
         >(
             ShapeId.Parse("com.amazonaws.s3#ListBucketIntelligentTieringConfigurationsOutput"),
             [
-                new(
-                    "IsTruncated",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsTruncated", Target0),
                 new("ContinuationToken", Target1),
                 new("NextContinuationToken", Target2),
                 new(

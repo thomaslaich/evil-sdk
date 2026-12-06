@@ -52,23 +52,6 @@ public static partial class WriteGetObjectResponseSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#staticContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "UseObjectLambdaEndpoint",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "value", Document.From(true) },
-                                    }
-                                )
-                            },
-                        }
-                    )
-                ),
             ],
             isStreaming: true
         );

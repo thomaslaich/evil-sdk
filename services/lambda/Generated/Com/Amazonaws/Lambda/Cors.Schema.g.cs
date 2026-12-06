@@ -27,17 +27,7 @@ public static partial class CorsSchema
         : StructSchema<global::Com.Amazonaws.Lambda.Cors, Builder>(
             ShapeId.Parse("com.amazonaws.lambda#Cors"),
             [
-                new(
-                    "AllowCredentials",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("AllowCredentials", Target0),
                 new("AllowHeaders", Target1),
                 new("AllowMethods", Target2),
                 new("AllowOrigins", Target3),
@@ -47,10 +37,6 @@ public static partial class CorsSchema
                     Target5,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

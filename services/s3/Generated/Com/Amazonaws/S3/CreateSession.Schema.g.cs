@@ -37,23 +37,6 @@ public static partial class CreateSessionSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#staticContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "DisableS3ExpressSessionAuth",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "value", Document.From(true) },
-                                    }
-                                )
-                            },
-                        }
-                    )
-                ),
             ]
         );
 }

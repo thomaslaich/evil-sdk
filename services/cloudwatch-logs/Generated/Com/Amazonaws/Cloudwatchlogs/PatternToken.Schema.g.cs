@@ -33,17 +33,7 @@ public static partial class PatternTokenSchema
                     Target0,
                     traits: [new Trait(ShapeId.Parse("smithy.api#default"), Document.From(0m))]
                 ),
-                new(
-                    "isDynamic",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("isDynamic", Target1),
                 new(
                     "tokenString",
                     Target2,

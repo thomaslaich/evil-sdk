@@ -24,20 +24,7 @@ public static partial class ListMessageMoveTasksInputSchema
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.Sqs.ListMessageMoveTasksInput, Builder>(
             ShapeId.Parse("com.amazonaws.sqs#ListMessageMoveTasksInput"),
-            [
-                new("SourceArn", Target0),
-                new(
-                    "MaxResults",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-            ],
+            [new("SourceArn", Target0), new("MaxResults", Target1)],
             [
                 new Trait(
                     ShapeId.Parse("smithy.api#input"),

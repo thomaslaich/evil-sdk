@@ -43,17 +43,7 @@ public static partial class SearchedLogStreamSchema
                         new Trait(ShapeId.Parse("smithy.api#pattern"), Document.From("^[^:*]*$")),
                     ]
                 ),
-                new(
-                    "searchedCompletely",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("searchedCompletely", Target1),
             ],
             null
         )

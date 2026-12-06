@@ -60,17 +60,7 @@ public static partial class SendMessageBatchRequestEntrySchema
                         ),
                     ]
                 ),
-                new(
-                    "DelaySeconds",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DelaySeconds", Target2),
                 new(
                     "MessageAttributes",
                     Target3,

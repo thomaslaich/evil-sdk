@@ -48,17 +48,7 @@ public static partial class ExecuteStatementInputSchema
                     ]
                 ),
                 new("Parameters", Target1),
-                new(
-                    "ConsistentRead",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ConsistentRead", Target2),
                 new(
                     "NextToken",
                     Target3,
@@ -82,10 +72,6 @@ public static partial class ExecuteStatementInputSchema
                     Target5,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

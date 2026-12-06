@@ -85,17 +85,7 @@ public static partial class ServiceLastAccessedSchema
                     ]
                 ),
                 new("LastAuthenticatedRegion", Target4),
-                new(
-                    "TotalAuthenticatedEntities",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("TotalAuthenticatedEntities", Target5),
                 new("TrackedActionsLastAccessed", Target6),
             ],
             null

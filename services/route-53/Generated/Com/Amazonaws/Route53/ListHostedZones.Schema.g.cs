@@ -51,18 +51,6 @@ public static partial class ListHostedZonesSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("Marker") },
-                            { "outputToken", Document.From("NextMarker") },
-                            { "items", Document.From("HostedZones") },
-                            { "pageSize", Document.From("MaxItems") },
-                        }
-                    )
-                ),
             ]
         );
 }

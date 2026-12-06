@@ -36,17 +36,7 @@ public static partial class ListObjectsV2OutputSchema
         : StructSchema<global::Com.Amazonaws.S3.ListObjectsV2Output, Builder>(
             ShapeId.Parse("com.amazonaws.s3#ListObjectsV2Output"),
             [
-                new(
-                    "IsTruncated",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsTruncated", Target0),
                 new(
                     "Contents",
                     Target1,
@@ -61,17 +51,7 @@ public static partial class ListObjectsV2OutputSchema
                 new("Name", Target2),
                 new("Prefix", Target3),
                 new("Delimiter", Target4),
-                new(
-                    "MaxKeys",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxKeys", Target5),
                 new(
                     "CommonPrefixes",
                     Target6,
@@ -84,17 +64,7 @@ public static partial class ListObjectsV2OutputSchema
                     ]
                 ),
                 new("EncodingType", Target7),
-                new(
-                    "KeyCount",
-                    Target8,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("KeyCount", Target8),
                 new("ContinuationToken", Target9),
                 new("NextContinuationToken", Target10),
                 new("StartAfter", Target11),

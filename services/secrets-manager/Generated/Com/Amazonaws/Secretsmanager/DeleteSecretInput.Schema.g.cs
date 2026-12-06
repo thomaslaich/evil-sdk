@@ -46,26 +46,12 @@ public static partial class DeleteSecretInputSchema
                 new(
                     "RecoveryWindowInDays",
                     Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "ForceDeleteWithoutRecovery",
                     Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
             ],
             [

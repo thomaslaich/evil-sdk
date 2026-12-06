@@ -107,14 +107,7 @@ public static partial class RotateSecretInputSchema
                 new(
                     "RotateImmediately",
                     Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
             ],
             [

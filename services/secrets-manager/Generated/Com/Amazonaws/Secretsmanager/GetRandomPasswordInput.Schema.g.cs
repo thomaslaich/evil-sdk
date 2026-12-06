@@ -37,10 +37,6 @@ public static partial class GetRandomPasswordInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -72,74 +68,32 @@ public static partial class GetRandomPasswordInputSchema
                 new(
                     "ExcludeNumbers",
                     Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "ExcludePunctuation",
                     Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "ExcludeUppercase",
                     Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "ExcludeLowercase",
                     Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "IncludeSpace",
                     Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "RequireEachIncludedType",
                     Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
             ],
             [

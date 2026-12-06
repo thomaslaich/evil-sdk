@@ -76,23 +76,6 @@ public static partial class TransactGetItemsSchema
                         new Dictionary<string, Document> { { "required", Document.From(false) } }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#operationContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "ResourceArnList",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "path", Document.From("TransactItems[*].Get.TableName") },
-                                    }
-                                )
-                            },
-                        }
-                    )
-                ),
             ]
         );
 }

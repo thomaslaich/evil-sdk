@@ -19,12 +19,7 @@ public static partial class ItemCollectionSizeEstimateRangeSchema
             ShapeKind.List,
             Target0,
             null,
-            [
-                new Trait(
-                    ShapeId.Parse("smithy.api#box"),
-                    Document.From(new Dictionary<string, Document> { })
-                ),
-            ]
+            null
         )
     {
         private static readonly global::NSmithy.Core.Serde.Schema<double> Target0 = global::NSmithy

@@ -44,17 +44,7 @@ public static partial class EventInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "Truncated",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Truncated", Target1),
             ],
             null
         )

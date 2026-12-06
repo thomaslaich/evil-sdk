@@ -41,18 +41,6 @@ public static partial class ListTablesSchema
                         new Dictionary<string, Document> { { "required", Document.From(false) } }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("ExclusiveStartTableName") },
-                            { "outputToken", Document.From("LastEvaluatedTableName") },
-                            { "items", Document.From("TableNames") },
-                            { "pageSize", Document.From("Limit") },
-                        }
-                    )
-                ),
             ]
         );
 }

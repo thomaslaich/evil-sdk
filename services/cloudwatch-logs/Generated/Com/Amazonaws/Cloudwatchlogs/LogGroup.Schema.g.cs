@@ -63,10 +63,6 @@ public static partial class LogGroupSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document> { { "min", Document.From(0m) } }
@@ -74,38 +70,14 @@ public static partial class LogGroupSchema
                         ),
                     ]
                 ),
-                new(
-                    "retentionInDays",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "metricFilterCount",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("retentionInDays", Target2),
+                new("metricFilterCount", Target3),
                 new("arn", Target4),
                 new(
                     "storedBytes",
                     Target5,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
@@ -135,28 +107,8 @@ public static partial class LogGroupSchema
                 new("inheritedProperties", Target8),
                 new("logGroupClass", Target9),
                 new("logGroupArn", Target10),
-                new(
-                    "deletionProtectionEnabled",
-                    Target11,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "bearerTokenAuthenticationEnabled",
-                    Target12,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("deletionProtectionEnabled", Target11),
+                new("bearerTokenAuthenticationEnabled", Target12),
             ],
             null
         )

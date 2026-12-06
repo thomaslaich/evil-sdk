@@ -27,17 +27,7 @@ public static partial class ListBucketAnalyticsConfigurationsOutputSchema
         : StructSchema<global::Com.Amazonaws.S3.ListBucketAnalyticsConfigurationsOutput, Builder>(
             ShapeId.Parse("com.amazonaws.s3#ListBucketAnalyticsConfigurationsOutput"),
             [
-                new(
-                    "IsTruncated",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsTruncated", Target0),
                 new("ContinuationToken", Target1),
                 new("NextContinuationToken", Target2),
                 new(

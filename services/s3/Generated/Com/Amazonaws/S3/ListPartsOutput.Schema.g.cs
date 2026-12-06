@@ -77,28 +77,8 @@ public static partial class ListPartsOutputSchema
                 new("UploadId", Target4),
                 new("PartNumberMarker", Target5),
                 new("NextPartNumberMarker", Target6),
-                new(
-                    "MaxParts",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "IsTruncated",
-                    Target8,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxParts", Target7),
+                new("IsTruncated", Target8),
                 new(
                     "Parts",
                     Target9,

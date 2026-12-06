@@ -60,12 +60,6 @@ public static partial class TrafficPolicySchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            global::NSmithy.Core.Document.From(
-                                new Dictionary<string, global::NSmithy.Core.Document> { }
-                            )
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             global::NSmithy.Core.Document.From(
                                 new Dictionary<string, global::NSmithy.Core.Document>

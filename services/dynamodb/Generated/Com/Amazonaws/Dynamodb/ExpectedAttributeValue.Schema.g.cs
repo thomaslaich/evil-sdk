@@ -28,17 +28,7 @@ public static partial class ExpectedAttributeValueSchema
             ShapeId.Parse("com.amazonaws.dynamodb#ExpectedAttributeValue"),
             [
                 new("Value", Target0),
-                new(
-                    "Exists",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Exists", Target1),
                 new("ComparisonOperator", Target2),
                 new("AttributeValueList", Target3),
             ],

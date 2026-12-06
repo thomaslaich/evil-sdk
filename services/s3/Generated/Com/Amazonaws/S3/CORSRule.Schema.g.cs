@@ -98,17 +98,7 @@ public static partial class CORSRuleSchema
                         ),
                     ]
                 ),
-                new(
-                    "MaxAgeSeconds",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxAgeSeconds", Target5),
             ],
             null
         )

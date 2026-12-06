@@ -43,15 +43,6 @@ public static partial class DescribeChannelInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^arn:aws.*:kinesis:.*:\\d{12}:channel/\\S+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ChannelARN") },
-                                }
-                            )
-                        ),
                     ]
                 ),
             ],

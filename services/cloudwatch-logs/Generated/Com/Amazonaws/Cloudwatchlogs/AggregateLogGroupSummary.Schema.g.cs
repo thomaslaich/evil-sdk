@@ -24,20 +24,7 @@ public static partial class AggregateLogGroupSummarySchema
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.Cloudwatchlogs.AggregateLogGroupSummary, Builder>(
             ShapeId.Parse("com.amazonaws.cloudwatchlogs#AggregateLogGroupSummary"),
-            [
-                new(
-                    "logGroupCount",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new("groupingIdentifiers", Target1),
-            ],
+            [new("logGroupCount", Target0), new("groupingIdentifiers", Target1)],
             null
         )
     {

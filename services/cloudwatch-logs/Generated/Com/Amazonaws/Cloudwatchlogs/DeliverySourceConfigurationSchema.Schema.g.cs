@@ -89,28 +89,8 @@ public static partial class DeliverySourceConfigurationSchemaSchema
                     ]
                 ),
                 new("supportedValues", Target3),
-                new(
-                    "minValue",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "maxValue",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("minValue", Target4),
+                new("maxValue", Target5),
             ],
             null
         )

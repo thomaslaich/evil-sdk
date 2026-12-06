@@ -146,17 +146,7 @@ public static partial class AddPermissionInputSchema
                     ]
                 ),
                 new("FunctionUrlAuthType", Target5),
-                new(
-                    "InvokedViaFunctionUrl",
-                    Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("InvokedViaFunctionUrl", Target6),
                 new(
                     "SourceAccount",
                     Target7,

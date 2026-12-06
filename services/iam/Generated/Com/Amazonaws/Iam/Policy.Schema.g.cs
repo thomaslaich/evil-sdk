@@ -122,28 +122,8 @@ public static partial class PolicySchema
                         ),
                     ]
                 ),
-                new(
-                    "AttachmentCount",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "PermissionsBoundaryUsageCount",
-                    Target6,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("AttachmentCount", Target5),
+                new("PermissionsBoundaryUsageCount", Target6),
                 new(
                     "IsAttachable",
                     Target7,

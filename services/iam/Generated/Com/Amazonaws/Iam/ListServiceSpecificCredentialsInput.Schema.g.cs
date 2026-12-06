@@ -50,17 +50,7 @@ public static partial class ListServiceSpecificCredentialsInputSchema
                     ]
                 ),
                 new("ServiceName", Target1),
-                new(
-                    "AllUsers",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("AllUsers", Target2),
                 new(
                     "Marker",
                     Target3,
@@ -87,10 +77,6 @@ public static partial class ListServiceSpecificCredentialsInputSchema
                     Target4,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

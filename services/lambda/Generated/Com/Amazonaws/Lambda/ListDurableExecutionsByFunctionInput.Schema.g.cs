@@ -146,10 +146,6 @@ public static partial class ListDurableExecutionsByFunctionInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#httpQuery"),
                             Document.From("ReverseOrder")
                         ),

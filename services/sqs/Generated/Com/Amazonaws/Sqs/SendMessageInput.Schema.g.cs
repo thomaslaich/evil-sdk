@@ -38,17 +38,7 @@ public static partial class SendMessageInputSchema
             [
                 new("QueueUrl", Target0),
                 new("MessageBody", Target1),
-                new(
-                    "DelaySeconds",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DelaySeconds", Target2),
                 new(
                     "MessageAttributes",
                     Target3,

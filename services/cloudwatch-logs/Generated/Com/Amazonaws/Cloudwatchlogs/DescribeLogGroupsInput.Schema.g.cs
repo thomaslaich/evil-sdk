@@ -93,10 +93,6 @@ public static partial class DescribeLogGroupsInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -108,17 +104,7 @@ public static partial class DescribeLogGroupsInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "includeLinkedAccounts",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("includeLinkedAccounts", Target5),
                 new("logGroupClass", Target6),
                 new("logGroupIdentifiers", Target7),
             ],

@@ -50,17 +50,7 @@ public static partial class BatchStatementRequestSchema
                     ]
                 ),
                 new("Parameters", Target1),
-                new(
-                    "ConsistentRead",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ConsistentRead", Target2),
                 new("ReturnValuesOnConditionCheckFailure", Target3),
             ],
             null

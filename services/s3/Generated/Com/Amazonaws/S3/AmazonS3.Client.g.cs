@@ -25698,7 +25698,8 @@ public sealed class AmazonS3Client : IAmazonS3Client
             ModeledAuthSchemes,
             null,
             null,
-            modeledEndpointResolver: endpoint => new AmazonS3EndpointResolver(config, endpoint)
+            modeledEndpointResolver: endpoint => new AmazonS3EndpointResolver(config, endpoint),
+            serviceInterceptors: ServiceInterceptors(config)
         );
         this.runtime = environment.Runtime;
         var serviceProtocol = environment.ServiceProtocol;
@@ -27297,7 +27298,8 @@ public sealed class AmazonS3Client : IAmazonS3Client
             ModeledAuthSchemes,
             null,
             httpClient,
-            modeledEndpointResolver: endpoint => new AmazonS3EndpointResolver(config, endpoint)
+            modeledEndpointResolver: endpoint => new AmazonS3EndpointResolver(config, endpoint),
+            serviceInterceptors: ServiceInterceptors(config)
         );
         this.runtime = environment.Runtime;
         var serviceProtocol = environment.ServiceProtocol;
@@ -30486,6 +30488,20 @@ public sealed class AmazonS3Client : IAmazonS3Client
         var copy = config is null ? new AmazonS3ClientConfig() : new AmazonS3ClientConfig(config);
         copy.Endpoint = endpoint;
         return copy;
+    }
+
+    private static IReadOnlyList<IClientInterceptor> ServiceInterceptors(
+        AmazonS3ClientConfig config
+    )
+    {
+        var interceptors = new List<IClientInterceptor>();
+        interceptors.Add(
+            new AwsHttpChecksumInterceptor(
+                config.RequestChecksumCalculation,
+                config.ResponseChecksumValidation
+            )
+        );
+        return interceptors;
     }
 
     private static readonly IReadOnlyList<string> ModeledAuthSchemes = new string[]
@@ -44381,6 +44397,8 @@ public sealed class AmazonS3ClientConfig : SmithyClientConfig
     public AmazonS3ClientConfig()
     {
         Region = AwsRegion.Resolve();
+        RequestChecksumCalculation = AwsChecksumSettings.ResolveRequestChecksumCalculation();
+        ResponseChecksumValidation = AwsChecksumSettings.ResolveResponseChecksumValidation();
     }
 
     public AmazonS3ClientConfig(AmazonS3ClientConfig source)
@@ -44395,7 +44413,19 @@ public sealed class AmazonS3ClientConfig : SmithyClientConfig
         DisableMultiRegionAccessPoints = source.DisableMultiRegionAccessPoints;
         UseArnRegion = source.UseArnRegion;
         DisableS3ExpressSessionAuth = source.DisableS3ExpressSessionAuth;
+        RequestChecksumCalculation = source.RequestChecksumCalculation;
+        ResponseChecksumValidation = source.ResponseChecksumValidation;
     }
+
+    /// <summary>
+    /// When request checksums are sent: for every operation that supports one, or only where the operation requires one or the input selects an algorithm. Defaults to AWS_REQUEST_CHECKSUM_CALCULATION or the shared config's request_checksum_calculation, else WhenSupported.
+    /// </summary>
+    public AwsRequestChecksumCalculation RequestChecksumCalculation { get; set; }
+
+    /// <summary>
+    /// When response checksums are requested and validated: for every operation that supports them, or only where the input enables checksum mode. Defaults to AWS_RESPONSE_CHECKSUM_VALIDATION or the shared config's response_checksum_validation, else WhenSupported.
+    /// </summary>
+    public AwsResponseChecksumValidation ResponseChecksumValidation { get; set; }
 
     /// <summary>
     /// The AWS region requests are sent to, such as us-east-1.

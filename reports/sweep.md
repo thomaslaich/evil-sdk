@@ -1,6 +1,6 @@
 # Sweep report
 
-NSmithy `0.23.0`, Smithy `1.75.0`, 436 services.
+NSmithy `0.24.0`, Smithy `1.75.0`, 436 services.
 
 | Stage | Services |
 | --- | --- |

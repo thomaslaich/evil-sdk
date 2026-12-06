@@ -46,17 +46,7 @@ public static partial class PutRetentionPolicyInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "retentionInDays",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("retentionInDays", Target1),
             ],
             [
                 new Trait(
