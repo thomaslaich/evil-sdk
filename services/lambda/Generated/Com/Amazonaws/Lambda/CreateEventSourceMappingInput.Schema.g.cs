@@ -98,26 +98,12 @@ public static partial class CreateEventSourceMappingInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "Enabled",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Enabled", Target2),
                 new(
                     "BatchSize",
                     Target3,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
@@ -161,10 +147,6 @@ public static partial class CreateEventSourceMappingInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -181,10 +163,6 @@ public static partial class CreateEventSourceMappingInputSchema
                     Target10,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
@@ -206,10 +184,6 @@ public static partial class CreateEventSourceMappingInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -221,26 +195,12 @@ public static partial class CreateEventSourceMappingInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "BisectBatchOnFunctionError",
-                    Target15,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("BisectBatchOnFunctionError", Target15),
                 new(
                     "MaximumRetryAttempts",
                     Target16,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
@@ -259,10 +219,6 @@ public static partial class CreateEventSourceMappingInputSchema
                     Target18,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

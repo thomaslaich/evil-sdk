@@ -40,15 +40,6 @@ public static partial class UpdateBucketMetadataAnnotationTableConfigurationInpu
                             ShapeId.Parse("smithy.api#httpLabel"),
                             Document.From(new Dictionary<string, Document> { })
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Bucket") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(

@@ -57,39 +57,9 @@ public static partial class ConsumedCapacitySchema
                         ),
                     ]
                 ),
-                new(
-                    "CapacityUnits",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ReadCapacityUnits",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "WriteCapacityUnits",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("CapacityUnits", Target1),
+                new("ReadCapacityUnits", Target2),
+                new("WriteCapacityUnits", Target3),
                 new("Table", Target4),
                 new("LocalSecondaryIndexes", Target5),
                 new("GlobalSecondaryIndexes", Target6),

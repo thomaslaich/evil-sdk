@@ -62,15 +62,6 @@ public static partial class ListEventSourceMappingsSchema
                     )
                 ),
                 new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "items", Document.From("EventSourceMappings") },
-                        }
-                    )
-                ),
-                new Trait(
                     ShapeId.Parse("smithy.api#readonly"),
                     Document.From(new Dictionary<string, Document> { })
                 ),

@@ -80,10 +80,6 @@ public static partial class EventSchema
                     Target2,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(ShapeId.Parse("smithy.api#default"), Document.From(1m)),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),

@@ -95,17 +95,7 @@ public static partial class SourceTableDetailsSchema
                         ),
                     ]
                 ),
-                new(
-                    "TableSizeBytes",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("TableSizeBytes", Target3),
                 new(
                     "KeySchema",
                     Target4,
@@ -148,10 +138,6 @@ public static partial class SourceTableDetailsSchema
                     Target8,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

@@ -133,14 +133,7 @@ public static partial class DescribeSecretOutputSchema
                 new(
                     "RotationEnabled",
                     Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
                 new(
                     "RotationLambdaARN",

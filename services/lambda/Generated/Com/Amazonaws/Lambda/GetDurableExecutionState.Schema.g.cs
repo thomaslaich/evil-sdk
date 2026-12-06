@@ -88,18 +88,6 @@ public static partial class GetDurableExecutionStateSchema
                     )
                 ),
                 new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("Marker") },
-                            { "outputToken", Document.From("NextMarker") },
-                            { "items", Document.From("Operations") },
-                            { "pageSize", Document.From("MaxItems") },
-                        }
-                    )
-                ),
-                new Trait(
                     ShapeId.Parse("smithy.api#readonly"),
                     Document.From(new Dictionary<string, Document> { })
                 ),

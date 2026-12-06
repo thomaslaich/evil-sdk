@@ -65,15 +65,6 @@ public static partial class QueryInputSchema
                                 }
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ResourceArn") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -105,10 +96,6 @@ public static partial class QueryInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document> { { "min", Document.From(1m) } }
@@ -116,31 +103,11 @@ public static partial class QueryInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "ConsistentRead",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ConsistentRead", Target5),
                 new("KeyConditions", Target6),
                 new("QueryFilter", Target7),
                 new("ConditionalOperator", Target8),
-                new(
-                    "ScanIndexForward",
-                    Target9,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ScanIndexForward", Target9),
                 new("ExclusiveStartKey", Target10),
                 new("ReturnConsumedCapacity", Target11),
                 new("ProjectionExpression", Target12),

@@ -50,10 +50,6 @@ public static partial class ListSecretVersionIdsInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -85,14 +81,7 @@ public static partial class ListSecretVersionIdsInputSchema
                 new(
                     "IncludeDeprecated",
                     Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
             ],
             [

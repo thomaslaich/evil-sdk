@@ -42,17 +42,7 @@ public static partial class RecordFieldSchema
                         ),
                     ]
                 ),
-                new(
-                    "mandatory",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("mandatory", Target1),
             ],
             null
         )

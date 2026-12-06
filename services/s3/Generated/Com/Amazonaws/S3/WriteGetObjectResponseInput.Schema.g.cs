@@ -119,10 +119,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-fwd-status")
                         ),
@@ -210,10 +206,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     Target11,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("Content-Length")
@@ -358,10 +350,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-fwd-header-x-amz-delete-marker")
                         ),
@@ -416,10 +404,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     Target29,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-fwd-header-x-amz-missing-meta")
@@ -479,10 +463,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     Target34,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-fwd-header-x-amz-mp-parts-count")
@@ -593,10 +573,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-fwd-header-x-amz-tagging-count")
                         ),
@@ -618,10 +594,6 @@ public static partial class WriteGetObjectResponseInputSchema
                     Target45,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From(

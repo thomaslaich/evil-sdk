@@ -39,17 +39,7 @@ public static partial class DeletedObjectSchema
                     ]
                 ),
                 new("VersionId", Target1),
-                new(
-                    "DeleteMarker",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DeleteMarker", Target2),
                 new("DeleteMarkerVersionId", Target3),
             ],
             null

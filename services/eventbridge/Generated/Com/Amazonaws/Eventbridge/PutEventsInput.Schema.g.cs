@@ -45,15 +45,6 @@ public static partial class PutEventsInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^[A-Za-z0-9\\-]+[\\.][A-Za-z0-9\\-]+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("EndpointId") },
-                                }
-                            )
-                        ),
                     ]
                 ),
             ],

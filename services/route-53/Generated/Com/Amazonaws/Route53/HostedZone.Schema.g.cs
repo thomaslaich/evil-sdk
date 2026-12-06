@@ -95,17 +95,7 @@ public static partial class HostedZoneSchema
                     ]
                 ),
                 new("Config", Target3),
-                new(
-                    "ResourceRecordSetCount",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ResourceRecordSetCount", Target4),
                 new("LinkedService", Target5),
                 new("Features", Target6),
             ],

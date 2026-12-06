@@ -41,15 +41,6 @@ public static partial class PutObjectRetentionInputSchema
                             ShapeId.Parse("smithy.api#httpLabel"),
                             Document.From(new Dictionary<string, Document> { })
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Bucket") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -108,10 +99,6 @@ public static partial class PutObjectRetentionInputSchema
                     Target5,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-bypass-governance-retention")

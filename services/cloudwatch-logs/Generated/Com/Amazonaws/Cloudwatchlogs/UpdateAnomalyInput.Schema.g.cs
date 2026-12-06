@@ -82,17 +82,7 @@ public static partial class UpdateAnomalyInputSchema
                 ),
                 new("suppressionType", Target3),
                 new("suppressionPeriod", Target4),
-                new(
-                    "baseline",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("baseline", Target5),
             ],
             [
                 new Trait(

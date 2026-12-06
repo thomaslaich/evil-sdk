@@ -50,17 +50,7 @@ public static partial class ChangeMessageVisibilityBatchRequestEntrySchema
                         ),
                     ]
                 ),
-                new(
-                    "VisibilityTimeout",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("VisibilityTimeout", Target2),
             ],
             null
         )

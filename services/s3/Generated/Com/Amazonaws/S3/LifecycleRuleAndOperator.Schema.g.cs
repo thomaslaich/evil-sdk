@@ -40,28 +40,8 @@ public static partial class LifecycleRuleAndOperatorSchema
                         new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("Tag")),
                     ]
                 ),
-                new(
-                    "ObjectSizeGreaterThan",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ObjectSizeLessThan",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ObjectSizeGreaterThan", Target2),
+                new("ObjectSizeLessThan", Target3),
             ],
             null
         )

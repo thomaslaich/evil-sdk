@@ -34,37 +34,13 @@ public static partial class GetObjectAttributesPartsSchema
                     Target0,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(ShapeId.Parse("smithy.api#xmlName"), Document.From("PartsCount")),
                     ]
                 ),
                 new("PartNumberMarker", Target1),
                 new("NextPartNumberMarker", Target2),
-                new(
-                    "MaxParts",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "IsTruncated",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxParts", Target3),
+                new("IsTruncated", Target4),
                 new(
                     "Parts",
                     Target5,

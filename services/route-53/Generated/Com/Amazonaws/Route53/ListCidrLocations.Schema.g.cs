@@ -44,18 +44,6 @@ public static partial class ListCidrLocationsSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("NextToken") },
-                            { "outputToken", Document.From("NextToken") },
-                            { "items", Document.From("CidrLocations") },
-                            { "pageSize", Document.From("MaxResults") },
-                        }
-                    )
-                ),
             ]
         );
 }

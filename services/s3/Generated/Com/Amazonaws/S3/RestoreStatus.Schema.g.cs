@@ -3,7 +3,6 @@
 #nullable enable
 
 using System;
-using System.Collections.Generic;
 using NSmithy.Core;
 using NSmithy.Core.Serde;
 
@@ -23,20 +22,7 @@ public static partial class RestoreStatusSchema
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.S3.RestoreStatus, Builder>(
             ShapeId.Parse("com.amazonaws.s3#RestoreStatus"),
-            [
-                new(
-                    "IsRestoreInProgress",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new("RestoreExpiryDate", Target1),
-            ],
+            [new("IsRestoreInProgress", Target0), new("RestoreExpiryDate", Target1)],
             null
         )
     {

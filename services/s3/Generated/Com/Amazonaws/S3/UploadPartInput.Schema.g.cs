@@ -70,15 +70,6 @@ public static partial class UploadPartInputSchema
                             ShapeId.Parse("smithy.api#httpLabel"),
                             Document.From(new Dictionary<string, Document> { })
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Bucket") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -86,10 +77,6 @@ public static partial class UploadPartInputSchema
                     Target2,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("Content-Length")
@@ -243,15 +230,6 @@ public static partial class UploadPartInputSchema
                                 new Dictionary<string, Document> { { "min", Document.From(1m) } }
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Key") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -259,10 +237,6 @@ public static partial class UploadPartInputSchema
                     Target16,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpQuery"),
                             Document.From("partNumber")

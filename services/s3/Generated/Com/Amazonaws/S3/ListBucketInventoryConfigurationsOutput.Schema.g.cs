@@ -43,17 +43,7 @@ public static partial class ListBucketInventoryConfigurationsOutputSchema
                         ),
                     ]
                 ),
-                new(
-                    "IsTruncated",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsTruncated", Target2),
                 new("NextContinuationToken", Target3),
             ],
             [

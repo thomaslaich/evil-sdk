@@ -46,17 +46,7 @@ public static partial class UpdateHostedZoneFeaturesInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "EnableAcceleratedRecovery",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("EnableAcceleratedRecovery", Target1),
             ],
             [
                 new Trait(

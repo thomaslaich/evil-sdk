@@ -58,17 +58,7 @@ public static partial class ObjectSchema
                     ]
                 ),
                 new("ChecksumType", Target4),
-                new(
-                    "Size",
-                    Target5,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Size", Target5),
                 new("StorageClass", Target6),
                 new("Owner", Target7),
                 new("RestoreStatus", Target8),

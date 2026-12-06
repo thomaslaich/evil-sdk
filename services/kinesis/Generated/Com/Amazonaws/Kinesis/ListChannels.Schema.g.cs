@@ -57,37 +57,8 @@ public static partial class ListChannelsSchema
             ],
             [
                 new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("NextToken") },
-                            { "outputToken", Document.From("NextToken") },
-                            { "items", Document.From("ChannelSummaries") },
-                            { "pageSize", Document.From("MaxResults") },
-                        }
-                    )
-                ),
-                new Trait(
                     ShapeId.Parse("smithy.api#readonly"),
                     Document.From(new Dictionary<string, Document> { })
-                ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#staticContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "OperationType",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "value", Document.From("control") },
-                                    }
-                                )
-                            },
-                        }
-                    )
                 ),
             ]
         );

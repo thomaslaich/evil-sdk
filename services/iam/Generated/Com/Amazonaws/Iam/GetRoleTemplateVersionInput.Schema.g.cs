@@ -42,17 +42,7 @@ public static partial class GetRoleTemplateVersionInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "MinorVersion",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MinorVersion", Target1),
             ],
             [
                 new Trait(

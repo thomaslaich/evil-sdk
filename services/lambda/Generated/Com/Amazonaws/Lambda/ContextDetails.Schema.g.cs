@@ -26,17 +26,7 @@ public static partial class ContextDetailsSchema
         : StructSchema<global::Com.Amazonaws.Lambda.ContextDetails, Builder>(
             ShapeId.Parse("com.amazonaws.lambda#ContextDetails"),
             [
-                new(
-                    "ReplayChildren",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ReplayChildren", Target0),
                 new(
                     "Result",
                     Target1,

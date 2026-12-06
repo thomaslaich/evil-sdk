@@ -69,18 +69,6 @@ public static partial class ScanSchema
                         new Dictionary<string, Document> { { "required", Document.From(false) } }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("ExclusiveStartKey") },
-                            { "outputToken", Document.From("LastEvaluatedKey") },
-                            { "items", Document.From("Items") },
-                            { "pageSize", Document.From("Limit") },
-                        }
-                    )
-                ),
             ]
         );
 }

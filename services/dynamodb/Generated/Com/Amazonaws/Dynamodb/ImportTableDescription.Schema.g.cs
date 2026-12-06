@@ -137,17 +137,7 @@ public static partial class ImportTableDescriptionSchema
                 new("TableCreationParameters", Target11),
                 new("StartTime", Target12),
                 new("EndTime", Target13),
-                new(
-                    "ProcessedSizeBytes",
-                    Target14,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ProcessedSizeBytes", Target14),
                 new(
                     "ProcessedItemCount",
                     Target15,

@@ -43,28 +43,8 @@ public static partial class ListMultipartUploadsOutputSchema
                 new("Prefix", Target4),
                 new("Delimiter", Target5),
                 new("NextUploadIdMarker", Target6),
-                new(
-                    "MaxUploads",
-                    Target7,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "IsTruncated",
-                    Target8,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxUploads", Target7),
+                new("IsTruncated", Target8),
                 new(
                     "Uploads",
                     Target9,

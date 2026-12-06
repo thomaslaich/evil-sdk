@@ -43,17 +43,7 @@ public static partial class KeysAndAttributesSchema
                     ]
                 ),
                 new("AttributesToGet", Target1),
-                new(
-                    "ConsistentRead",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ConsistentRead", Target2),
                 new("ProjectionExpression", Target3),
                 new("ExpressionAttributeNames", Target4),
             ],

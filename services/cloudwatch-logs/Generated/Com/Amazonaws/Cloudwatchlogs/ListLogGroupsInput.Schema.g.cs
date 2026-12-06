@@ -56,17 +56,7 @@ public static partial class ListLogGroupsInputSchema
                     ]
                 ),
                 new("logGroupClass", Target1),
-                new(
-                    "includeLinkedAccounts",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("includeLinkedAccounts", Target2),
                 new("accountIdentifiers", Target3),
                 new(
                     "nextToken",
@@ -86,10 +76,6 @@ public static partial class ListLogGroupsInputSchema
                     Target5,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(

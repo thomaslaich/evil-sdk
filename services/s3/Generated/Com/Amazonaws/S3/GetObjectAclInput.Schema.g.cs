@@ -37,15 +37,6 @@ public static partial class GetObjectAclInputSchema
                             ShapeId.Parse("smithy.api#httpLabel"),
                             Document.From(new Dictionary<string, Document> { })
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Bucket") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -61,15 +52,6 @@ public static partial class GetObjectAclInputSchema
                             ShapeId.Parse("smithy.api#length"),
                             Document.From(
                                 new Dictionary<string, Document> { { "min", Document.From(1m) } }
-                            )
-                        ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("Key") },
-                                }
                             )
                         ),
                     ]

@@ -37,17 +37,6 @@ public static partial class ListObjectsV2Schema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("ContinuationToken") },
-                            { "outputToken", Document.From("NextContinuationToken") },
-                            { "pageSize", Document.From("MaxKeys") },
-                        }
-                    )
-                ),
             ]
         );
 }

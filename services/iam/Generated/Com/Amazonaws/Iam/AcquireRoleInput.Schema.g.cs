@@ -46,17 +46,7 @@ public static partial class AcquireRoleInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "TemplateMinorVersion",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("TemplateMinorVersion", Target1),
                 new("ReplacementValues", Target2),
             ],
             [

@@ -49,15 +49,6 @@ public static partial class SubscribeToShardInputSchema
                                 "^(arn):aws.*:kinesis:.*:\\d{12}:.*stream\\/[a-zA-Z0-9_.-]+\\/consumer\\/[a-zA-Z0-9_.-]+:[0-9]+$"
                             )
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("ConsumerARN") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -78,15 +69,6 @@ public static partial class SubscribeToShardInputSchema
                         new Trait(
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^[a-z0-9]{20}-[a-z0-9]{3}$")
-                        ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("StreamId") },
-                                }
-                            )
                         ),
                     ]
                 ),
@@ -112,17 +94,7 @@ public static partial class SubscribeToShardInputSchema
                     ]
                 ),
                 new("StartingPosition", Target3),
-                new(
-                    "DryRun",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DryRun", Target4),
             ],
             [
                 new Trait(

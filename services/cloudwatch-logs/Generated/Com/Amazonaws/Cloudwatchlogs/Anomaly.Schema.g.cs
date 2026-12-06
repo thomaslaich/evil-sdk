@@ -215,10 +215,6 @@ public static partial class AnomalySchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#required"),
                             Document.From(new Dictionary<string, Document> { })
                         ),
@@ -284,17 +280,7 @@ public static partial class AnomalySchema
                         ),
                     ]
                 ),
-                new(
-                    "suppressed",
-                    Target15,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("suppressed", Target15),
                 new(
                     "suppressedDate",
                     Target16,
@@ -323,17 +309,7 @@ public static partial class AnomalySchema
                         ),
                     ]
                 ),
-                new(
-                    "isPatternLevelSuppression",
-                    Target18,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("isPatternLevelSuppression", Target18),
             ],
             null
         )

@@ -62,10 +62,6 @@ public static partial class AddLayerVersionPermissionInputSchema
                     Target1,
                     traits:
                     [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
                         new Trait(ShapeId.Parse("smithy.api#default")),
                         new Trait(
                             ShapeId.Parse("smithy.api#httpLabel"),

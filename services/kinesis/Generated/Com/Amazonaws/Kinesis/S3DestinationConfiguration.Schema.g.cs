@@ -26,17 +26,7 @@ public static partial class S3DestinationConfigurationSchema
         : StructSchema<global::Com.Amazonaws.Kinesis.S3DestinationConfiguration, Builder>(
             ShapeId.Parse("com.amazonaws.kinesis#S3DestinationConfiguration"),
             [
-                new(
-                    "DataFreshnessInSeconds",
-                    Target0,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("DataFreshnessInSeconds", Target0),
                 new("DeadLetterQueueS3Configuration", Target1),
                 new(
                     "StorageConfiguration",

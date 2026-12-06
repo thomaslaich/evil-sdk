@@ -60,23 +60,6 @@ public static partial class DescribeChannelSchema
                     ShapeId.Parse("smithy.api#readonly"),
                     Document.From(new Dictionary<string, Document> { })
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#staticContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "OperationType",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "value", Document.From("control") },
-                                    }
-                                )
-                            },
-                        }
-                    )
-                ),
             ]
         );
 }

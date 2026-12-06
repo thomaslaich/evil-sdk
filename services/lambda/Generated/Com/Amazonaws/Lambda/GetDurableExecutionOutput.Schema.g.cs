@@ -209,17 +209,7 @@ public static partial class GetDurableExecutionOutputSchema
                     ]
                 ),
                 new("TraceHeader", Target10),
-                new(
-                    "ExecutionDataIncluded",
-                    Target11,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ExecutionDataIncluded", Target11),
                 new("DurableConfig", Target12),
             ],
             [

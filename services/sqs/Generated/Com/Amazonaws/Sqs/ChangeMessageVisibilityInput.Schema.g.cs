@@ -28,17 +28,7 @@ public static partial class ChangeMessageVisibilityInputSchema
             [
                 new("QueueUrl", Target0),
                 new("ReceiptHandle", Target1),
-                new(
-                    "VisibilityTimeout",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("VisibilityTimeout", Target2),
             ],
             [
                 new Trait(

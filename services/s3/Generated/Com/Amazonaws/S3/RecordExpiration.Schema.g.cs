@@ -35,17 +35,7 @@ public static partial class RecordExpirationSchema
                         ),
                     ]
                 ),
-                new(
-                    "Days",
-                    Target1,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("Days", Target1),
             ],
             null
         )

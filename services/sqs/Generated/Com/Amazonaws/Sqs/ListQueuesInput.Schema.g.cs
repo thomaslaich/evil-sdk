@@ -26,17 +26,7 @@ public static partial class ListQueuesInputSchema
             [
                 new("QueueNamePrefix", Target0),
                 new("NextToken", Target1),
-                new(
-                    "MaxResults",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("MaxResults", Target2),
             ],
             [
                 new Trait(

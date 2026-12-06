@@ -31,18 +31,6 @@ public static partial class ListPartsSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.api#paginated"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            { "inputToken", Document.From("PartNumberMarker") },
-                            { "outputToken", Document.From("NextPartNumberMarker") },
-                            { "items", Document.From("Parts") },
-                            { "pageSize", Document.From("MaxParts") },
-                        }
-                    )
-                ),
             ]
         );
 }

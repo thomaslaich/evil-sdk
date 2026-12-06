@@ -44,17 +44,7 @@ public static partial class DeleteMarkerEntrySchema
                     ]
                 ),
                 new("VersionId", Target2),
-                new(
-                    "IsLatest",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IsLatest", Target3),
                 new("LastModified", Target4),
             ],
             null

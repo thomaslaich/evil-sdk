@@ -58,28 +58,8 @@ public static partial class GetOrganizationsAccessReportOutputSchema
                     ]
                 ),
                 new("JobCompletionDate", Target2),
-                new(
-                    "NumberOfServicesAccessible",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "NumberOfServicesNotAccessed",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("NumberOfServicesAccessible", Target3),
+                new("NumberOfServicesNotAccessed", Target4),
                 new("AccessDetails", Target5),
                 new(
                     "IsTruncated",

@@ -46,15 +46,6 @@ public static partial class RegisterStreamConsumerInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("StreamARN") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -96,15 +87,6 @@ public static partial class RegisterStreamConsumerInputSchema
                         new Trait(
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^[a-z0-9]{20}-[a-z0-9]{3}$")
-                        ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("StreamId") },
-                                }
-                            )
                         ),
                     ]
                 ),

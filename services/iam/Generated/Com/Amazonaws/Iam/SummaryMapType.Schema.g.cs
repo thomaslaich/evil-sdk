@@ -24,12 +24,7 @@ public static partial class SummaryMapTypeSchema
             Target0,
             null,
             null,
-            [
-                new Trait(
-                    ShapeId.Parse("smithy.api#box"),
-                    Document.From(new Dictionary<string, Document> { })
-                ),
-            ],
+            null,
             SummaryKeyTypeSchema.Schema
         )
     {

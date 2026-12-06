@@ -25,21 +25,7 @@ public static partial class ListDeadLetterSourceQueuesInputSchema
     private sealed class GeneratedSchema()
         : StructSchema<global::Com.Amazonaws.Sqs.ListDeadLetterSourceQueuesInput, Builder>(
             ShapeId.Parse("com.amazonaws.sqs#ListDeadLetterSourceQueuesInput"),
-            [
-                new("QueueUrl", Target0),
-                new("NextToken", Target1),
-                new(
-                    "MaxResults",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-            ],
+            [new("QueueUrl", Target0), new("NextToken", Target1), new("MaxResults", Target2)],
             [
                 new Trait(
                     ShapeId.Parse("smithy.api#input"),

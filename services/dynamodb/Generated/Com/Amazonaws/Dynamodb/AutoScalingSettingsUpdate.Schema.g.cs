@@ -34,10 +34,6 @@ public static partial class AutoScalingSettingsUpdateSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document> { { "min", Document.From(1m) } }
@@ -51,10 +47,6 @@ public static partial class AutoScalingSettingsUpdateSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document> { { "min", Document.From(1m) } }
@@ -62,17 +54,7 @@ public static partial class AutoScalingSettingsUpdateSchema
                         ),
                     ]
                 ),
-                new(
-                    "AutoScalingDisabled",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("AutoScalingDisabled", Target2),
                 new(
                     "AutoScalingRoleArn",
                     Target3,

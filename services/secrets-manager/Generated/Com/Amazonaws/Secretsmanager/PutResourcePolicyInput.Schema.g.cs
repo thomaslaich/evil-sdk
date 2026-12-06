@@ -63,14 +63,7 @@ public static partial class PutResourcePolicyInputSchema
                 new(
                     "BlockPublicPolicy",
                     Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(ShapeId.Parse("smithy.api#default")),
-                    ]
+                    traits: [new Trait(ShapeId.Parse("smithy.api#default"))]
                 ),
             ],
             [

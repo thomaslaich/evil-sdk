@@ -57,17 +57,7 @@ public static partial class PutDestinationPolicyInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "forceUpdate",
-                    Target2,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("forceUpdate", Target2),
             ],
             [
                 new Trait(

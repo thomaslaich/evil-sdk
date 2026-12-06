@@ -69,10 +69,6 @@ public static partial class UpdateLogAnomalyDetectorInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document>
@@ -84,17 +80,7 @@ public static partial class UpdateLogAnomalyDetectorInputSchema
                         ),
                     ]
                 ),
-                new(
-                    "enabled",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("enabled", Target4),
             ],
             [
                 new Trait(

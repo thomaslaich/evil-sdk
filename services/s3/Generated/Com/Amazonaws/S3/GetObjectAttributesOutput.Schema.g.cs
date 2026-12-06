@@ -39,10 +39,6 @@ public static partial class GetObjectAttributesOutputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#httpHeader"),
                             Document.From("x-amz-delete-marker")
                         ),
@@ -85,17 +81,7 @@ public static partial class GetObjectAttributesOutputSchema
                 new("Checksum", Target5),
                 new("ObjectParts", Target6),
                 new("StorageClass", Target7),
-                new(
-                    "ObjectSize",
-                    Target8,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("ObjectSize", Target8),
             ],
             [
                 new Trait(

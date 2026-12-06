@@ -35,23 +35,6 @@ public static partial class PutBucketMetricsConfigurationSchema
                         }
                     )
                 ),
-                new Trait(
-                    ShapeId.Parse("smithy.rules#staticContextParams"),
-                    Document.From(
-                        new Dictionary<string, Document>
-                        {
-                            {
-                                "UseS3ExpressControlEndpoint",
-                                Document.From(
-                                    new Dictionary<string, Document>
-                                    {
-                                        { "value", Document.From(true) },
-                                    }
-                                )
-                            },
-                        }
-                    )
-                ),
             ]
         );
 }

@@ -52,28 +52,8 @@ public static partial class LocalSecondaryIndexDescriptionSchema
                 ),
                 new("KeySchema", Target1),
                 new("Projection", Target2),
-                new(
-                    "IndexSizeBytes",
-                    Target3,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
-                new(
-                    "ItemCount",
-                    Target4,
-                    traits:
-                    [
-                        new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                    ]
-                ),
+                new("IndexSizeBytes", Target3),
+                new("ItemCount", Target4),
                 new("IndexArn", Target5),
             ],
             null

@@ -55,10 +55,6 @@ public static partial class UpdateShardCountInputSchema
                     traits:
                     [
                         new Trait(
-                            ShapeId.Parse("smithy.api#box"),
-                            Document.From(new Dictionary<string, Document> { })
-                        ),
-                        new Trait(
                             ShapeId.Parse("smithy.api#range"),
                             Document.From(
                                 new Dictionary<string, Document> { { "min", Document.From(1m) } }
@@ -86,15 +82,6 @@ public static partial class UpdateShardCountInputSchema
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+$")
                         ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("StreamARN") },
-                                }
-                            )
-                        ),
                     ]
                 ),
                 new(
@@ -115,15 +102,6 @@ public static partial class UpdateShardCountInputSchema
                         new Trait(
                             ShapeId.Parse("smithy.api#pattern"),
                             Document.From("^[a-z0-9]{20}-[a-z0-9]{3}$")
-                        ),
-                        new Trait(
-                            ShapeId.Parse("smithy.rules#contextParam"),
-                            Document.From(
-                                new Dictionary<string, Document>
-                                {
-                                    { "name", Document.From("StreamId") },
-                                }
-                            )
                         ),
                     ]
                 ),
