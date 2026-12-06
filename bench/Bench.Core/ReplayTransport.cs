@@ -14,10 +14,9 @@ namespace Bench;
 /// the same byte array, as a socket handler would give a fresh one over the network buffer.
 /// </para>
 /// <para>
-/// The captured <c>x-amz-crc32</c> header is not replayed. The AWS SDK validates it whenever it is
-/// present and has no setting to turn that off, while NSmithy has no httpChecksum support yet;
-/// leaving the header out is how the AWS SDK's validation is turned off. The parity tests check
-/// that the AWS SDK does validate it when it is there, so this is known to matter.
+/// The captured <c>x-amz-crc32</c> header is replayed with the rest, so both SDKs validate the
+/// body against it in the timed path, as they would against DynamoDB. The parity tests check that
+/// each SDK fails the call when the checksum is wrong.
 /// </para>
 /// </remarks>
 public sealed class ReplayTransport : HttpMessageHandler
@@ -28,7 +27,7 @@ public sealed class ReplayTransport : HttpMessageHandler
     private readonly (string Name, string Value)[] headers;
     private readonly List<WireRequest>? captures;
 
-    public ReplayTransport(GoldenResponse response, bool record = false, bool replayCrc32 = false)
+    public ReplayTransport(GoldenResponse response, bool record = false)
     {
         ArgumentNullException.ThrowIfNull(response);
         status = response.Status;
@@ -36,7 +35,6 @@ public sealed class ReplayTransport : HttpMessageHandler
         contentType = response.ContentType;
         headers = response
             .Headers.Where(h => !h.Key.Equals("Content-Type", StringComparison.OrdinalIgnoreCase))
-            .Where(h => replayCrc32 || !h.Key.Equals("x-amz-crc32", StringComparison.OrdinalIgnoreCase))
             .Select(h => (h.Key, h.Value))
             .ToArray();
         captures = record ? [] : null;

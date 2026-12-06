@@ -1,5 +1,6 @@
 using Amazon.Runtime;
 using Amazon.DynamoDBv2.Model;
+using NSmithy.Aws;
 
 namespace Bench.Parity;
 
@@ -37,32 +38,47 @@ public sealed class ParityTests
     }
 
     /// <summary>
-    /// The replay leaves out x-amz-crc32 because the AWS SDK checks it whenever it is present.
-    /// This proves the check is real: with a wrong checksum replayed, the call fails.
+    /// The replay sends the captured x-amz-crc32, so both SDKs validate it in the timed path. This
+    /// proves each check is real: with a wrong checksum replayed, the call fails. The parity gate
+    /// covers the captured, correct checksum for every scenario.
     /// </summary>
     [Fact]
-    public async Task AwsSdkValidatesCrc32WhenTheHeaderIsReplayed()
+    public async Task BothSdksRejectAWrongCrc32()
     {
         var golden = Golden.Load("get-item-hit");
         var headers = new SortedDictionary<string, string>(golden.Response.Headers) { ["x-amz-crc32"] = "1" };
-        using var transport = new ReplayTransport(golden.Response with { Headers = headers }, replayCrc32: true);
-        using var client = Clients.CreateAws(transport);
+        var tampered = golden.Response with { Headers = headers };
+        var scenario = Scenarios.ByName("get-item-hit");
 
-        var call = Scenarios.ByName("get-item-hit").PrepareAws(client);
-        var error = await Assert.ThrowsAnyAsync<Exception>(call);
-        Assert.Contains("CRC", error.ToString(), StringComparison.OrdinalIgnoreCase);
+        using (var transport = new ReplayTransport(tampered))
+        using (var aws = Clients.CreateAws(transport))
+        {
+            var error = await Assert.ThrowsAnyAsync<Exception>(scenario.PrepareAws(aws));
+            Assert.Contains("CRC", error.ToString(), StringComparison.OrdinalIgnoreCase);
+        }
+
+        using (var transport = new ReplayTransport(tampered))
+        using (var ns = Clients.CreateNSmithy(transport))
+        {
+            await Assert.ThrowsAsync<AwsChecksumMismatchException>(scenario.PrepareNSmithy(ns.Client));
+        }
     }
 
-    /// <summary>And with the captured, correct checksum replayed, the call succeeds.</summary>
+    /// <summary>And with the captured, correct checksum replayed, both calls succeed.</summary>
     [Fact]
-    public async Task AwsSdkAcceptsTheCapturedCrc32()
+    public async Task BothSdksAcceptTheCapturedCrc32()
     {
         var golden = Golden.Load("get-item-hit");
-        using var transport = new ReplayTransport(golden.Response, replayCrc32: true);
-        using var client = Clients.CreateAws(transport);
+        Assert.True(golden.Response.Headers.ContainsKey("x-amz-crc32"), "the capture has no x-amz-crc32");
+        var scenario = Scenarios.ByName("get-item-hit");
 
-        var result = await Scenarios.ByName("get-item-hit").PrepareAws(client)();
-        Assert.NotNull(((GetItemResponse)result).Item);
+        using (var transport = new ReplayTransport(golden.Response))
+        using (var aws = Clients.CreateAws(transport))
+            Assert.NotNull(((GetItemResponse)await scenario.PrepareAws(aws)()).Item);
+
+        using (var transport = new ReplayTransport(golden.Response))
+        using (var ns = Clients.CreateNSmithy(transport))
+            Assert.NotNull(await scenario.PrepareNSmithy(ns.Client)());
     }
 
     /// <summary>Retries are off on both sides: a 500 is surfaced after one request.</summary>
