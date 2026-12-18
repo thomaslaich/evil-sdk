@@ -34,6 +34,11 @@ does not match the pinned version: the Smithy dependency JARs are pinned to
 csharpier it finds. To bump Smithy, change `pixi.toml` and `SMITHY_VERSION`
 together.
 
+If you use [direnv](https://direnv.net/) with `layout pixi` support, review
+`.envrc`, `pixi.toml` and `pixi.lock`, then run `direnv allow` in the repo root.
+Run `direnv allow` again if prompted for the Pixi files. This activates the
+locked environment on entry so you can skip `pixi shell`.
+
 ```sh
 git submodule update --init --depth 1
 pixi shell
