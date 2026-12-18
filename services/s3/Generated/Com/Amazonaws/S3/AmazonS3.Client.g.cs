@@ -25264,2034 +25264,940 @@ public static class AmazonS3ClientExtensions
 /// </summary>
 public sealed class AmazonS3Client : IAmazonS3Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly Func<string> idempotencyTokenProvider;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AbortMultipartUploadInput,
         AbortMultipartUploadOutput
-    > AbortMultipartUploadBinding;
-    private readonly SmithyOperationBinding<
+    > AbortMultipartUploadOperation;
+    private readonly ClientOperation<
         CompleteMultipartUploadInput,
         CompleteMultipartUploadOutput
-    > CompleteMultipartUploadBinding;
-    private readonly SmithyOperationBinding<CopyObjectInput, CopyObjectOutput> CopyObjectBinding;
-    private readonly SmithyOperationBinding<
-        CreateBucketInput,
-        CreateBucketOutput
-    > CreateBucketBinding;
-    private readonly SmithyOperationBinding<
+    > CompleteMultipartUploadOperation;
+    private readonly ClientOperation<CopyObjectInput, CopyObjectOutput> CopyObjectOperation;
+    private readonly ClientOperation<CreateBucketInput, CreateBucketOutput> CreateBucketOperation;
+    private readonly ClientOperation<
         CreateBucketMetadataConfigurationInput,
         CreateBucketMetadataConfigurationOutput
-    > CreateBucketMetadataConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > CreateBucketMetadataConfigurationOperation;
+    private readonly ClientOperation<
         CreateBucketMetadataTableConfigurationInput,
         CreateBucketMetadataTableConfigurationOutput
-    > CreateBucketMetadataTableConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > CreateBucketMetadataTableConfigurationOperation;
+    private readonly ClientOperation<
         CreateMultipartUploadInput,
         CreateMultipartUploadOutput
-    > CreateMultipartUploadBinding;
-    private readonly SmithyOperationBinding<
+    > CreateMultipartUploadOperation;
+    private readonly ClientOperation<
         CreateSessionInput,
         CreateSessionOutput
-    > CreateSessionBinding;
-    private readonly SmithyOperationBinding<
-        DeleteBucketInput,
-        DeleteBucketOutput
-    > DeleteBucketBinding;
-    private readonly SmithyOperationBinding<
+    > CreateSessionOperation;
+    private readonly ClientOperation<DeleteBucketInput, DeleteBucketOutput> DeleteBucketOperation;
+    private readonly ClientOperation<
         DeleteBucketAnalyticsConfigurationInput,
         DeleteBucketAnalyticsConfigurationOutput
-    > DeleteBucketAnalyticsConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketAnalyticsConfigurationOperation;
+    private readonly ClientOperation<
         DeleteBucketCorsInput,
         DeleteBucketCorsOutput
-    > DeleteBucketCorsBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketCorsOperation;
+    private readonly ClientOperation<
         DeleteBucketEncryptionInput,
         DeleteBucketEncryptionOutput
-    > DeleteBucketEncryptionBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketEncryptionOperation;
+    private readonly ClientOperation<
         DeleteBucketIntelligentTieringConfigurationInput,
         DeleteBucketIntelligentTieringConfigurationOutput
-    > DeleteBucketIntelligentTieringConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketIntelligentTieringConfigurationOperation;
+    private readonly ClientOperation<
         DeleteBucketInventoryConfigurationInput,
         DeleteBucketInventoryConfigurationOutput
-    > DeleteBucketInventoryConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketInventoryConfigurationOperation;
+    private readonly ClientOperation<
         DeleteBucketLifecycleInput,
         DeleteBucketLifecycleOutput
-    > DeleteBucketLifecycleBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketLifecycleOperation;
+    private readonly ClientOperation<
         DeleteBucketMetadataConfigurationInput,
         DeleteBucketMetadataConfigurationOutput
-    > DeleteBucketMetadataConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketMetadataConfigurationOperation;
+    private readonly ClientOperation<
         DeleteBucketMetadataTableConfigurationInput,
         DeleteBucketMetadataTableConfigurationOutput
-    > DeleteBucketMetadataTableConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketMetadataTableConfigurationOperation;
+    private readonly ClientOperation<
         DeleteBucketMetricsConfigurationInput,
         DeleteBucketMetricsConfigurationOutput
-    > DeleteBucketMetricsConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketMetricsConfigurationOperation;
+    private readonly ClientOperation<
         DeleteBucketOwnershipControlsInput,
         DeleteBucketOwnershipControlsOutput
-    > DeleteBucketOwnershipControlsBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketOwnershipControlsOperation;
+    private readonly ClientOperation<
         DeleteBucketPolicyInput,
         DeleteBucketPolicyOutput
-    > DeleteBucketPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketPolicyOperation;
+    private readonly ClientOperation<
         DeleteBucketReplicationInput,
         DeleteBucketReplicationOutput
-    > DeleteBucketReplicationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketReplicationOperation;
+    private readonly ClientOperation<
         DeleteBucketTaggingInput,
         DeleteBucketTaggingOutput
-    > DeleteBucketTaggingBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketTaggingOperation;
+    private readonly ClientOperation<
         DeleteBucketWebsiteInput,
         DeleteBucketWebsiteOutput
-    > DeleteBucketWebsiteBinding;
-    private readonly SmithyOperationBinding<
-        DeleteObjectInput,
-        DeleteObjectOutput
-    > DeleteObjectBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteBucketWebsiteOperation;
+    private readonly ClientOperation<DeleteObjectInput, DeleteObjectOutput> DeleteObjectOperation;
+    private readonly ClientOperation<
         DeleteObjectAnnotationInput,
         DeleteObjectAnnotationOutput
-    > DeleteObjectAnnotationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteObjectAnnotationOperation;
+    private readonly ClientOperation<
         DeleteObjectTaggingInput,
         DeleteObjectTaggingOutput
-    > DeleteObjectTaggingBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteObjectTaggingOperation;
+    private readonly ClientOperation<
         DeleteObjectsInput,
         DeleteObjectsOutput
-    > DeleteObjectsBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteObjectsOperation;
+    private readonly ClientOperation<
         DeletePublicAccessBlockInput,
         DeletePublicAccessBlockOutput
-    > DeletePublicAccessBlockBinding;
-    private readonly SmithyOperationBinding<
+    > DeletePublicAccessBlockOperation;
+    private readonly ClientOperation<
         GetBucketAbacInput,
         GetBucketAbacOutput
-    > GetBucketAbacBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketAbacOperation;
+    private readonly ClientOperation<
         GetBucketAccelerateConfigurationInput,
         GetBucketAccelerateConfigurationOutput
-    > GetBucketAccelerateConfigurationBinding;
-    private readonly SmithyOperationBinding<
-        GetBucketAclInput,
-        GetBucketAclOutput
-    > GetBucketAclBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketAccelerateConfigurationOperation;
+    private readonly ClientOperation<GetBucketAclInput, GetBucketAclOutput> GetBucketAclOperation;
+    private readonly ClientOperation<
         GetBucketAnalyticsConfigurationInput,
         GetBucketAnalyticsConfigurationOutput
-    > GetBucketAnalyticsConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketAnalyticsConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketCorsInput,
         GetBucketCorsOutput
-    > GetBucketCorsBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketCorsOperation;
+    private readonly ClientOperation<
         GetBucketEncryptionInput,
         GetBucketEncryptionOutput
-    > GetBucketEncryptionBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketEncryptionOperation;
+    private readonly ClientOperation<
         GetBucketIntelligentTieringConfigurationInput,
         GetBucketIntelligentTieringConfigurationOutput
-    > GetBucketIntelligentTieringConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketIntelligentTieringConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketInventoryConfigurationInput,
         GetBucketInventoryConfigurationOutput
-    > GetBucketInventoryConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketInventoryConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketLifecycleConfigurationInput,
         GetBucketLifecycleConfigurationOutput
-    > GetBucketLifecycleConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketLifecycleConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketLocationInput,
         GetBucketLocationOutput
-    > GetBucketLocationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketLocationOperation;
+    private readonly ClientOperation<
         GetBucketLoggingInput,
         GetBucketLoggingOutput
-    > GetBucketLoggingBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketLoggingOperation;
+    private readonly ClientOperation<
         GetBucketMetadataConfigurationInput,
         GetBucketMetadataConfigurationOutput
-    > GetBucketMetadataConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketMetadataConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketMetadataTableConfigurationInput,
         GetBucketMetadataTableConfigurationOutput
-    > GetBucketMetadataTableConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketMetadataTableConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketMetricsConfigurationInput,
         GetBucketMetricsConfigurationOutput
-    > GetBucketMetricsConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketMetricsConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketNotificationConfigurationInput,
         GetBucketNotificationConfigurationOutput
-    > GetBucketNotificationConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketNotificationConfigurationOperation;
+    private readonly ClientOperation<
         GetBucketOwnershipControlsInput,
         GetBucketOwnershipControlsOutput
-    > GetBucketOwnershipControlsBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketOwnershipControlsOperation;
+    private readonly ClientOperation<
         GetBucketPolicyInput,
         GetBucketPolicyOutput
-    > GetBucketPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketPolicyOperation;
+    private readonly ClientOperation<
         GetBucketPolicyStatusInput,
         GetBucketPolicyStatusOutput
-    > GetBucketPolicyStatusBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketPolicyStatusOperation;
+    private readonly ClientOperation<
         GetBucketReplicationInput,
         GetBucketReplicationOutput
-    > GetBucketReplicationBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketReplicationOperation;
+    private readonly ClientOperation<
         GetBucketRequestPaymentInput,
         GetBucketRequestPaymentOutput
-    > GetBucketRequestPaymentBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketRequestPaymentOperation;
+    private readonly ClientOperation<
         GetBucketTaggingInput,
         GetBucketTaggingOutput
-    > GetBucketTaggingBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketTaggingOperation;
+    private readonly ClientOperation<
         GetBucketVersioningInput,
         GetBucketVersioningOutput
-    > GetBucketVersioningBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketVersioningOperation;
+    private readonly ClientOperation<
         GetBucketWebsiteInput,
         GetBucketWebsiteOutput
-    > GetBucketWebsiteBinding;
-    private readonly SmithyOperationBinding<GetObjectInput, GetObjectOutput> GetObjectBinding;
-    private readonly SmithyOperationBinding<
-        GetObjectAclInput,
-        GetObjectAclOutput
-    > GetObjectAclBinding;
-    private readonly SmithyOperationBinding<
+    > GetBucketWebsiteOperation;
+    private readonly ClientOperation<GetObjectInput, GetObjectOutput> GetObjectOperation;
+    private readonly ClientOperation<GetObjectAclInput, GetObjectAclOutput> GetObjectAclOperation;
+    private readonly ClientOperation<
         GetObjectAnnotationInput,
         GetObjectAnnotationOutput
-    > GetObjectAnnotationBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectAnnotationOperation;
+    private readonly ClientOperation<
         GetObjectAttributesInput,
         GetObjectAttributesOutput
-    > GetObjectAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectAttributesOperation;
+    private readonly ClientOperation<
         GetObjectLegalHoldInput,
         GetObjectLegalHoldOutput
-    > GetObjectLegalHoldBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectLegalHoldOperation;
+    private readonly ClientOperation<
         GetObjectLockConfigurationInput,
         GetObjectLockConfigurationOutput
-    > GetObjectLockConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectLockConfigurationOperation;
+    private readonly ClientOperation<
         GetObjectRetentionInput,
         GetObjectRetentionOutput
-    > GetObjectRetentionBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectRetentionOperation;
+    private readonly ClientOperation<
         GetObjectTaggingInput,
         GetObjectTaggingOutput
-    > GetObjectTaggingBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectTaggingOperation;
+    private readonly ClientOperation<
         GetObjectTorrentInput,
         GetObjectTorrentOutput
-    > GetObjectTorrentBinding;
-    private readonly SmithyOperationBinding<
+    > GetObjectTorrentOperation;
+    private readonly ClientOperation<
         GetPublicAccessBlockInput,
         GetPublicAccessBlockOutput
-    > GetPublicAccessBlockBinding;
-    private readonly SmithyOperationBinding<HeadBucketInput, HeadBucketOutput> HeadBucketBinding;
-    private readonly SmithyOperationBinding<HeadObjectInput, HeadObjectOutput> HeadObjectBinding;
-    private readonly SmithyOperationBinding<
+    > GetPublicAccessBlockOperation;
+    private readonly ClientOperation<HeadBucketInput, HeadBucketOutput> HeadBucketOperation;
+    private readonly ClientOperation<HeadObjectInput, HeadObjectOutput> HeadObjectOperation;
+    private readonly ClientOperation<
         ListBucketAnalyticsConfigurationsInput,
         ListBucketAnalyticsConfigurationsOutput
-    > ListBucketAnalyticsConfigurationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListBucketAnalyticsConfigurationsOperation;
+    private readonly ClientOperation<
         ListBucketIntelligentTieringConfigurationsInput,
         ListBucketIntelligentTieringConfigurationsOutput
-    > ListBucketIntelligentTieringConfigurationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListBucketIntelligentTieringConfigurationsOperation;
+    private readonly ClientOperation<
         ListBucketInventoryConfigurationsInput,
         ListBucketInventoryConfigurationsOutput
-    > ListBucketInventoryConfigurationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListBucketInventoryConfigurationsOperation;
+    private readonly ClientOperation<
         ListBucketMetricsConfigurationsInput,
         ListBucketMetricsConfigurationsOutput
-    > ListBucketMetricsConfigurationsBinding;
-    private readonly SmithyOperationBinding<ListBucketsInput, ListBucketsOutput> ListBucketsBinding;
-    private readonly SmithyOperationBinding<
+    > ListBucketMetricsConfigurationsOperation;
+    private readonly ClientOperation<ListBucketsInput, ListBucketsOutput> ListBucketsOperation;
+    private readonly ClientOperation<
         ListDirectoryBucketsInput,
         ListDirectoryBucketsOutput
-    > ListDirectoryBucketsBinding;
-    private readonly SmithyOperationBinding<
+    > ListDirectoryBucketsOperation;
+    private readonly ClientOperation<
         ListMultipartUploadsInput,
         ListMultipartUploadsOutput
-    > ListMultipartUploadsBinding;
-    private readonly SmithyOperationBinding<
+    > ListMultipartUploadsOperation;
+    private readonly ClientOperation<
         ListObjectAnnotationsInput,
         ListObjectAnnotationsOutput
-    > ListObjectAnnotationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListObjectAnnotationsOperation;
+    private readonly ClientOperation<
         ListObjectVersionsInput,
         ListObjectVersionsOutput
-    > ListObjectVersionsBinding;
-    private readonly SmithyOperationBinding<ListObjectsInput, ListObjectsOutput> ListObjectsBinding;
-    private readonly SmithyOperationBinding<
+    > ListObjectVersionsOperation;
+    private readonly ClientOperation<ListObjectsInput, ListObjectsOutput> ListObjectsOperation;
+    private readonly ClientOperation<
         ListObjectsV2Input,
         ListObjectsV2Output
-    > ListObjectsV2Binding;
-    private readonly SmithyOperationBinding<ListPartsInput, ListPartsOutput> ListPartsBinding;
-    private readonly SmithyOperationBinding<
+    > ListObjectsV2Operation;
+    private readonly ClientOperation<ListPartsInput, ListPartsOutput> ListPartsOperation;
+    private readonly ClientOperation<
         PutBucketAbacInput,
         PutBucketAbacOutput
-    > PutBucketAbacBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketAbacOperation;
+    private readonly ClientOperation<
         PutBucketAccelerateConfigurationInput,
         PutBucketAccelerateConfigurationOutput
-    > PutBucketAccelerateConfigurationBinding;
-    private readonly SmithyOperationBinding<
-        PutBucketAclInput,
-        PutBucketAclOutput
-    > PutBucketAclBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketAccelerateConfigurationOperation;
+    private readonly ClientOperation<PutBucketAclInput, PutBucketAclOutput> PutBucketAclOperation;
+    private readonly ClientOperation<
         PutBucketAnalyticsConfigurationInput,
         PutBucketAnalyticsConfigurationOutput
-    > PutBucketAnalyticsConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketAnalyticsConfigurationOperation;
+    private readonly ClientOperation<
         PutBucketCorsInput,
         PutBucketCorsOutput
-    > PutBucketCorsBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketCorsOperation;
+    private readonly ClientOperation<
         PutBucketEncryptionInput,
         PutBucketEncryptionOutput
-    > PutBucketEncryptionBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketEncryptionOperation;
+    private readonly ClientOperation<
         PutBucketIntelligentTieringConfigurationInput,
         PutBucketIntelligentTieringConfigurationOutput
-    > PutBucketIntelligentTieringConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketIntelligentTieringConfigurationOperation;
+    private readonly ClientOperation<
         PutBucketInventoryConfigurationInput,
         PutBucketInventoryConfigurationOutput
-    > PutBucketInventoryConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketInventoryConfigurationOperation;
+    private readonly ClientOperation<
         PutBucketLifecycleConfigurationInput,
         PutBucketLifecycleConfigurationOutput
-    > PutBucketLifecycleConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketLifecycleConfigurationOperation;
+    private readonly ClientOperation<
         PutBucketLoggingInput,
         PutBucketLoggingOutput
-    > PutBucketLoggingBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketLoggingOperation;
+    private readonly ClientOperation<
         PutBucketMetricsConfigurationInput,
         PutBucketMetricsConfigurationOutput
-    > PutBucketMetricsConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketMetricsConfigurationOperation;
+    private readonly ClientOperation<
         PutBucketNotificationConfigurationInput,
         PutBucketNotificationConfigurationOutput
-    > PutBucketNotificationConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketNotificationConfigurationOperation;
+    private readonly ClientOperation<
         PutBucketOwnershipControlsInput,
         PutBucketOwnershipControlsOutput
-    > PutBucketOwnershipControlsBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketOwnershipControlsOperation;
+    private readonly ClientOperation<
         PutBucketPolicyInput,
         PutBucketPolicyOutput
-    > PutBucketPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketPolicyOperation;
+    private readonly ClientOperation<
         PutBucketReplicationInput,
         PutBucketReplicationOutput
-    > PutBucketReplicationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketReplicationOperation;
+    private readonly ClientOperation<
         PutBucketRequestPaymentInput,
         PutBucketRequestPaymentOutput
-    > PutBucketRequestPaymentBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketRequestPaymentOperation;
+    private readonly ClientOperation<
         PutBucketTaggingInput,
         PutBucketTaggingOutput
-    > PutBucketTaggingBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketTaggingOperation;
+    private readonly ClientOperation<
         PutBucketVersioningInput,
         PutBucketVersioningOutput
-    > PutBucketVersioningBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketVersioningOperation;
+    private readonly ClientOperation<
         PutBucketWebsiteInput,
         PutBucketWebsiteOutput
-    > PutBucketWebsiteBinding;
-    private readonly SmithyOperationBinding<PutObjectInput, PutObjectOutput> PutObjectBinding;
-    private readonly SmithyOperationBinding<
-        PutObjectAclInput,
-        PutObjectAclOutput
-    > PutObjectAclBinding;
-    private readonly SmithyOperationBinding<
+    > PutBucketWebsiteOperation;
+    private readonly ClientOperation<PutObjectInput, PutObjectOutput> PutObjectOperation;
+    private readonly ClientOperation<PutObjectAclInput, PutObjectAclOutput> PutObjectAclOperation;
+    private readonly ClientOperation<
         PutObjectAnnotationInput,
         PutObjectAnnotationOutput
-    > PutObjectAnnotationBinding;
-    private readonly SmithyOperationBinding<
+    > PutObjectAnnotationOperation;
+    private readonly ClientOperation<
         PutObjectLegalHoldInput,
         PutObjectLegalHoldOutput
-    > PutObjectLegalHoldBinding;
-    private readonly SmithyOperationBinding<
+    > PutObjectLegalHoldOperation;
+    private readonly ClientOperation<
         PutObjectLockConfigurationInput,
         PutObjectLockConfigurationOutput
-    > PutObjectLockConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutObjectLockConfigurationOperation;
+    private readonly ClientOperation<
         PutObjectRetentionInput,
         PutObjectRetentionOutput
-    > PutObjectRetentionBinding;
-    private readonly SmithyOperationBinding<
+    > PutObjectRetentionOperation;
+    private readonly ClientOperation<
         PutObjectTaggingInput,
         PutObjectTaggingOutput
-    > PutObjectTaggingBinding;
-    private readonly SmithyOperationBinding<
+    > PutObjectTaggingOperation;
+    private readonly ClientOperation<
         PutPublicAccessBlockInput,
         PutPublicAccessBlockOutput
-    > PutPublicAccessBlockBinding;
-    private readonly SmithyOperationBinding<
-        RenameObjectInput,
-        RenameObjectOutput
-    > RenameObjectBinding;
-    private readonly SmithyOperationBinding<
+    > PutPublicAccessBlockOperation;
+    private readonly ClientOperation<RenameObjectInput, RenameObjectOutput> RenameObjectOperation;
+    private readonly ClientOperation<
         RestoreObjectInput,
         RestoreObjectOutput
-    > RestoreObjectBinding;
-    private readonly SmithyOperationBinding<
+    > RestoreObjectOperation;
+    private readonly ClientOperation<
         UpdateBucketMetadataAnnotationTableConfigurationInput,
         UpdateBucketMetadataAnnotationTableConfigurationOutput
-    > UpdateBucketMetadataAnnotationTableConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateBucketMetadataAnnotationTableConfigurationOperation;
+    private readonly ClientOperation<
         UpdateBucketMetadataInventoryTableConfigurationInput,
         UpdateBucketMetadataInventoryTableConfigurationOutput
-    > UpdateBucketMetadataInventoryTableConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateBucketMetadataInventoryTableConfigurationOperation;
+    private readonly ClientOperation<
         UpdateBucketMetadataJournalTableConfigurationInput,
         UpdateBucketMetadataJournalTableConfigurationOutput
-    > UpdateBucketMetadataJournalTableConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateBucketMetadataJournalTableConfigurationOperation;
+    private readonly ClientOperation<
         UpdateObjectEncryptionInput,
         UpdateObjectEncryptionOutput
-    > UpdateObjectEncryptionBinding;
-    private readonly SmithyOperationBinding<UploadPartInput, UploadPartOutput> UploadPartBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateObjectEncryptionOperation;
+    private readonly ClientOperation<UploadPartInput, UploadPartOutput> UploadPartOperation;
+    private readonly ClientOperation<
         UploadPartCopyInput,
         UploadPartCopyOutput
-    > UploadPartCopyBinding;
-    private readonly SmithyOperationBinding<
+    > UploadPartCopyOperation;
+    private readonly ClientOperation<
         WriteGetObjectResponseInput,
         WriteGetObjectResponseOutput
-    > WriteGetObjectResponseBinding;
+    > WriteGetObjectResponseOperation;
 
     public AmazonS3Client(Uri endpoint, AmazonS3ClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public AmazonS3Client(AmazonS3ClientConfig config)
+        : this(CreateClientCore(config, null)) { }
+
+    public AmazonS3Client(HttpClient httpClient, AmazonS3ClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new AmazonS3ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AmazonS3Client(SmithyClientRuntime runtime, AmazonS3ClientConfig? config = null)
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema,
+                runtime,
+                config ?? new AmazonS3ClientConfig(),
+                static () => new RestXmlProtocol()
+            )
+        ) { }
+
+    private AmazonS3Client(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema,
-            config,
-            static () => new RestXmlProtocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AmazonS3EndpointResolver(config, endpoint),
-            serviceInterceptors: ServiceInterceptors(config)
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
+        this.serviceClient = serviceClient;
         try
         {
-            this.AbortMultipartUploadBinding = new SmithyOperationBinding<
-                AbortMultipartUploadInput,
-                AbortMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema
+            this.AbortMultipartUploadOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CompleteMultipartUploadBinding = new SmithyOperationBinding<
-                CompleteMultipartUploadInput,
-                CompleteMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema
+            this.CompleteMultipartUploadOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CopyObjectBinding = new SmithyOperationBinding<CopyObjectInput, CopyObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema
+            this.CopyObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateBucketBinding = new SmithyOperationBinding<
-                CreateBucketInput,
-                CreateBucketOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema
+            this.CreateBucketOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                CreateBucketMetadataConfigurationInput,
-                CreateBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema
+            this.CreateBucketMetadataConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                CreateBucketMetadataTableConfigurationInput,
-                CreateBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.CreateBucketMetadataTableConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .CreateBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .CreateBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataTableConfigurationSchema.Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateMultipartUploadBinding = new SmithyOperationBinding<
-                CreateMultipartUploadInput,
-                CreateMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema
+            this.CreateMultipartUploadOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateSessionBinding = new SmithyOperationBinding<
-                CreateSessionInput,
-                CreateSessionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema
+            this.CreateSessionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketBinding = new SmithyOperationBinding<
-                DeleteBucketInput,
-                DeleteBucketOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema
+            this.DeleteBucketOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketAnalyticsConfigurationInput,
-                DeleteBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema
+            this.DeleteBucketAnalyticsConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketCorsBinding = new SmithyOperationBinding<
-                DeleteBucketCorsInput,
-                DeleteBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema
+            this.DeleteBucketCorsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketEncryptionBinding = new SmithyOperationBinding<
-                DeleteBucketEncryptionInput,
-                DeleteBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema
+            this.DeleteBucketEncryptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketIntelligentTieringConfigurationInput,
-                DeleteBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.DeleteBucketIntelligentTieringConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .DeleteBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .DeleteBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketIntelligentTieringConfigurationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketInventoryConfigurationInput,
-                DeleteBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema
+            this.DeleteBucketInventoryConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketLifecycleBinding = new SmithyOperationBinding<
-                DeleteBucketLifecycleInput,
-                DeleteBucketLifecycleOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema
+            this.DeleteBucketLifecycleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetadataConfigurationInput,
-                DeleteBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema
+            this.DeleteBucketMetadataConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetadataTableConfigurationInput,
-                DeleteBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.DeleteBucketMetadataTableConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .DeleteBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .DeleteBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataTableConfigurationSchema.Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetricsConfigurationInput,
-                DeleteBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema
+            this.DeleteBucketMetricsConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                DeleteBucketOwnershipControlsInput,
-                DeleteBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema
+            this.DeleteBucketOwnershipControlsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketPolicyBinding = new SmithyOperationBinding<
-                DeleteBucketPolicyInput,
-                DeleteBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema
+            this.DeleteBucketPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketReplicationBinding = new SmithyOperationBinding<
-                DeleteBucketReplicationInput,
-                DeleteBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema
+            this.DeleteBucketReplicationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketTaggingBinding = new SmithyOperationBinding<
-                DeleteBucketTaggingInput,
-                DeleteBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema
+            this.DeleteBucketTaggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteBucketWebsiteBinding = new SmithyOperationBinding<
-                DeleteBucketWebsiteInput,
-                DeleteBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema
+            this.DeleteBucketWebsiteOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteObjectBinding = new SmithyOperationBinding<
-                DeleteObjectInput,
-                DeleteObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema
+            this.DeleteObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteObjectAnnotationBinding = new SmithyOperationBinding<
-                DeleteObjectAnnotationInput,
-                DeleteObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema
+            this.DeleteObjectAnnotationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteObjectTaggingBinding = new SmithyOperationBinding<
-                DeleteObjectTaggingInput,
-                DeleteObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema
+            this.DeleteObjectTaggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteObjectsBinding = new SmithyOperationBinding<
-                DeleteObjectsInput,
-                DeleteObjectsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema
+            this.DeleteObjectsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeletePublicAccessBlockBinding = new SmithyOperationBinding<
-                DeletePublicAccessBlockInput,
-                DeletePublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema
+            this.DeletePublicAccessBlockOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketAbacBinding = new SmithyOperationBinding<
-                GetBucketAbacInput,
-                GetBucketAbacOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema
+            this.GetBucketAbacOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketAccelerateConfigurationBinding = new SmithyOperationBinding<
-                GetBucketAccelerateConfigurationInput,
-                GetBucketAccelerateConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema
+            this.GetBucketAccelerateConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketAclBinding = new SmithyOperationBinding<
-                GetBucketAclInput,
-                GetBucketAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema
+            this.GetBucketAclOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                GetBucketAnalyticsConfigurationInput,
-                GetBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema
+            this.GetBucketAnalyticsConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketCorsBinding = new SmithyOperationBinding<
-                GetBucketCorsInput,
-                GetBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema
+            this.GetBucketCorsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketEncryptionBinding = new SmithyOperationBinding<
-                GetBucketEncryptionInput,
-                GetBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema
+            this.GetBucketEncryptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                GetBucketIntelligentTieringConfigurationInput,
-                GetBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.GetBucketIntelligentTieringConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .GetBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .GetBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketIntelligentTieringConfigurationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                GetBucketInventoryConfigurationInput,
-                GetBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema
+            this.GetBucketInventoryConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketLifecycleConfigurationBinding = new SmithyOperationBinding<
-                GetBucketLifecycleConfigurationInput,
-                GetBucketLifecycleConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema
+            this.GetBucketLifecycleConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketLocationBinding = new SmithyOperationBinding<
-                GetBucketLocationInput,
-                GetBucketLocationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema
+            this.GetBucketLocationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketLoggingBinding = new SmithyOperationBinding<
-                GetBucketLoggingInput,
-                GetBucketLoggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema
+            this.GetBucketLoggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetadataConfigurationInput,
-                GetBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema
+            this.GetBucketMetadataConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetadataTableConfigurationInput,
-                GetBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .GetBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataTableConfigurationSchema.Schema
+            this.GetBucketMetadataTableConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataTableConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetricsConfigurationInput,
-                GetBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema
+            this.GetBucketMetricsConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketNotificationConfigurationBinding = new SmithyOperationBinding<
-                GetBucketNotificationConfigurationInput,
-                GetBucketNotificationConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema
+            this.GetBucketNotificationConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                GetBucketOwnershipControlsInput,
-                GetBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema
+            this.GetBucketOwnershipControlsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketPolicyBinding = new SmithyOperationBinding<
-                GetBucketPolicyInput,
-                GetBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema
+            this.GetBucketPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketPolicyStatusBinding = new SmithyOperationBinding<
-                GetBucketPolicyStatusInput,
-                GetBucketPolicyStatusOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema
+            this.GetBucketPolicyStatusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketReplicationBinding = new SmithyOperationBinding<
-                GetBucketReplicationInput,
-                GetBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema
+            this.GetBucketReplicationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketRequestPaymentBinding = new SmithyOperationBinding<
-                GetBucketRequestPaymentInput,
-                GetBucketRequestPaymentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema
+            this.GetBucketRequestPaymentOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketTaggingBinding = new SmithyOperationBinding<
-                GetBucketTaggingInput,
-                GetBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema
+            this.GetBucketTaggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketVersioningBinding = new SmithyOperationBinding<
-                GetBucketVersioningInput,
-                GetBucketVersioningOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema
+            this.GetBucketVersioningOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetBucketWebsiteBinding = new SmithyOperationBinding<
-                GetBucketWebsiteInput,
-                GetBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema
+            this.GetBucketWebsiteOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectBinding = new SmithyOperationBinding<GetObjectInput, GetObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema
+            this.GetObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectAclBinding = new SmithyOperationBinding<
-                GetObjectAclInput,
-                GetObjectAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema
+            this.GetObjectAclOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectAnnotationBinding = new SmithyOperationBinding<
-                GetObjectAnnotationInput,
-                GetObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema
+            this.GetObjectAnnotationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectAttributesBinding = new SmithyOperationBinding<
-                GetObjectAttributesInput,
-                GetObjectAttributesOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema
+            this.GetObjectAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectLegalHoldBinding = new SmithyOperationBinding<
-                GetObjectLegalHoldInput,
-                GetObjectLegalHoldOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema
+            this.GetObjectLegalHoldOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectLockConfigurationBinding = new SmithyOperationBinding<
-                GetObjectLockConfigurationInput,
-                GetObjectLockConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema
+            this.GetObjectLockConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectRetentionBinding = new SmithyOperationBinding<
-                GetObjectRetentionInput,
-                GetObjectRetentionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema
+            this.GetObjectRetentionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectTaggingBinding = new SmithyOperationBinding<
-                GetObjectTaggingInput,
-                GetObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema
+            this.GetObjectTaggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetObjectTorrentBinding = new SmithyOperationBinding<
-                GetObjectTorrentInput,
-                GetObjectTorrentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema
+            this.GetObjectTorrentOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetPublicAccessBlockBinding = new SmithyOperationBinding<
-                GetPublicAccessBlockInput,
-                GetPublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema
+            this.GetPublicAccessBlockOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.HeadBucketBinding = new SmithyOperationBinding<HeadBucketInput, HeadBucketOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema
+            this.HeadBucketOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.HeadObjectBinding = new SmithyOperationBinding<HeadObjectInput, HeadObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema
+            this.HeadObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListBucketAnalyticsConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketAnalyticsConfigurationsInput,
-                ListBucketAnalyticsConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema
+            this.ListBucketAnalyticsConfigurationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListBucketIntelligentTieringConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketIntelligentTieringConfigurationsInput,
-                ListBucketIntelligentTieringConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.ListBucketIntelligentTieringConfigurationsOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .ListBucketIntelligentTieringConfigurationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .ListBucketIntelligentTieringConfigurationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .ListBucketIntelligentTieringConfigurationsSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListBucketInventoryConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketInventoryConfigurationsInput,
-                ListBucketInventoryConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema
+            this.ListBucketInventoryConfigurationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListBucketMetricsConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketMetricsConfigurationsInput,
-                ListBucketMetricsConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema
+            this.ListBucketMetricsConfigurationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListBucketsBinding = new SmithyOperationBinding<
-                ListBucketsInput,
-                ListBucketsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema
+            this.ListBucketsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListDirectoryBucketsBinding = new SmithyOperationBinding<
-                ListDirectoryBucketsInput,
-                ListDirectoryBucketsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema
+            this.ListDirectoryBucketsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListMultipartUploadsBinding = new SmithyOperationBinding<
-                ListMultipartUploadsInput,
-                ListMultipartUploadsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema
+            this.ListMultipartUploadsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListObjectAnnotationsBinding = new SmithyOperationBinding<
-                ListObjectAnnotationsInput,
-                ListObjectAnnotationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema
+            this.ListObjectAnnotationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListObjectVersionsBinding = new SmithyOperationBinding<
-                ListObjectVersionsInput,
-                ListObjectVersionsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema
+            this.ListObjectVersionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListObjectsBinding = new SmithyOperationBinding<
-                ListObjectsInput,
-                ListObjectsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema
+            this.ListObjectsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListObjectsV2Binding = new SmithyOperationBinding<
-                ListObjectsV2Input,
-                ListObjectsV2Output
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema
+            this.ListObjectsV2Operation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListPartsBinding = new SmithyOperationBinding<ListPartsInput, ListPartsOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema
+            this.ListPartsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketAbacBinding = new SmithyOperationBinding<
-                PutBucketAbacInput,
-                PutBucketAbacOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema
+            this.PutBucketAbacOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketAccelerateConfigurationBinding = new SmithyOperationBinding<
-                PutBucketAccelerateConfigurationInput,
-                PutBucketAccelerateConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema
+            this.PutBucketAccelerateConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketAclBinding = new SmithyOperationBinding<
-                PutBucketAclInput,
-                PutBucketAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema
+            this.PutBucketAclOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                PutBucketAnalyticsConfigurationInput,
-                PutBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema
+            this.PutBucketAnalyticsConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketCorsBinding = new SmithyOperationBinding<
-                PutBucketCorsInput,
-                PutBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema
+            this.PutBucketCorsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketEncryptionBinding = new SmithyOperationBinding<
-                PutBucketEncryptionInput,
-                PutBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema
+            this.PutBucketEncryptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                PutBucketIntelligentTieringConfigurationInput,
-                PutBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.PutBucketIntelligentTieringConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .PutBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .PutBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .PutBucketIntelligentTieringConfigurationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                PutBucketInventoryConfigurationInput,
-                PutBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema
+            this.PutBucketInventoryConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketLifecycleConfigurationBinding = new SmithyOperationBinding<
-                PutBucketLifecycleConfigurationInput,
-                PutBucketLifecycleConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema
+            this.PutBucketLifecycleConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketLoggingBinding = new SmithyOperationBinding<
-                PutBucketLoggingInput,
-                PutBucketLoggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema
+            this.PutBucketLoggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                PutBucketMetricsConfigurationInput,
-                PutBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema
+            this.PutBucketMetricsConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketNotificationConfigurationBinding = new SmithyOperationBinding<
-                PutBucketNotificationConfigurationInput,
-                PutBucketNotificationConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema
+            this.PutBucketNotificationConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                PutBucketOwnershipControlsInput,
-                PutBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema
+            this.PutBucketOwnershipControlsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketPolicyBinding = new SmithyOperationBinding<
-                PutBucketPolicyInput,
-                PutBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema
+            this.PutBucketPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketReplicationBinding = new SmithyOperationBinding<
-                PutBucketReplicationInput,
-                PutBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema
+            this.PutBucketReplicationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketRequestPaymentBinding = new SmithyOperationBinding<
-                PutBucketRequestPaymentInput,
-                PutBucketRequestPaymentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema
+            this.PutBucketRequestPaymentOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketTaggingBinding = new SmithyOperationBinding<
-                PutBucketTaggingInput,
-                PutBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema
+            this.PutBucketTaggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketVersioningBinding = new SmithyOperationBinding<
-                PutBucketVersioningInput,
-                PutBucketVersioningOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema
+            this.PutBucketVersioningOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBucketWebsiteBinding = new SmithyOperationBinding<
-                PutBucketWebsiteInput,
-                PutBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema
+            this.PutBucketWebsiteOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectBinding = new SmithyOperationBinding<PutObjectInput, PutObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema
+            this.PutObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectAclBinding = new SmithyOperationBinding<
-                PutObjectAclInput,
-                PutObjectAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema
+            this.PutObjectAclOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectAnnotationBinding = new SmithyOperationBinding<
-                PutObjectAnnotationInput,
-                PutObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema
+            this.PutObjectAnnotationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectLegalHoldBinding = new SmithyOperationBinding<
-                PutObjectLegalHoldInput,
-                PutObjectLegalHoldOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema
+            this.PutObjectLegalHoldOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectLockConfigurationBinding = new SmithyOperationBinding<
-                PutObjectLockConfigurationInput,
-                PutObjectLockConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema
+            this.PutObjectLockConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectRetentionBinding = new SmithyOperationBinding<
-                PutObjectRetentionInput,
-                PutObjectRetentionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema
+            this.PutObjectRetentionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutObjectTaggingBinding = new SmithyOperationBinding<
-                PutObjectTaggingInput,
-                PutObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema
+            this.PutObjectTaggingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutPublicAccessBlockBinding = new SmithyOperationBinding<
-                PutPublicAccessBlockInput,
-                PutPublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema
+            this.PutPublicAccessBlockOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RenameObjectBinding = new SmithyOperationBinding<
-                RenameObjectInput,
-                RenameObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema
+            this.RenameObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RestoreObjectBinding = new SmithyOperationBinding<
-                RestoreObjectInput,
-                RestoreObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema
+            this.RestoreObjectOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateBucketMetadataAnnotationTableConfigurationBinding =
-                new SmithyOperationBinding<
-                    UpdateBucketMetadataAnnotationTableConfigurationInput,
-                    UpdateBucketMetadataAnnotationTableConfigurationOutput
-                >(
-                    global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.UpdateBucketMetadataAnnotationTableConfigurationOperation =
+                serviceClient.Operation(
                     global::Com
                         .Amazonaws
                         .S3
                         .Schemas
                         .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                        .Schema
-                        .Id,
-                    serviceProtocol.ForClientOperation(
-                        global::Com
-                            .Amazonaws
-                            .S3
-                            .Schemas
-                            .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                            .Schema
-                    ),
-                    new string[] { "aws.auth#sigv4" },
-                    null,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                        .Schema
+                        .Schema,
+                    new string[] { "aws.auth#sigv4" }
                 );
-            this.UpdateBucketMetadataInventoryTableConfigurationBinding =
-                new SmithyOperationBinding<
-                    UpdateBucketMetadataInventoryTableConfigurationInput,
-                    UpdateBucketMetadataInventoryTableConfigurationOutput
-                >(
-                    global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataInventoryTableConfigurationSchema
-                        .Schema
-                        .Id,
-                    serviceProtocol.ForClientOperation(
-                        global::Com
-                            .Amazonaws
-                            .S3
-                            .Schemas
-                            .UpdateBucketMetadataInventoryTableConfigurationSchema
-                            .Schema
-                    ),
-                    new string[] { "aws.auth#sigv4" },
-                    null,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataInventoryTableConfigurationSchema
-                        .Schema
-                );
-            this.UpdateBucketMetadataJournalTableConfigurationBinding = new SmithyOperationBinding<
-                UpdateBucketMetadataJournalTableConfigurationInput,
-                UpdateBucketMetadataJournalTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
+            this.UpdateBucketMetadataInventoryTableConfigurationOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .S3
+                    .Schemas
+                    .UpdateBucketMetadataInventoryTableConfigurationSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateBucketMetadataJournalTableConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .S3
                     .Schemas
                     .UpdateBucketMetadataJournalTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataJournalTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .UpdateBucketMetadataJournalTableConfigurationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateObjectEncryptionBinding = new SmithyOperationBinding<
-                UpdateObjectEncryptionInput,
-                UpdateObjectEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema
+            this.UpdateObjectEncryptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UploadPartBinding = new SmithyOperationBinding<UploadPartInput, UploadPartOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema
+            this.UploadPartOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UploadPartCopyBinding = new SmithyOperationBinding<
-                UploadPartCopyInput,
-                UploadPartCopyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema
+            this.UploadPartCopyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.WriteGetObjectResponseBinding = new SmithyOperationBinding<
-                WriteGetObjectResponseInput,
-                WriteGetObjectResponseOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema
-                ),
+            this.WriteGetObjectResponseOperation = serviceClient.Operation(
+                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema,
                 new string[] { "aws.auth#sigv4" },
                 static input =>
                     SmithyHostPrefix.Expand(
                         "{RequestRoute}.",
                         new SmithyHostLabel("RequestRoute", input.RequestRoute)
-                    ),
-                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema
+                    )
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public AmazonS3Client(HttpClient httpClient, AmazonS3ClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        AmazonS3ClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AmazonS3ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema,
             config,
             static () => new RestXmlProtocol(),
@@ -27301,3185 +26207,6 @@ public sealed class AmazonS3Client : IAmazonS3Client
             modeledEndpointResolver: endpoint => new AmazonS3EndpointResolver(config, endpoint),
             serviceInterceptors: ServiceInterceptors(config)
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AbortMultipartUploadBinding = new SmithyOperationBinding<
-                AbortMultipartUploadInput,
-                AbortMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema
-            );
-            this.CompleteMultipartUploadBinding = new SmithyOperationBinding<
-                CompleteMultipartUploadInput,
-                CompleteMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema
-            );
-            this.CopyObjectBinding = new SmithyOperationBinding<CopyObjectInput, CopyObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema
-            );
-            this.CreateBucketBinding = new SmithyOperationBinding<
-                CreateBucketInput,
-                CreateBucketOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema
-            );
-            this.CreateBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                CreateBucketMetadataConfigurationInput,
-                CreateBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema
-            );
-            this.CreateBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                CreateBucketMetadataTableConfigurationInput,
-                CreateBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .CreateBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .CreateBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataTableConfigurationSchema.Schema
-            );
-            this.CreateMultipartUploadBinding = new SmithyOperationBinding<
-                CreateMultipartUploadInput,
-                CreateMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema
-            );
-            this.CreateSessionBinding = new SmithyOperationBinding<
-                CreateSessionInput,
-                CreateSessionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema
-            );
-            this.DeleteBucketBinding = new SmithyOperationBinding<
-                DeleteBucketInput,
-                DeleteBucketOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema
-            );
-            this.DeleteBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketAnalyticsConfigurationInput,
-                DeleteBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema
-            );
-            this.DeleteBucketCorsBinding = new SmithyOperationBinding<
-                DeleteBucketCorsInput,
-                DeleteBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema
-            );
-            this.DeleteBucketEncryptionBinding = new SmithyOperationBinding<
-                DeleteBucketEncryptionInput,
-                DeleteBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema
-            );
-            this.DeleteBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketIntelligentTieringConfigurationInput,
-                DeleteBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .DeleteBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketIntelligentTieringConfigurationSchema
-                    .Schema
-            );
-            this.DeleteBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketInventoryConfigurationInput,
-                DeleteBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema
-            );
-            this.DeleteBucketLifecycleBinding = new SmithyOperationBinding<
-                DeleteBucketLifecycleInput,
-                DeleteBucketLifecycleOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema
-            );
-            this.DeleteBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetadataConfigurationInput,
-                DeleteBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema
-            );
-            this.DeleteBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetadataTableConfigurationInput,
-                DeleteBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .DeleteBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataTableConfigurationSchema.Schema
-            );
-            this.DeleteBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetricsConfigurationInput,
-                DeleteBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema
-            );
-            this.DeleteBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                DeleteBucketOwnershipControlsInput,
-                DeleteBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema
-            );
-            this.DeleteBucketPolicyBinding = new SmithyOperationBinding<
-                DeleteBucketPolicyInput,
-                DeleteBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema
-            );
-            this.DeleteBucketReplicationBinding = new SmithyOperationBinding<
-                DeleteBucketReplicationInput,
-                DeleteBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema
-            );
-            this.DeleteBucketTaggingBinding = new SmithyOperationBinding<
-                DeleteBucketTaggingInput,
-                DeleteBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema
-            );
-            this.DeleteBucketWebsiteBinding = new SmithyOperationBinding<
-                DeleteBucketWebsiteInput,
-                DeleteBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema
-            );
-            this.DeleteObjectBinding = new SmithyOperationBinding<
-                DeleteObjectInput,
-                DeleteObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema
-            );
-            this.DeleteObjectAnnotationBinding = new SmithyOperationBinding<
-                DeleteObjectAnnotationInput,
-                DeleteObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema
-            );
-            this.DeleteObjectTaggingBinding = new SmithyOperationBinding<
-                DeleteObjectTaggingInput,
-                DeleteObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema
-            );
-            this.DeleteObjectsBinding = new SmithyOperationBinding<
-                DeleteObjectsInput,
-                DeleteObjectsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema
-            );
-            this.DeletePublicAccessBlockBinding = new SmithyOperationBinding<
-                DeletePublicAccessBlockInput,
-                DeletePublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema
-            );
-            this.GetBucketAbacBinding = new SmithyOperationBinding<
-                GetBucketAbacInput,
-                GetBucketAbacOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema
-            );
-            this.GetBucketAccelerateConfigurationBinding = new SmithyOperationBinding<
-                GetBucketAccelerateConfigurationInput,
-                GetBucketAccelerateConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema
-            );
-            this.GetBucketAclBinding = new SmithyOperationBinding<
-                GetBucketAclInput,
-                GetBucketAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema
-            );
-            this.GetBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                GetBucketAnalyticsConfigurationInput,
-                GetBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema
-            );
-            this.GetBucketCorsBinding = new SmithyOperationBinding<
-                GetBucketCorsInput,
-                GetBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema
-            );
-            this.GetBucketEncryptionBinding = new SmithyOperationBinding<
-                GetBucketEncryptionInput,
-                GetBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema
-            );
-            this.GetBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                GetBucketIntelligentTieringConfigurationInput,
-                GetBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .GetBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketIntelligentTieringConfigurationSchema
-                    .Schema
-            );
-            this.GetBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                GetBucketInventoryConfigurationInput,
-                GetBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema
-            );
-            this.GetBucketLifecycleConfigurationBinding = new SmithyOperationBinding<
-                GetBucketLifecycleConfigurationInput,
-                GetBucketLifecycleConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema
-            );
-            this.GetBucketLocationBinding = new SmithyOperationBinding<
-                GetBucketLocationInput,
-                GetBucketLocationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema
-            );
-            this.GetBucketLoggingBinding = new SmithyOperationBinding<
-                GetBucketLoggingInput,
-                GetBucketLoggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema
-            );
-            this.GetBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetadataConfigurationInput,
-                GetBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema
-            );
-            this.GetBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetadataTableConfigurationInput,
-                GetBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .GetBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataTableConfigurationSchema.Schema
-            );
-            this.GetBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetricsConfigurationInput,
-                GetBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema
-            );
-            this.GetBucketNotificationConfigurationBinding = new SmithyOperationBinding<
-                GetBucketNotificationConfigurationInput,
-                GetBucketNotificationConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema
-            );
-            this.GetBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                GetBucketOwnershipControlsInput,
-                GetBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema
-            );
-            this.GetBucketPolicyBinding = new SmithyOperationBinding<
-                GetBucketPolicyInput,
-                GetBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema
-            );
-            this.GetBucketPolicyStatusBinding = new SmithyOperationBinding<
-                GetBucketPolicyStatusInput,
-                GetBucketPolicyStatusOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema
-            );
-            this.GetBucketReplicationBinding = new SmithyOperationBinding<
-                GetBucketReplicationInput,
-                GetBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema
-            );
-            this.GetBucketRequestPaymentBinding = new SmithyOperationBinding<
-                GetBucketRequestPaymentInput,
-                GetBucketRequestPaymentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema
-            );
-            this.GetBucketTaggingBinding = new SmithyOperationBinding<
-                GetBucketTaggingInput,
-                GetBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema
-            );
-            this.GetBucketVersioningBinding = new SmithyOperationBinding<
-                GetBucketVersioningInput,
-                GetBucketVersioningOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema
-            );
-            this.GetBucketWebsiteBinding = new SmithyOperationBinding<
-                GetBucketWebsiteInput,
-                GetBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema
-            );
-            this.GetObjectBinding = new SmithyOperationBinding<GetObjectInput, GetObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema
-            );
-            this.GetObjectAclBinding = new SmithyOperationBinding<
-                GetObjectAclInput,
-                GetObjectAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema
-            );
-            this.GetObjectAnnotationBinding = new SmithyOperationBinding<
-                GetObjectAnnotationInput,
-                GetObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema
-            );
-            this.GetObjectAttributesBinding = new SmithyOperationBinding<
-                GetObjectAttributesInput,
-                GetObjectAttributesOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema
-            );
-            this.GetObjectLegalHoldBinding = new SmithyOperationBinding<
-                GetObjectLegalHoldInput,
-                GetObjectLegalHoldOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema
-            );
-            this.GetObjectLockConfigurationBinding = new SmithyOperationBinding<
-                GetObjectLockConfigurationInput,
-                GetObjectLockConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema
-            );
-            this.GetObjectRetentionBinding = new SmithyOperationBinding<
-                GetObjectRetentionInput,
-                GetObjectRetentionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema
-            );
-            this.GetObjectTaggingBinding = new SmithyOperationBinding<
-                GetObjectTaggingInput,
-                GetObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema
-            );
-            this.GetObjectTorrentBinding = new SmithyOperationBinding<
-                GetObjectTorrentInput,
-                GetObjectTorrentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema
-            );
-            this.GetPublicAccessBlockBinding = new SmithyOperationBinding<
-                GetPublicAccessBlockInput,
-                GetPublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema
-            );
-            this.HeadBucketBinding = new SmithyOperationBinding<HeadBucketInput, HeadBucketOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema
-            );
-            this.HeadObjectBinding = new SmithyOperationBinding<HeadObjectInput, HeadObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema
-            );
-            this.ListBucketAnalyticsConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketAnalyticsConfigurationsInput,
-                ListBucketAnalyticsConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema
-            );
-            this.ListBucketIntelligentTieringConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketIntelligentTieringConfigurationsInput,
-                ListBucketIntelligentTieringConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .ListBucketIntelligentTieringConfigurationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .ListBucketIntelligentTieringConfigurationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .ListBucketIntelligentTieringConfigurationsSchema
-                    .Schema
-            );
-            this.ListBucketInventoryConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketInventoryConfigurationsInput,
-                ListBucketInventoryConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema
-            );
-            this.ListBucketMetricsConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketMetricsConfigurationsInput,
-                ListBucketMetricsConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema
-            );
-            this.ListBucketsBinding = new SmithyOperationBinding<
-                ListBucketsInput,
-                ListBucketsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema
-            );
-            this.ListDirectoryBucketsBinding = new SmithyOperationBinding<
-                ListDirectoryBucketsInput,
-                ListDirectoryBucketsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema
-            );
-            this.ListMultipartUploadsBinding = new SmithyOperationBinding<
-                ListMultipartUploadsInput,
-                ListMultipartUploadsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema
-            );
-            this.ListObjectAnnotationsBinding = new SmithyOperationBinding<
-                ListObjectAnnotationsInput,
-                ListObjectAnnotationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema
-            );
-            this.ListObjectVersionsBinding = new SmithyOperationBinding<
-                ListObjectVersionsInput,
-                ListObjectVersionsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema
-            );
-            this.ListObjectsBinding = new SmithyOperationBinding<
-                ListObjectsInput,
-                ListObjectsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema
-            );
-            this.ListObjectsV2Binding = new SmithyOperationBinding<
-                ListObjectsV2Input,
-                ListObjectsV2Output
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema
-            );
-            this.ListPartsBinding = new SmithyOperationBinding<ListPartsInput, ListPartsOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema
-            );
-            this.PutBucketAbacBinding = new SmithyOperationBinding<
-                PutBucketAbacInput,
-                PutBucketAbacOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema
-            );
-            this.PutBucketAccelerateConfigurationBinding = new SmithyOperationBinding<
-                PutBucketAccelerateConfigurationInput,
-                PutBucketAccelerateConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema
-            );
-            this.PutBucketAclBinding = new SmithyOperationBinding<
-                PutBucketAclInput,
-                PutBucketAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema
-            );
-            this.PutBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                PutBucketAnalyticsConfigurationInput,
-                PutBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema
-            );
-            this.PutBucketCorsBinding = new SmithyOperationBinding<
-                PutBucketCorsInput,
-                PutBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema
-            );
-            this.PutBucketEncryptionBinding = new SmithyOperationBinding<
-                PutBucketEncryptionInput,
-                PutBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema
-            );
-            this.PutBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                PutBucketIntelligentTieringConfigurationInput,
-                PutBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .PutBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .PutBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .PutBucketIntelligentTieringConfigurationSchema
-                    .Schema
-            );
-            this.PutBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                PutBucketInventoryConfigurationInput,
-                PutBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema
-            );
-            this.PutBucketLifecycleConfigurationBinding = new SmithyOperationBinding<
-                PutBucketLifecycleConfigurationInput,
-                PutBucketLifecycleConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema
-            );
-            this.PutBucketLoggingBinding = new SmithyOperationBinding<
-                PutBucketLoggingInput,
-                PutBucketLoggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema
-            );
-            this.PutBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                PutBucketMetricsConfigurationInput,
-                PutBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema
-            );
-            this.PutBucketNotificationConfigurationBinding = new SmithyOperationBinding<
-                PutBucketNotificationConfigurationInput,
-                PutBucketNotificationConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema
-            );
-            this.PutBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                PutBucketOwnershipControlsInput,
-                PutBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema
-            );
-            this.PutBucketPolicyBinding = new SmithyOperationBinding<
-                PutBucketPolicyInput,
-                PutBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema
-            );
-            this.PutBucketReplicationBinding = new SmithyOperationBinding<
-                PutBucketReplicationInput,
-                PutBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema
-            );
-            this.PutBucketRequestPaymentBinding = new SmithyOperationBinding<
-                PutBucketRequestPaymentInput,
-                PutBucketRequestPaymentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema
-            );
-            this.PutBucketTaggingBinding = new SmithyOperationBinding<
-                PutBucketTaggingInput,
-                PutBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema
-            );
-            this.PutBucketVersioningBinding = new SmithyOperationBinding<
-                PutBucketVersioningInput,
-                PutBucketVersioningOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema
-            );
-            this.PutBucketWebsiteBinding = new SmithyOperationBinding<
-                PutBucketWebsiteInput,
-                PutBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema
-            );
-            this.PutObjectBinding = new SmithyOperationBinding<PutObjectInput, PutObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema
-            );
-            this.PutObjectAclBinding = new SmithyOperationBinding<
-                PutObjectAclInput,
-                PutObjectAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema
-            );
-            this.PutObjectAnnotationBinding = new SmithyOperationBinding<
-                PutObjectAnnotationInput,
-                PutObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema
-            );
-            this.PutObjectLegalHoldBinding = new SmithyOperationBinding<
-                PutObjectLegalHoldInput,
-                PutObjectLegalHoldOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema
-            );
-            this.PutObjectLockConfigurationBinding = new SmithyOperationBinding<
-                PutObjectLockConfigurationInput,
-                PutObjectLockConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema
-            );
-            this.PutObjectRetentionBinding = new SmithyOperationBinding<
-                PutObjectRetentionInput,
-                PutObjectRetentionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema
-            );
-            this.PutObjectTaggingBinding = new SmithyOperationBinding<
-                PutObjectTaggingInput,
-                PutObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema
-            );
-            this.PutPublicAccessBlockBinding = new SmithyOperationBinding<
-                PutPublicAccessBlockInput,
-                PutPublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema
-            );
-            this.RenameObjectBinding = new SmithyOperationBinding<
-                RenameObjectInput,
-                RenameObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema
-            );
-            this.RestoreObjectBinding = new SmithyOperationBinding<
-                RestoreObjectInput,
-                RestoreObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema
-            );
-            this.UpdateBucketMetadataAnnotationTableConfigurationBinding =
-                new SmithyOperationBinding<
-                    UpdateBucketMetadataAnnotationTableConfigurationInput,
-                    UpdateBucketMetadataAnnotationTableConfigurationOutput
-                >(
-                    global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                        .Schema
-                        .Id,
-                    serviceProtocol.ForClientOperation(
-                        global::Com
-                            .Amazonaws
-                            .S3
-                            .Schemas
-                            .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                            .Schema
-                    ),
-                    new string[] { "aws.auth#sigv4" },
-                    null,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                        .Schema
-                );
-            this.UpdateBucketMetadataInventoryTableConfigurationBinding =
-                new SmithyOperationBinding<
-                    UpdateBucketMetadataInventoryTableConfigurationInput,
-                    UpdateBucketMetadataInventoryTableConfigurationOutput
-                >(
-                    global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataInventoryTableConfigurationSchema
-                        .Schema
-                        .Id,
-                    serviceProtocol.ForClientOperation(
-                        global::Com
-                            .Amazonaws
-                            .S3
-                            .Schemas
-                            .UpdateBucketMetadataInventoryTableConfigurationSchema
-                            .Schema
-                    ),
-                    new string[] { "aws.auth#sigv4" },
-                    null,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataInventoryTableConfigurationSchema
-                        .Schema
-                );
-            this.UpdateBucketMetadataJournalTableConfigurationBinding = new SmithyOperationBinding<
-                UpdateBucketMetadataJournalTableConfigurationInput,
-                UpdateBucketMetadataJournalTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .UpdateBucketMetadataJournalTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataJournalTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .UpdateBucketMetadataJournalTableConfigurationSchema
-                    .Schema
-            );
-            this.UpdateObjectEncryptionBinding = new SmithyOperationBinding<
-                UpdateObjectEncryptionInput,
-                UpdateObjectEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema
-            );
-            this.UploadPartBinding = new SmithyOperationBinding<UploadPartInput, UploadPartOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema
-            );
-            this.UploadPartCopyBinding = new SmithyOperationBinding<
-                UploadPartCopyInput,
-                UploadPartCopyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema
-            );
-            this.WriteGetObjectResponseBinding = new SmithyOperationBinding<
-                WriteGetObjectResponseInput,
-                WriteGetObjectResponseOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                static input =>
-                    SmithyHostPrefix.Expand(
-                        "{RequestRoute}.",
-                        new SmithyHostLabel("RequestRoute", input.RequestRoute)
-                    ),
-                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AmazonS3Client(SmithyClientRuntime runtime, AmazonS3ClientConfig? config = null)
-    {
-        config ??= new AmazonS3ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema,
-            runtime,
-            config,
-            static () => new RestXmlProtocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AbortMultipartUploadBinding = new SmithyOperationBinding<
-                AbortMultipartUploadInput,
-                AbortMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.AbortMultipartUploadSchema.Schema
-            );
-            this.CompleteMultipartUploadBinding = new SmithyOperationBinding<
-                CompleteMultipartUploadInput,
-                CompleteMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CompleteMultipartUploadSchema.Schema
-            );
-            this.CopyObjectBinding = new SmithyOperationBinding<CopyObjectInput, CopyObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CopyObjectSchema.Schema
-            );
-            this.CreateBucketBinding = new SmithyOperationBinding<
-                CreateBucketInput,
-                CreateBucketOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketSchema.Schema
-            );
-            this.CreateBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                CreateBucketMetadataConfigurationInput,
-                CreateBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataConfigurationSchema.Schema
-            );
-            this.CreateBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                CreateBucketMetadataTableConfigurationInput,
-                CreateBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .CreateBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .CreateBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateBucketMetadataTableConfigurationSchema.Schema
-            );
-            this.CreateMultipartUploadBinding = new SmithyOperationBinding<
-                CreateMultipartUploadInput,
-                CreateMultipartUploadOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateMultipartUploadSchema.Schema
-            );
-            this.CreateSessionBinding = new SmithyOperationBinding<
-                CreateSessionInput,
-                CreateSessionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.CreateSessionSchema.Schema
-            );
-            this.DeleteBucketBinding = new SmithyOperationBinding<
-                DeleteBucketInput,
-                DeleteBucketOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketSchema.Schema
-            );
-            this.DeleteBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketAnalyticsConfigurationInput,
-                DeleteBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketAnalyticsConfigurationSchema.Schema
-            );
-            this.DeleteBucketCorsBinding = new SmithyOperationBinding<
-                DeleteBucketCorsInput,
-                DeleteBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketCorsSchema.Schema
-            );
-            this.DeleteBucketEncryptionBinding = new SmithyOperationBinding<
-                DeleteBucketEncryptionInput,
-                DeleteBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketEncryptionSchema.Schema
-            );
-            this.DeleteBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketIntelligentTieringConfigurationInput,
-                DeleteBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .DeleteBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketIntelligentTieringConfigurationSchema
-                    .Schema
-            );
-            this.DeleteBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketInventoryConfigurationInput,
-                DeleteBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketInventoryConfigurationSchema.Schema
-            );
-            this.DeleteBucketLifecycleBinding = new SmithyOperationBinding<
-                DeleteBucketLifecycleInput,
-                DeleteBucketLifecycleOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketLifecycleSchema.Schema
-            );
-            this.DeleteBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetadataConfigurationInput,
-                DeleteBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataConfigurationSchema.Schema
-            );
-            this.DeleteBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetadataTableConfigurationInput,
-                DeleteBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .DeleteBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .DeleteBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetadataTableConfigurationSchema.Schema
-            );
-            this.DeleteBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                DeleteBucketMetricsConfigurationInput,
-                DeleteBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketMetricsConfigurationSchema.Schema
-            );
-            this.DeleteBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                DeleteBucketOwnershipControlsInput,
-                DeleteBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketOwnershipControlsSchema.Schema
-            );
-            this.DeleteBucketPolicyBinding = new SmithyOperationBinding<
-                DeleteBucketPolicyInput,
-                DeleteBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketPolicySchema.Schema
-            );
-            this.DeleteBucketReplicationBinding = new SmithyOperationBinding<
-                DeleteBucketReplicationInput,
-                DeleteBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketReplicationSchema.Schema
-            );
-            this.DeleteBucketTaggingBinding = new SmithyOperationBinding<
-                DeleteBucketTaggingInput,
-                DeleteBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketTaggingSchema.Schema
-            );
-            this.DeleteBucketWebsiteBinding = new SmithyOperationBinding<
-                DeleteBucketWebsiteInput,
-                DeleteBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteBucketWebsiteSchema.Schema
-            );
-            this.DeleteObjectBinding = new SmithyOperationBinding<
-                DeleteObjectInput,
-                DeleteObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectSchema.Schema
-            );
-            this.DeleteObjectAnnotationBinding = new SmithyOperationBinding<
-                DeleteObjectAnnotationInput,
-                DeleteObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectAnnotationSchema.Schema
-            );
-            this.DeleteObjectTaggingBinding = new SmithyOperationBinding<
-                DeleteObjectTaggingInput,
-                DeleteObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectTaggingSchema.Schema
-            );
-            this.DeleteObjectsBinding = new SmithyOperationBinding<
-                DeleteObjectsInput,
-                DeleteObjectsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeleteObjectsSchema.Schema
-            );
-            this.DeletePublicAccessBlockBinding = new SmithyOperationBinding<
-                DeletePublicAccessBlockInput,
-                DeletePublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.DeletePublicAccessBlockSchema.Schema
-            );
-            this.GetBucketAbacBinding = new SmithyOperationBinding<
-                GetBucketAbacInput,
-                GetBucketAbacOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAbacSchema.Schema
-            );
-            this.GetBucketAccelerateConfigurationBinding = new SmithyOperationBinding<
-                GetBucketAccelerateConfigurationInput,
-                GetBucketAccelerateConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAccelerateConfigurationSchema.Schema
-            );
-            this.GetBucketAclBinding = new SmithyOperationBinding<
-                GetBucketAclInput,
-                GetBucketAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAclSchema.Schema
-            );
-            this.GetBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                GetBucketAnalyticsConfigurationInput,
-                GetBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketAnalyticsConfigurationSchema.Schema
-            );
-            this.GetBucketCorsBinding = new SmithyOperationBinding<
-                GetBucketCorsInput,
-                GetBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketCorsSchema.Schema
-            );
-            this.GetBucketEncryptionBinding = new SmithyOperationBinding<
-                GetBucketEncryptionInput,
-                GetBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketEncryptionSchema.Schema
-            );
-            this.GetBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                GetBucketIntelligentTieringConfigurationInput,
-                GetBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .GetBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketIntelligentTieringConfigurationSchema
-                    .Schema
-            );
-            this.GetBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                GetBucketInventoryConfigurationInput,
-                GetBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketInventoryConfigurationSchema.Schema
-            );
-            this.GetBucketLifecycleConfigurationBinding = new SmithyOperationBinding<
-                GetBucketLifecycleConfigurationInput,
-                GetBucketLifecycleConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLifecycleConfigurationSchema.Schema
-            );
-            this.GetBucketLocationBinding = new SmithyOperationBinding<
-                GetBucketLocationInput,
-                GetBucketLocationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLocationSchema.Schema
-            );
-            this.GetBucketLoggingBinding = new SmithyOperationBinding<
-                GetBucketLoggingInput,
-                GetBucketLoggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketLoggingSchema.Schema
-            );
-            this.GetBucketMetadataConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetadataConfigurationInput,
-                GetBucketMetadataConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataConfigurationSchema.Schema
-            );
-            this.GetBucketMetadataTableConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetadataTableConfigurationInput,
-                GetBucketMetadataTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .GetBucketMetadataTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .GetBucketMetadataTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetadataTableConfigurationSchema.Schema
-            );
-            this.GetBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                GetBucketMetricsConfigurationInput,
-                GetBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketMetricsConfigurationSchema.Schema
-            );
-            this.GetBucketNotificationConfigurationBinding = new SmithyOperationBinding<
-                GetBucketNotificationConfigurationInput,
-                GetBucketNotificationConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketNotificationConfigurationSchema.Schema
-            );
-            this.GetBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                GetBucketOwnershipControlsInput,
-                GetBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketOwnershipControlsSchema.Schema
-            );
-            this.GetBucketPolicyBinding = new SmithyOperationBinding<
-                GetBucketPolicyInput,
-                GetBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicySchema.Schema
-            );
-            this.GetBucketPolicyStatusBinding = new SmithyOperationBinding<
-                GetBucketPolicyStatusInput,
-                GetBucketPolicyStatusOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketPolicyStatusSchema.Schema
-            );
-            this.GetBucketReplicationBinding = new SmithyOperationBinding<
-                GetBucketReplicationInput,
-                GetBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketReplicationSchema.Schema
-            );
-            this.GetBucketRequestPaymentBinding = new SmithyOperationBinding<
-                GetBucketRequestPaymentInput,
-                GetBucketRequestPaymentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketRequestPaymentSchema.Schema
-            );
-            this.GetBucketTaggingBinding = new SmithyOperationBinding<
-                GetBucketTaggingInput,
-                GetBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketTaggingSchema.Schema
-            );
-            this.GetBucketVersioningBinding = new SmithyOperationBinding<
-                GetBucketVersioningInput,
-                GetBucketVersioningOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketVersioningSchema.Schema
-            );
-            this.GetBucketWebsiteBinding = new SmithyOperationBinding<
-                GetBucketWebsiteInput,
-                GetBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetBucketWebsiteSchema.Schema
-            );
-            this.GetObjectBinding = new SmithyOperationBinding<GetObjectInput, GetObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectSchema.Schema
-            );
-            this.GetObjectAclBinding = new SmithyOperationBinding<
-                GetObjectAclInput,
-                GetObjectAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAclSchema.Schema
-            );
-            this.GetObjectAnnotationBinding = new SmithyOperationBinding<
-                GetObjectAnnotationInput,
-                GetObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAnnotationSchema.Schema
-            );
-            this.GetObjectAttributesBinding = new SmithyOperationBinding<
-                GetObjectAttributesInput,
-                GetObjectAttributesOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectAttributesSchema.Schema
-            );
-            this.GetObjectLegalHoldBinding = new SmithyOperationBinding<
-                GetObjectLegalHoldInput,
-                GetObjectLegalHoldOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLegalHoldSchema.Schema
-            );
-            this.GetObjectLockConfigurationBinding = new SmithyOperationBinding<
-                GetObjectLockConfigurationInput,
-                GetObjectLockConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectLockConfigurationSchema.Schema
-            );
-            this.GetObjectRetentionBinding = new SmithyOperationBinding<
-                GetObjectRetentionInput,
-                GetObjectRetentionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectRetentionSchema.Schema
-            );
-            this.GetObjectTaggingBinding = new SmithyOperationBinding<
-                GetObjectTaggingInput,
-                GetObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTaggingSchema.Schema
-            );
-            this.GetObjectTorrentBinding = new SmithyOperationBinding<
-                GetObjectTorrentInput,
-                GetObjectTorrentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetObjectTorrentSchema.Schema
-            );
-            this.GetPublicAccessBlockBinding = new SmithyOperationBinding<
-                GetPublicAccessBlockInput,
-                GetPublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.GetPublicAccessBlockSchema.Schema
-            );
-            this.HeadBucketBinding = new SmithyOperationBinding<HeadBucketInput, HeadBucketOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.HeadBucketSchema.Schema
-            );
-            this.HeadObjectBinding = new SmithyOperationBinding<HeadObjectInput, HeadObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.HeadObjectSchema.Schema
-            );
-            this.ListBucketAnalyticsConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketAnalyticsConfigurationsInput,
-                ListBucketAnalyticsConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketAnalyticsConfigurationsSchema.Schema
-            );
-            this.ListBucketIntelligentTieringConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketIntelligentTieringConfigurationsInput,
-                ListBucketIntelligentTieringConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .ListBucketIntelligentTieringConfigurationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .ListBucketIntelligentTieringConfigurationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .ListBucketIntelligentTieringConfigurationsSchema
-                    .Schema
-            );
-            this.ListBucketInventoryConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketInventoryConfigurationsInput,
-                ListBucketInventoryConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketInventoryConfigurationsSchema.Schema
-            );
-            this.ListBucketMetricsConfigurationsBinding = new SmithyOperationBinding<
-                ListBucketMetricsConfigurationsInput,
-                ListBucketMetricsConfigurationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketMetricsConfigurationsSchema.Schema
-            );
-            this.ListBucketsBinding = new SmithyOperationBinding<
-                ListBucketsInput,
-                ListBucketsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListBucketsSchema.Schema
-            );
-            this.ListDirectoryBucketsBinding = new SmithyOperationBinding<
-                ListDirectoryBucketsInput,
-                ListDirectoryBucketsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListDirectoryBucketsSchema.Schema
-            );
-            this.ListMultipartUploadsBinding = new SmithyOperationBinding<
-                ListMultipartUploadsInput,
-                ListMultipartUploadsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListMultipartUploadsSchema.Schema
-            );
-            this.ListObjectAnnotationsBinding = new SmithyOperationBinding<
-                ListObjectAnnotationsInput,
-                ListObjectAnnotationsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectAnnotationsSchema.Schema
-            );
-            this.ListObjectVersionsBinding = new SmithyOperationBinding<
-                ListObjectVersionsInput,
-                ListObjectVersionsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectVersionsSchema.Schema
-            );
-            this.ListObjectsBinding = new SmithyOperationBinding<
-                ListObjectsInput,
-                ListObjectsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsSchema.Schema
-            );
-            this.ListObjectsV2Binding = new SmithyOperationBinding<
-                ListObjectsV2Input,
-                ListObjectsV2Output
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListObjectsV2Schema.Schema
-            );
-            this.ListPartsBinding = new SmithyOperationBinding<ListPartsInput, ListPartsOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.ListPartsSchema.Schema
-            );
-            this.PutBucketAbacBinding = new SmithyOperationBinding<
-                PutBucketAbacInput,
-                PutBucketAbacOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAbacSchema.Schema
-            );
-            this.PutBucketAccelerateConfigurationBinding = new SmithyOperationBinding<
-                PutBucketAccelerateConfigurationInput,
-                PutBucketAccelerateConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAccelerateConfigurationSchema.Schema
-            );
-            this.PutBucketAclBinding = new SmithyOperationBinding<
-                PutBucketAclInput,
-                PutBucketAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAclSchema.Schema
-            );
-            this.PutBucketAnalyticsConfigurationBinding = new SmithyOperationBinding<
-                PutBucketAnalyticsConfigurationInput,
-                PutBucketAnalyticsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketAnalyticsConfigurationSchema.Schema
-            );
-            this.PutBucketCorsBinding = new SmithyOperationBinding<
-                PutBucketCorsInput,
-                PutBucketCorsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketCorsSchema.Schema
-            );
-            this.PutBucketEncryptionBinding = new SmithyOperationBinding<
-                PutBucketEncryptionInput,
-                PutBucketEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketEncryptionSchema.Schema
-            );
-            this.PutBucketIntelligentTieringConfigurationBinding = new SmithyOperationBinding<
-                PutBucketIntelligentTieringConfigurationInput,
-                PutBucketIntelligentTieringConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .PutBucketIntelligentTieringConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .PutBucketIntelligentTieringConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .PutBucketIntelligentTieringConfigurationSchema
-                    .Schema
-            );
-            this.PutBucketInventoryConfigurationBinding = new SmithyOperationBinding<
-                PutBucketInventoryConfigurationInput,
-                PutBucketInventoryConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketInventoryConfigurationSchema.Schema
-            );
-            this.PutBucketLifecycleConfigurationBinding = new SmithyOperationBinding<
-                PutBucketLifecycleConfigurationInput,
-                PutBucketLifecycleConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLifecycleConfigurationSchema.Schema
-            );
-            this.PutBucketLoggingBinding = new SmithyOperationBinding<
-                PutBucketLoggingInput,
-                PutBucketLoggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketLoggingSchema.Schema
-            );
-            this.PutBucketMetricsConfigurationBinding = new SmithyOperationBinding<
-                PutBucketMetricsConfigurationInput,
-                PutBucketMetricsConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketMetricsConfigurationSchema.Schema
-            );
-            this.PutBucketNotificationConfigurationBinding = new SmithyOperationBinding<
-                PutBucketNotificationConfigurationInput,
-                PutBucketNotificationConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketNotificationConfigurationSchema.Schema
-            );
-            this.PutBucketOwnershipControlsBinding = new SmithyOperationBinding<
-                PutBucketOwnershipControlsInput,
-                PutBucketOwnershipControlsOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketOwnershipControlsSchema.Schema
-            );
-            this.PutBucketPolicyBinding = new SmithyOperationBinding<
-                PutBucketPolicyInput,
-                PutBucketPolicyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketPolicySchema.Schema
-            );
-            this.PutBucketReplicationBinding = new SmithyOperationBinding<
-                PutBucketReplicationInput,
-                PutBucketReplicationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketReplicationSchema.Schema
-            );
-            this.PutBucketRequestPaymentBinding = new SmithyOperationBinding<
-                PutBucketRequestPaymentInput,
-                PutBucketRequestPaymentOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketRequestPaymentSchema.Schema
-            );
-            this.PutBucketTaggingBinding = new SmithyOperationBinding<
-                PutBucketTaggingInput,
-                PutBucketTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketTaggingSchema.Schema
-            );
-            this.PutBucketVersioningBinding = new SmithyOperationBinding<
-                PutBucketVersioningInput,
-                PutBucketVersioningOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketVersioningSchema.Schema
-            );
-            this.PutBucketWebsiteBinding = new SmithyOperationBinding<
-                PutBucketWebsiteInput,
-                PutBucketWebsiteOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutBucketWebsiteSchema.Schema
-            );
-            this.PutObjectBinding = new SmithyOperationBinding<PutObjectInput, PutObjectOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectSchema.Schema
-            );
-            this.PutObjectAclBinding = new SmithyOperationBinding<
-                PutObjectAclInput,
-                PutObjectAclOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAclSchema.Schema
-            );
-            this.PutObjectAnnotationBinding = new SmithyOperationBinding<
-                PutObjectAnnotationInput,
-                PutObjectAnnotationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectAnnotationSchema.Schema
-            );
-            this.PutObjectLegalHoldBinding = new SmithyOperationBinding<
-                PutObjectLegalHoldInput,
-                PutObjectLegalHoldOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLegalHoldSchema.Schema
-            );
-            this.PutObjectLockConfigurationBinding = new SmithyOperationBinding<
-                PutObjectLockConfigurationInput,
-                PutObjectLockConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectLockConfigurationSchema.Schema
-            );
-            this.PutObjectRetentionBinding = new SmithyOperationBinding<
-                PutObjectRetentionInput,
-                PutObjectRetentionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectRetentionSchema.Schema
-            );
-            this.PutObjectTaggingBinding = new SmithyOperationBinding<
-                PutObjectTaggingInput,
-                PutObjectTaggingOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutObjectTaggingSchema.Schema
-            );
-            this.PutPublicAccessBlockBinding = new SmithyOperationBinding<
-                PutPublicAccessBlockInput,
-                PutPublicAccessBlockOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.PutPublicAccessBlockSchema.Schema
-            );
-            this.RenameObjectBinding = new SmithyOperationBinding<
-                RenameObjectInput,
-                RenameObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.RenameObjectSchema.Schema
-            );
-            this.RestoreObjectBinding = new SmithyOperationBinding<
-                RestoreObjectInput,
-                RestoreObjectOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.RestoreObjectSchema.Schema
-            );
-            this.UpdateBucketMetadataAnnotationTableConfigurationBinding =
-                new SmithyOperationBinding<
-                    UpdateBucketMetadataAnnotationTableConfigurationInput,
-                    UpdateBucketMetadataAnnotationTableConfigurationOutput
-                >(
-                    global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                        .Schema
-                        .Id,
-                    serviceProtocol.ForClientOperation(
-                        global::Com
-                            .Amazonaws
-                            .S3
-                            .Schemas
-                            .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                            .Schema
-                    ),
-                    new string[] { "aws.auth#sigv4" },
-                    null,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataAnnotationTableConfigurationSchema
-                        .Schema
-                );
-            this.UpdateBucketMetadataInventoryTableConfigurationBinding =
-                new SmithyOperationBinding<
-                    UpdateBucketMetadataInventoryTableConfigurationInput,
-                    UpdateBucketMetadataInventoryTableConfigurationOutput
-                >(
-                    global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataInventoryTableConfigurationSchema
-                        .Schema
-                        .Id,
-                    serviceProtocol.ForClientOperation(
-                        global::Com
-                            .Amazonaws
-                            .S3
-                            .Schemas
-                            .UpdateBucketMetadataInventoryTableConfigurationSchema
-                            .Schema
-                    ),
-                    new string[] { "aws.auth#sigv4" },
-                    null,
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataInventoryTableConfigurationSchema
-                        .Schema
-                );
-            this.UpdateBucketMetadataJournalTableConfigurationBinding = new SmithyOperationBinding<
-                UpdateBucketMetadataJournalTableConfigurationInput,
-                UpdateBucketMetadataJournalTableConfigurationOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .UpdateBucketMetadataJournalTableConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .S3
-                        .Schemas
-                        .UpdateBucketMetadataJournalTableConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .S3
-                    .Schemas
-                    .UpdateBucketMetadataJournalTableConfigurationSchema
-                    .Schema
-            );
-            this.UpdateObjectEncryptionBinding = new SmithyOperationBinding<
-                UpdateObjectEncryptionInput,
-                UpdateObjectEncryptionOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UpdateObjectEncryptionSchema.Schema
-            );
-            this.UploadPartBinding = new SmithyOperationBinding<UploadPartInput, UploadPartOutput>(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UploadPartSchema.Schema
-            );
-            this.UploadPartCopyBinding = new SmithyOperationBinding<
-                UploadPartCopyInput,
-                UploadPartCopyOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.S3.Schemas.UploadPartCopySchema.Schema
-            );
-            this.WriteGetObjectResponseBinding = new SmithyOperationBinding<
-                WriteGetObjectResponseInput,
-                WriteGetObjectResponseOutput
-            >(
-                global::Com.Amazonaws.S3.Schemas.AmazonS3Schema.Schema.Id,
-                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                static input =>
-                    SmithyHostPrefix.Expand(
-                        "{RequestRoute}.",
-                        new SmithyHostLabel("RequestRoute", input.RequestRoute)
-                    ),
-                global::Com.Amazonaws.S3.Schemas.WriteGetObjectResponseSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AmazonS3ClientConfig WithEndpoint(Uri endpoint, AmazonS3ClientConfig? config)
@@ -30509,9 +26236,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
         "aws.auth#sigv4",
     };
 
-    private static string DefaultIdempotencyToken() => Guid.NewGuid().ToString();
-
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -30650,7 +26375,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AbortMultipartUploadBinding, input, cancellationToken);
+        return AbortMultipartUploadOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30910,7 +26635,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CompleteMultipartUploadBinding, input, cancellationToken);
+        return CompleteMultipartUploadOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -31209,7 +26934,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CopyObjectBinding, input, cancellationToken);
+        return CopyObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -31436,7 +27161,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateBucketBinding, input, cancellationToken);
+        return CreateBucketOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -31583,11 +27308,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            CreateBucketMetadataConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return CreateBucketMetadataConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -31687,8 +27408,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            CreateBucketMetadataTableConfigurationBinding,
+        return CreateBucketMetadataTableConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -32053,7 +27773,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateMultipartUploadBinding, input, cancellationToken);
+        return CreateMultipartUploadOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32236,7 +27956,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateSessionBinding, input, cancellationToken);
+        return CreateSessionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32339,7 +28059,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketBinding, input, cancellationToken);
+        return DeleteBucketOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32395,11 +28115,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteBucketAnalyticsConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteBucketAnalyticsConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32457,7 +28173,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketCorsBinding, input, cancellationToken);
+        return DeleteBucketCorsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32550,7 +28266,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketEncryptionBinding, input, cancellationToken);
+        return DeleteBucketEncryptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32611,8 +28327,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteBucketIntelligentTieringConfigurationBinding,
+        return DeleteBucketIntelligentTieringConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -32718,11 +28433,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteBucketInventoryConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteBucketInventoryConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32841,7 +28552,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketLifecycleBinding, input, cancellationToken);
+        return DeleteBucketLifecycleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32909,11 +28620,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteBucketMetadataConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteBucketMetadataConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -32983,8 +28690,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteBucketMetadataTableConfigurationBinding,
+        return DeleteBucketMetadataTableConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -33095,11 +28801,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteBucketMetricsConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteBucketMetricsConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33145,7 +28847,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketOwnershipControlsBinding, input, cancellationToken);
+        return DeleteBucketOwnershipControlsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33257,7 +28959,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketPolicyBinding, input, cancellationToken);
+        return DeleteBucketPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33323,7 +29025,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketReplicationBinding, input, cancellationToken);
+        return DeleteBucketReplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33382,7 +29084,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketTaggingBinding, input, cancellationToken);
+        return DeleteBucketTaggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33446,7 +29148,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBucketWebsiteBinding, input, cancellationToken);
+        return DeleteBucketWebsiteOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33646,7 +29348,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteObjectBinding, input, cancellationToken);
+        return DeleteObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33696,7 +29398,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteObjectAnnotationBinding, input, cancellationToken);
+        return DeleteObjectAnnotationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33772,7 +29474,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteObjectTaggingBinding, input, cancellationToken);
+        return DeleteObjectTaggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -33983,7 +29685,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteObjectsBinding, input, cancellationToken);
+        return DeleteObjectsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34039,7 +29741,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeletePublicAccessBlockBinding, input, cancellationToken);
+        return DeletePublicAccessBlockOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34054,7 +29756,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketAbacBinding, input, cancellationToken);
+        return GetBucketAbacOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34114,11 +29816,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketAccelerateConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return GetBucketAccelerateConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34172,7 +29870,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketAclBinding, input, cancellationToken);
+        return GetBucketAclOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34229,11 +29927,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketAnalyticsConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return GetBucketAnalyticsConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34306,7 +30000,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketCorsBinding, input, cancellationToken);
+        return GetBucketCorsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34404,7 +30098,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketEncryptionBinding, input, cancellationToken);
+        return GetBucketEncryptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34465,8 +30159,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketIntelligentTieringConfigurationBinding,
+        return GetBucketIntelligentTieringConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -34569,11 +30262,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketInventoryConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return GetBucketInventoryConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34735,11 +30424,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketLifecycleConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return GetBucketLifecycleConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34821,7 +30506,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketLocationBinding, input, cancellationToken);
+        return GetBucketLocationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34859,7 +30544,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketLoggingBinding, input, cancellationToken);
+        return GetBucketLoggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34927,7 +30612,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketMetadataConfigurationBinding, input, cancellationToken);
+        return GetBucketMetadataConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -34997,11 +30682,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketMetadataTableConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return GetBucketMetadataTableConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35109,7 +30790,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketMetricsConfigurationBinding, input, cancellationToken);
+        return GetBucketMetricsConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35169,11 +30850,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetBucketNotificationConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return GetBucketNotificationConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35239,7 +30916,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketOwnershipControlsBinding, input, cancellationToken);
+        return GetBucketOwnershipControlsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35364,7 +31041,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketPolicyBinding, input, cancellationToken);
+        return GetBucketPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35421,7 +31098,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketPolicyStatusBinding, input, cancellationToken);
+        return GetBucketPolicyStatusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35498,7 +31175,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketReplicationBinding, input, cancellationToken);
+        return GetBucketReplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35548,7 +31225,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketRequestPaymentBinding, input, cancellationToken);
+        return GetBucketRequestPaymentOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35623,7 +31300,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketTaggingBinding, input, cancellationToken);
+        return GetBucketTaggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35688,7 +31365,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketVersioningBinding, input, cancellationToken);
+        return GetBucketVersioningOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -35749,7 +31426,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetBucketWebsiteBinding, input, cancellationToken);
+        return GetBucketWebsiteOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36024,7 +31701,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectBinding, input, cancellationToken);
+        return GetObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36104,7 +31781,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectAclBinding, input, cancellationToken);
+        return GetObjectAclOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36148,7 +31825,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectAnnotationBinding, input, cancellationToken);
+        return GetObjectAnnotationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36440,7 +32117,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectAttributesBinding, input, cancellationToken);
+        return GetObjectAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36476,7 +32153,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectLegalHoldBinding, input, cancellationToken);
+        return GetObjectLegalHoldOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36511,7 +32188,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectLockConfigurationBinding, input, cancellationToken);
+        return GetObjectLockConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36547,7 +32224,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectRetentionBinding, input, cancellationToken);
+        return GetObjectRetentionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36635,7 +32312,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectTaggingBinding, input, cancellationToken);
+        return GetObjectTaggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36693,7 +32370,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetObjectTorrentBinding, input, cancellationToken);
+        return GetObjectTorrentOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36760,7 +32437,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetPublicAccessBlockBinding, input, cancellationToken);
+        return GetPublicAccessBlockOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -36883,7 +32560,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(HeadBucketBinding, input, cancellationToken);
+        return HeadBucketOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -37200,7 +32877,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(HeadObjectBinding, input, cancellationToken);
+        return HeadObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -37350,11 +33027,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListBucketAnalyticsConfigurationsBinding,
-            input,
-            cancellationToken
-        );
+        return ListBucketAnalyticsConfigurationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -37415,8 +33088,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListBucketIntelligentTieringConfigurationsBinding,
+        return ListBucketIntelligentTieringConfigurationsOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -37527,11 +33199,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListBucketInventoryConfigurationsBinding,
-            input,
-            cancellationToken
-        );
+        return ListBucketInventoryConfigurationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -37642,11 +33310,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListBucketMetricsConfigurationsBinding,
-            input,
-            cancellationToken
-        );
+        return ListBucketMetricsConfigurationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -37697,7 +33361,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListBucketsBinding, input, cancellationToken);
+        return ListBucketsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -37849,7 +33513,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListDirectoryBucketsBinding, input, cancellationToken);
+        return ListDirectoryBucketsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -38190,7 +33854,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListMultipartUploadsBinding, input, cancellationToken);
+        return ListMultipartUploadsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -38234,7 +33898,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListObjectAnnotationsBinding, input, cancellationToken);
+        return ListObjectAnnotationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -38420,7 +34084,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListObjectVersionsBinding, input, cancellationToken);
+        return ListObjectVersionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -38496,7 +34160,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListObjectsBinding, input, cancellationToken);
+        return ListObjectsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -38656,7 +34320,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListObjectsV2Binding, input, cancellationToken);
+        return ListObjectsV2Operation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -38957,7 +34621,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPartsBinding, input, cancellationToken);
+        return ListPartsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -39266,7 +34930,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketAbacBinding, input, cancellationToken);
+        return PutBucketAbacOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -39346,11 +35010,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutBucketAccelerateConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return PutBucketAccelerateConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -39676,7 +35336,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketAclBinding, input, cancellationToken);
+        return PutBucketAclOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -39816,11 +35476,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutBucketAnalyticsConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return PutBucketAnalyticsConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -39922,7 +35578,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketCorsBinding, input, cancellationToken);
+        return PutBucketCorsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -40123,7 +35779,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketEncryptionBinding, input, cancellationToken);
+        return PutBucketEncryptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -40226,8 +35882,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutBucketIntelligentTieringConfigurationBinding,
+        return PutBucketIntelligentTieringConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -40397,11 +36052,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutBucketInventoryConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return PutBucketInventoryConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -40604,11 +36255,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutBucketLifecycleConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return PutBucketLifecycleConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -40767,7 +36414,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketLoggingBinding, input, cancellationToken);
+        return PutBucketLoggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -40896,7 +36543,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketMetricsConfigurationBinding, input, cancellationToken);
+        return PutBucketMetricsConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -40996,11 +36643,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutBucketNotificationConfigurationBinding,
-            input,
-            cancellationToken
-        );
+        return PutBucketNotificationConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41046,7 +36689,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketOwnershipControlsBinding, input, cancellationToken);
+        return PutBucketOwnershipControlsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41173,7 +36816,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketPolicyBinding, input, cancellationToken);
+        return PutBucketPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41297,7 +36940,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketReplicationBinding, input, cancellationToken);
+        return PutBucketReplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41350,7 +36993,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketRequestPaymentBinding, input, cancellationToken);
+        return PutBucketRequestPaymentOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41463,7 +37106,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketTaggingBinding, input, cancellationToken);
+        return PutBucketTaggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41556,7 +37199,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketVersioningBinding, input, cancellationToken);
+        return PutBucketVersioningOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -41725,7 +37368,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBucketWebsiteBinding, input, cancellationToken);
+        return PutBucketWebsiteOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42087,7 +37730,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectBinding, input, cancellationToken);
+        return PutObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42405,7 +38048,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectAclBinding, input, cancellationToken);
+        return PutObjectAclOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42460,7 +38103,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectAnnotationBinding, input, cancellationToken);
+        return PutObjectAnnotationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42486,7 +38129,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectLegalHoldBinding, input, cancellationToken);
+        return PutObjectLegalHoldOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42532,7 +38175,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectLockConfigurationBinding, input, cancellationToken);
+        return PutObjectLockConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42561,7 +38204,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectRetentionBinding, input, cancellationToken);
+        return PutObjectRetentionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42666,7 +38309,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutObjectTaggingBinding, input, cancellationToken);
+        return PutObjectTaggingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42731,7 +38374,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutPublicAccessBlockBinding, input, cancellationToken);
+        return PutPublicAccessBlockOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -42801,8 +38444,11 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        input = input with { ClientToken = input.ClientToken ?? this.idempotencyTokenProvider() };
-        return runtime.InvokeAsync(RenameObjectBinding, input, cancellationToken);
+        input = input with
+        {
+            ClientToken = input.ClientToken ?? serviceClient.CreateIdempotencyToken(),
+        };
+        return RenameObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -43077,7 +38723,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RestoreObjectBinding, input, cancellationToken);
+        return RestoreObjectOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -43309,8 +38955,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateBucketMetadataAnnotationTableConfigurationBinding,
+        return UpdateBucketMetadataAnnotationTableConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -43421,8 +39066,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateBucketMetadataInventoryTableConfigurationBinding,
+        return UpdateBucketMetadataInventoryTableConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -43483,8 +39127,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateBucketMetadataJournalTableConfigurationBinding,
+        return UpdateBucketMetadataJournalTableConfigurationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -43693,7 +39336,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateObjectEncryptionBinding, input, cancellationToken);
+        return UpdateObjectEncryptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -43984,7 +39627,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UploadPartBinding, input, cancellationToken);
+        return UploadPartOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -44319,7 +39962,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UploadPartCopyBinding, input, cancellationToken);
+        return UploadPartCopyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -44388,7 +40031,7 @@ public sealed class AmazonS3Client : IAmazonS3Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(WriteGetObjectResponseBinding, input, cancellationToken);
+        return WriteGetObjectResponseOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

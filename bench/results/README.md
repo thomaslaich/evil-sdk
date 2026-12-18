@@ -1,13 +1,13 @@
 # Results: AWS SDK vs NSmithy, DynamoDB client
 
-Second run, 2026-12-06, on NSmithy 0.24.0. Method and settings are in [`../README.md`](../README.md).
-Every ratio is AWS SDK / NSmithy: above 1 means NSmithy is faster or smaller,
-below 1 means the AWS SDK is.
+Third run, 2026-12-18, on NSmithy 0.25.0. Method and settings are in [`../README.md`](../README.md).
+Each ratio divides the AWS SDK result by the NSmithy result. Values above 1
+favor NSmithy.
 
 | | Version |
 | --- | --- |
 | AWS SDK | AWSSDK.DynamoDBv2 4.1.0.4, AWSSDK.Core 4.1.1.3 |
-| NSmithy | 0.24.0 runtime, `services/dynamodb` as checked in at this commit |
+| NSmithy | 0.25.0 runtime, `services/dynamodb` as checked in at this commit |
 | Golden responses | LocalStack 4.14 |
 
 ```
@@ -20,69 +20,52 @@ Toolchain=InProcessEmitToolchain, workstation non-concurrent GC, TieredPGO off
 
 ## Per call
 
-From [`micro/ratios.md`](micro/ratios.md); the full BenchmarkDotNet report,
-with error and GC columns, is
-[`micro/results/Bench.Micro.ClientBenchmarks-report-github.md`](micro/results/Bench.Micro.ClientBenchmarks-report-github.md).
-Median times.
+The [median times and allocations](micro/ratios.md) measure client overhead
+over a replay transport. The [BenchmarkDotNet report](micro/results/Bench.Micro.ClientBenchmarks-report-github.md)
+includes means, errors and garbage collection counts. BenchmarkDotNet could
+not raise process priority on this host.
 
 | Scenario | AWS SDK | NSmithy | Time ratio | AWS SDK alloc | NSmithy alloc | Alloc ratio |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| get-item-hit | 10.81 µs | 9.80 µs | 1.10x | 19.7 KB | 19.6 KB | 1.01x |
-| get-item-miss | 7.32 µs | 6.71 µs | 1.09x | 15.2 KB | 15.6 KB | 0.97x |
-| put-item | 8.34 µs | 7.64 µs | 1.09x | 15.9 KB | 16.8 KB | 0.95x |
-| query-1 | 10.97 µs | 9.91 µs | 1.11x | 19.9 KB | 19.8 KB | 1.00x |
-| query-100 | 317.36 µs | 297.35 µs | 1.07x | 436.3 KB | 408.3 KB | 1.07x |
-| query-1000 | 3.43 ms | 3.42 ms | 1.00x | 4.12 MB | 3.85 MB | 1.07x |
-| batch-get-item | 86.63 µs | 82.29 µs | 1.05x | 123.1 KB | 118.1 KB | 1.04x |
-| error-not-found | 108.51 µs | 16.56 µs | 6.55x | 115.0 KB | 18.8 KB | 6.11x |
+| get-item-hit | 10.52 µs | 9.62 µs | 1.09x | 19.7 KB | 19.3 KB | 1.02x |
+| get-item-miss | 7.30 µs | 6.47 µs | 1.13x | 15.2 KB | 15.8 KB | 0.96x |
+| put-item | 8.07 µs | 7.40 µs | 1.09x | 15.9 KB | 17.0 KB | 0.94x |
+| query-1 | 10.45 µs | 9.51 µs | 1.10x | 19.9 KB | 19.6 KB | 1.02x |
+| query-100 | 292.89 µs | 284.03 µs | 1.03x | 436.3 KB | 367.1 KB | 1.19x |
+| query-1000 | 3.03 ms | 2.91 ms | 1.04x | 4.12 MB | 3.44 MB | 1.20x |
+| batch-get-item | 81.68 µs | 78.80 µs | 1.04x | 123.1 KB | 107.9 KB | 1.14x |
+| error-not-found | 104.80 µs | 15.00 µs | 6.99x | 114.1 KB | 17.6 KB | 6.50x |
 
-- Small calls (one item or none): NSmithy is about 9–11 % faster and
-  allocates about the same; on `get-item-miss` and `put-item` it allocates
-  3–5 % more.
-- Large responses: NSmithy allocates about 7 % less at 100 and 1000 items. At
-  1000 items the two are level on time. NSmithy still shows 121 gen-2
-  collections per 1000 operations against none for the AWS SDK; why is not
-  yet investigated.
-- `batch-get-item`: NSmithy is 5 % faster; in the first run it was within
-  noise (StdDev 19.5 µs, now 0.4 µs).
-- Modeled error: the AWS SDK takes 6.6x the time and 6.1x the allocations to
-  surface `ResourceNotFoundException`.
-
-### Changes since the first run (NSmithy 0.23.0)
-
-NSmithy 0.24.0 validates DynamoDB's `x-amz-crc32` response header, so the
-replay now sends it and both SDKs check the body against it in the timed path.
-In the first run the header was left out, which meant neither SDK checksummed
-the response. Both sides therefore do more work per call than before, roughly
-in proportion to the body size: the AWS SDK's `query-1000` went from 2.84 ms
-to 3.43 ms and NSmithy's from 3.21 ms to 3.42 ms. The first run's numbers are
-in this file's git history.
+- NSmithy had lower median times in all eight scenarios. The largest gap was
+  the modeled `ResourceNotFoundException`, which took about seven times as
+  long to surface with the AWS SDK.
+- For 100 and 1,000 items, NSmithy allocated about 16% less than the AWS SDK.
+  It allocated more on `get-item-miss` and `put-item`.
+- On `query-1000`, NSmithy allocated 3.44 MB per call, down from 3.85 MB in
+  the [0.24.0 run](https://github.com/thomaslaich/evil-sdk/tree/5aa0396b74a0f636378c4907985360d555e9ae4f/bench/results).
+  The previous run recorded 121 generation 2 collections per 1,000 operations
+  for NSmithy. Neither SDK recorded any in this run.
 
 ## Cold start
 
-From [`coldstart.md`](coldstart.md): 30 fresh processes per SDK, median
-milliseconds (p10–p90).
+The [cold-start report](coldstart.md) covers 30 fresh processes per probe.
+Times are medians in milliseconds with the 10th and 90th percentiles in parentheses.
 
-| Measure | AWS SDK | NSmithy | Ratio |
+| Measure | AWS SDK | NSmithy | Ratio (AWS SDK / NSmithy) |
 | --- | ---: | ---: | ---: |
-| Process wall time | 91.8 (90.9–93.1) | 160.0 (158.3–162.8) | 0.57x |
-| Process wall time, noop | 29.8 | 30.3 | 0.98x |
-| Construct client | 26.7 | 101.4 | 0.26x |
-| First call | 34.2 | 27.8 | 1.23x |
-| Construct + first call | 60.9 | 129.0 | 0.47x |
+| Process wall time | 93.6 (92.2–96.0) | 156.6 (155.2–158.9) | 0.60x |
+| Process wall time, noop | 30.8 (30.2–33.6) | 31.2 (30.4–33.4) | 0.99x |
+| Wall time above noop (medians) | 62.9 | 125.5 | 0.50x |
+| Construct client (in process) | 27.3 (26.8–28.1) | 100.7 (100.1–102.3) | 0.27x |
+| First call (in process) | 34.2 (33.6–35.3) | 23.8 (23.4–24.4) | 1.44x |
+| Construct + first call | 61.5 (60.6–63.3) | 124.6 (123.5–126.2) | 0.49x |
 
-NSmithy's first call is faster, but constructing its client costs 101 ms
-against 27 ms, so a new process takes 1.7x as long to its first result. Construction
-is about 6 ms faster than on 0.23.0 (0.24.0 stopped embedding endpoint rules
-in the runtime schemas, which may account for it), but most of the gap
-remains. Not yet profiled. The generated
-constructor builds all 58 operation bindings up front, so eager construction
-and the JIT of the generated code are the likely cause.
+NSmithy's first call took 10.4 ms less than the AWS SDK's, but constructing
+the client took 73.4 ms longer. The median process wall time was 1.67 times
+as long for NSmithy.
 
 ## Assembly sizes
 
-Framework-dependent publish, not trimmed: AWS SDK 2,373 KB (AWSSDK.Core,
-AWSSDK.DynamoDBv2, AWSSDK.Extensions.Numerics, System.IO.Hashing) against
-NSmithy 2,044 KB (the generated NSmithy.Aws.Dynamodb at 1,520 KB plus six
-runtime assemblies and, new in 0.24.0 for the checksums, System.IO.Hashing),
-1.16x.
+The untrimmed, framework-dependent publish totaled 2,039 KB for NSmithy
+and 2,373 KB for the AWS SDK, excluding each probe's own assembly.
+The generated DynamoDB assembly accounted for 1,508 KB of NSmithy's total.

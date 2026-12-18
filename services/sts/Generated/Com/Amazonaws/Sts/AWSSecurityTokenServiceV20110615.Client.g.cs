@@ -1986,46 +1986,45 @@ public static class AWSSecurityTokenServiceV20110615ClientExtensions
 /// </summary>
 public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenServiceV20110615Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<AssumeRoleInput, AssumeRoleOutput> AssumeRoleBinding;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<AssumeRoleInput, AssumeRoleOutput> AssumeRoleOperation;
+    private readonly ClientOperation<
         AssumeRoleWithSAMLInput,
         AssumeRoleWithSAMLOutput
-    > AssumeRoleWithSAMLBinding;
-    private readonly SmithyOperationBinding<
+    > AssumeRoleWithSAMLOperation;
+    private readonly ClientOperation<
         AssumeRoleWithWebIdentityInput,
         AssumeRoleWithWebIdentityOutput
-    > AssumeRoleWithWebIdentityBinding;
-    private readonly SmithyOperationBinding<AssumeRootInput, AssumeRootOutput> AssumeRootBinding;
-    private readonly SmithyOperationBinding<
+    > AssumeRoleWithWebIdentityOperation;
+    private readonly ClientOperation<AssumeRootInput, AssumeRootOutput> AssumeRootOperation;
+    private readonly ClientOperation<
         DecodeAuthorizationMessageInput,
         DecodeAuthorizationMessageOutput
-    > DecodeAuthorizationMessageBinding;
-    private readonly SmithyOperationBinding<
+    > DecodeAuthorizationMessageOperation;
+    private readonly ClientOperation<
         GetAccessKeyInfoInput,
         GetAccessKeyInfoOutput
-    > GetAccessKeyInfoBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccessKeyInfoOperation;
+    private readonly ClientOperation<
         GetCallerIdentityInput,
         GetCallerIdentityOutput
-    > GetCallerIdentityBinding;
-    private readonly SmithyOperationBinding<
+    > GetCallerIdentityOperation;
+    private readonly ClientOperation<
         GetDelegatedAccessTokenInput,
         GetDelegatedAccessTokenOutput
-    > GetDelegatedAccessTokenBinding;
-    private readonly SmithyOperationBinding<
+    > GetDelegatedAccessTokenOperation;
+    private readonly ClientOperation<
         GetFederationTokenInput,
         GetFederationTokenOutput
-    > GetFederationTokenBinding;
-    private readonly SmithyOperationBinding<
+    > GetFederationTokenOperation;
+    private readonly ClientOperation<
         GetSessionTokenInput,
         GetSessionTokenOutput
-    > GetSessionTokenBinding;
-    private readonly SmithyOperationBinding<
+    > GetSessionTokenOperation;
+    private readonly ClientOperation<
         GetWebIdentityTokenInput,
         GetWebIdentityTokenOutput
-    > GetWebIdentityTokenBinding;
+    > GetWebIdentityTokenOperation;
 
     public AWSSecurityTokenServiceV20110615Client(
         Uri endpoint,
@@ -2036,177 +2035,94 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     public AWSSecurityTokenServiceV20110615Client(
         AWSSecurityTokenServiceV20110615ClientConfig config
     )
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema,
-            config,
-            static () => new AwsQueryProtocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AWSSecurityTokenServiceV20110615EndpointResolver(
-                config,
-                endpoint
-            )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AssumeRoleBinding = new SmithyOperationBinding<AssumeRoleInput, AssumeRoleOutput>(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema
-            );
-            this.AssumeRoleWithSAMLBinding = new SmithyOperationBinding<
-                AssumeRoleWithSAMLInput,
-                AssumeRoleWithSAMLOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
-                ),
-                Array.Empty<string>(),
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
-            );
-            this.AssumeRoleWithWebIdentityBinding = new SmithyOperationBinding<
-                AssumeRoleWithWebIdentityInput,
-                AssumeRoleWithWebIdentityOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
-                ),
-                Array.Empty<string>(),
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
-            );
-            this.AssumeRootBinding = new SmithyOperationBinding<AssumeRootInput, AssumeRootOutput>(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema
-            );
-            this.DecodeAuthorizationMessageBinding = new SmithyOperationBinding<
-                DecodeAuthorizationMessageInput,
-                DecodeAuthorizationMessageOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema
-            );
-            this.GetAccessKeyInfoBinding = new SmithyOperationBinding<
-                GetAccessKeyInfoInput,
-                GetAccessKeyInfoOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema
-            );
-            this.GetCallerIdentityBinding = new SmithyOperationBinding<
-                GetCallerIdentityInput,
-                GetCallerIdentityOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema
-            );
-            this.GetDelegatedAccessTokenBinding = new SmithyOperationBinding<
-                GetDelegatedAccessTokenInput,
-                GetDelegatedAccessTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema
-            );
-            this.GetFederationTokenBinding = new SmithyOperationBinding<
-                GetFederationTokenInput,
-                GetFederationTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema
-            );
-            this.GetSessionTokenBinding = new SmithyOperationBinding<
-                GetSessionTokenInput,
-                GetSessionTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema
-            );
-            this.GetWebIdentityTokenBinding = new SmithyOperationBinding<
-                GetWebIdentityTokenInput,
-                GetWebIdentityTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
+        : this(CreateClientCore(config, null)) { }
 
     public AWSSecurityTokenServiceV20110615Client(
         HttpClient httpClient,
         AWSSecurityTokenServiceV20110615ClientConfig? config = null
     )
+        : this(
+            CreateClientCore(
+                config ?? new AWSSecurityTokenServiceV20110615ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AWSSecurityTokenServiceV20110615Client(
+        SmithyClientRuntime runtime,
+        AWSSecurityTokenServiceV20110615ClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema,
+                runtime,
+                config ?? new AWSSecurityTokenServiceV20110615ClientConfig(),
+                static () => new AwsQueryProtocol()
+            )
+        ) { }
+
+    private AWSSecurityTokenServiceV20110615Client(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AWSSecurityTokenServiceV20110615ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        this.serviceClient = serviceClient;
+        try
+        {
+            this.AssumeRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.AssumeRoleWithSAMLOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
+            );
+            this.AssumeRoleWithWebIdentityOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
+            );
+            this.AssumeRootOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.DecodeAuthorizationMessageOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.GetAccessKeyInfoOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.GetCallerIdentityOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.GetDelegatedAccessTokenOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.GetFederationTokenOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.GetSessionTokenOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+            this.GetWebIdentityTokenOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema,
+                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" }
+            );
+        }
+        catch
+        {
+            serviceClient.Dispose();
+            throw;
+        }
+    }
+
+    private static SmithyServiceClient CreateClientCore(
+        AWSSecurityTokenServiceV20110615ClientConfig config,
+        HttpClient? httpClient
+    )
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema,
             config,
             static () => new AwsQueryProtocol(),
@@ -2218,314 +2134,6 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AssumeRoleBinding = new SmithyOperationBinding<AssumeRoleInput, AssumeRoleOutput>(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema
-            );
-            this.AssumeRoleWithSAMLBinding = new SmithyOperationBinding<
-                AssumeRoleWithSAMLInput,
-                AssumeRoleWithSAMLOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
-                ),
-                Array.Empty<string>(),
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
-            );
-            this.AssumeRoleWithWebIdentityBinding = new SmithyOperationBinding<
-                AssumeRoleWithWebIdentityInput,
-                AssumeRoleWithWebIdentityOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
-                ),
-                Array.Empty<string>(),
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
-            );
-            this.AssumeRootBinding = new SmithyOperationBinding<AssumeRootInput, AssumeRootOutput>(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema
-            );
-            this.DecodeAuthorizationMessageBinding = new SmithyOperationBinding<
-                DecodeAuthorizationMessageInput,
-                DecodeAuthorizationMessageOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema
-            );
-            this.GetAccessKeyInfoBinding = new SmithyOperationBinding<
-                GetAccessKeyInfoInput,
-                GetAccessKeyInfoOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema
-            );
-            this.GetCallerIdentityBinding = new SmithyOperationBinding<
-                GetCallerIdentityInput,
-                GetCallerIdentityOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema
-            );
-            this.GetDelegatedAccessTokenBinding = new SmithyOperationBinding<
-                GetDelegatedAccessTokenInput,
-                GetDelegatedAccessTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema
-            );
-            this.GetFederationTokenBinding = new SmithyOperationBinding<
-                GetFederationTokenInput,
-                GetFederationTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema
-            );
-            this.GetSessionTokenBinding = new SmithyOperationBinding<
-                GetSessionTokenInput,
-                GetSessionTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema
-            );
-            this.GetWebIdentityTokenBinding = new SmithyOperationBinding<
-                GetWebIdentityTokenInput,
-                GetWebIdentityTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AWSSecurityTokenServiceV20110615Client(
-        SmithyClientRuntime runtime,
-        AWSSecurityTokenServiceV20110615ClientConfig? config = null
-    )
-    {
-        config ??= new AWSSecurityTokenServiceV20110615ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema,
-            runtime,
-            config,
-            static () => new AwsQueryProtocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AssumeRoleBinding = new SmithyOperationBinding<AssumeRoleInput, AssumeRoleOutput>(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleSchema.Schema
-            );
-            this.AssumeRoleWithSAMLBinding = new SmithyOperationBinding<
-                AssumeRoleWithSAMLInput,
-                AssumeRoleWithSAMLOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
-                ),
-                Array.Empty<string>(),
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithSAMLSchema.Schema
-            );
-            this.AssumeRoleWithWebIdentityBinding = new SmithyOperationBinding<
-                AssumeRoleWithWebIdentityInput,
-                AssumeRoleWithWebIdentityOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
-                ),
-                Array.Empty<string>(),
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRoleWithWebIdentitySchema.Schema
-            );
-            this.AssumeRootBinding = new SmithyOperationBinding<AssumeRootInput, AssumeRootOutput>(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.AssumeRootSchema.Schema
-            );
-            this.DecodeAuthorizationMessageBinding = new SmithyOperationBinding<
-                DecodeAuthorizationMessageInput,
-                DecodeAuthorizationMessageOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.DecodeAuthorizationMessageSchema.Schema
-            );
-            this.GetAccessKeyInfoBinding = new SmithyOperationBinding<
-                GetAccessKeyInfoInput,
-                GetAccessKeyInfoOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetAccessKeyInfoSchema.Schema
-            );
-            this.GetCallerIdentityBinding = new SmithyOperationBinding<
-                GetCallerIdentityInput,
-                GetCallerIdentityOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetCallerIdentitySchema.Schema
-            );
-            this.GetDelegatedAccessTokenBinding = new SmithyOperationBinding<
-                GetDelegatedAccessTokenInput,
-                GetDelegatedAccessTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetDelegatedAccessTokenSchema.Schema
-            );
-            this.GetFederationTokenBinding = new SmithyOperationBinding<
-                GetFederationTokenInput,
-                GetFederationTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetFederationTokenSchema.Schema
-            );
-            this.GetSessionTokenBinding = new SmithyOperationBinding<
-                GetSessionTokenInput,
-                GetSessionTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetSessionTokenSchema.Schema
-            );
-            this.GetWebIdentityTokenBinding = new SmithyOperationBinding<
-                GetWebIdentityTokenInput,
-                GetWebIdentityTokenOutput
-            >(
-                global::Com.Amazonaws.Sts.Schemas.AWSSecurityTokenServiceV20110615Schema.Schema.Id,
-                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4", "aws.auth#sigv4a" },
-                null,
-                global::Com.Amazonaws.Sts.Schemas.GetWebIdentityTokenSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AWSSecurityTokenServiceV20110615ClientConfig WithEndpoint(
@@ -2547,7 +2155,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
         "aws.auth#sigv4a",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -2685,7 +2293,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssumeRoleBinding, input, cancellationToken);
+        return AssumeRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -2870,7 +2478,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssumeRoleWithSAMLBinding, input, cancellationToken);
+        return AssumeRoleWithSAMLOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3051,7 +2659,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssumeRoleWithWebIdentityBinding, input, cancellationToken);
+        return AssumeRoleWithWebIdentityOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3110,7 +2718,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssumeRootBinding, input, cancellationToken);
+        return AssumeRootOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3188,7 +2796,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DecodeAuthorizationMessageBinding, input, cancellationToken);
+        return DecodeAuthorizationMessageOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3227,7 +2835,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccessKeyInfoBinding, input, cancellationToken);
+        return GetAccessKeyInfoOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3294,7 +2902,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetCallerIdentityBinding, input, cancellationToken);
+        return GetCallerIdentityOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3309,7 +2917,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDelegatedAccessTokenBinding, input, cancellationToken);
+        return GetDelegatedAccessTokenOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3455,7 +3063,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFederationTokenBinding, input, cancellationToken);
+        return GetFederationTokenOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3551,7 +3159,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSessionTokenBinding, input, cancellationToken);
+        return GetSessionTokenOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3571,7 +3179,7 @@ public sealed class AWSSecurityTokenServiceV20110615Client : IAWSSecurityTokenSe
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetWebIdentityTokenBinding, input, cancellationToken);
+        return GetWebIdentityTokenOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

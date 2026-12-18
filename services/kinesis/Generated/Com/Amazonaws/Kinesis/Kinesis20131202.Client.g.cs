@@ -3630,769 +3630,379 @@ public static class Kinesis20131202ClientExtensions
 /// </summary>
 public sealed class Kinesis20131202Client : IKinesis20131202Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AddTagsToStreamInput,
         AddTagsToStreamOutput
-    > AddTagsToStreamBinding;
-    private readonly SmithyOperationBinding<
+    > AddTagsToStreamOperation;
+    private readonly ClientOperation<
         CreateChannelInput,
         CreateChannelOutput
-    > CreateChannelBinding;
-    private readonly SmithyOperationBinding<
-        CreateStreamInput,
-        CreateStreamOutput
-    > CreateStreamBinding;
-    private readonly SmithyOperationBinding<
+    > CreateChannelOperation;
+    private readonly ClientOperation<CreateStreamInput, CreateStreamOutput> CreateStreamOperation;
+    private readonly ClientOperation<
         DecreaseStreamRetentionPeriodInput,
         DecreaseStreamRetentionPeriodOutput
-    > DecreaseStreamRetentionPeriodBinding;
-    private readonly SmithyOperationBinding<
+    > DecreaseStreamRetentionPeriodOperation;
+    private readonly ClientOperation<
         DeleteChannelInput,
         DeleteChannelOutput
-    > DeleteChannelBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteChannelOperation;
+    private readonly ClientOperation<
         DeleteResourcePolicyInput,
         DeleteResourcePolicyOutput
-    > DeleteResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
-        DeleteStreamInput,
-        DeleteStreamOutput
-    > DeleteStreamBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteResourcePolicyOperation;
+    private readonly ClientOperation<DeleteStreamInput, DeleteStreamOutput> DeleteStreamOperation;
+    private readonly ClientOperation<
         DeregisterStreamConsumerInput,
         DeregisterStreamConsumerOutput
-    > DeregisterStreamConsumerBinding;
-    private readonly SmithyOperationBinding<
+    > DeregisterStreamConsumerOperation;
+    private readonly ClientOperation<
         DescribeAccountSettingsInput,
         DescribeAccountSettingsOutput
-    > DescribeAccountSettingsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeAccountSettingsOperation;
+    private readonly ClientOperation<
         DescribeChannelInput,
         DescribeChannelOutput
-    > DescribeChannelBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeChannelOperation;
+    private readonly ClientOperation<
         DescribeLimitsInput,
         DescribeLimitsOutput
-    > DescribeLimitsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeLimitsOperation;
+    private readonly ClientOperation<
         DescribeStreamInput,
         DescribeStreamOutput
-    > DescribeStreamBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeStreamOperation;
+    private readonly ClientOperation<
         DescribeStreamConsumerInput,
         DescribeStreamConsumerOutput
-    > DescribeStreamConsumerBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeStreamConsumerOperation;
+    private readonly ClientOperation<
         DescribeStreamSummaryInput,
         DescribeStreamSummaryOutput
-    > DescribeStreamSummaryBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeStreamSummaryOperation;
+    private readonly ClientOperation<
         DisableEnhancedMonitoringInput,
         DisableEnhancedMonitoringOutput
-    > DisableEnhancedMonitoringBinding;
-    private readonly SmithyOperationBinding<
+    > DisableEnhancedMonitoringOperation;
+    private readonly ClientOperation<
         EnableEnhancedMonitoringInput,
         EnableEnhancedMonitoringOutput
-    > EnableEnhancedMonitoringBinding;
-    private readonly SmithyOperationBinding<GetRecordsInput, GetRecordsOutput> GetRecordsBinding;
-    private readonly SmithyOperationBinding<
+    > EnableEnhancedMonitoringOperation;
+    private readonly ClientOperation<GetRecordsInput, GetRecordsOutput> GetRecordsOperation;
+    private readonly ClientOperation<
         GetResourcePolicyInput,
         GetResourcePolicyOutput
-    > GetResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetResourcePolicyOperation;
+    private readonly ClientOperation<
         GetShardIteratorInput,
         GetShardIteratorOutput
-    > GetShardIteratorBinding;
-    private readonly SmithyOperationBinding<
+    > GetShardIteratorOperation;
+    private readonly ClientOperation<
         IncreaseStreamRetentionPeriodInput,
         IncreaseStreamRetentionPeriodOutput
-    > IncreaseStreamRetentionPeriodBinding;
-    private readonly SmithyOperationBinding<
-        ListChannelsInput,
-        ListChannelsOutput
-    > ListChannelsBinding;
-    private readonly SmithyOperationBinding<ListShardsInput, ListShardsOutput> ListShardsBinding;
-    private readonly SmithyOperationBinding<
+    > IncreaseStreamRetentionPeriodOperation;
+    private readonly ClientOperation<ListChannelsInput, ListChannelsOutput> ListChannelsOperation;
+    private readonly ClientOperation<ListShardsInput, ListShardsOutput> ListShardsOperation;
+    private readonly ClientOperation<
         ListStreamConsumersInput,
         ListStreamConsumersOutput
-    > ListStreamConsumersBinding;
-    private readonly SmithyOperationBinding<ListStreamsInput, ListStreamsOutput> ListStreamsBinding;
-    private readonly SmithyOperationBinding<
+    > ListStreamConsumersOperation;
+    private readonly ClientOperation<ListStreamsInput, ListStreamsOutput> ListStreamsOperation;
+    private readonly ClientOperation<
         ListTagsForResourceInput,
         ListTagsForResourceOutput
-    > ListTagsForResourceBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForResourceOperation;
+    private readonly ClientOperation<
         ListTagsForStreamInput,
         ListTagsForStreamOutput
-    > ListTagsForStreamBinding;
-    private readonly SmithyOperationBinding<MergeShardsInput, MergeShardsOutput> MergeShardsBinding;
-    private readonly SmithyOperationBinding<PutRecordInput, PutRecordOutput> PutRecordBinding;
-    private readonly SmithyOperationBinding<PutRecordsInput, PutRecordsOutput> PutRecordsBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForStreamOperation;
+    private readonly ClientOperation<MergeShardsInput, MergeShardsOutput> MergeShardsOperation;
+    private readonly ClientOperation<PutRecordInput, PutRecordOutput> PutRecordOperation;
+    private readonly ClientOperation<PutRecordsInput, PutRecordsOutput> PutRecordsOperation;
+    private readonly ClientOperation<
         PutResourcePolicyInput,
         PutResourcePolicyOutput
-    > PutResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutResourcePolicyOperation;
+    private readonly ClientOperation<
         RegisterStreamConsumerInput,
         RegisterStreamConsumerOutput
-    > RegisterStreamConsumerBinding;
-    private readonly SmithyOperationBinding<
+    > RegisterStreamConsumerOperation;
+    private readonly ClientOperation<
         RemoveTagsFromStreamInput,
         RemoveTagsFromStreamOutput
-    > RemoveTagsFromStreamBinding;
-    private readonly SmithyOperationBinding<SplitShardInput, SplitShardOutput> SplitShardBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveTagsFromStreamOperation;
+    private readonly ClientOperation<SplitShardInput, SplitShardOutput> SplitShardOperation;
+    private readonly ClientOperation<
         StartStreamEncryptionInput,
         StartStreamEncryptionOutput
-    > StartStreamEncryptionBinding;
-    private readonly SmithyOperationBinding<
+    > StartStreamEncryptionOperation;
+    private readonly ClientOperation<
         StopStreamEncryptionInput,
         StopStreamEncryptionOutput
-    > StopStreamEncryptionBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > StopStreamEncryptionOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<
         UpdateAccountSettingsInput,
         UpdateAccountSettingsOutput
-    > UpdateAccountSettingsBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateAccountSettingsOperation;
+    private readonly ClientOperation<
         UpdateChannelInput,
         UpdateChannelOutput
-    > UpdateChannelBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateChannelOperation;
+    private readonly ClientOperation<
         UpdateMaxRecordSizeInput,
         UpdateMaxRecordSizeOutput
-    > UpdateMaxRecordSizeBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateMaxRecordSizeOperation;
+    private readonly ClientOperation<
         UpdateShardCountInput,
         UpdateShardCountOutput
-    > UpdateShardCountBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateShardCountOperation;
+    private readonly ClientOperation<
         UpdateStreamModeInput,
         UpdateStreamModeOutput
-    > UpdateStreamModeBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateStreamModeOperation;
+    private readonly ClientOperation<
         UpdateStreamRecordDistributionStrategyInput,
         UpdateStreamRecordDistributionStrategyOutput
-    > UpdateStreamRecordDistributionStrategyBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateStreamRecordDistributionStrategyOperation;
+    private readonly ClientOperation<
         UpdateStreamWarmThroughputInput,
         UpdateStreamWarmThroughputOutput
-    > UpdateStreamWarmThroughputBinding;
+    > UpdateStreamWarmThroughputOperation;
 
     public Kinesis20131202Client(Uri endpoint, Kinesis20131202ClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public Kinesis20131202Client(Kinesis20131202ClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema,
-            config,
-            static () => new AwsJson11Protocol(),
-            ModeledAuthSchemes,
-            new SmithyHttpVersionPreference(HttpVersion.Version20, allowDowngrade: false),
-            null,
-            modeledEndpointResolver: endpoint => new Kinesis20131202EndpointResolver(
-                config,
-                endpoint
+        : this(CreateClientCore(config, null)) { }
+
+    public Kinesis20131202Client(HttpClient httpClient, Kinesis20131202ClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new Kinesis20131202ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
             )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
+        ) { }
+
+    public Kinesis20131202Client(
+        SmithyClientRuntime runtime,
+        Kinesis20131202ClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema,
+                runtime,
+                config ?? new Kinesis20131202ClientConfig(),
+                static () => new AwsJson11Protocol()
+            )
+        ) { }
+
+    private Kinesis20131202Client(SmithyServiceClient serviceClient)
+    {
+        this.serviceClient = serviceClient;
         try
         {
-            this.AddTagsToStreamBinding = new SmithyOperationBinding<
-                AddTagsToStreamInput,
-                AddTagsToStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema
+            this.AddTagsToStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateChannelBinding = new SmithyOperationBinding<
-                CreateChannelInput,
-                CreateChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema
+            this.CreateChannelOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateStreamBinding = new SmithyOperationBinding<
-                CreateStreamInput,
-                CreateStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema
+            this.CreateStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DecreaseStreamRetentionPeriodBinding = new SmithyOperationBinding<
-                DecreaseStreamRetentionPeriodInput,
-                DecreaseStreamRetentionPeriodOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema
+            this.DecreaseStreamRetentionPeriodOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteChannelBinding = new SmithyOperationBinding<
-                DeleteChannelInput,
-                DeleteChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema
+            this.DeleteChannelOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema
+            this.DeleteResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteStreamBinding = new SmithyOperationBinding<
-                DeleteStreamInput,
-                DeleteStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema
+            this.DeleteStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeregisterStreamConsumerBinding = new SmithyOperationBinding<
-                DeregisterStreamConsumerInput,
-                DeregisterStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema
+            this.DeregisterStreamConsumerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeAccountSettingsBinding = new SmithyOperationBinding<
-                DescribeAccountSettingsInput,
-                DescribeAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema
+            this.DescribeAccountSettingsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeChannelBinding = new SmithyOperationBinding<
-                DescribeChannelInput,
-                DescribeChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema
+            this.DescribeChannelOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeLimitsBinding = new SmithyOperationBinding<
-                DescribeLimitsInput,
-                DescribeLimitsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema
+            this.DescribeLimitsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeStreamBinding = new SmithyOperationBinding<
-                DescribeStreamInput,
-                DescribeStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema
+            this.DescribeStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeStreamConsumerBinding = new SmithyOperationBinding<
-                DescribeStreamConsumerInput,
-                DescribeStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema
+            this.DescribeStreamConsumerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeStreamSummaryBinding = new SmithyOperationBinding<
-                DescribeStreamSummaryInput,
-                DescribeStreamSummaryOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema
+            this.DescribeStreamSummaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DisableEnhancedMonitoringBinding = new SmithyOperationBinding<
-                DisableEnhancedMonitoringInput,
-                DisableEnhancedMonitoringOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema
+            this.DisableEnhancedMonitoringOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.EnableEnhancedMonitoringBinding = new SmithyOperationBinding<
-                EnableEnhancedMonitoringInput,
-                EnableEnhancedMonitoringOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema
+            this.EnableEnhancedMonitoringOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetRecordsBinding = new SmithyOperationBinding<GetRecordsInput, GetRecordsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema
+            this.GetRecordsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema
+            this.GetResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetShardIteratorBinding = new SmithyOperationBinding<
-                GetShardIteratorInput,
-                GetShardIteratorOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema
+            this.GetShardIteratorOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.IncreaseStreamRetentionPeriodBinding = new SmithyOperationBinding<
-                IncreaseStreamRetentionPeriodInput,
-                IncreaseStreamRetentionPeriodOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema
+            this.IncreaseStreamRetentionPeriodOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListChannelsBinding = new SmithyOperationBinding<
-                ListChannelsInput,
-                ListChannelsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema
+            this.ListChannelsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListShardsBinding = new SmithyOperationBinding<ListShardsInput, ListShardsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema
+            this.ListShardsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListStreamConsumersBinding = new SmithyOperationBinding<
-                ListStreamConsumersInput,
-                ListStreamConsumersOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema
+            this.ListStreamConsumersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListStreamsBinding = new SmithyOperationBinding<
-                ListStreamsInput,
-                ListStreamsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema
+            this.ListStreamsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema
+            this.ListTagsForResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsForStreamBinding = new SmithyOperationBinding<
-                ListTagsForStreamInput,
-                ListTagsForStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema
+            this.ListTagsForStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.MergeShardsBinding = new SmithyOperationBinding<
-                MergeShardsInput,
-                MergeShardsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema
+            this.MergeShardsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutRecordBinding = new SmithyOperationBinding<PutRecordInput, PutRecordOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema
+            this.PutRecordOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutRecordsBinding = new SmithyOperationBinding<PutRecordsInput, PutRecordsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema
+            this.PutRecordsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema
+            this.PutResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RegisterStreamConsumerBinding = new SmithyOperationBinding<
-                RegisterStreamConsumerInput,
-                RegisterStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema
+            this.RegisterStreamConsumerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RemoveTagsFromStreamBinding = new SmithyOperationBinding<
-                RemoveTagsFromStreamInput,
-                RemoveTagsFromStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema
+            this.RemoveTagsFromStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.SplitShardBinding = new SmithyOperationBinding<SplitShardInput, SplitShardOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema
+            this.SplitShardOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StartStreamEncryptionBinding = new SmithyOperationBinding<
-                StartStreamEncryptionInput,
-                StartStreamEncryptionOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema
+            this.StartStreamEncryptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StopStreamEncryptionBinding = new SmithyOperationBinding<
-                StopStreamEncryptionInput,
-                StopStreamEncryptionOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema
+            this.StopStreamEncryptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateAccountSettingsBinding = new SmithyOperationBinding<
-                UpdateAccountSettingsInput,
-                UpdateAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema
+            this.UpdateAccountSettingsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateChannelBinding = new SmithyOperationBinding<
-                UpdateChannelInput,
-                UpdateChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema
+            this.UpdateChannelOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateMaxRecordSizeBinding = new SmithyOperationBinding<
-                UpdateMaxRecordSizeInput,
-                UpdateMaxRecordSizeOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema
+            this.UpdateMaxRecordSizeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateShardCountBinding = new SmithyOperationBinding<
-                UpdateShardCountInput,
-                UpdateShardCountOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema
+            this.UpdateShardCountOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateStreamModeBinding = new SmithyOperationBinding<
-                UpdateStreamModeInput,
-                UpdateStreamModeOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema
+            this.UpdateStreamModeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateStreamRecordDistributionStrategyBinding = new SmithyOperationBinding<
-                UpdateStreamRecordDistributionStrategyInput,
-                UpdateStreamRecordDistributionStrategyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
+            this.UpdateStreamRecordDistributionStrategyOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Kinesis
                     .Schemas
                     .UpdateStreamRecordDistributionStrategySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Kinesis
-                        .Schemas
-                        .UpdateStreamRecordDistributionStrategySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Kinesis
-                    .Schemas
-                    .UpdateStreamRecordDistributionStrategySchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateStreamWarmThroughputBinding = new SmithyOperationBinding<
-                UpdateStreamWarmThroughputInput,
-                UpdateStreamWarmThroughputOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema
+            this.UpdateStreamWarmThroughputOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public Kinesis20131202Client(HttpClient httpClient, Kinesis20131202ClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        Kinesis20131202ClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new Kinesis20131202ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema,
             config,
             static () => new AwsJson11Protocol(),
@@ -4404,1186 +4014,6 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddTagsToStreamBinding = new SmithyOperationBinding<
-                AddTagsToStreamInput,
-                AddTagsToStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema
-            );
-            this.CreateChannelBinding = new SmithyOperationBinding<
-                CreateChannelInput,
-                CreateChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema
-            );
-            this.CreateStreamBinding = new SmithyOperationBinding<
-                CreateStreamInput,
-                CreateStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema
-            );
-            this.DecreaseStreamRetentionPeriodBinding = new SmithyOperationBinding<
-                DecreaseStreamRetentionPeriodInput,
-                DecreaseStreamRetentionPeriodOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema
-            );
-            this.DeleteChannelBinding = new SmithyOperationBinding<
-                DeleteChannelInput,
-                DeleteChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteStreamBinding = new SmithyOperationBinding<
-                DeleteStreamInput,
-                DeleteStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema
-            );
-            this.DeregisterStreamConsumerBinding = new SmithyOperationBinding<
-                DeregisterStreamConsumerInput,
-                DeregisterStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema
-            );
-            this.DescribeAccountSettingsBinding = new SmithyOperationBinding<
-                DescribeAccountSettingsInput,
-                DescribeAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema
-            );
-            this.DescribeChannelBinding = new SmithyOperationBinding<
-                DescribeChannelInput,
-                DescribeChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema
-            );
-            this.DescribeLimitsBinding = new SmithyOperationBinding<
-                DescribeLimitsInput,
-                DescribeLimitsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema
-            );
-            this.DescribeStreamBinding = new SmithyOperationBinding<
-                DescribeStreamInput,
-                DescribeStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema
-            );
-            this.DescribeStreamConsumerBinding = new SmithyOperationBinding<
-                DescribeStreamConsumerInput,
-                DescribeStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema
-            );
-            this.DescribeStreamSummaryBinding = new SmithyOperationBinding<
-                DescribeStreamSummaryInput,
-                DescribeStreamSummaryOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema
-            );
-            this.DisableEnhancedMonitoringBinding = new SmithyOperationBinding<
-                DisableEnhancedMonitoringInput,
-                DisableEnhancedMonitoringOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema
-            );
-            this.EnableEnhancedMonitoringBinding = new SmithyOperationBinding<
-                EnableEnhancedMonitoringInput,
-                EnableEnhancedMonitoringOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema
-            );
-            this.GetRecordsBinding = new SmithyOperationBinding<GetRecordsInput, GetRecordsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetShardIteratorBinding = new SmithyOperationBinding<
-                GetShardIteratorInput,
-                GetShardIteratorOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema
-            );
-            this.IncreaseStreamRetentionPeriodBinding = new SmithyOperationBinding<
-                IncreaseStreamRetentionPeriodInput,
-                IncreaseStreamRetentionPeriodOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema
-            );
-            this.ListChannelsBinding = new SmithyOperationBinding<
-                ListChannelsInput,
-                ListChannelsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema
-            );
-            this.ListShardsBinding = new SmithyOperationBinding<ListShardsInput, ListShardsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema
-            );
-            this.ListStreamConsumersBinding = new SmithyOperationBinding<
-                ListStreamConsumersInput,
-                ListStreamConsumersOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema
-            );
-            this.ListStreamsBinding = new SmithyOperationBinding<
-                ListStreamsInput,
-                ListStreamsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTagsForStreamBinding = new SmithyOperationBinding<
-                ListTagsForStreamInput,
-                ListTagsForStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema
-            );
-            this.MergeShardsBinding = new SmithyOperationBinding<
-                MergeShardsInput,
-                MergeShardsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema
-            );
-            this.PutRecordBinding = new SmithyOperationBinding<PutRecordInput, PutRecordOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema
-            );
-            this.PutRecordsBinding = new SmithyOperationBinding<PutRecordsInput, PutRecordsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.RegisterStreamConsumerBinding = new SmithyOperationBinding<
-                RegisterStreamConsumerInput,
-                RegisterStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema
-            );
-            this.RemoveTagsFromStreamBinding = new SmithyOperationBinding<
-                RemoveTagsFromStreamInput,
-                RemoveTagsFromStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema
-            );
-            this.SplitShardBinding = new SmithyOperationBinding<SplitShardInput, SplitShardOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema
-            );
-            this.StartStreamEncryptionBinding = new SmithyOperationBinding<
-                StartStreamEncryptionInput,
-                StartStreamEncryptionOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema
-            );
-            this.StopStreamEncryptionBinding = new SmithyOperationBinding<
-                StopStreamEncryptionInput,
-                StopStreamEncryptionOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAccountSettingsBinding = new SmithyOperationBinding<
-                UpdateAccountSettingsInput,
-                UpdateAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema
-            );
-            this.UpdateChannelBinding = new SmithyOperationBinding<
-                UpdateChannelInput,
-                UpdateChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema
-            );
-            this.UpdateMaxRecordSizeBinding = new SmithyOperationBinding<
-                UpdateMaxRecordSizeInput,
-                UpdateMaxRecordSizeOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema
-            );
-            this.UpdateShardCountBinding = new SmithyOperationBinding<
-                UpdateShardCountInput,
-                UpdateShardCountOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema
-            );
-            this.UpdateStreamModeBinding = new SmithyOperationBinding<
-                UpdateStreamModeInput,
-                UpdateStreamModeOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema
-            );
-            this.UpdateStreamRecordDistributionStrategyBinding = new SmithyOperationBinding<
-                UpdateStreamRecordDistributionStrategyInput,
-                UpdateStreamRecordDistributionStrategyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Kinesis
-                    .Schemas
-                    .UpdateStreamRecordDistributionStrategySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Kinesis
-                        .Schemas
-                        .UpdateStreamRecordDistributionStrategySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Kinesis
-                    .Schemas
-                    .UpdateStreamRecordDistributionStrategySchema
-                    .Schema
-            );
-            this.UpdateStreamWarmThroughputBinding = new SmithyOperationBinding<
-                UpdateStreamWarmThroughputInput,
-                UpdateStreamWarmThroughputOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public Kinesis20131202Client(
-        SmithyClientRuntime runtime,
-        Kinesis20131202ClientConfig? config = null
-    )
-    {
-        config ??= new Kinesis20131202ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema,
-            runtime,
-            config,
-            static () => new AwsJson11Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddTagsToStreamBinding = new SmithyOperationBinding<
-                AddTagsToStreamInput,
-                AddTagsToStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.AddTagsToStreamSchema.Schema
-            );
-            this.CreateChannelBinding = new SmithyOperationBinding<
-                CreateChannelInput,
-                CreateChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateChannelSchema.Schema
-            );
-            this.CreateStreamBinding = new SmithyOperationBinding<
-                CreateStreamInput,
-                CreateStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.CreateStreamSchema.Schema
-            );
-            this.DecreaseStreamRetentionPeriodBinding = new SmithyOperationBinding<
-                DecreaseStreamRetentionPeriodInput,
-                DecreaseStreamRetentionPeriodOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DecreaseStreamRetentionPeriodSchema.Schema
-            );
-            this.DeleteChannelBinding = new SmithyOperationBinding<
-                DeleteChannelInput,
-                DeleteChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteChannelSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteStreamBinding = new SmithyOperationBinding<
-                DeleteStreamInput,
-                DeleteStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeleteStreamSchema.Schema
-            );
-            this.DeregisterStreamConsumerBinding = new SmithyOperationBinding<
-                DeregisterStreamConsumerInput,
-                DeregisterStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DeregisterStreamConsumerSchema.Schema
-            );
-            this.DescribeAccountSettingsBinding = new SmithyOperationBinding<
-                DescribeAccountSettingsInput,
-                DescribeAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeAccountSettingsSchema.Schema
-            );
-            this.DescribeChannelBinding = new SmithyOperationBinding<
-                DescribeChannelInput,
-                DescribeChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeChannelSchema.Schema
-            );
-            this.DescribeLimitsBinding = new SmithyOperationBinding<
-                DescribeLimitsInput,
-                DescribeLimitsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeLimitsSchema.Schema
-            );
-            this.DescribeStreamBinding = new SmithyOperationBinding<
-                DescribeStreamInput,
-                DescribeStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSchema.Schema
-            );
-            this.DescribeStreamConsumerBinding = new SmithyOperationBinding<
-                DescribeStreamConsumerInput,
-                DescribeStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamConsumerSchema.Schema
-            );
-            this.DescribeStreamSummaryBinding = new SmithyOperationBinding<
-                DescribeStreamSummaryInput,
-                DescribeStreamSummaryOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DescribeStreamSummarySchema.Schema
-            );
-            this.DisableEnhancedMonitoringBinding = new SmithyOperationBinding<
-                DisableEnhancedMonitoringInput,
-                DisableEnhancedMonitoringOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.DisableEnhancedMonitoringSchema.Schema
-            );
-            this.EnableEnhancedMonitoringBinding = new SmithyOperationBinding<
-                EnableEnhancedMonitoringInput,
-                EnableEnhancedMonitoringOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.EnableEnhancedMonitoringSchema.Schema
-            );
-            this.GetRecordsBinding = new SmithyOperationBinding<GetRecordsInput, GetRecordsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetRecordsSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetShardIteratorBinding = new SmithyOperationBinding<
-                GetShardIteratorInput,
-                GetShardIteratorOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.GetShardIteratorSchema.Schema
-            );
-            this.IncreaseStreamRetentionPeriodBinding = new SmithyOperationBinding<
-                IncreaseStreamRetentionPeriodInput,
-                IncreaseStreamRetentionPeriodOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.IncreaseStreamRetentionPeriodSchema.Schema
-            );
-            this.ListChannelsBinding = new SmithyOperationBinding<
-                ListChannelsInput,
-                ListChannelsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListChannelsSchema.Schema
-            );
-            this.ListShardsBinding = new SmithyOperationBinding<ListShardsInput, ListShardsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListShardsSchema.Schema
-            );
-            this.ListStreamConsumersBinding = new SmithyOperationBinding<
-                ListStreamConsumersInput,
-                ListStreamConsumersOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamConsumersSchema.Schema
-            );
-            this.ListStreamsBinding = new SmithyOperationBinding<
-                ListStreamsInput,
-                ListStreamsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListStreamsSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTagsForStreamBinding = new SmithyOperationBinding<
-                ListTagsForStreamInput,
-                ListTagsForStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.ListTagsForStreamSchema.Schema
-            );
-            this.MergeShardsBinding = new SmithyOperationBinding<
-                MergeShardsInput,
-                MergeShardsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.MergeShardsSchema.Schema
-            );
-            this.PutRecordBinding = new SmithyOperationBinding<PutRecordInput, PutRecordOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordSchema.Schema
-            );
-            this.PutRecordsBinding = new SmithyOperationBinding<PutRecordsInput, PutRecordsOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutRecordsSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.RegisterStreamConsumerBinding = new SmithyOperationBinding<
-                RegisterStreamConsumerInput,
-                RegisterStreamConsumerOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.RegisterStreamConsumerSchema.Schema
-            );
-            this.RemoveTagsFromStreamBinding = new SmithyOperationBinding<
-                RemoveTagsFromStreamInput,
-                RemoveTagsFromStreamOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.RemoveTagsFromStreamSchema.Schema
-            );
-            this.SplitShardBinding = new SmithyOperationBinding<SplitShardInput, SplitShardOutput>(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.SplitShardSchema.Schema
-            );
-            this.StartStreamEncryptionBinding = new SmithyOperationBinding<
-                StartStreamEncryptionInput,
-                StartStreamEncryptionOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.StartStreamEncryptionSchema.Schema
-            );
-            this.StopStreamEncryptionBinding = new SmithyOperationBinding<
-                StopStreamEncryptionInput,
-                StopStreamEncryptionOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.StopStreamEncryptionSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAccountSettingsBinding = new SmithyOperationBinding<
-                UpdateAccountSettingsInput,
-                UpdateAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateAccountSettingsSchema.Schema
-            );
-            this.UpdateChannelBinding = new SmithyOperationBinding<
-                UpdateChannelInput,
-                UpdateChannelOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateChannelSchema.Schema
-            );
-            this.UpdateMaxRecordSizeBinding = new SmithyOperationBinding<
-                UpdateMaxRecordSizeInput,
-                UpdateMaxRecordSizeOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateMaxRecordSizeSchema.Schema
-            );
-            this.UpdateShardCountBinding = new SmithyOperationBinding<
-                UpdateShardCountInput,
-                UpdateShardCountOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateShardCountSchema.Schema
-            );
-            this.UpdateStreamModeBinding = new SmithyOperationBinding<
-                UpdateStreamModeInput,
-                UpdateStreamModeOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamModeSchema.Schema
-            );
-            this.UpdateStreamRecordDistributionStrategyBinding = new SmithyOperationBinding<
-                UpdateStreamRecordDistributionStrategyInput,
-                UpdateStreamRecordDistributionStrategyOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Kinesis
-                    .Schemas
-                    .UpdateStreamRecordDistributionStrategySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Kinesis
-                        .Schemas
-                        .UpdateStreamRecordDistributionStrategySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Kinesis
-                    .Schemas
-                    .UpdateStreamRecordDistributionStrategySchema
-                    .Schema
-            );
-            this.UpdateStreamWarmThroughputBinding = new SmithyOperationBinding<
-                UpdateStreamWarmThroughputInput,
-                UpdateStreamWarmThroughputOutput
-            >(
-                global::Com.Amazonaws.Kinesis.Schemas.Kinesis20131202Schema.Schema.Id,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Kinesis.Schemas.UpdateStreamWarmThroughputSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static Kinesis20131202ClientConfig WithEndpoint(
@@ -5604,7 +4034,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
         "aws.auth#sigv4",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -5633,7 +4063,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddTagsToStreamBinding, input, cancellationToken);
+        return AddTagsToStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5694,7 +4124,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateChannelBinding, input, cancellationToken);
+        return CreateChannelOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5784,7 +4214,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateStreamBinding, input, cancellationToken);
+        return CreateStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5813,7 +4243,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DecreaseStreamRetentionPeriodBinding, input, cancellationToken);
+        return DecreaseStreamRetentionPeriodOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5848,7 +4278,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteChannelBinding, input, cancellationToken);
+        return DeleteChannelOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5876,7 +4306,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteResourcePolicyBinding, input, cancellationToken);
+        return DeleteResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5921,7 +4351,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteStreamBinding, input, cancellationToken);
+        return DeleteStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5943,7 +4373,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeregisterStreamConsumerBinding, input, cancellationToken);
+        return DeregisterStreamConsumerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5962,7 +4392,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeAccountSettingsBinding, input, cancellationToken);
+        return DescribeAccountSettingsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5996,7 +4426,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeChannelBinding, input, cancellationToken);
+        return DescribeChannelOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -6057,7 +4487,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeLimitsBinding, input, cancellationToken);
+        return DescribeLimitsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6104,7 +4534,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeStreamBinding, input, cancellationToken);
+        return DescribeStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -6215,7 +4645,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeStreamConsumerBinding, input, cancellationToken);
+        return DescribeStreamConsumerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6241,7 +4671,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeStreamSummaryBinding, input, cancellationToken);
+        return DescribeStreamSummaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6263,7 +4693,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DisableEnhancedMonitoringBinding, input, cancellationToken);
+        return DisableEnhancedMonitoringOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6285,7 +4715,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(EnableEnhancedMonitoringBinding, input, cancellationToken);
+        return EnableEnhancedMonitoringOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6368,7 +4798,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetRecordsBinding, input, cancellationToken);
+        return GetRecordsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6396,7 +4826,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetResourcePolicyBinding, input, cancellationToken);
+        return GetResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6457,7 +4887,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetShardIteratorBinding, input, cancellationToken);
+        return GetShardIteratorOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6488,7 +4918,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(IncreaseStreamRetentionPeriodBinding, input, cancellationToken);
+        return IncreaseStreamRetentionPeriodOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6535,7 +4965,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListChannelsBinding, input, cancellationToken);
+        return ListChannelsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6634,7 +5064,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListShardsBinding, input, cancellationToken);
+        return ListShardsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6652,7 +5082,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListStreamConsumersBinding, input, cancellationToken);
+        return ListStreamConsumersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6712,7 +5142,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListStreamsBinding, input, cancellationToken);
+        return ListStreamsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6775,7 +5205,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForResourceBinding, input, cancellationToken);
+        return ListTagsForResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6798,7 +5228,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForStreamBinding, input, cancellationToken);
+        return ListTagsForStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6862,7 +5292,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(MergeShardsBinding, input, cancellationToken);
+        return MergeShardsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6935,7 +5365,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRecordBinding, input, cancellationToken);
+        return PutRecordOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7028,7 +5458,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRecordsBinding, input, cancellationToken);
+        return PutRecordsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7069,7 +5499,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutResourcePolicyBinding, input, cancellationToken);
+        return PutResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7109,7 +5539,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RegisterStreamConsumerBinding, input, cancellationToken);
+        return RegisterStreamConsumerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7138,7 +5568,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemoveTagsFromStreamBinding, input, cancellationToken);
+        return RemoveTagsFromStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7213,7 +5643,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SplitShardBinding, input, cancellationToken);
+        return SplitShardOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7250,7 +5680,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StartStreamEncryptionBinding, input, cancellationToken);
+        return StartStreamEncryptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7288,7 +5718,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StopStreamEncryptionBinding, input, cancellationToken);
+        return StopStreamEncryptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7344,7 +5774,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7357,7 +5787,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7392,7 +5822,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateAccountSettingsBinding, input, cancellationToken);
+        return UpdateAccountSettingsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7430,7 +5860,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateChannelBinding, input, cancellationToken);
+        return UpdateChannelOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7443,7 +5873,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateMaxRecordSizeBinding, input, cancellationToken);
+        return UpdateMaxRecordSizeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7528,7 +5958,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateShardCountBinding, input, cancellationToken);
+        return UpdateShardCountOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7551,7 +5981,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateStreamModeBinding, input, cancellationToken);
+        return UpdateStreamModeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7600,8 +6030,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateStreamRecordDistributionStrategyBinding,
+        return UpdateStreamRecordDistributionStrategyOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -7666,7 +6095,7 @@ public sealed class Kinesis20131202Client : IKinesis20131202Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateStreamWarmThroughputBinding, input, cancellationToken);
+        return UpdateStreamWarmThroughputOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

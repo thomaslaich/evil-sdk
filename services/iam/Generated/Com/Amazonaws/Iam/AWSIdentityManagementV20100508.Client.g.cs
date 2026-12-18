@@ -14245,659 +14245,637 @@ public static class AWSIdentityManagementV20100508ClientExtensions
 /// </summary>
 public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagementV20100508Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AcceptDelegationRequestInput,
         AcceptDelegationRequestOutput
-    > AcceptDelegationRequestBinding;
-    private readonly SmithyOperationBinding<AcquireRoleInput, AcquireRoleOutput> AcquireRoleBinding;
-    private readonly SmithyOperationBinding<
+    > AcceptDelegationRequestOperation;
+    private readonly ClientOperation<AcquireRoleInput, AcquireRoleOutput> AcquireRoleOperation;
+    private readonly ClientOperation<
         AddClientIDToOpenIDConnectProviderInput,
         AddClientIDToOpenIDConnectProviderOutput
-    > AddClientIDToOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<
+    > AddClientIDToOpenIDConnectProviderOperation;
+    private readonly ClientOperation<
         AddRoleToInstanceProfileInput,
         AddRoleToInstanceProfileOutput
-    > AddRoleToInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
+    > AddRoleToInstanceProfileOperation;
+    private readonly ClientOperation<
         AddUserToGroupInput,
         AddUserToGroupOutput
-    > AddUserToGroupBinding;
-    private readonly SmithyOperationBinding<
+    > AddUserToGroupOperation;
+    private readonly ClientOperation<
         AssociateDelegationRequestInput,
         AssociateDelegationRequestOutput
-    > AssociateDelegationRequestBinding;
-    private readonly SmithyOperationBinding<
+    > AssociateDelegationRequestOperation;
+    private readonly ClientOperation<
         AttachGroupPolicyInput,
         AttachGroupPolicyOutput
-    > AttachGroupPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > AttachGroupPolicyOperation;
+    private readonly ClientOperation<
         AttachRolePolicyInput,
         AttachRolePolicyOutput
-    > AttachRolePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > AttachRolePolicyOperation;
+    private readonly ClientOperation<
         AttachUserPolicyInput,
         AttachUserPolicyOutput
-    > AttachUserPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > AttachUserPolicyOperation;
+    private readonly ClientOperation<
         ChangePasswordInput,
         ChangePasswordOutput
-    > ChangePasswordBinding;
-    private readonly SmithyOperationBinding<
+    > ChangePasswordOperation;
+    private readonly ClientOperation<
         CreateAccessKeyInput,
         CreateAccessKeyOutput
-    > CreateAccessKeyBinding;
-    private readonly SmithyOperationBinding<
+    > CreateAccessKeyOperation;
+    private readonly ClientOperation<
         CreateAccountAliasInput,
         CreateAccountAliasOutput
-    > CreateAccountAliasBinding;
-    private readonly SmithyOperationBinding<
+    > CreateAccountAliasOperation;
+    private readonly ClientOperation<
         CreateDelegationRequestInput,
         CreateDelegationRequestOutput
-    > CreateDelegationRequestBinding;
-    private readonly SmithyOperationBinding<CreateGroupInput, CreateGroupOutput> CreateGroupBinding;
-    private readonly SmithyOperationBinding<
+    > CreateDelegationRequestOperation;
+    private readonly ClientOperation<CreateGroupInput, CreateGroupOutput> CreateGroupOperation;
+    private readonly ClientOperation<
         CreateInstanceProfileInput,
         CreateInstanceProfileOutput
-    > CreateInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
+    > CreateInstanceProfileOperation;
+    private readonly ClientOperation<
         CreateLoginProfileInput,
         CreateLoginProfileOutput
-    > CreateLoginProfileBinding;
-    private readonly SmithyOperationBinding<
+    > CreateLoginProfileOperation;
+    private readonly ClientOperation<
         CreateOpenIDConnectProviderInput,
         CreateOpenIDConnectProviderOutput
-    > CreateOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<
-        CreatePolicyInput,
-        CreatePolicyOutput
-    > CreatePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > CreateOpenIDConnectProviderOperation;
+    private readonly ClientOperation<CreatePolicyInput, CreatePolicyOutput> CreatePolicyOperation;
+    private readonly ClientOperation<
         CreatePolicyVersionInput,
         CreatePolicyVersionOutput
-    > CreatePolicyVersionBinding;
-    private readonly SmithyOperationBinding<CreateRoleInput, CreateRoleOutput> CreateRoleBinding;
-    private readonly SmithyOperationBinding<
+    > CreatePolicyVersionOperation;
+    private readonly ClientOperation<CreateRoleInput, CreateRoleOutput> CreateRoleOperation;
+    private readonly ClientOperation<
         CreateSAMLProviderInput,
         CreateSAMLProviderOutput
-    > CreateSAMLProviderBinding;
-    private readonly SmithyOperationBinding<
+    > CreateSAMLProviderOperation;
+    private readonly ClientOperation<
         CreateServiceLinkedRoleInput,
         CreateServiceLinkedRoleOutput
-    > CreateServiceLinkedRoleBinding;
-    private readonly SmithyOperationBinding<
+    > CreateServiceLinkedRoleOperation;
+    private readonly ClientOperation<
         CreateServiceSpecificCredentialInput,
         CreateServiceSpecificCredentialOutput
-    > CreateServiceSpecificCredentialBinding;
-    private readonly SmithyOperationBinding<CreateUserInput, CreateUserOutput> CreateUserBinding;
-    private readonly SmithyOperationBinding<
+    > CreateServiceSpecificCredentialOperation;
+    private readonly ClientOperation<CreateUserInput, CreateUserOutput> CreateUserOperation;
+    private readonly ClientOperation<
         CreateVirtualMFADeviceInput,
         CreateVirtualMFADeviceOutput
-    > CreateVirtualMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > CreateVirtualMFADeviceOperation;
+    private readonly ClientOperation<
         DeactivateMFADeviceInput,
         DeactivateMFADeviceOutput
-    > DeactivateMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > DeactivateMFADeviceOperation;
+    private readonly ClientOperation<
         DeleteAccessKeyInput,
         DeleteAccessKeyOutput
-    > DeleteAccessKeyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteAccessKeyOperation;
+    private readonly ClientOperation<
         DeleteAccountAliasInput,
         DeleteAccountAliasOutput
-    > DeleteAccountAliasBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteAccountAliasOperation;
+    private readonly ClientOperation<
         DeleteAccountPasswordPolicyInput,
         DeleteAccountPasswordPolicyOutput
-    > DeleteAccountPasswordPolicyBinding;
-    private readonly SmithyOperationBinding<DeleteGroupInput, DeleteGroupOutput> DeleteGroupBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteAccountPasswordPolicyOperation;
+    private readonly ClientOperation<DeleteGroupInput, DeleteGroupOutput> DeleteGroupOperation;
+    private readonly ClientOperation<
         DeleteGroupPolicyInput,
         DeleteGroupPolicyOutput
-    > DeleteGroupPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteGroupPolicyOperation;
+    private readonly ClientOperation<
         DeleteInstanceProfileInput,
         DeleteInstanceProfileOutput
-    > DeleteInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteInstanceProfileOperation;
+    private readonly ClientOperation<
         DeleteLoginProfileInput,
         DeleteLoginProfileOutput
-    > DeleteLoginProfileBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteLoginProfileOperation;
+    private readonly ClientOperation<
         DeleteOpenIDConnectProviderInput,
         DeleteOpenIDConnectProviderOutput
-    > DeleteOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<
-        DeletePolicyInput,
-        DeletePolicyOutput
-    > DeletePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteOpenIDConnectProviderOperation;
+    private readonly ClientOperation<DeletePolicyInput, DeletePolicyOutput> DeletePolicyOperation;
+    private readonly ClientOperation<
         DeletePolicyVersionInput,
         DeletePolicyVersionOutput
-    > DeletePolicyVersionBinding;
-    private readonly SmithyOperationBinding<DeleteRoleInput, DeleteRoleOutput> DeleteRoleBinding;
-    private readonly SmithyOperationBinding<
+    > DeletePolicyVersionOperation;
+    private readonly ClientOperation<DeleteRoleInput, DeleteRoleOutput> DeleteRoleOperation;
+    private readonly ClientOperation<
         DeleteRolePermissionsBoundaryInput,
         DeleteRolePermissionsBoundaryOutput
-    > DeleteRolePermissionsBoundaryBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteRolePermissionsBoundaryOperation;
+    private readonly ClientOperation<
         DeleteRolePolicyInput,
         DeleteRolePolicyOutput
-    > DeleteRolePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteRolePolicyOperation;
+    private readonly ClientOperation<
         DeleteSAMLProviderInput,
         DeleteSAMLProviderOutput
-    > DeleteSAMLProviderBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteSAMLProviderOperation;
+    private readonly ClientOperation<
         DeleteSSHPublicKeyInput,
         DeleteSSHPublicKeyOutput
-    > DeleteSSHPublicKeyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteSSHPublicKeyOperation;
+    private readonly ClientOperation<
         DeleteServerCertificateInput,
         DeleteServerCertificateOutput
-    > DeleteServerCertificateBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteServerCertificateOperation;
+    private readonly ClientOperation<
         DeleteServiceLinkedRoleInput,
         DeleteServiceLinkedRoleOutput
-    > DeleteServiceLinkedRoleBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteServiceLinkedRoleOperation;
+    private readonly ClientOperation<
         DeleteServiceSpecificCredentialInput,
         DeleteServiceSpecificCredentialOutput
-    > DeleteServiceSpecificCredentialBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteServiceSpecificCredentialOperation;
+    private readonly ClientOperation<
         DeleteSigningCertificateInput,
         DeleteSigningCertificateOutput
-    > DeleteSigningCertificateBinding;
-    private readonly SmithyOperationBinding<DeleteUserInput, DeleteUserOutput> DeleteUserBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteSigningCertificateOperation;
+    private readonly ClientOperation<DeleteUserInput, DeleteUserOutput> DeleteUserOperation;
+    private readonly ClientOperation<
         DeleteUserPermissionsBoundaryInput,
         DeleteUserPermissionsBoundaryOutput
-    > DeleteUserPermissionsBoundaryBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteUserPermissionsBoundaryOperation;
+    private readonly ClientOperation<
         DeleteUserPolicyInput,
         DeleteUserPolicyOutput
-    > DeleteUserPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteUserPolicyOperation;
+    private readonly ClientOperation<
         DeleteVirtualMFADeviceInput,
         DeleteVirtualMFADeviceOutput
-    > DeleteVirtualMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteVirtualMFADeviceOperation;
+    private readonly ClientOperation<
         DetachGroupPolicyInput,
         DetachGroupPolicyOutput
-    > DetachGroupPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DetachGroupPolicyOperation;
+    private readonly ClientOperation<
         DetachRolePolicyInput,
         DetachRolePolicyOutput
-    > DetachRolePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DetachRolePolicyOperation;
+    private readonly ClientOperation<
         DetachUserPolicyInput,
         DetachUserPolicyOutput
-    > DetachUserPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DetachUserPolicyOperation;
+    private readonly ClientOperation<
         DisableOrganizationsRootCredentialsManagementInput,
         DisableOrganizationsRootCredentialsManagementOutput
-    > DisableOrganizationsRootCredentialsManagementBinding;
-    private readonly SmithyOperationBinding<
+    > DisableOrganizationsRootCredentialsManagementOperation;
+    private readonly ClientOperation<
         DisableOrganizationsRootSessionsInput,
         DisableOrganizationsRootSessionsOutput
-    > DisableOrganizationsRootSessionsBinding;
-    private readonly SmithyOperationBinding<
+    > DisableOrganizationsRootSessionsOperation;
+    private readonly ClientOperation<
         DisableOutboundWebIdentityFederationInput,
         DisableOutboundWebIdentityFederationOutput
-    > DisableOutboundWebIdentityFederationBinding;
-    private readonly SmithyOperationBinding<
+    > DisableOutboundWebIdentityFederationOperation;
+    private readonly ClientOperation<
         EnableMFADeviceInput,
         EnableMFADeviceOutput
-    > EnableMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > EnableMFADeviceOperation;
+    private readonly ClientOperation<
         EnableOrganizationsRootCredentialsManagementInput,
         EnableOrganizationsRootCredentialsManagementOutput
-    > EnableOrganizationsRootCredentialsManagementBinding;
-    private readonly SmithyOperationBinding<
+    > EnableOrganizationsRootCredentialsManagementOperation;
+    private readonly ClientOperation<
         EnableOrganizationsRootSessionsInput,
         EnableOrganizationsRootSessionsOutput
-    > EnableOrganizationsRootSessionsBinding;
-    private readonly SmithyOperationBinding<
+    > EnableOrganizationsRootSessionsOperation;
+    private readonly ClientOperation<
         EnableOutboundWebIdentityFederationInput,
         EnableOutboundWebIdentityFederationOutput
-    > EnableOutboundWebIdentityFederationBinding;
-    private readonly SmithyOperationBinding<
+    > EnableOutboundWebIdentityFederationOperation;
+    private readonly ClientOperation<
         GenerateCredentialReportInput,
         GenerateCredentialReportOutput
-    > GenerateCredentialReportBinding;
-    private readonly SmithyOperationBinding<
+    > GenerateCredentialReportOperation;
+    private readonly ClientOperation<
         GenerateOrganizationsAccessReportInput,
         GenerateOrganizationsAccessReportOutput
-    > GenerateOrganizationsAccessReportBinding;
-    private readonly SmithyOperationBinding<
+    > GenerateOrganizationsAccessReportOperation;
+    private readonly ClientOperation<
         GenerateServiceLastAccessedDetailsInput,
         GenerateServiceLastAccessedDetailsOutput
-    > GenerateServiceLastAccessedDetailsBinding;
-    private readonly SmithyOperationBinding<
+    > GenerateServiceLastAccessedDetailsOperation;
+    private readonly ClientOperation<
         GetAccessKeyLastUsedInput,
         GetAccessKeyLastUsedOutput
-    > GetAccessKeyLastUsedBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccessKeyLastUsedOperation;
+    private readonly ClientOperation<
         GetAccountAuthorizationDetailsInput,
         GetAccountAuthorizationDetailsOutput
-    > GetAccountAuthorizationDetailsBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccountAuthorizationDetailsOperation;
+    private readonly ClientOperation<
         GetAccountPasswordPolicyInput,
         GetAccountPasswordPolicyOutput
-    > GetAccountPasswordPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccountPasswordPolicyOperation;
+    private readonly ClientOperation<
         GetAccountPropertiesInput,
         GetAccountPropertiesOutput
-    > GetAccountPropertiesBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccountPropertiesOperation;
+    private readonly ClientOperation<
         GetAccountSummaryInput,
         GetAccountSummaryOutput
-    > GetAccountSummaryBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccountSummaryOperation;
+    private readonly ClientOperation<
         GetContextKeysForCustomPolicyInput,
         GetContextKeysForCustomPolicyOutput
-    > GetContextKeysForCustomPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetContextKeysForCustomPolicyOperation;
+    private readonly ClientOperation<
         GetContextKeysForPrincipalPolicyInput,
         GetContextKeysForPrincipalPolicyOutput
-    > GetContextKeysForPrincipalPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetContextKeysForPrincipalPolicyOperation;
+    private readonly ClientOperation<
         GetCredentialReportInput,
         GetCredentialReportOutput
-    > GetCredentialReportBinding;
-    private readonly SmithyOperationBinding<
+    > GetCredentialReportOperation;
+    private readonly ClientOperation<
         GetDelegationRequestInput,
         GetDelegationRequestOutput
-    > GetDelegationRequestBinding;
-    private readonly SmithyOperationBinding<GetGroupInput, GetGroupOutput> GetGroupBinding;
-    private readonly SmithyOperationBinding<
+    > GetDelegationRequestOperation;
+    private readonly ClientOperation<GetGroupInput, GetGroupOutput> GetGroupOperation;
+    private readonly ClientOperation<
         GetGroupPolicyInput,
         GetGroupPolicyOutput
-    > GetGroupPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetGroupPolicyOperation;
+    private readonly ClientOperation<
         GetHumanReadableSummaryInput,
         GetHumanReadableSummaryOutput
-    > GetHumanReadableSummaryBinding;
-    private readonly SmithyOperationBinding<
+    > GetHumanReadableSummaryOperation;
+    private readonly ClientOperation<
         GetInstanceProfileInput,
         GetInstanceProfileOutput
-    > GetInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
+    > GetInstanceProfileOperation;
+    private readonly ClientOperation<
         GetLoginProfileInput,
         GetLoginProfileOutput
-    > GetLoginProfileBinding;
-    private readonly SmithyOperationBinding<
-        GetMFADeviceInput,
-        GetMFADeviceOutput
-    > GetMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > GetLoginProfileOperation;
+    private readonly ClientOperation<GetMFADeviceInput, GetMFADeviceOutput> GetMFADeviceOperation;
+    private readonly ClientOperation<
         GetOpenIDConnectProviderInput,
         GetOpenIDConnectProviderOutput
-    > GetOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<
+    > GetOpenIDConnectProviderOperation;
+    private readonly ClientOperation<
         GetOrganizationsAccessReportInput,
         GetOrganizationsAccessReportOutput
-    > GetOrganizationsAccessReportBinding;
-    private readonly SmithyOperationBinding<
+    > GetOrganizationsAccessReportOperation;
+    private readonly ClientOperation<
         GetOutboundWebIdentityFederationInfoInput,
         GetOutboundWebIdentityFederationInfoOutput
-    > GetOutboundWebIdentityFederationInfoBinding;
-    private readonly SmithyOperationBinding<GetPolicyInput, GetPolicyOutput> GetPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetOutboundWebIdentityFederationInfoOperation;
+    private readonly ClientOperation<GetPolicyInput, GetPolicyOutput> GetPolicyOperation;
+    private readonly ClientOperation<
         GetPolicyVersionInput,
         GetPolicyVersionOutput
-    > GetPolicyVersionBinding;
-    private readonly SmithyOperationBinding<GetRoleInput, GetRoleOutput> GetRoleBinding;
-    private readonly SmithyOperationBinding<
+    > GetPolicyVersionOperation;
+    private readonly ClientOperation<GetRoleInput, GetRoleOutput> GetRoleOperation;
+    private readonly ClientOperation<
         GetRolePolicyInput,
         GetRolePolicyOutput
-    > GetRolePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetRolePolicyOperation;
+    private readonly ClientOperation<
         GetRoleTemplateVersionInput,
         GetRoleTemplateVersionOutput
-    > GetRoleTemplateVersionBinding;
-    private readonly SmithyOperationBinding<
+    > GetRoleTemplateVersionOperation;
+    private readonly ClientOperation<
         GetSAMLProviderInput,
         GetSAMLProviderOutput
-    > GetSAMLProviderBinding;
-    private readonly SmithyOperationBinding<
+    > GetSAMLProviderOperation;
+    private readonly ClientOperation<
         GetSSHPublicKeyInput,
         GetSSHPublicKeyOutput
-    > GetSSHPublicKeyBinding;
-    private readonly SmithyOperationBinding<
+    > GetSSHPublicKeyOperation;
+    private readonly ClientOperation<
         GetServerCertificateInput,
         GetServerCertificateOutput
-    > GetServerCertificateBinding;
-    private readonly SmithyOperationBinding<
+    > GetServerCertificateOperation;
+    private readonly ClientOperation<
         GetServiceLastAccessedDetailsInput,
         GetServiceLastAccessedDetailsOutput
-    > GetServiceLastAccessedDetailsBinding;
-    private readonly SmithyOperationBinding<
+    > GetServiceLastAccessedDetailsOperation;
+    private readonly ClientOperation<
         GetServiceLastAccessedDetailsWithEntitiesInput,
         GetServiceLastAccessedDetailsWithEntitiesOutput
-    > GetServiceLastAccessedDetailsWithEntitiesBinding;
-    private readonly SmithyOperationBinding<
+    > GetServiceLastAccessedDetailsWithEntitiesOperation;
+    private readonly ClientOperation<
         GetServiceLinkedRoleDeletionStatusInput,
         GetServiceLinkedRoleDeletionStatusOutput
-    > GetServiceLinkedRoleDeletionStatusBinding;
-    private readonly SmithyOperationBinding<GetUserInput, GetUserOutput> GetUserBinding;
-    private readonly SmithyOperationBinding<
+    > GetServiceLinkedRoleDeletionStatusOperation;
+    private readonly ClientOperation<GetUserInput, GetUserOutput> GetUserOperation;
+    private readonly ClientOperation<
         GetUserPolicyInput,
         GetUserPolicyOutput
-    > GetUserPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetUserPolicyOperation;
+    private readonly ClientOperation<
         ListAccessKeysInput,
         ListAccessKeysOutput
-    > ListAccessKeysBinding;
-    private readonly SmithyOperationBinding<
+    > ListAccessKeysOperation;
+    private readonly ClientOperation<
         ListAccountAliasesInput,
         ListAccountAliasesOutput
-    > ListAccountAliasesBinding;
-    private readonly SmithyOperationBinding<
+    > ListAccountAliasesOperation;
+    private readonly ClientOperation<
         ListAttachedGroupPoliciesInput,
         ListAttachedGroupPoliciesOutput
-    > ListAttachedGroupPoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > ListAttachedGroupPoliciesOperation;
+    private readonly ClientOperation<
         ListAttachedRolePoliciesInput,
         ListAttachedRolePoliciesOutput
-    > ListAttachedRolePoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > ListAttachedRolePoliciesOperation;
+    private readonly ClientOperation<
         ListAttachedUserPoliciesInput,
         ListAttachedUserPoliciesOutput
-    > ListAttachedUserPoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > ListAttachedUserPoliciesOperation;
+    private readonly ClientOperation<
         ListDelegationRequestsInput,
         ListDelegationRequestsOutput
-    > ListDelegationRequestsBinding;
-    private readonly SmithyOperationBinding<
+    > ListDelegationRequestsOperation;
+    private readonly ClientOperation<
         ListEntitiesForPolicyInput,
         ListEntitiesForPolicyOutput
-    > ListEntitiesForPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > ListEntitiesForPolicyOperation;
+    private readonly ClientOperation<
         ListGroupPoliciesInput,
         ListGroupPoliciesOutput
-    > ListGroupPoliciesBinding;
-    private readonly SmithyOperationBinding<ListGroupsInput, ListGroupsOutput> ListGroupsBinding;
-    private readonly SmithyOperationBinding<
+    > ListGroupPoliciesOperation;
+    private readonly ClientOperation<ListGroupsInput, ListGroupsOutput> ListGroupsOperation;
+    private readonly ClientOperation<
         ListGroupsForUserInput,
         ListGroupsForUserOutput
-    > ListGroupsForUserBinding;
-    private readonly SmithyOperationBinding<
+    > ListGroupsForUserOperation;
+    private readonly ClientOperation<
         ListInstanceProfileTagsInput,
         ListInstanceProfileTagsOutput
-    > ListInstanceProfileTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListInstanceProfileTagsOperation;
+    private readonly ClientOperation<
         ListInstanceProfilesInput,
         ListInstanceProfilesOutput
-    > ListInstanceProfilesBinding;
-    private readonly SmithyOperationBinding<
+    > ListInstanceProfilesOperation;
+    private readonly ClientOperation<
         ListInstanceProfilesForRoleInput,
         ListInstanceProfilesForRoleOutput
-    > ListInstanceProfilesForRoleBinding;
-    private readonly SmithyOperationBinding<
+    > ListInstanceProfilesForRoleOperation;
+    private readonly ClientOperation<
         ListMFADeviceTagsInput,
         ListMFADeviceTagsOutput
-    > ListMFADeviceTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListMFADeviceTagsOperation;
+    private readonly ClientOperation<
         ListMFADevicesInput,
         ListMFADevicesOutput
-    > ListMFADevicesBinding;
-    private readonly SmithyOperationBinding<
+    > ListMFADevicesOperation;
+    private readonly ClientOperation<
         ListOpenIDConnectProviderTagsInput,
         ListOpenIDConnectProviderTagsOutput
-    > ListOpenIDConnectProviderTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListOpenIDConnectProviderTagsOperation;
+    private readonly ClientOperation<
         ListOpenIDConnectProvidersInput,
         ListOpenIDConnectProvidersOutput
-    > ListOpenIDConnectProvidersBinding;
-    private readonly SmithyOperationBinding<
+    > ListOpenIDConnectProvidersOperation;
+    private readonly ClientOperation<
         ListOrganizationsFeaturesInput,
         ListOrganizationsFeaturesOutput
-    > ListOrganizationsFeaturesBinding;
-    private readonly SmithyOperationBinding<
-        ListPoliciesInput,
-        ListPoliciesOutput
-    > ListPoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > ListOrganizationsFeaturesOperation;
+    private readonly ClientOperation<ListPoliciesInput, ListPoliciesOutput> ListPoliciesOperation;
+    private readonly ClientOperation<
         ListPoliciesGrantingServiceAccessInput,
         ListPoliciesGrantingServiceAccessOutput
-    > ListPoliciesGrantingServiceAccessBinding;
-    private readonly SmithyOperationBinding<
+    > ListPoliciesGrantingServiceAccessOperation;
+    private readonly ClientOperation<
         ListPolicyTagsInput,
         ListPolicyTagsOutput
-    > ListPolicyTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListPolicyTagsOperation;
+    private readonly ClientOperation<
         ListPolicyVersionsInput,
         ListPolicyVersionsOutput
-    > ListPolicyVersionsBinding;
-    private readonly SmithyOperationBinding<
+    > ListPolicyVersionsOperation;
+    private readonly ClientOperation<
         ListRolePoliciesInput,
         ListRolePoliciesOutput
-    > ListRolePoliciesBinding;
-    private readonly SmithyOperationBinding<
-        ListRoleTagsInput,
-        ListRoleTagsOutput
-    > ListRoleTagsBinding;
-    private readonly SmithyOperationBinding<ListRolesInput, ListRolesOutput> ListRolesBinding;
-    private readonly SmithyOperationBinding<
+    > ListRolePoliciesOperation;
+    private readonly ClientOperation<ListRoleTagsInput, ListRoleTagsOutput> ListRoleTagsOperation;
+    private readonly ClientOperation<ListRolesInput, ListRolesOutput> ListRolesOperation;
+    private readonly ClientOperation<
         ListSAMLProviderTagsInput,
         ListSAMLProviderTagsOutput
-    > ListSAMLProviderTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListSAMLProviderTagsOperation;
+    private readonly ClientOperation<
         ListSAMLProvidersInput,
         ListSAMLProvidersOutput
-    > ListSAMLProvidersBinding;
-    private readonly SmithyOperationBinding<
+    > ListSAMLProvidersOperation;
+    private readonly ClientOperation<
         ListSSHPublicKeysInput,
         ListSSHPublicKeysOutput
-    > ListSSHPublicKeysBinding;
-    private readonly SmithyOperationBinding<
+    > ListSSHPublicKeysOperation;
+    private readonly ClientOperation<
         ListServerCertificateTagsInput,
         ListServerCertificateTagsOutput
-    > ListServerCertificateTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListServerCertificateTagsOperation;
+    private readonly ClientOperation<
         ListServerCertificatesInput,
         ListServerCertificatesOutput
-    > ListServerCertificatesBinding;
-    private readonly SmithyOperationBinding<
+    > ListServerCertificatesOperation;
+    private readonly ClientOperation<
         ListServiceSpecificCredentialsInput,
         ListServiceSpecificCredentialsOutput
-    > ListServiceSpecificCredentialsBinding;
-    private readonly SmithyOperationBinding<
+    > ListServiceSpecificCredentialsOperation;
+    private readonly ClientOperation<
         ListSigningCertificatesInput,
         ListSigningCertificatesOutput
-    > ListSigningCertificatesBinding;
-    private readonly SmithyOperationBinding<
+    > ListSigningCertificatesOperation;
+    private readonly ClientOperation<
         ListUserPoliciesInput,
         ListUserPoliciesOutput
-    > ListUserPoliciesBinding;
-    private readonly SmithyOperationBinding<
-        ListUserTagsInput,
-        ListUserTagsOutput
-    > ListUserTagsBinding;
-    private readonly SmithyOperationBinding<ListUsersInput, ListUsersOutput> ListUsersBinding;
-    private readonly SmithyOperationBinding<
+    > ListUserPoliciesOperation;
+    private readonly ClientOperation<ListUserTagsInput, ListUserTagsOutput> ListUserTagsOperation;
+    private readonly ClientOperation<ListUsersInput, ListUsersOutput> ListUsersOperation;
+    private readonly ClientOperation<
         ListVirtualMFADevicesInput,
         ListVirtualMFADevicesOutput
-    > ListVirtualMFADevicesBinding;
-    private readonly SmithyOperationBinding<
+    > ListVirtualMFADevicesOperation;
+    private readonly ClientOperation<
         PutAccountPropertiesInput,
         PutAccountPropertiesOutput
-    > PutAccountPropertiesBinding;
-    private readonly SmithyOperationBinding<
+    > PutAccountPropertiesOperation;
+    private readonly ClientOperation<
         PutGroupPolicyInput,
         PutGroupPolicyOutput
-    > PutGroupPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutGroupPolicyOperation;
+    private readonly ClientOperation<
         PutRolePermissionsBoundaryInput,
         PutRolePermissionsBoundaryOutput
-    > PutRolePermissionsBoundaryBinding;
-    private readonly SmithyOperationBinding<
+    > PutRolePermissionsBoundaryOperation;
+    private readonly ClientOperation<
         PutRolePolicyInput,
         PutRolePolicyOutput
-    > PutRolePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutRolePolicyOperation;
+    private readonly ClientOperation<
         PutUserPermissionsBoundaryInput,
         PutUserPermissionsBoundaryOutput
-    > PutUserPermissionsBoundaryBinding;
-    private readonly SmithyOperationBinding<
+    > PutUserPermissionsBoundaryOperation;
+    private readonly ClientOperation<
         PutUserPolicyInput,
         PutUserPolicyOutput
-    > PutUserPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutUserPolicyOperation;
+    private readonly ClientOperation<
         RejectDelegationRequestInput,
         RejectDelegationRequestOutput
-    > RejectDelegationRequestBinding;
-    private readonly SmithyOperationBinding<
+    > RejectDelegationRequestOperation;
+    private readonly ClientOperation<
         RemoveClientIDFromOpenIDConnectProviderInput,
         RemoveClientIDFromOpenIDConnectProviderOutput
-    > RemoveClientIDFromOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveClientIDFromOpenIDConnectProviderOperation;
+    private readonly ClientOperation<
         RemoveRoleFromInstanceProfileInput,
         RemoveRoleFromInstanceProfileOutput
-    > RemoveRoleFromInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveRoleFromInstanceProfileOperation;
+    private readonly ClientOperation<
         RemoveUserFromGroupInput,
         RemoveUserFromGroupOutput
-    > RemoveUserFromGroupBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveUserFromGroupOperation;
+    private readonly ClientOperation<
         ResetServiceSpecificCredentialInput,
         ResetServiceSpecificCredentialOutput
-    > ResetServiceSpecificCredentialBinding;
-    private readonly SmithyOperationBinding<
+    > ResetServiceSpecificCredentialOperation;
+    private readonly ClientOperation<
         ResyncMFADeviceInput,
         ResyncMFADeviceOutput
-    > ResyncMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > ResyncMFADeviceOperation;
+    private readonly ClientOperation<
         SendDelegationTokenInput,
         SendDelegationTokenOutput
-    > SendDelegationTokenBinding;
-    private readonly SmithyOperationBinding<
+    > SendDelegationTokenOperation;
+    private readonly ClientOperation<
         SetDefaultPolicyVersionInput,
         SetDefaultPolicyVersionOutput
-    > SetDefaultPolicyVersionBinding;
-    private readonly SmithyOperationBinding<
+    > SetDefaultPolicyVersionOperation;
+    private readonly ClientOperation<
         SetSecurityTokenServicePreferencesInput,
         SetSecurityTokenServicePreferencesOutput
-    > SetSecurityTokenServicePreferencesBinding;
-    private readonly SmithyOperationBinding<
+    > SetSecurityTokenServicePreferencesOperation;
+    private readonly ClientOperation<
         SimulateCustomPolicyInput,
         SimulateCustomPolicyOutput
-    > SimulateCustomPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > SimulateCustomPolicyOperation;
+    private readonly ClientOperation<
         SimulatePrincipalPolicyInput,
         SimulatePrincipalPolicyOutput
-    > SimulatePrincipalPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > SimulatePrincipalPolicyOperation;
+    private readonly ClientOperation<
         TagInstanceProfileInput,
         TagInstanceProfileOutput
-    > TagInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
-        TagMFADeviceInput,
-        TagMFADeviceOutput
-    > TagMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > TagInstanceProfileOperation;
+    private readonly ClientOperation<TagMFADeviceInput, TagMFADeviceOutput> TagMFADeviceOperation;
+    private readonly ClientOperation<
         TagOpenIDConnectProviderInput,
         TagOpenIDConnectProviderOutput
-    > TagOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<TagPolicyInput, TagPolicyOutput> TagPolicyBinding;
-    private readonly SmithyOperationBinding<TagRoleInput, TagRoleOutput> TagRoleBinding;
-    private readonly SmithyOperationBinding<
+    > TagOpenIDConnectProviderOperation;
+    private readonly ClientOperation<TagPolicyInput, TagPolicyOutput> TagPolicyOperation;
+    private readonly ClientOperation<TagRoleInput, TagRoleOutput> TagRoleOperation;
+    private readonly ClientOperation<
         TagSAMLProviderInput,
         TagSAMLProviderOutput
-    > TagSAMLProviderBinding;
-    private readonly SmithyOperationBinding<
+    > TagSAMLProviderOperation;
+    private readonly ClientOperation<
         TagServerCertificateInput,
         TagServerCertificateOutput
-    > TagServerCertificateBinding;
-    private readonly SmithyOperationBinding<TagUserInput, TagUserOutput> TagUserBinding;
-    private readonly SmithyOperationBinding<
+    > TagServerCertificateOperation;
+    private readonly ClientOperation<TagUserInput, TagUserOutput> TagUserOperation;
+    private readonly ClientOperation<
         UntagInstanceProfileInput,
         UntagInstanceProfileOutput
-    > UntagInstanceProfileBinding;
-    private readonly SmithyOperationBinding<
+    > UntagInstanceProfileOperation;
+    private readonly ClientOperation<
         UntagMFADeviceInput,
         UntagMFADeviceOutput
-    > UntagMFADeviceBinding;
-    private readonly SmithyOperationBinding<
+    > UntagMFADeviceOperation;
+    private readonly ClientOperation<
         UntagOpenIDConnectProviderInput,
         UntagOpenIDConnectProviderOutput
-    > UntagOpenIDConnectProviderBinding;
-    private readonly SmithyOperationBinding<UntagPolicyInput, UntagPolicyOutput> UntagPolicyBinding;
-    private readonly SmithyOperationBinding<UntagRoleInput, UntagRoleOutput> UntagRoleBinding;
-    private readonly SmithyOperationBinding<
+    > UntagOpenIDConnectProviderOperation;
+    private readonly ClientOperation<UntagPolicyInput, UntagPolicyOutput> UntagPolicyOperation;
+    private readonly ClientOperation<UntagRoleInput, UntagRoleOutput> UntagRoleOperation;
+    private readonly ClientOperation<
         UntagSAMLProviderInput,
         UntagSAMLProviderOutput
-    > UntagSAMLProviderBinding;
-    private readonly SmithyOperationBinding<
+    > UntagSAMLProviderOperation;
+    private readonly ClientOperation<
         UntagServerCertificateInput,
         UntagServerCertificateOutput
-    > UntagServerCertificateBinding;
-    private readonly SmithyOperationBinding<UntagUserInput, UntagUserOutput> UntagUserBinding;
-    private readonly SmithyOperationBinding<
+    > UntagServerCertificateOperation;
+    private readonly ClientOperation<UntagUserInput, UntagUserOutput> UntagUserOperation;
+    private readonly ClientOperation<
         UpdateAccessKeyInput,
         UpdateAccessKeyOutput
-    > UpdateAccessKeyBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateAccessKeyOperation;
+    private readonly ClientOperation<
         UpdateAccountPasswordPolicyInput,
         UpdateAccountPasswordPolicyOutput
-    > UpdateAccountPasswordPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateAccountPasswordPolicyOperation;
+    private readonly ClientOperation<
         UpdateAssumeRolePolicyInput,
         UpdateAssumeRolePolicyOutput
-    > UpdateAssumeRolePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateAssumeRolePolicyOperation;
+    private readonly ClientOperation<
         UpdateDelegationRequestInput,
         UpdateDelegationRequestOutput
-    > UpdateDelegationRequestBinding;
-    private readonly SmithyOperationBinding<UpdateGroupInput, UpdateGroupOutput> UpdateGroupBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateDelegationRequestOperation;
+    private readonly ClientOperation<UpdateGroupInput, UpdateGroupOutput> UpdateGroupOperation;
+    private readonly ClientOperation<
         UpdateLoginProfileInput,
         UpdateLoginProfileOutput
-    > UpdateLoginProfileBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateLoginProfileOperation;
+    private readonly ClientOperation<
         UpdateOpenIDConnectProviderThumbprintInput,
         UpdateOpenIDConnectProviderThumbprintOutput
-    > UpdateOpenIDConnectProviderThumbprintBinding;
-    private readonly SmithyOperationBinding<UpdateRoleInput, UpdateRoleOutput> UpdateRoleBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateOpenIDConnectProviderThumbprintOperation;
+    private readonly ClientOperation<UpdateRoleInput, UpdateRoleOutput> UpdateRoleOperation;
+    private readonly ClientOperation<
         UpdateRoleDescriptionInput,
         UpdateRoleDescriptionOutput
-    > UpdateRoleDescriptionBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateRoleDescriptionOperation;
+    private readonly ClientOperation<
         UpdateSAMLProviderInput,
         UpdateSAMLProviderOutput
-    > UpdateSAMLProviderBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateSAMLProviderOperation;
+    private readonly ClientOperation<
         UpdateSSHPublicKeyInput,
         UpdateSSHPublicKeyOutput
-    > UpdateSSHPublicKeyBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateSSHPublicKeyOperation;
+    private readonly ClientOperation<
         UpdateServerCertificateInput,
         UpdateServerCertificateOutput
-    > UpdateServerCertificateBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateServerCertificateOperation;
+    private readonly ClientOperation<
         UpdateServiceSpecificCredentialInput,
         UpdateServiceSpecificCredentialOutput
-    > UpdateServiceSpecificCredentialBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateServiceSpecificCredentialOperation;
+    private readonly ClientOperation<
         UpdateSigningCertificateInput,
         UpdateSigningCertificateOutput
-    > UpdateSigningCertificateBinding;
-    private readonly SmithyOperationBinding<UpdateUserInput, UpdateUserOutput> UpdateUserBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateSigningCertificateOperation;
+    private readonly ClientOperation<UpdateUserInput, UpdateUserOutput> UpdateUserOperation;
+    private readonly ClientOperation<
         UploadSSHPublicKeyInput,
         UploadSSHPublicKeyOutput
-    > UploadSSHPublicKeyBinding;
-    private readonly SmithyOperationBinding<
+    > UploadSSHPublicKeyOperation;
+    private readonly ClientOperation<
         UploadServerCertificateInput,
         UploadServerCertificateOutput
-    > UploadServerCertificateBinding;
-    private readonly SmithyOperationBinding<
+    > UploadServerCertificateOperation;
+    private readonly ClientOperation<
         UploadSigningCertificateInput,
         UploadSigningCertificateOutput
-    > UploadSigningCertificateBinding;
+    > UploadSigningCertificateOperation;
 
     public AWSIdentityManagementV20100508Client(
         Uri endpoint,
@@ -14906,2478 +14884,797 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         : this(WithEndpoint(endpoint, config)) { }
 
     public AWSIdentityManagementV20100508Client(AWSIdentityManagementV20100508ClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema,
-            config,
-            static () => new AwsQueryProtocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AWSIdentityManagementV20100508EndpointResolver(
-                config,
-                endpoint
-            )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AcceptDelegationRequestBinding = new SmithyOperationBinding<
-                AcceptDelegationRequestInput,
-                AcceptDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema
-            );
-            this.AcquireRoleBinding = new SmithyOperationBinding<
-                AcquireRoleInput,
-                AcquireRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema
-            );
-            this.AddClientIDToOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                AddClientIDToOpenIDConnectProviderInput,
-                AddClientIDToOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .AddClientIDToOpenIDConnectProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .AddClientIDToOpenIDConnectProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddClientIDToOpenIDConnectProviderSchema.Schema
-            );
-            this.AddRoleToInstanceProfileBinding = new SmithyOperationBinding<
-                AddRoleToInstanceProfileInput,
-                AddRoleToInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema
-            );
-            this.AddUserToGroupBinding = new SmithyOperationBinding<
-                AddUserToGroupInput,
-                AddUserToGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema
-            );
-            this.AssociateDelegationRequestBinding = new SmithyOperationBinding<
-                AssociateDelegationRequestInput,
-                AssociateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema
-            );
-            this.AttachGroupPolicyBinding = new SmithyOperationBinding<
-                AttachGroupPolicyInput,
-                AttachGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema
-            );
-            this.AttachRolePolicyBinding = new SmithyOperationBinding<
-                AttachRolePolicyInput,
-                AttachRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema
-            );
-            this.AttachUserPolicyBinding = new SmithyOperationBinding<
-                AttachUserPolicyInput,
-                AttachUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema
-            );
-            this.ChangePasswordBinding = new SmithyOperationBinding<
-                ChangePasswordInput,
-                ChangePasswordOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema
-            );
-            this.CreateAccessKeyBinding = new SmithyOperationBinding<
-                CreateAccessKeyInput,
-                CreateAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema
-            );
-            this.CreateAccountAliasBinding = new SmithyOperationBinding<
-                CreateAccountAliasInput,
-                CreateAccountAliasOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema
-            );
-            this.CreateDelegationRequestBinding = new SmithyOperationBinding<
-                CreateDelegationRequestInput,
-                CreateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema
-            );
-            this.CreateGroupBinding = new SmithyOperationBinding<
-                CreateGroupInput,
-                CreateGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema
-            );
-            this.CreateInstanceProfileBinding = new SmithyOperationBinding<
-                CreateInstanceProfileInput,
-                CreateInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema
-            );
-            this.CreateLoginProfileBinding = new SmithyOperationBinding<
-                CreateLoginProfileInput,
-                CreateLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema
-            );
-            this.CreateOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                CreateOpenIDConnectProviderInput,
-                CreateOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema
-            );
-            this.CreatePolicyBinding = new SmithyOperationBinding<
-                CreatePolicyInput,
-                CreatePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema
-            );
-            this.CreatePolicyVersionBinding = new SmithyOperationBinding<
-                CreatePolicyVersionInput,
-                CreatePolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema
-            );
-            this.CreateRoleBinding = new SmithyOperationBinding<CreateRoleInput, CreateRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema
-            );
-            this.CreateSAMLProviderBinding = new SmithyOperationBinding<
-                CreateSAMLProviderInput,
-                CreateSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema
-            );
-            this.CreateServiceLinkedRoleBinding = new SmithyOperationBinding<
-                CreateServiceLinkedRoleInput,
-                CreateServiceLinkedRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema
-            );
-            this.CreateServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                CreateServiceSpecificCredentialInput,
-                CreateServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema
-            );
-            this.CreateUserBinding = new SmithyOperationBinding<CreateUserInput, CreateUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema
-            );
-            this.CreateVirtualMFADeviceBinding = new SmithyOperationBinding<
-                CreateVirtualMFADeviceInput,
-                CreateVirtualMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema
-            );
-            this.DeactivateMFADeviceBinding = new SmithyOperationBinding<
-                DeactivateMFADeviceInput,
-                DeactivateMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema
-            );
-            this.DeleteAccessKeyBinding = new SmithyOperationBinding<
-                DeleteAccessKeyInput,
-                DeleteAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema
-            );
-            this.DeleteAccountAliasBinding = new SmithyOperationBinding<
-                DeleteAccountAliasInput,
-                DeleteAccountAliasOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema
-            );
-            this.DeleteAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                DeleteAccountPasswordPolicyInput,
-                DeleteAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema
-            );
-            this.DeleteGroupBinding = new SmithyOperationBinding<
-                DeleteGroupInput,
-                DeleteGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema
-            );
-            this.DeleteGroupPolicyBinding = new SmithyOperationBinding<
-                DeleteGroupPolicyInput,
-                DeleteGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema
-            );
-            this.DeleteInstanceProfileBinding = new SmithyOperationBinding<
-                DeleteInstanceProfileInput,
-                DeleteInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema
-            );
-            this.DeleteLoginProfileBinding = new SmithyOperationBinding<
-                DeleteLoginProfileInput,
-                DeleteLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema
-            );
-            this.DeleteOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                DeleteOpenIDConnectProviderInput,
-                DeleteOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema
-            );
-            this.DeletePolicyBinding = new SmithyOperationBinding<
-                DeletePolicyInput,
-                DeletePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema
-            );
-            this.DeletePolicyVersionBinding = new SmithyOperationBinding<
-                DeletePolicyVersionInput,
-                DeletePolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema
-            );
-            this.DeleteRoleBinding = new SmithyOperationBinding<DeleteRoleInput, DeleteRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema
-            );
-            this.DeleteRolePermissionsBoundaryBinding = new SmithyOperationBinding<
-                DeleteRolePermissionsBoundaryInput,
-                DeleteRolePermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema
-            );
-            this.DeleteRolePolicyBinding = new SmithyOperationBinding<
-                DeleteRolePolicyInput,
-                DeleteRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema
-            );
-            this.DeleteSAMLProviderBinding = new SmithyOperationBinding<
-                DeleteSAMLProviderInput,
-                DeleteSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema
-            );
-            this.DeleteSSHPublicKeyBinding = new SmithyOperationBinding<
-                DeleteSSHPublicKeyInput,
-                DeleteSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema
-            );
-            this.DeleteServerCertificateBinding = new SmithyOperationBinding<
-                DeleteServerCertificateInput,
-                DeleteServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema
-            );
-            this.DeleteServiceLinkedRoleBinding = new SmithyOperationBinding<
-                DeleteServiceLinkedRoleInput,
-                DeleteServiceLinkedRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema
-            );
-            this.DeleteServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                DeleteServiceSpecificCredentialInput,
-                DeleteServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema
-            );
-            this.DeleteSigningCertificateBinding = new SmithyOperationBinding<
-                DeleteSigningCertificateInput,
-                DeleteSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema
-            );
-            this.DeleteUserBinding = new SmithyOperationBinding<DeleteUserInput, DeleteUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema
-            );
-            this.DeleteUserPermissionsBoundaryBinding = new SmithyOperationBinding<
-                DeleteUserPermissionsBoundaryInput,
-                DeleteUserPermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema
-            );
-            this.DeleteUserPolicyBinding = new SmithyOperationBinding<
-                DeleteUserPolicyInput,
-                DeleteUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema
-            );
-            this.DeleteVirtualMFADeviceBinding = new SmithyOperationBinding<
-                DeleteVirtualMFADeviceInput,
-                DeleteVirtualMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema
-            );
-            this.DetachGroupPolicyBinding = new SmithyOperationBinding<
-                DetachGroupPolicyInput,
-                DetachGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema
-            );
-            this.DetachRolePolicyBinding = new SmithyOperationBinding<
-                DetachRolePolicyInput,
-                DetachRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema
-            );
-            this.DetachUserPolicyBinding = new SmithyOperationBinding<
-                DetachUserPolicyInput,
-                DetachUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema
-            );
-            this.DisableOrganizationsRootCredentialsManagementBinding = new SmithyOperationBinding<
-                DisableOrganizationsRootCredentialsManagementInput,
-                DisableOrganizationsRootCredentialsManagementOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .DisableOrganizationsRootCredentialsManagementSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-            );
-            this.DisableOrganizationsRootSessionsBinding = new SmithyOperationBinding<
-                DisableOrganizationsRootSessionsInput,
-                DisableOrganizationsRootSessionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema
-            );
-            this.DisableOutboundWebIdentityFederationBinding = new SmithyOperationBinding<
-                DisableOutboundWebIdentityFederationInput,
-                DisableOutboundWebIdentityFederationOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOutboundWebIdentityFederationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .DisableOutboundWebIdentityFederationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DisableOutboundWebIdentityFederationSchema.Schema
-            );
-            this.EnableMFADeviceBinding = new SmithyOperationBinding<
-                EnableMFADeviceInput,
-                EnableMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema
-            );
-            this.EnableOrganizationsRootCredentialsManagementBinding = new SmithyOperationBinding<
-                EnableOrganizationsRootCredentialsManagementInput,
-                EnableOrganizationsRootCredentialsManagementOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .EnableOrganizationsRootCredentialsManagementSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-            );
-            this.EnableOrganizationsRootSessionsBinding = new SmithyOperationBinding<
-                EnableOrganizationsRootSessionsInput,
-                EnableOrganizationsRootSessionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema
-            );
-            this.EnableOutboundWebIdentityFederationBinding = new SmithyOperationBinding<
-                EnableOutboundWebIdentityFederationInput,
-                EnableOutboundWebIdentityFederationOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOutboundWebIdentityFederationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .EnableOutboundWebIdentityFederationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableOutboundWebIdentityFederationSchema.Schema
-            );
-            this.GenerateCredentialReportBinding = new SmithyOperationBinding<
-                GenerateCredentialReportInput,
-                GenerateCredentialReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema
-            );
-            this.GenerateOrganizationsAccessReportBinding = new SmithyOperationBinding<
-                GenerateOrganizationsAccessReportInput,
-                GenerateOrganizationsAccessReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema
-            );
-            this.GenerateServiceLastAccessedDetailsBinding = new SmithyOperationBinding<
-                GenerateServiceLastAccessedDetailsInput,
-                GenerateServiceLastAccessedDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GenerateServiceLastAccessedDetailsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GenerateServiceLastAccessedDetailsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateServiceLastAccessedDetailsSchema.Schema
-            );
-            this.GetAccessKeyLastUsedBinding = new SmithyOperationBinding<
-                GetAccessKeyLastUsedInput,
-                GetAccessKeyLastUsedOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema
-            );
-            this.GetAccountAuthorizationDetailsBinding = new SmithyOperationBinding<
-                GetAccountAuthorizationDetailsInput,
-                GetAccountAuthorizationDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema
-            );
-            this.GetAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                GetAccountPasswordPolicyInput,
-                GetAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema
-            );
-            this.GetAccountPropertiesBinding = new SmithyOperationBinding<
-                GetAccountPropertiesInput,
-                GetAccountPropertiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema
-            );
-            this.GetAccountSummaryBinding = new SmithyOperationBinding<
-                GetAccountSummaryInput,
-                GetAccountSummaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema
-            );
-            this.GetContextKeysForCustomPolicyBinding = new SmithyOperationBinding<
-                GetContextKeysForCustomPolicyInput,
-                GetContextKeysForCustomPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema
-            );
-            this.GetContextKeysForPrincipalPolicyBinding = new SmithyOperationBinding<
-                GetContextKeysForPrincipalPolicyInput,
-                GetContextKeysForPrincipalPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema
-            );
-            this.GetCredentialReportBinding = new SmithyOperationBinding<
-                GetCredentialReportInput,
-                GetCredentialReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema
-            );
-            this.GetDelegationRequestBinding = new SmithyOperationBinding<
-                GetDelegationRequestInput,
-                GetDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema
-            );
-            this.GetGroupBinding = new SmithyOperationBinding<GetGroupInput, GetGroupOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema
-            );
-            this.GetGroupPolicyBinding = new SmithyOperationBinding<
-                GetGroupPolicyInput,
-                GetGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema
-            );
-            this.GetHumanReadableSummaryBinding = new SmithyOperationBinding<
-                GetHumanReadableSummaryInput,
-                GetHumanReadableSummaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema
-            );
-            this.GetInstanceProfileBinding = new SmithyOperationBinding<
-                GetInstanceProfileInput,
-                GetInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema
-            );
-            this.GetLoginProfileBinding = new SmithyOperationBinding<
-                GetLoginProfileInput,
-                GetLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema
-            );
-            this.GetMFADeviceBinding = new SmithyOperationBinding<
-                GetMFADeviceInput,
-                GetMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema
-            );
-            this.GetOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                GetOpenIDConnectProviderInput,
-                GetOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema
-            );
-            this.GetOrganizationsAccessReportBinding = new SmithyOperationBinding<
-                GetOrganizationsAccessReportInput,
-                GetOrganizationsAccessReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema
-            );
-            this.GetOutboundWebIdentityFederationInfoBinding = new SmithyOperationBinding<
-                GetOutboundWebIdentityFederationInfoInput,
-                GetOutboundWebIdentityFederationInfoOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetOutboundWebIdentityFederationInfoSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetOutboundWebIdentityFederationInfoSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOutboundWebIdentityFederationInfoSchema.Schema
-            );
-            this.GetPolicyBinding = new SmithyOperationBinding<GetPolicyInput, GetPolicyOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema
-            );
-            this.GetPolicyVersionBinding = new SmithyOperationBinding<
-                GetPolicyVersionInput,
-                GetPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema
-            );
-            this.GetRoleBinding = new SmithyOperationBinding<GetRoleInput, GetRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema
-            );
-            this.GetRolePolicyBinding = new SmithyOperationBinding<
-                GetRolePolicyInput,
-                GetRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema
-            );
-            this.GetRoleTemplateVersionBinding = new SmithyOperationBinding<
-                GetRoleTemplateVersionInput,
-                GetRoleTemplateVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema
-            );
-            this.GetSAMLProviderBinding = new SmithyOperationBinding<
-                GetSAMLProviderInput,
-                GetSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema
-            );
-            this.GetSSHPublicKeyBinding = new SmithyOperationBinding<
-                GetSSHPublicKeyInput,
-                GetSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema
-            );
-            this.GetServerCertificateBinding = new SmithyOperationBinding<
-                GetServerCertificateInput,
-                GetServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema
-            );
-            this.GetServiceLastAccessedDetailsBinding = new SmithyOperationBinding<
-                GetServiceLastAccessedDetailsInput,
-                GetServiceLastAccessedDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema
-            );
-            this.GetServiceLastAccessedDetailsWithEntitiesBinding = new SmithyOperationBinding<
-                GetServiceLastAccessedDetailsWithEntitiesInput,
-                GetServiceLastAccessedDetailsWithEntitiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLastAccessedDetailsWithEntitiesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetServiceLastAccessedDetailsWithEntitiesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLastAccessedDetailsWithEntitiesSchema
-                    .Schema
-            );
-            this.GetServiceLinkedRoleDeletionStatusBinding = new SmithyOperationBinding<
-                GetServiceLinkedRoleDeletionStatusInput,
-                GetServiceLinkedRoleDeletionStatusOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLinkedRoleDeletionStatusSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetServiceLinkedRoleDeletionStatusSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLinkedRoleDeletionStatusSchema.Schema
-            );
-            this.GetUserBinding = new SmithyOperationBinding<GetUserInput, GetUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema
-            );
-            this.GetUserPolicyBinding = new SmithyOperationBinding<
-                GetUserPolicyInput,
-                GetUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema
-            );
-            this.ListAccessKeysBinding = new SmithyOperationBinding<
-                ListAccessKeysInput,
-                ListAccessKeysOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema
-            );
-            this.ListAccountAliasesBinding = new SmithyOperationBinding<
-                ListAccountAliasesInput,
-                ListAccountAliasesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema
-            );
-            this.ListAttachedGroupPoliciesBinding = new SmithyOperationBinding<
-                ListAttachedGroupPoliciesInput,
-                ListAttachedGroupPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema
-            );
-            this.ListAttachedRolePoliciesBinding = new SmithyOperationBinding<
-                ListAttachedRolePoliciesInput,
-                ListAttachedRolePoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema
-            );
-            this.ListAttachedUserPoliciesBinding = new SmithyOperationBinding<
-                ListAttachedUserPoliciesInput,
-                ListAttachedUserPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema
-            );
-            this.ListDelegationRequestsBinding = new SmithyOperationBinding<
-                ListDelegationRequestsInput,
-                ListDelegationRequestsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema
-            );
-            this.ListEntitiesForPolicyBinding = new SmithyOperationBinding<
-                ListEntitiesForPolicyInput,
-                ListEntitiesForPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema
-            );
-            this.ListGroupPoliciesBinding = new SmithyOperationBinding<
-                ListGroupPoliciesInput,
-                ListGroupPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema
-            );
-            this.ListGroupsBinding = new SmithyOperationBinding<ListGroupsInput, ListGroupsOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema
-            );
-            this.ListGroupsForUserBinding = new SmithyOperationBinding<
-                ListGroupsForUserInput,
-                ListGroupsForUserOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema
-            );
-            this.ListInstanceProfileTagsBinding = new SmithyOperationBinding<
-                ListInstanceProfileTagsInput,
-                ListInstanceProfileTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema
-            );
-            this.ListInstanceProfilesBinding = new SmithyOperationBinding<
-                ListInstanceProfilesInput,
-                ListInstanceProfilesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema
-            );
-            this.ListInstanceProfilesForRoleBinding = new SmithyOperationBinding<
-                ListInstanceProfilesForRoleInput,
-                ListInstanceProfilesForRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema
-            );
-            this.ListMFADeviceTagsBinding = new SmithyOperationBinding<
-                ListMFADeviceTagsInput,
-                ListMFADeviceTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema
-            );
-            this.ListMFADevicesBinding = new SmithyOperationBinding<
-                ListMFADevicesInput,
-                ListMFADevicesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema
-            );
-            this.ListOpenIDConnectProviderTagsBinding = new SmithyOperationBinding<
-                ListOpenIDConnectProviderTagsInput,
-                ListOpenIDConnectProviderTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema
-            );
-            this.ListOpenIDConnectProvidersBinding = new SmithyOperationBinding<
-                ListOpenIDConnectProvidersInput,
-                ListOpenIDConnectProvidersOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema
-            );
-            this.ListOrganizationsFeaturesBinding = new SmithyOperationBinding<
-                ListOrganizationsFeaturesInput,
-                ListOrganizationsFeaturesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema
-            );
-            this.ListPoliciesBinding = new SmithyOperationBinding<
-                ListPoliciesInput,
-                ListPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema
-            );
-            this.ListPoliciesGrantingServiceAccessBinding = new SmithyOperationBinding<
-                ListPoliciesGrantingServiceAccessInput,
-                ListPoliciesGrantingServiceAccessOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema
-            );
-            this.ListPolicyTagsBinding = new SmithyOperationBinding<
-                ListPolicyTagsInput,
-                ListPolicyTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema
-            );
-            this.ListPolicyVersionsBinding = new SmithyOperationBinding<
-                ListPolicyVersionsInput,
-                ListPolicyVersionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema
-            );
-            this.ListRolePoliciesBinding = new SmithyOperationBinding<
-                ListRolePoliciesInput,
-                ListRolePoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema
-            );
-            this.ListRoleTagsBinding = new SmithyOperationBinding<
-                ListRoleTagsInput,
-                ListRoleTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema
-            );
-            this.ListRolesBinding = new SmithyOperationBinding<ListRolesInput, ListRolesOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema
-            );
-            this.ListSAMLProviderTagsBinding = new SmithyOperationBinding<
-                ListSAMLProviderTagsInput,
-                ListSAMLProviderTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema
-            );
-            this.ListSAMLProvidersBinding = new SmithyOperationBinding<
-                ListSAMLProvidersInput,
-                ListSAMLProvidersOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema
-            );
-            this.ListSSHPublicKeysBinding = new SmithyOperationBinding<
-                ListSSHPublicKeysInput,
-                ListSSHPublicKeysOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema
-            );
-            this.ListServerCertificateTagsBinding = new SmithyOperationBinding<
-                ListServerCertificateTagsInput,
-                ListServerCertificateTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema
-            );
-            this.ListServerCertificatesBinding = new SmithyOperationBinding<
-                ListServerCertificatesInput,
-                ListServerCertificatesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema
-            );
-            this.ListServiceSpecificCredentialsBinding = new SmithyOperationBinding<
-                ListServiceSpecificCredentialsInput,
-                ListServiceSpecificCredentialsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema
-            );
-            this.ListSigningCertificatesBinding = new SmithyOperationBinding<
-                ListSigningCertificatesInput,
-                ListSigningCertificatesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema
-            );
-            this.ListUserPoliciesBinding = new SmithyOperationBinding<
-                ListUserPoliciesInput,
-                ListUserPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema
-            );
-            this.ListUserTagsBinding = new SmithyOperationBinding<
-                ListUserTagsInput,
-                ListUserTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema
-            );
-            this.ListUsersBinding = new SmithyOperationBinding<ListUsersInput, ListUsersOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema
-            );
-            this.ListVirtualMFADevicesBinding = new SmithyOperationBinding<
-                ListVirtualMFADevicesInput,
-                ListVirtualMFADevicesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema
-            );
-            this.PutAccountPropertiesBinding = new SmithyOperationBinding<
-                PutAccountPropertiesInput,
-                PutAccountPropertiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema
-            );
-            this.PutGroupPolicyBinding = new SmithyOperationBinding<
-                PutGroupPolicyInput,
-                PutGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema
-            );
-            this.PutRolePermissionsBoundaryBinding = new SmithyOperationBinding<
-                PutRolePermissionsBoundaryInput,
-                PutRolePermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema
-            );
-            this.PutRolePolicyBinding = new SmithyOperationBinding<
-                PutRolePolicyInput,
-                PutRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema
-            );
-            this.PutUserPermissionsBoundaryBinding = new SmithyOperationBinding<
-                PutUserPermissionsBoundaryInput,
-                PutUserPermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema
-            );
-            this.PutUserPolicyBinding = new SmithyOperationBinding<
-                PutUserPolicyInput,
-                PutUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema
-            );
-            this.RejectDelegationRequestBinding = new SmithyOperationBinding<
-                RejectDelegationRequestInput,
-                RejectDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema
-            );
-            this.RemoveClientIDFromOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                RemoveClientIDFromOpenIDConnectProviderInput,
-                RemoveClientIDFromOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .RemoveClientIDFromOpenIDConnectProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .RemoveClientIDFromOpenIDConnectProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .RemoveClientIDFromOpenIDConnectProviderSchema
-                    .Schema
-            );
-            this.RemoveRoleFromInstanceProfileBinding = new SmithyOperationBinding<
-                RemoveRoleFromInstanceProfileInput,
-                RemoveRoleFromInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema
-            );
-            this.RemoveUserFromGroupBinding = new SmithyOperationBinding<
-                RemoveUserFromGroupInput,
-                RemoveUserFromGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema
-            );
-            this.ResetServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                ResetServiceSpecificCredentialInput,
-                ResetServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema
-            );
-            this.ResyncMFADeviceBinding = new SmithyOperationBinding<
-                ResyncMFADeviceInput,
-                ResyncMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema
-            );
-            this.SendDelegationTokenBinding = new SmithyOperationBinding<
-                SendDelegationTokenInput,
-                SendDelegationTokenOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema
-            );
-            this.SetDefaultPolicyVersionBinding = new SmithyOperationBinding<
-                SetDefaultPolicyVersionInput,
-                SetDefaultPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema
-            );
-            this.SetSecurityTokenServicePreferencesBinding = new SmithyOperationBinding<
-                SetSecurityTokenServicePreferencesInput,
-                SetSecurityTokenServicePreferencesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .SetSecurityTokenServicePreferencesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .SetSecurityTokenServicePreferencesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SetSecurityTokenServicePreferencesSchema.Schema
-            );
-            this.SimulateCustomPolicyBinding = new SmithyOperationBinding<
-                SimulateCustomPolicyInput,
-                SimulateCustomPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema
-            );
-            this.SimulatePrincipalPolicyBinding = new SmithyOperationBinding<
-                SimulatePrincipalPolicyInput,
-                SimulatePrincipalPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema
-            );
-            this.TagInstanceProfileBinding = new SmithyOperationBinding<
-                TagInstanceProfileInput,
-                TagInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema
-            );
-            this.TagMFADeviceBinding = new SmithyOperationBinding<
-                TagMFADeviceInput,
-                TagMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema
-            );
-            this.TagOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                TagOpenIDConnectProviderInput,
-                TagOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema
-            );
-            this.TagPolicyBinding = new SmithyOperationBinding<TagPolicyInput, TagPolicyOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema
-            );
-            this.TagRoleBinding = new SmithyOperationBinding<TagRoleInput, TagRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema
-            );
-            this.TagSAMLProviderBinding = new SmithyOperationBinding<
-                TagSAMLProviderInput,
-                TagSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema
-            );
-            this.TagServerCertificateBinding = new SmithyOperationBinding<
-                TagServerCertificateInput,
-                TagServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema
-            );
-            this.TagUserBinding = new SmithyOperationBinding<TagUserInput, TagUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema
-            );
-            this.UntagInstanceProfileBinding = new SmithyOperationBinding<
-                UntagInstanceProfileInput,
-                UntagInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema
-            );
-            this.UntagMFADeviceBinding = new SmithyOperationBinding<
-                UntagMFADeviceInput,
-                UntagMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema
-            );
-            this.UntagOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                UntagOpenIDConnectProviderInput,
-                UntagOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema
-            );
-            this.UntagPolicyBinding = new SmithyOperationBinding<
-                UntagPolicyInput,
-                UntagPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema
-            );
-            this.UntagRoleBinding = new SmithyOperationBinding<UntagRoleInput, UntagRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema
-            );
-            this.UntagSAMLProviderBinding = new SmithyOperationBinding<
-                UntagSAMLProviderInput,
-                UntagSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema
-            );
-            this.UntagServerCertificateBinding = new SmithyOperationBinding<
-                UntagServerCertificateInput,
-                UntagServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema
-            );
-            this.UntagUserBinding = new SmithyOperationBinding<UntagUserInput, UntagUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema
-            );
-            this.UpdateAccessKeyBinding = new SmithyOperationBinding<
-                UpdateAccessKeyInput,
-                UpdateAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema
-            );
-            this.UpdateAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                UpdateAccountPasswordPolicyInput,
-                UpdateAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema
-            );
-            this.UpdateAssumeRolePolicyBinding = new SmithyOperationBinding<
-                UpdateAssumeRolePolicyInput,
-                UpdateAssumeRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema
-            );
-            this.UpdateDelegationRequestBinding = new SmithyOperationBinding<
-                UpdateDelegationRequestInput,
-                UpdateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema
-            );
-            this.UpdateGroupBinding = new SmithyOperationBinding<
-                UpdateGroupInput,
-                UpdateGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema
-            );
-            this.UpdateLoginProfileBinding = new SmithyOperationBinding<
-                UpdateLoginProfileInput,
-                UpdateLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema
-            );
-            this.UpdateOpenIDConnectProviderThumbprintBinding = new SmithyOperationBinding<
-                UpdateOpenIDConnectProviderThumbprintInput,
-                UpdateOpenIDConnectProviderThumbprintOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .UpdateOpenIDConnectProviderThumbprintSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .UpdateOpenIDConnectProviderThumbprintSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateOpenIDConnectProviderThumbprintSchema.Schema
-            );
-            this.UpdateRoleBinding = new SmithyOperationBinding<UpdateRoleInput, UpdateRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema
-            );
-            this.UpdateRoleDescriptionBinding = new SmithyOperationBinding<
-                UpdateRoleDescriptionInput,
-                UpdateRoleDescriptionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema
-            );
-            this.UpdateSAMLProviderBinding = new SmithyOperationBinding<
-                UpdateSAMLProviderInput,
-                UpdateSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema
-            );
-            this.UpdateSSHPublicKeyBinding = new SmithyOperationBinding<
-                UpdateSSHPublicKeyInput,
-                UpdateSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema
-            );
-            this.UpdateServerCertificateBinding = new SmithyOperationBinding<
-                UpdateServerCertificateInput,
-                UpdateServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema
-            );
-            this.UpdateServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                UpdateServiceSpecificCredentialInput,
-                UpdateServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema
-            );
-            this.UpdateSigningCertificateBinding = new SmithyOperationBinding<
-                UpdateSigningCertificateInput,
-                UpdateSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema
-            );
-            this.UpdateUserBinding = new SmithyOperationBinding<UpdateUserInput, UpdateUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema
-            );
-            this.UploadSSHPublicKeyBinding = new SmithyOperationBinding<
-                UploadSSHPublicKeyInput,
-                UploadSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema
-            );
-            this.UploadServerCertificateBinding = new SmithyOperationBinding<
-                UploadServerCertificateInput,
-                UploadServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema
-            );
-            this.UploadSigningCertificateBinding = new SmithyOperationBinding<
-                UploadSigningCertificateInput,
-                UploadSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
+        : this(CreateClientCore(config, null)) { }
 
     public AWSIdentityManagementV20100508Client(
         HttpClient httpClient,
         AWSIdentityManagementV20100508ClientConfig? config = null
     )
+        : this(
+            CreateClientCore(
+                config ?? new AWSIdentityManagementV20100508ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AWSIdentityManagementV20100508Client(
+        SmithyClientRuntime runtime,
+        AWSIdentityManagementV20100508ClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema,
+                runtime,
+                config ?? new AWSIdentityManagementV20100508ClientConfig(),
+                static () => new AwsQueryProtocol()
+            )
+        ) { }
+
+    private AWSIdentityManagementV20100508Client(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AWSIdentityManagementV20100508ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        this.serviceClient = serviceClient;
+        try
+        {
+            this.AcceptDelegationRequestOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AcquireRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AddClientIDToOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AddClientIDToOpenIDConnectProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AddRoleToInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AddUserToGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AssociateDelegationRequestOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AttachGroupPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AttachRolePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AttachUserPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ChangePasswordOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateAccessKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateAccountAliasOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateDelegationRequestOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateLoginProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreatePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreatePolicyVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateSAMLProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateServiceLinkedRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateServiceSpecificCredentialOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateVirtualMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeactivateMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteAccessKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteAccountAliasOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteAccountPasswordPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteGroupPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteLoginProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeletePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeletePolicyVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteRolePermissionsBoundaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteRolePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteSAMLProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteSSHPublicKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteServerCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteServiceLinkedRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteServiceSpecificCredentialOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteSigningCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteUserPermissionsBoundaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteUserPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteVirtualMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DetachGroupPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DetachRolePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DetachUserPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DisableOrganizationsRootCredentialsManagementOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Iam
+                    .Schemas
+                    .DisableOrganizationsRootCredentialsManagementSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DisableOrganizationsRootSessionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DisableOutboundWebIdentityFederationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.DisableOutboundWebIdentityFederationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.EnableMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.EnableOrganizationsRootCredentialsManagementOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Iam
+                    .Schemas
+                    .EnableOrganizationsRootCredentialsManagementSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.EnableOrganizationsRootSessionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.EnableOutboundWebIdentityFederationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.EnableOutboundWebIdentityFederationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GenerateCredentialReportOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GenerateOrganizationsAccessReportOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GenerateServiceLastAccessedDetailsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GenerateServiceLastAccessedDetailsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAccessKeyLastUsedOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAccountAuthorizationDetailsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAccountPasswordPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAccountPropertiesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAccountSummaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetContextKeysForCustomPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetContextKeysForPrincipalPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetCredentialReportOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetDelegationRequestOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetGroupPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetHumanReadableSummaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetLoginProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetOrganizationsAccessReportOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetOutboundWebIdentityFederationInfoOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetOutboundWebIdentityFederationInfoSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetPolicyVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetRolePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetRoleTemplateVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetSAMLProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetSSHPublicKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetServerCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetServiceLastAccessedDetailsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetServiceLastAccessedDetailsWithEntitiesOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Iam
+                    .Schemas
+                    .GetServiceLastAccessedDetailsWithEntitiesSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetServiceLinkedRoleDeletionStatusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetServiceLinkedRoleDeletionStatusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetUserPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListAccessKeysOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListAccountAliasesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListAttachedGroupPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListAttachedRolePoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListAttachedUserPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListDelegationRequestsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListEntitiesForPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListGroupPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListGroupsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListGroupsForUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListInstanceProfileTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListInstanceProfilesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListInstanceProfilesForRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListMFADeviceTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListMFADevicesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListOpenIDConnectProviderTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListOpenIDConnectProvidersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListOrganizationsFeaturesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListPoliciesGrantingServiceAccessOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListPolicyTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListPolicyVersionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListRolePoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListRoleTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListRolesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSAMLProviderTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSAMLProvidersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSSHPublicKeysOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListServerCertificateTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListServerCertificatesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListServiceSpecificCredentialsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSigningCertificatesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListUserPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListUserTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListUsersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListVirtualMFADevicesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutAccountPropertiesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutGroupPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutRolePermissionsBoundaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutRolePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutUserPermissionsBoundaryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutUserPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RejectDelegationRequestOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RemoveClientIDFromOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Iam
+                    .Schemas
+                    .RemoveClientIDFromOpenIDConnectProviderSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RemoveRoleFromInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RemoveUserFromGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ResetServiceSpecificCredentialOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ResyncMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SendDelegationTokenOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetDefaultPolicyVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetSecurityTokenServicePreferencesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.SetSecurityTokenServicePreferencesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SimulateCustomPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SimulatePrincipalPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagSAMLProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagServerCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagInstanceProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagMFADeviceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagOpenIDConnectProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagSAMLProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagServerCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateAccessKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateAccountPasswordPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateAssumeRolePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateDelegationRequestOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateLoginProfileOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateOpenIDConnectProviderThumbprintOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Iam
+                    .Schemas
+                    .UpdateOpenIDConnectProviderThumbprintSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateRoleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateRoleDescriptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateSAMLProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateSSHPublicKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateServerCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateServiceSpecificCredentialOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateSigningCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateUserOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UploadSSHPublicKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UploadServerCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UploadSigningCertificateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+        }
+        catch
+        {
+            serviceClient.Dispose();
+            throw;
+        }
+    }
+
+    private static SmithyServiceClient CreateClientCore(
+        AWSIdentityManagementV20100508ClientConfig config,
+        HttpClient? httpClient
+    )
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema,
             config,
             static () => new AwsQueryProtocol(),
@@ -17389,4916 +15686,6 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AcceptDelegationRequestBinding = new SmithyOperationBinding<
-                AcceptDelegationRequestInput,
-                AcceptDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema
-            );
-            this.AcquireRoleBinding = new SmithyOperationBinding<
-                AcquireRoleInput,
-                AcquireRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema
-            );
-            this.AddClientIDToOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                AddClientIDToOpenIDConnectProviderInput,
-                AddClientIDToOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .AddClientIDToOpenIDConnectProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .AddClientIDToOpenIDConnectProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddClientIDToOpenIDConnectProviderSchema.Schema
-            );
-            this.AddRoleToInstanceProfileBinding = new SmithyOperationBinding<
-                AddRoleToInstanceProfileInput,
-                AddRoleToInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema
-            );
-            this.AddUserToGroupBinding = new SmithyOperationBinding<
-                AddUserToGroupInput,
-                AddUserToGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema
-            );
-            this.AssociateDelegationRequestBinding = new SmithyOperationBinding<
-                AssociateDelegationRequestInput,
-                AssociateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema
-            );
-            this.AttachGroupPolicyBinding = new SmithyOperationBinding<
-                AttachGroupPolicyInput,
-                AttachGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema
-            );
-            this.AttachRolePolicyBinding = new SmithyOperationBinding<
-                AttachRolePolicyInput,
-                AttachRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema
-            );
-            this.AttachUserPolicyBinding = new SmithyOperationBinding<
-                AttachUserPolicyInput,
-                AttachUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema
-            );
-            this.ChangePasswordBinding = new SmithyOperationBinding<
-                ChangePasswordInput,
-                ChangePasswordOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema
-            );
-            this.CreateAccessKeyBinding = new SmithyOperationBinding<
-                CreateAccessKeyInput,
-                CreateAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema
-            );
-            this.CreateAccountAliasBinding = new SmithyOperationBinding<
-                CreateAccountAliasInput,
-                CreateAccountAliasOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema
-            );
-            this.CreateDelegationRequestBinding = new SmithyOperationBinding<
-                CreateDelegationRequestInput,
-                CreateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema
-            );
-            this.CreateGroupBinding = new SmithyOperationBinding<
-                CreateGroupInput,
-                CreateGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema
-            );
-            this.CreateInstanceProfileBinding = new SmithyOperationBinding<
-                CreateInstanceProfileInput,
-                CreateInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema
-            );
-            this.CreateLoginProfileBinding = new SmithyOperationBinding<
-                CreateLoginProfileInput,
-                CreateLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema
-            );
-            this.CreateOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                CreateOpenIDConnectProviderInput,
-                CreateOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema
-            );
-            this.CreatePolicyBinding = new SmithyOperationBinding<
-                CreatePolicyInput,
-                CreatePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema
-            );
-            this.CreatePolicyVersionBinding = new SmithyOperationBinding<
-                CreatePolicyVersionInput,
-                CreatePolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema
-            );
-            this.CreateRoleBinding = new SmithyOperationBinding<CreateRoleInput, CreateRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema
-            );
-            this.CreateSAMLProviderBinding = new SmithyOperationBinding<
-                CreateSAMLProviderInput,
-                CreateSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema
-            );
-            this.CreateServiceLinkedRoleBinding = new SmithyOperationBinding<
-                CreateServiceLinkedRoleInput,
-                CreateServiceLinkedRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema
-            );
-            this.CreateServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                CreateServiceSpecificCredentialInput,
-                CreateServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema
-            );
-            this.CreateUserBinding = new SmithyOperationBinding<CreateUserInput, CreateUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema
-            );
-            this.CreateVirtualMFADeviceBinding = new SmithyOperationBinding<
-                CreateVirtualMFADeviceInput,
-                CreateVirtualMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema
-            );
-            this.DeactivateMFADeviceBinding = new SmithyOperationBinding<
-                DeactivateMFADeviceInput,
-                DeactivateMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema
-            );
-            this.DeleteAccessKeyBinding = new SmithyOperationBinding<
-                DeleteAccessKeyInput,
-                DeleteAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema
-            );
-            this.DeleteAccountAliasBinding = new SmithyOperationBinding<
-                DeleteAccountAliasInput,
-                DeleteAccountAliasOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema
-            );
-            this.DeleteAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                DeleteAccountPasswordPolicyInput,
-                DeleteAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema
-            );
-            this.DeleteGroupBinding = new SmithyOperationBinding<
-                DeleteGroupInput,
-                DeleteGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema
-            );
-            this.DeleteGroupPolicyBinding = new SmithyOperationBinding<
-                DeleteGroupPolicyInput,
-                DeleteGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema
-            );
-            this.DeleteInstanceProfileBinding = new SmithyOperationBinding<
-                DeleteInstanceProfileInput,
-                DeleteInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema
-            );
-            this.DeleteLoginProfileBinding = new SmithyOperationBinding<
-                DeleteLoginProfileInput,
-                DeleteLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema
-            );
-            this.DeleteOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                DeleteOpenIDConnectProviderInput,
-                DeleteOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema
-            );
-            this.DeletePolicyBinding = new SmithyOperationBinding<
-                DeletePolicyInput,
-                DeletePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema
-            );
-            this.DeletePolicyVersionBinding = new SmithyOperationBinding<
-                DeletePolicyVersionInput,
-                DeletePolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema
-            );
-            this.DeleteRoleBinding = new SmithyOperationBinding<DeleteRoleInput, DeleteRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema
-            );
-            this.DeleteRolePermissionsBoundaryBinding = new SmithyOperationBinding<
-                DeleteRolePermissionsBoundaryInput,
-                DeleteRolePermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema
-            );
-            this.DeleteRolePolicyBinding = new SmithyOperationBinding<
-                DeleteRolePolicyInput,
-                DeleteRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema
-            );
-            this.DeleteSAMLProviderBinding = new SmithyOperationBinding<
-                DeleteSAMLProviderInput,
-                DeleteSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema
-            );
-            this.DeleteSSHPublicKeyBinding = new SmithyOperationBinding<
-                DeleteSSHPublicKeyInput,
-                DeleteSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema
-            );
-            this.DeleteServerCertificateBinding = new SmithyOperationBinding<
-                DeleteServerCertificateInput,
-                DeleteServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema
-            );
-            this.DeleteServiceLinkedRoleBinding = new SmithyOperationBinding<
-                DeleteServiceLinkedRoleInput,
-                DeleteServiceLinkedRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema
-            );
-            this.DeleteServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                DeleteServiceSpecificCredentialInput,
-                DeleteServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema
-            );
-            this.DeleteSigningCertificateBinding = new SmithyOperationBinding<
-                DeleteSigningCertificateInput,
-                DeleteSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema
-            );
-            this.DeleteUserBinding = new SmithyOperationBinding<DeleteUserInput, DeleteUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema
-            );
-            this.DeleteUserPermissionsBoundaryBinding = new SmithyOperationBinding<
-                DeleteUserPermissionsBoundaryInput,
-                DeleteUserPermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema
-            );
-            this.DeleteUserPolicyBinding = new SmithyOperationBinding<
-                DeleteUserPolicyInput,
-                DeleteUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema
-            );
-            this.DeleteVirtualMFADeviceBinding = new SmithyOperationBinding<
-                DeleteVirtualMFADeviceInput,
-                DeleteVirtualMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema
-            );
-            this.DetachGroupPolicyBinding = new SmithyOperationBinding<
-                DetachGroupPolicyInput,
-                DetachGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema
-            );
-            this.DetachRolePolicyBinding = new SmithyOperationBinding<
-                DetachRolePolicyInput,
-                DetachRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema
-            );
-            this.DetachUserPolicyBinding = new SmithyOperationBinding<
-                DetachUserPolicyInput,
-                DetachUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema
-            );
-            this.DisableOrganizationsRootCredentialsManagementBinding = new SmithyOperationBinding<
-                DisableOrganizationsRootCredentialsManagementInput,
-                DisableOrganizationsRootCredentialsManagementOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .DisableOrganizationsRootCredentialsManagementSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-            );
-            this.DisableOrganizationsRootSessionsBinding = new SmithyOperationBinding<
-                DisableOrganizationsRootSessionsInput,
-                DisableOrganizationsRootSessionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema
-            );
-            this.DisableOutboundWebIdentityFederationBinding = new SmithyOperationBinding<
-                DisableOutboundWebIdentityFederationInput,
-                DisableOutboundWebIdentityFederationOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOutboundWebIdentityFederationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .DisableOutboundWebIdentityFederationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DisableOutboundWebIdentityFederationSchema.Schema
-            );
-            this.EnableMFADeviceBinding = new SmithyOperationBinding<
-                EnableMFADeviceInput,
-                EnableMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema
-            );
-            this.EnableOrganizationsRootCredentialsManagementBinding = new SmithyOperationBinding<
-                EnableOrganizationsRootCredentialsManagementInput,
-                EnableOrganizationsRootCredentialsManagementOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .EnableOrganizationsRootCredentialsManagementSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-            );
-            this.EnableOrganizationsRootSessionsBinding = new SmithyOperationBinding<
-                EnableOrganizationsRootSessionsInput,
-                EnableOrganizationsRootSessionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema
-            );
-            this.EnableOutboundWebIdentityFederationBinding = new SmithyOperationBinding<
-                EnableOutboundWebIdentityFederationInput,
-                EnableOutboundWebIdentityFederationOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOutboundWebIdentityFederationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .EnableOutboundWebIdentityFederationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableOutboundWebIdentityFederationSchema.Schema
-            );
-            this.GenerateCredentialReportBinding = new SmithyOperationBinding<
-                GenerateCredentialReportInput,
-                GenerateCredentialReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema
-            );
-            this.GenerateOrganizationsAccessReportBinding = new SmithyOperationBinding<
-                GenerateOrganizationsAccessReportInput,
-                GenerateOrganizationsAccessReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema
-            );
-            this.GenerateServiceLastAccessedDetailsBinding = new SmithyOperationBinding<
-                GenerateServiceLastAccessedDetailsInput,
-                GenerateServiceLastAccessedDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GenerateServiceLastAccessedDetailsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GenerateServiceLastAccessedDetailsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateServiceLastAccessedDetailsSchema.Schema
-            );
-            this.GetAccessKeyLastUsedBinding = new SmithyOperationBinding<
-                GetAccessKeyLastUsedInput,
-                GetAccessKeyLastUsedOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema
-            );
-            this.GetAccountAuthorizationDetailsBinding = new SmithyOperationBinding<
-                GetAccountAuthorizationDetailsInput,
-                GetAccountAuthorizationDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema
-            );
-            this.GetAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                GetAccountPasswordPolicyInput,
-                GetAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema
-            );
-            this.GetAccountPropertiesBinding = new SmithyOperationBinding<
-                GetAccountPropertiesInput,
-                GetAccountPropertiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema
-            );
-            this.GetAccountSummaryBinding = new SmithyOperationBinding<
-                GetAccountSummaryInput,
-                GetAccountSummaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema
-            );
-            this.GetContextKeysForCustomPolicyBinding = new SmithyOperationBinding<
-                GetContextKeysForCustomPolicyInput,
-                GetContextKeysForCustomPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema
-            );
-            this.GetContextKeysForPrincipalPolicyBinding = new SmithyOperationBinding<
-                GetContextKeysForPrincipalPolicyInput,
-                GetContextKeysForPrincipalPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema
-            );
-            this.GetCredentialReportBinding = new SmithyOperationBinding<
-                GetCredentialReportInput,
-                GetCredentialReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema
-            );
-            this.GetDelegationRequestBinding = new SmithyOperationBinding<
-                GetDelegationRequestInput,
-                GetDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema
-            );
-            this.GetGroupBinding = new SmithyOperationBinding<GetGroupInput, GetGroupOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema
-            );
-            this.GetGroupPolicyBinding = new SmithyOperationBinding<
-                GetGroupPolicyInput,
-                GetGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema
-            );
-            this.GetHumanReadableSummaryBinding = new SmithyOperationBinding<
-                GetHumanReadableSummaryInput,
-                GetHumanReadableSummaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema
-            );
-            this.GetInstanceProfileBinding = new SmithyOperationBinding<
-                GetInstanceProfileInput,
-                GetInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema
-            );
-            this.GetLoginProfileBinding = new SmithyOperationBinding<
-                GetLoginProfileInput,
-                GetLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema
-            );
-            this.GetMFADeviceBinding = new SmithyOperationBinding<
-                GetMFADeviceInput,
-                GetMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema
-            );
-            this.GetOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                GetOpenIDConnectProviderInput,
-                GetOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema
-            );
-            this.GetOrganizationsAccessReportBinding = new SmithyOperationBinding<
-                GetOrganizationsAccessReportInput,
-                GetOrganizationsAccessReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema
-            );
-            this.GetOutboundWebIdentityFederationInfoBinding = new SmithyOperationBinding<
-                GetOutboundWebIdentityFederationInfoInput,
-                GetOutboundWebIdentityFederationInfoOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetOutboundWebIdentityFederationInfoSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetOutboundWebIdentityFederationInfoSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOutboundWebIdentityFederationInfoSchema.Schema
-            );
-            this.GetPolicyBinding = new SmithyOperationBinding<GetPolicyInput, GetPolicyOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema
-            );
-            this.GetPolicyVersionBinding = new SmithyOperationBinding<
-                GetPolicyVersionInput,
-                GetPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema
-            );
-            this.GetRoleBinding = new SmithyOperationBinding<GetRoleInput, GetRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema
-            );
-            this.GetRolePolicyBinding = new SmithyOperationBinding<
-                GetRolePolicyInput,
-                GetRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema
-            );
-            this.GetRoleTemplateVersionBinding = new SmithyOperationBinding<
-                GetRoleTemplateVersionInput,
-                GetRoleTemplateVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema
-            );
-            this.GetSAMLProviderBinding = new SmithyOperationBinding<
-                GetSAMLProviderInput,
-                GetSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema
-            );
-            this.GetSSHPublicKeyBinding = new SmithyOperationBinding<
-                GetSSHPublicKeyInput,
-                GetSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema
-            );
-            this.GetServerCertificateBinding = new SmithyOperationBinding<
-                GetServerCertificateInput,
-                GetServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema
-            );
-            this.GetServiceLastAccessedDetailsBinding = new SmithyOperationBinding<
-                GetServiceLastAccessedDetailsInput,
-                GetServiceLastAccessedDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema
-            );
-            this.GetServiceLastAccessedDetailsWithEntitiesBinding = new SmithyOperationBinding<
-                GetServiceLastAccessedDetailsWithEntitiesInput,
-                GetServiceLastAccessedDetailsWithEntitiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLastAccessedDetailsWithEntitiesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetServiceLastAccessedDetailsWithEntitiesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLastAccessedDetailsWithEntitiesSchema
-                    .Schema
-            );
-            this.GetServiceLinkedRoleDeletionStatusBinding = new SmithyOperationBinding<
-                GetServiceLinkedRoleDeletionStatusInput,
-                GetServiceLinkedRoleDeletionStatusOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLinkedRoleDeletionStatusSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetServiceLinkedRoleDeletionStatusSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLinkedRoleDeletionStatusSchema.Schema
-            );
-            this.GetUserBinding = new SmithyOperationBinding<GetUserInput, GetUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema
-            );
-            this.GetUserPolicyBinding = new SmithyOperationBinding<
-                GetUserPolicyInput,
-                GetUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema
-            );
-            this.ListAccessKeysBinding = new SmithyOperationBinding<
-                ListAccessKeysInput,
-                ListAccessKeysOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema
-            );
-            this.ListAccountAliasesBinding = new SmithyOperationBinding<
-                ListAccountAliasesInput,
-                ListAccountAliasesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema
-            );
-            this.ListAttachedGroupPoliciesBinding = new SmithyOperationBinding<
-                ListAttachedGroupPoliciesInput,
-                ListAttachedGroupPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema
-            );
-            this.ListAttachedRolePoliciesBinding = new SmithyOperationBinding<
-                ListAttachedRolePoliciesInput,
-                ListAttachedRolePoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema
-            );
-            this.ListAttachedUserPoliciesBinding = new SmithyOperationBinding<
-                ListAttachedUserPoliciesInput,
-                ListAttachedUserPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema
-            );
-            this.ListDelegationRequestsBinding = new SmithyOperationBinding<
-                ListDelegationRequestsInput,
-                ListDelegationRequestsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema
-            );
-            this.ListEntitiesForPolicyBinding = new SmithyOperationBinding<
-                ListEntitiesForPolicyInput,
-                ListEntitiesForPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema
-            );
-            this.ListGroupPoliciesBinding = new SmithyOperationBinding<
-                ListGroupPoliciesInput,
-                ListGroupPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema
-            );
-            this.ListGroupsBinding = new SmithyOperationBinding<ListGroupsInput, ListGroupsOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema
-            );
-            this.ListGroupsForUserBinding = new SmithyOperationBinding<
-                ListGroupsForUserInput,
-                ListGroupsForUserOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema
-            );
-            this.ListInstanceProfileTagsBinding = new SmithyOperationBinding<
-                ListInstanceProfileTagsInput,
-                ListInstanceProfileTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema
-            );
-            this.ListInstanceProfilesBinding = new SmithyOperationBinding<
-                ListInstanceProfilesInput,
-                ListInstanceProfilesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema
-            );
-            this.ListInstanceProfilesForRoleBinding = new SmithyOperationBinding<
-                ListInstanceProfilesForRoleInput,
-                ListInstanceProfilesForRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema
-            );
-            this.ListMFADeviceTagsBinding = new SmithyOperationBinding<
-                ListMFADeviceTagsInput,
-                ListMFADeviceTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema
-            );
-            this.ListMFADevicesBinding = new SmithyOperationBinding<
-                ListMFADevicesInput,
-                ListMFADevicesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema
-            );
-            this.ListOpenIDConnectProviderTagsBinding = new SmithyOperationBinding<
-                ListOpenIDConnectProviderTagsInput,
-                ListOpenIDConnectProviderTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema
-            );
-            this.ListOpenIDConnectProvidersBinding = new SmithyOperationBinding<
-                ListOpenIDConnectProvidersInput,
-                ListOpenIDConnectProvidersOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema
-            );
-            this.ListOrganizationsFeaturesBinding = new SmithyOperationBinding<
-                ListOrganizationsFeaturesInput,
-                ListOrganizationsFeaturesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema
-            );
-            this.ListPoliciesBinding = new SmithyOperationBinding<
-                ListPoliciesInput,
-                ListPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema
-            );
-            this.ListPoliciesGrantingServiceAccessBinding = new SmithyOperationBinding<
-                ListPoliciesGrantingServiceAccessInput,
-                ListPoliciesGrantingServiceAccessOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema
-            );
-            this.ListPolicyTagsBinding = new SmithyOperationBinding<
-                ListPolicyTagsInput,
-                ListPolicyTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema
-            );
-            this.ListPolicyVersionsBinding = new SmithyOperationBinding<
-                ListPolicyVersionsInput,
-                ListPolicyVersionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema
-            );
-            this.ListRolePoliciesBinding = new SmithyOperationBinding<
-                ListRolePoliciesInput,
-                ListRolePoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema
-            );
-            this.ListRoleTagsBinding = new SmithyOperationBinding<
-                ListRoleTagsInput,
-                ListRoleTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema
-            );
-            this.ListRolesBinding = new SmithyOperationBinding<ListRolesInput, ListRolesOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema
-            );
-            this.ListSAMLProviderTagsBinding = new SmithyOperationBinding<
-                ListSAMLProviderTagsInput,
-                ListSAMLProviderTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema
-            );
-            this.ListSAMLProvidersBinding = new SmithyOperationBinding<
-                ListSAMLProvidersInput,
-                ListSAMLProvidersOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema
-            );
-            this.ListSSHPublicKeysBinding = new SmithyOperationBinding<
-                ListSSHPublicKeysInput,
-                ListSSHPublicKeysOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema
-            );
-            this.ListServerCertificateTagsBinding = new SmithyOperationBinding<
-                ListServerCertificateTagsInput,
-                ListServerCertificateTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema
-            );
-            this.ListServerCertificatesBinding = new SmithyOperationBinding<
-                ListServerCertificatesInput,
-                ListServerCertificatesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema
-            );
-            this.ListServiceSpecificCredentialsBinding = new SmithyOperationBinding<
-                ListServiceSpecificCredentialsInput,
-                ListServiceSpecificCredentialsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema
-            );
-            this.ListSigningCertificatesBinding = new SmithyOperationBinding<
-                ListSigningCertificatesInput,
-                ListSigningCertificatesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema
-            );
-            this.ListUserPoliciesBinding = new SmithyOperationBinding<
-                ListUserPoliciesInput,
-                ListUserPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema
-            );
-            this.ListUserTagsBinding = new SmithyOperationBinding<
-                ListUserTagsInput,
-                ListUserTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema
-            );
-            this.ListUsersBinding = new SmithyOperationBinding<ListUsersInput, ListUsersOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema
-            );
-            this.ListVirtualMFADevicesBinding = new SmithyOperationBinding<
-                ListVirtualMFADevicesInput,
-                ListVirtualMFADevicesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema
-            );
-            this.PutAccountPropertiesBinding = new SmithyOperationBinding<
-                PutAccountPropertiesInput,
-                PutAccountPropertiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema
-            );
-            this.PutGroupPolicyBinding = new SmithyOperationBinding<
-                PutGroupPolicyInput,
-                PutGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema
-            );
-            this.PutRolePermissionsBoundaryBinding = new SmithyOperationBinding<
-                PutRolePermissionsBoundaryInput,
-                PutRolePermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema
-            );
-            this.PutRolePolicyBinding = new SmithyOperationBinding<
-                PutRolePolicyInput,
-                PutRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema
-            );
-            this.PutUserPermissionsBoundaryBinding = new SmithyOperationBinding<
-                PutUserPermissionsBoundaryInput,
-                PutUserPermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema
-            );
-            this.PutUserPolicyBinding = new SmithyOperationBinding<
-                PutUserPolicyInput,
-                PutUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema
-            );
-            this.RejectDelegationRequestBinding = new SmithyOperationBinding<
-                RejectDelegationRequestInput,
-                RejectDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema
-            );
-            this.RemoveClientIDFromOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                RemoveClientIDFromOpenIDConnectProviderInput,
-                RemoveClientIDFromOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .RemoveClientIDFromOpenIDConnectProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .RemoveClientIDFromOpenIDConnectProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .RemoveClientIDFromOpenIDConnectProviderSchema
-                    .Schema
-            );
-            this.RemoveRoleFromInstanceProfileBinding = new SmithyOperationBinding<
-                RemoveRoleFromInstanceProfileInput,
-                RemoveRoleFromInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema
-            );
-            this.RemoveUserFromGroupBinding = new SmithyOperationBinding<
-                RemoveUserFromGroupInput,
-                RemoveUserFromGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema
-            );
-            this.ResetServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                ResetServiceSpecificCredentialInput,
-                ResetServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema
-            );
-            this.ResyncMFADeviceBinding = new SmithyOperationBinding<
-                ResyncMFADeviceInput,
-                ResyncMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema
-            );
-            this.SendDelegationTokenBinding = new SmithyOperationBinding<
-                SendDelegationTokenInput,
-                SendDelegationTokenOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema
-            );
-            this.SetDefaultPolicyVersionBinding = new SmithyOperationBinding<
-                SetDefaultPolicyVersionInput,
-                SetDefaultPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema
-            );
-            this.SetSecurityTokenServicePreferencesBinding = new SmithyOperationBinding<
-                SetSecurityTokenServicePreferencesInput,
-                SetSecurityTokenServicePreferencesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .SetSecurityTokenServicePreferencesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .SetSecurityTokenServicePreferencesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SetSecurityTokenServicePreferencesSchema.Schema
-            );
-            this.SimulateCustomPolicyBinding = new SmithyOperationBinding<
-                SimulateCustomPolicyInput,
-                SimulateCustomPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema
-            );
-            this.SimulatePrincipalPolicyBinding = new SmithyOperationBinding<
-                SimulatePrincipalPolicyInput,
-                SimulatePrincipalPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema
-            );
-            this.TagInstanceProfileBinding = new SmithyOperationBinding<
-                TagInstanceProfileInput,
-                TagInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema
-            );
-            this.TagMFADeviceBinding = new SmithyOperationBinding<
-                TagMFADeviceInput,
-                TagMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema
-            );
-            this.TagOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                TagOpenIDConnectProviderInput,
-                TagOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema
-            );
-            this.TagPolicyBinding = new SmithyOperationBinding<TagPolicyInput, TagPolicyOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema
-            );
-            this.TagRoleBinding = new SmithyOperationBinding<TagRoleInput, TagRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema
-            );
-            this.TagSAMLProviderBinding = new SmithyOperationBinding<
-                TagSAMLProviderInput,
-                TagSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema
-            );
-            this.TagServerCertificateBinding = new SmithyOperationBinding<
-                TagServerCertificateInput,
-                TagServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema
-            );
-            this.TagUserBinding = new SmithyOperationBinding<TagUserInput, TagUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema
-            );
-            this.UntagInstanceProfileBinding = new SmithyOperationBinding<
-                UntagInstanceProfileInput,
-                UntagInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema
-            );
-            this.UntagMFADeviceBinding = new SmithyOperationBinding<
-                UntagMFADeviceInput,
-                UntagMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema
-            );
-            this.UntagOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                UntagOpenIDConnectProviderInput,
-                UntagOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema
-            );
-            this.UntagPolicyBinding = new SmithyOperationBinding<
-                UntagPolicyInput,
-                UntagPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema
-            );
-            this.UntagRoleBinding = new SmithyOperationBinding<UntagRoleInput, UntagRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema
-            );
-            this.UntagSAMLProviderBinding = new SmithyOperationBinding<
-                UntagSAMLProviderInput,
-                UntagSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema
-            );
-            this.UntagServerCertificateBinding = new SmithyOperationBinding<
-                UntagServerCertificateInput,
-                UntagServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema
-            );
-            this.UntagUserBinding = new SmithyOperationBinding<UntagUserInput, UntagUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema
-            );
-            this.UpdateAccessKeyBinding = new SmithyOperationBinding<
-                UpdateAccessKeyInput,
-                UpdateAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema
-            );
-            this.UpdateAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                UpdateAccountPasswordPolicyInput,
-                UpdateAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema
-            );
-            this.UpdateAssumeRolePolicyBinding = new SmithyOperationBinding<
-                UpdateAssumeRolePolicyInput,
-                UpdateAssumeRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema
-            );
-            this.UpdateDelegationRequestBinding = new SmithyOperationBinding<
-                UpdateDelegationRequestInput,
-                UpdateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema
-            );
-            this.UpdateGroupBinding = new SmithyOperationBinding<
-                UpdateGroupInput,
-                UpdateGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema
-            );
-            this.UpdateLoginProfileBinding = new SmithyOperationBinding<
-                UpdateLoginProfileInput,
-                UpdateLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema
-            );
-            this.UpdateOpenIDConnectProviderThumbprintBinding = new SmithyOperationBinding<
-                UpdateOpenIDConnectProviderThumbprintInput,
-                UpdateOpenIDConnectProviderThumbprintOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .UpdateOpenIDConnectProviderThumbprintSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .UpdateOpenIDConnectProviderThumbprintSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateOpenIDConnectProviderThumbprintSchema.Schema
-            );
-            this.UpdateRoleBinding = new SmithyOperationBinding<UpdateRoleInput, UpdateRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema
-            );
-            this.UpdateRoleDescriptionBinding = new SmithyOperationBinding<
-                UpdateRoleDescriptionInput,
-                UpdateRoleDescriptionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema
-            );
-            this.UpdateSAMLProviderBinding = new SmithyOperationBinding<
-                UpdateSAMLProviderInput,
-                UpdateSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema
-            );
-            this.UpdateSSHPublicKeyBinding = new SmithyOperationBinding<
-                UpdateSSHPublicKeyInput,
-                UpdateSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema
-            );
-            this.UpdateServerCertificateBinding = new SmithyOperationBinding<
-                UpdateServerCertificateInput,
-                UpdateServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema
-            );
-            this.UpdateServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                UpdateServiceSpecificCredentialInput,
-                UpdateServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema
-            );
-            this.UpdateSigningCertificateBinding = new SmithyOperationBinding<
-                UpdateSigningCertificateInput,
-                UpdateSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema
-            );
-            this.UpdateUserBinding = new SmithyOperationBinding<UpdateUserInput, UpdateUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema
-            );
-            this.UploadSSHPublicKeyBinding = new SmithyOperationBinding<
-                UploadSSHPublicKeyInput,
-                UploadSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema
-            );
-            this.UploadServerCertificateBinding = new SmithyOperationBinding<
-                UploadServerCertificateInput,
-                UploadServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema
-            );
-            this.UploadSigningCertificateBinding = new SmithyOperationBinding<
-                UploadSigningCertificateInput,
-                UploadSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AWSIdentityManagementV20100508Client(
-        SmithyClientRuntime runtime,
-        AWSIdentityManagementV20100508ClientConfig? config = null
-    )
-    {
-        config ??= new AWSIdentityManagementV20100508ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema,
-            runtime,
-            config,
-            static () => new AwsQueryProtocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AcceptDelegationRequestBinding = new SmithyOperationBinding<
-                AcceptDelegationRequestInput,
-                AcceptDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AcceptDelegationRequestSchema.Schema
-            );
-            this.AcquireRoleBinding = new SmithyOperationBinding<
-                AcquireRoleInput,
-                AcquireRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AcquireRoleSchema.Schema
-            );
-            this.AddClientIDToOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                AddClientIDToOpenIDConnectProviderInput,
-                AddClientIDToOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .AddClientIDToOpenIDConnectProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .AddClientIDToOpenIDConnectProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddClientIDToOpenIDConnectProviderSchema.Schema
-            );
-            this.AddRoleToInstanceProfileBinding = new SmithyOperationBinding<
-                AddRoleToInstanceProfileInput,
-                AddRoleToInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddRoleToInstanceProfileSchema.Schema
-            );
-            this.AddUserToGroupBinding = new SmithyOperationBinding<
-                AddUserToGroupInput,
-                AddUserToGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AddUserToGroupSchema.Schema
-            );
-            this.AssociateDelegationRequestBinding = new SmithyOperationBinding<
-                AssociateDelegationRequestInput,
-                AssociateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AssociateDelegationRequestSchema.Schema
-            );
-            this.AttachGroupPolicyBinding = new SmithyOperationBinding<
-                AttachGroupPolicyInput,
-                AttachGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachGroupPolicySchema.Schema
-            );
-            this.AttachRolePolicyBinding = new SmithyOperationBinding<
-                AttachRolePolicyInput,
-                AttachRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachRolePolicySchema.Schema
-            );
-            this.AttachUserPolicyBinding = new SmithyOperationBinding<
-                AttachUserPolicyInput,
-                AttachUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.AttachUserPolicySchema.Schema
-            );
-            this.ChangePasswordBinding = new SmithyOperationBinding<
-                ChangePasswordInput,
-                ChangePasswordOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ChangePasswordSchema.Schema
-            );
-            this.CreateAccessKeyBinding = new SmithyOperationBinding<
-                CreateAccessKeyInput,
-                CreateAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccessKeySchema.Schema
-            );
-            this.CreateAccountAliasBinding = new SmithyOperationBinding<
-                CreateAccountAliasInput,
-                CreateAccountAliasOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateAccountAliasSchema.Schema
-            );
-            this.CreateDelegationRequestBinding = new SmithyOperationBinding<
-                CreateDelegationRequestInput,
-                CreateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateDelegationRequestSchema.Schema
-            );
-            this.CreateGroupBinding = new SmithyOperationBinding<
-                CreateGroupInput,
-                CreateGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateGroupSchema.Schema
-            );
-            this.CreateInstanceProfileBinding = new SmithyOperationBinding<
-                CreateInstanceProfileInput,
-                CreateInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateInstanceProfileSchema.Schema
-            );
-            this.CreateLoginProfileBinding = new SmithyOperationBinding<
-                CreateLoginProfileInput,
-                CreateLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateLoginProfileSchema.Schema
-            );
-            this.CreateOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                CreateOpenIDConnectProviderInput,
-                CreateOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateOpenIDConnectProviderSchema.Schema
-            );
-            this.CreatePolicyBinding = new SmithyOperationBinding<
-                CreatePolicyInput,
-                CreatePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicySchema.Schema
-            );
-            this.CreatePolicyVersionBinding = new SmithyOperationBinding<
-                CreatePolicyVersionInput,
-                CreatePolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreatePolicyVersionSchema.Schema
-            );
-            this.CreateRoleBinding = new SmithyOperationBinding<CreateRoleInput, CreateRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateRoleSchema.Schema
-            );
-            this.CreateSAMLProviderBinding = new SmithyOperationBinding<
-                CreateSAMLProviderInput,
-                CreateSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateSAMLProviderSchema.Schema
-            );
-            this.CreateServiceLinkedRoleBinding = new SmithyOperationBinding<
-                CreateServiceLinkedRoleInput,
-                CreateServiceLinkedRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceLinkedRoleSchema.Schema
-            );
-            this.CreateServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                CreateServiceSpecificCredentialInput,
-                CreateServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateServiceSpecificCredentialSchema.Schema
-            );
-            this.CreateUserBinding = new SmithyOperationBinding<CreateUserInput, CreateUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateUserSchema.Schema
-            );
-            this.CreateVirtualMFADeviceBinding = new SmithyOperationBinding<
-                CreateVirtualMFADeviceInput,
-                CreateVirtualMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.CreateVirtualMFADeviceSchema.Schema
-            );
-            this.DeactivateMFADeviceBinding = new SmithyOperationBinding<
-                DeactivateMFADeviceInput,
-                DeactivateMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeactivateMFADeviceSchema.Schema
-            );
-            this.DeleteAccessKeyBinding = new SmithyOperationBinding<
-                DeleteAccessKeyInput,
-                DeleteAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccessKeySchema.Schema
-            );
-            this.DeleteAccountAliasBinding = new SmithyOperationBinding<
-                DeleteAccountAliasInput,
-                DeleteAccountAliasOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountAliasSchema.Schema
-            );
-            this.DeleteAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                DeleteAccountPasswordPolicyInput,
-                DeleteAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteAccountPasswordPolicySchema.Schema
-            );
-            this.DeleteGroupBinding = new SmithyOperationBinding<
-                DeleteGroupInput,
-                DeleteGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupSchema.Schema
-            );
-            this.DeleteGroupPolicyBinding = new SmithyOperationBinding<
-                DeleteGroupPolicyInput,
-                DeleteGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteGroupPolicySchema.Schema
-            );
-            this.DeleteInstanceProfileBinding = new SmithyOperationBinding<
-                DeleteInstanceProfileInput,
-                DeleteInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteInstanceProfileSchema.Schema
-            );
-            this.DeleteLoginProfileBinding = new SmithyOperationBinding<
-                DeleteLoginProfileInput,
-                DeleteLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteLoginProfileSchema.Schema
-            );
-            this.DeleteOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                DeleteOpenIDConnectProviderInput,
-                DeleteOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteOpenIDConnectProviderSchema.Schema
-            );
-            this.DeletePolicyBinding = new SmithyOperationBinding<
-                DeletePolicyInput,
-                DeletePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicySchema.Schema
-            );
-            this.DeletePolicyVersionBinding = new SmithyOperationBinding<
-                DeletePolicyVersionInput,
-                DeletePolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeletePolicyVersionSchema.Schema
-            );
-            this.DeleteRoleBinding = new SmithyOperationBinding<DeleteRoleInput, DeleteRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRoleSchema.Schema
-            );
-            this.DeleteRolePermissionsBoundaryBinding = new SmithyOperationBinding<
-                DeleteRolePermissionsBoundaryInput,
-                DeleteRolePermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePermissionsBoundarySchema.Schema
-            );
-            this.DeleteRolePolicyBinding = new SmithyOperationBinding<
-                DeleteRolePolicyInput,
-                DeleteRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteRolePolicySchema.Schema
-            );
-            this.DeleteSAMLProviderBinding = new SmithyOperationBinding<
-                DeleteSAMLProviderInput,
-                DeleteSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSAMLProviderSchema.Schema
-            );
-            this.DeleteSSHPublicKeyBinding = new SmithyOperationBinding<
-                DeleteSSHPublicKeyInput,
-                DeleteSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSSHPublicKeySchema.Schema
-            );
-            this.DeleteServerCertificateBinding = new SmithyOperationBinding<
-                DeleteServerCertificateInput,
-                DeleteServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServerCertificateSchema.Schema
-            );
-            this.DeleteServiceLinkedRoleBinding = new SmithyOperationBinding<
-                DeleteServiceLinkedRoleInput,
-                DeleteServiceLinkedRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceLinkedRoleSchema.Schema
-            );
-            this.DeleteServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                DeleteServiceSpecificCredentialInput,
-                DeleteServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteServiceSpecificCredentialSchema.Schema
-            );
-            this.DeleteSigningCertificateBinding = new SmithyOperationBinding<
-                DeleteSigningCertificateInput,
-                DeleteSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteSigningCertificateSchema.Schema
-            );
-            this.DeleteUserBinding = new SmithyOperationBinding<DeleteUserInput, DeleteUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserSchema.Schema
-            );
-            this.DeleteUserPermissionsBoundaryBinding = new SmithyOperationBinding<
-                DeleteUserPermissionsBoundaryInput,
-                DeleteUserPermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPermissionsBoundarySchema.Schema
-            );
-            this.DeleteUserPolicyBinding = new SmithyOperationBinding<
-                DeleteUserPolicyInput,
-                DeleteUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteUserPolicySchema.Schema
-            );
-            this.DeleteVirtualMFADeviceBinding = new SmithyOperationBinding<
-                DeleteVirtualMFADeviceInput,
-                DeleteVirtualMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DeleteVirtualMFADeviceSchema.Schema
-            );
-            this.DetachGroupPolicyBinding = new SmithyOperationBinding<
-                DetachGroupPolicyInput,
-                DetachGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachGroupPolicySchema.Schema
-            );
-            this.DetachRolePolicyBinding = new SmithyOperationBinding<
-                DetachRolePolicyInput,
-                DetachRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachRolePolicySchema.Schema
-            );
-            this.DetachUserPolicyBinding = new SmithyOperationBinding<
-                DetachUserPolicyInput,
-                DetachUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DetachUserPolicySchema.Schema
-            );
-            this.DisableOrganizationsRootCredentialsManagementBinding = new SmithyOperationBinding<
-                DisableOrganizationsRootCredentialsManagementInput,
-                DisableOrganizationsRootCredentialsManagementOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .DisableOrganizationsRootCredentialsManagementSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-            );
-            this.DisableOrganizationsRootSessionsBinding = new SmithyOperationBinding<
-                DisableOrganizationsRootSessionsInput,
-                DisableOrganizationsRootSessionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DisableOrganizationsRootSessionsSchema.Schema
-            );
-            this.DisableOutboundWebIdentityFederationBinding = new SmithyOperationBinding<
-                DisableOutboundWebIdentityFederationInput,
-                DisableOutboundWebIdentityFederationOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .DisableOutboundWebIdentityFederationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .DisableOutboundWebIdentityFederationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.DisableOutboundWebIdentityFederationSchema.Schema
-            );
-            this.EnableMFADeviceBinding = new SmithyOperationBinding<
-                EnableMFADeviceInput,
-                EnableMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableMFADeviceSchema.Schema
-            );
-            this.EnableOrganizationsRootCredentialsManagementBinding = new SmithyOperationBinding<
-                EnableOrganizationsRootCredentialsManagementInput,
-                EnableOrganizationsRootCredentialsManagementOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .EnableOrganizationsRootCredentialsManagementSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOrganizationsRootCredentialsManagementSchema
-                    .Schema
-            );
-            this.EnableOrganizationsRootSessionsBinding = new SmithyOperationBinding<
-                EnableOrganizationsRootSessionsInput,
-                EnableOrganizationsRootSessionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableOrganizationsRootSessionsSchema.Schema
-            );
-            this.EnableOutboundWebIdentityFederationBinding = new SmithyOperationBinding<
-                EnableOutboundWebIdentityFederationInput,
-                EnableOutboundWebIdentityFederationOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .EnableOutboundWebIdentityFederationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .EnableOutboundWebIdentityFederationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.EnableOutboundWebIdentityFederationSchema.Schema
-            );
-            this.GenerateCredentialReportBinding = new SmithyOperationBinding<
-                GenerateCredentialReportInput,
-                GenerateCredentialReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateCredentialReportSchema.Schema
-            );
-            this.GenerateOrganizationsAccessReportBinding = new SmithyOperationBinding<
-                GenerateOrganizationsAccessReportInput,
-                GenerateOrganizationsAccessReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateOrganizationsAccessReportSchema.Schema
-            );
-            this.GenerateServiceLastAccessedDetailsBinding = new SmithyOperationBinding<
-                GenerateServiceLastAccessedDetailsInput,
-                GenerateServiceLastAccessedDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GenerateServiceLastAccessedDetailsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GenerateServiceLastAccessedDetailsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GenerateServiceLastAccessedDetailsSchema.Schema
-            );
-            this.GetAccessKeyLastUsedBinding = new SmithyOperationBinding<
-                GetAccessKeyLastUsedInput,
-                GetAccessKeyLastUsedOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccessKeyLastUsedSchema.Schema
-            );
-            this.GetAccountAuthorizationDetailsBinding = new SmithyOperationBinding<
-                GetAccountAuthorizationDetailsInput,
-                GetAccountAuthorizationDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountAuthorizationDetailsSchema.Schema
-            );
-            this.GetAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                GetAccountPasswordPolicyInput,
-                GetAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPasswordPolicySchema.Schema
-            );
-            this.GetAccountPropertiesBinding = new SmithyOperationBinding<
-                GetAccountPropertiesInput,
-                GetAccountPropertiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountPropertiesSchema.Schema
-            );
-            this.GetAccountSummaryBinding = new SmithyOperationBinding<
-                GetAccountSummaryInput,
-                GetAccountSummaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetAccountSummarySchema.Schema
-            );
-            this.GetContextKeysForCustomPolicyBinding = new SmithyOperationBinding<
-                GetContextKeysForCustomPolicyInput,
-                GetContextKeysForCustomPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForCustomPolicySchema.Schema
-            );
-            this.GetContextKeysForPrincipalPolicyBinding = new SmithyOperationBinding<
-                GetContextKeysForPrincipalPolicyInput,
-                GetContextKeysForPrincipalPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetContextKeysForPrincipalPolicySchema.Schema
-            );
-            this.GetCredentialReportBinding = new SmithyOperationBinding<
-                GetCredentialReportInput,
-                GetCredentialReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetCredentialReportSchema.Schema
-            );
-            this.GetDelegationRequestBinding = new SmithyOperationBinding<
-                GetDelegationRequestInput,
-                GetDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetDelegationRequestSchema.Schema
-            );
-            this.GetGroupBinding = new SmithyOperationBinding<GetGroupInput, GetGroupOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupSchema.Schema
-            );
-            this.GetGroupPolicyBinding = new SmithyOperationBinding<
-                GetGroupPolicyInput,
-                GetGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetGroupPolicySchema.Schema
-            );
-            this.GetHumanReadableSummaryBinding = new SmithyOperationBinding<
-                GetHumanReadableSummaryInput,
-                GetHumanReadableSummaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetHumanReadableSummarySchema.Schema
-            );
-            this.GetInstanceProfileBinding = new SmithyOperationBinding<
-                GetInstanceProfileInput,
-                GetInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetInstanceProfileSchema.Schema
-            );
-            this.GetLoginProfileBinding = new SmithyOperationBinding<
-                GetLoginProfileInput,
-                GetLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetLoginProfileSchema.Schema
-            );
-            this.GetMFADeviceBinding = new SmithyOperationBinding<
-                GetMFADeviceInput,
-                GetMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetMFADeviceSchema.Schema
-            );
-            this.GetOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                GetOpenIDConnectProviderInput,
-                GetOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOpenIDConnectProviderSchema.Schema
-            );
-            this.GetOrganizationsAccessReportBinding = new SmithyOperationBinding<
-                GetOrganizationsAccessReportInput,
-                GetOrganizationsAccessReportOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOrganizationsAccessReportSchema.Schema
-            );
-            this.GetOutboundWebIdentityFederationInfoBinding = new SmithyOperationBinding<
-                GetOutboundWebIdentityFederationInfoInput,
-                GetOutboundWebIdentityFederationInfoOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetOutboundWebIdentityFederationInfoSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetOutboundWebIdentityFederationInfoSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetOutboundWebIdentityFederationInfoSchema.Schema
-            );
-            this.GetPolicyBinding = new SmithyOperationBinding<GetPolicyInput, GetPolicyOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicySchema.Schema
-            );
-            this.GetPolicyVersionBinding = new SmithyOperationBinding<
-                GetPolicyVersionInput,
-                GetPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetPolicyVersionSchema.Schema
-            );
-            this.GetRoleBinding = new SmithyOperationBinding<GetRoleInput, GetRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleSchema.Schema
-            );
-            this.GetRolePolicyBinding = new SmithyOperationBinding<
-                GetRolePolicyInput,
-                GetRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRolePolicySchema.Schema
-            );
-            this.GetRoleTemplateVersionBinding = new SmithyOperationBinding<
-                GetRoleTemplateVersionInput,
-                GetRoleTemplateVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetRoleTemplateVersionSchema.Schema
-            );
-            this.GetSAMLProviderBinding = new SmithyOperationBinding<
-                GetSAMLProviderInput,
-                GetSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetSAMLProviderSchema.Schema
-            );
-            this.GetSSHPublicKeyBinding = new SmithyOperationBinding<
-                GetSSHPublicKeyInput,
-                GetSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetSSHPublicKeySchema.Schema
-            );
-            this.GetServerCertificateBinding = new SmithyOperationBinding<
-                GetServerCertificateInput,
-                GetServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServerCertificateSchema.Schema
-            );
-            this.GetServiceLastAccessedDetailsBinding = new SmithyOperationBinding<
-                GetServiceLastAccessedDetailsInput,
-                GetServiceLastAccessedDetailsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLastAccessedDetailsSchema.Schema
-            );
-            this.GetServiceLastAccessedDetailsWithEntitiesBinding = new SmithyOperationBinding<
-                GetServiceLastAccessedDetailsWithEntitiesInput,
-                GetServiceLastAccessedDetailsWithEntitiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLastAccessedDetailsWithEntitiesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetServiceLastAccessedDetailsWithEntitiesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLastAccessedDetailsWithEntitiesSchema
-                    .Schema
-            );
-            this.GetServiceLinkedRoleDeletionStatusBinding = new SmithyOperationBinding<
-                GetServiceLinkedRoleDeletionStatusInput,
-                GetServiceLinkedRoleDeletionStatusOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .GetServiceLinkedRoleDeletionStatusSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .GetServiceLinkedRoleDeletionStatusSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetServiceLinkedRoleDeletionStatusSchema.Schema
-            );
-            this.GetUserBinding = new SmithyOperationBinding<GetUserInput, GetUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetUserSchema.Schema
-            );
-            this.GetUserPolicyBinding = new SmithyOperationBinding<
-                GetUserPolicyInput,
-                GetUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.GetUserPolicySchema.Schema
-            );
-            this.ListAccessKeysBinding = new SmithyOperationBinding<
-                ListAccessKeysInput,
-                ListAccessKeysOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAccessKeysSchema.Schema
-            );
-            this.ListAccountAliasesBinding = new SmithyOperationBinding<
-                ListAccountAliasesInput,
-                ListAccountAliasesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAccountAliasesSchema.Schema
-            );
-            this.ListAttachedGroupPoliciesBinding = new SmithyOperationBinding<
-                ListAttachedGroupPoliciesInput,
-                ListAttachedGroupPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedGroupPoliciesSchema.Schema
-            );
-            this.ListAttachedRolePoliciesBinding = new SmithyOperationBinding<
-                ListAttachedRolePoliciesInput,
-                ListAttachedRolePoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedRolePoliciesSchema.Schema
-            );
-            this.ListAttachedUserPoliciesBinding = new SmithyOperationBinding<
-                ListAttachedUserPoliciesInput,
-                ListAttachedUserPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListAttachedUserPoliciesSchema.Schema
-            );
-            this.ListDelegationRequestsBinding = new SmithyOperationBinding<
-                ListDelegationRequestsInput,
-                ListDelegationRequestsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListDelegationRequestsSchema.Schema
-            );
-            this.ListEntitiesForPolicyBinding = new SmithyOperationBinding<
-                ListEntitiesForPolicyInput,
-                ListEntitiesForPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListEntitiesForPolicySchema.Schema
-            );
-            this.ListGroupPoliciesBinding = new SmithyOperationBinding<
-                ListGroupPoliciesInput,
-                ListGroupPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupPoliciesSchema.Schema
-            );
-            this.ListGroupsBinding = new SmithyOperationBinding<ListGroupsInput, ListGroupsOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsSchema.Schema
-            );
-            this.ListGroupsForUserBinding = new SmithyOperationBinding<
-                ListGroupsForUserInput,
-                ListGroupsForUserOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListGroupsForUserSchema.Schema
-            );
-            this.ListInstanceProfileTagsBinding = new SmithyOperationBinding<
-                ListInstanceProfileTagsInput,
-                ListInstanceProfileTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfileTagsSchema.Schema
-            );
-            this.ListInstanceProfilesBinding = new SmithyOperationBinding<
-                ListInstanceProfilesInput,
-                ListInstanceProfilesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesSchema.Schema
-            );
-            this.ListInstanceProfilesForRoleBinding = new SmithyOperationBinding<
-                ListInstanceProfilesForRoleInput,
-                ListInstanceProfilesForRoleOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListInstanceProfilesForRoleSchema.Schema
-            );
-            this.ListMFADeviceTagsBinding = new SmithyOperationBinding<
-                ListMFADeviceTagsInput,
-                ListMFADeviceTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADeviceTagsSchema.Schema
-            );
-            this.ListMFADevicesBinding = new SmithyOperationBinding<
-                ListMFADevicesInput,
-                ListMFADevicesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListMFADevicesSchema.Schema
-            );
-            this.ListOpenIDConnectProviderTagsBinding = new SmithyOperationBinding<
-                ListOpenIDConnectProviderTagsInput,
-                ListOpenIDConnectProviderTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProviderTagsSchema.Schema
-            );
-            this.ListOpenIDConnectProvidersBinding = new SmithyOperationBinding<
-                ListOpenIDConnectProvidersInput,
-                ListOpenIDConnectProvidersOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOpenIDConnectProvidersSchema.Schema
-            );
-            this.ListOrganizationsFeaturesBinding = new SmithyOperationBinding<
-                ListOrganizationsFeaturesInput,
-                ListOrganizationsFeaturesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListOrganizationsFeaturesSchema.Schema
-            );
-            this.ListPoliciesBinding = new SmithyOperationBinding<
-                ListPoliciesInput,
-                ListPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesSchema.Schema
-            );
-            this.ListPoliciesGrantingServiceAccessBinding = new SmithyOperationBinding<
-                ListPoliciesGrantingServiceAccessInput,
-                ListPoliciesGrantingServiceAccessOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPoliciesGrantingServiceAccessSchema.Schema
-            );
-            this.ListPolicyTagsBinding = new SmithyOperationBinding<
-                ListPolicyTagsInput,
-                ListPolicyTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyTagsSchema.Schema
-            );
-            this.ListPolicyVersionsBinding = new SmithyOperationBinding<
-                ListPolicyVersionsInput,
-                ListPolicyVersionsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListPolicyVersionsSchema.Schema
-            );
-            this.ListRolePoliciesBinding = new SmithyOperationBinding<
-                ListRolePoliciesInput,
-                ListRolePoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRolePoliciesSchema.Schema
-            );
-            this.ListRoleTagsBinding = new SmithyOperationBinding<
-                ListRoleTagsInput,
-                ListRoleTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRoleTagsSchema.Schema
-            );
-            this.ListRolesBinding = new SmithyOperationBinding<ListRolesInput, ListRolesOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListRolesSchema.Schema
-            );
-            this.ListSAMLProviderTagsBinding = new SmithyOperationBinding<
-                ListSAMLProviderTagsInput,
-                ListSAMLProviderTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProviderTagsSchema.Schema
-            );
-            this.ListSAMLProvidersBinding = new SmithyOperationBinding<
-                ListSAMLProvidersInput,
-                ListSAMLProvidersOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSAMLProvidersSchema.Schema
-            );
-            this.ListSSHPublicKeysBinding = new SmithyOperationBinding<
-                ListSSHPublicKeysInput,
-                ListSSHPublicKeysOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSSHPublicKeysSchema.Schema
-            );
-            this.ListServerCertificateTagsBinding = new SmithyOperationBinding<
-                ListServerCertificateTagsInput,
-                ListServerCertificateTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificateTagsSchema.Schema
-            );
-            this.ListServerCertificatesBinding = new SmithyOperationBinding<
-                ListServerCertificatesInput,
-                ListServerCertificatesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServerCertificatesSchema.Schema
-            );
-            this.ListServiceSpecificCredentialsBinding = new SmithyOperationBinding<
-                ListServiceSpecificCredentialsInput,
-                ListServiceSpecificCredentialsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListServiceSpecificCredentialsSchema.Schema
-            );
-            this.ListSigningCertificatesBinding = new SmithyOperationBinding<
-                ListSigningCertificatesInput,
-                ListSigningCertificatesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListSigningCertificatesSchema.Schema
-            );
-            this.ListUserPoliciesBinding = new SmithyOperationBinding<
-                ListUserPoliciesInput,
-                ListUserPoliciesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUserPoliciesSchema.Schema
-            );
-            this.ListUserTagsBinding = new SmithyOperationBinding<
-                ListUserTagsInput,
-                ListUserTagsOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUserTagsSchema.Schema
-            );
-            this.ListUsersBinding = new SmithyOperationBinding<ListUsersInput, ListUsersOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListUsersSchema.Schema
-            );
-            this.ListVirtualMFADevicesBinding = new SmithyOperationBinding<
-                ListVirtualMFADevicesInput,
-                ListVirtualMFADevicesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ListVirtualMFADevicesSchema.Schema
-            );
-            this.PutAccountPropertiesBinding = new SmithyOperationBinding<
-                PutAccountPropertiesInput,
-                PutAccountPropertiesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutAccountPropertiesSchema.Schema
-            );
-            this.PutGroupPolicyBinding = new SmithyOperationBinding<
-                PutGroupPolicyInput,
-                PutGroupPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutGroupPolicySchema.Schema
-            );
-            this.PutRolePermissionsBoundaryBinding = new SmithyOperationBinding<
-                PutRolePermissionsBoundaryInput,
-                PutRolePermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePermissionsBoundarySchema.Schema
-            );
-            this.PutRolePolicyBinding = new SmithyOperationBinding<
-                PutRolePolicyInput,
-                PutRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutRolePolicySchema.Schema
-            );
-            this.PutUserPermissionsBoundaryBinding = new SmithyOperationBinding<
-                PutUserPermissionsBoundaryInput,
-                PutUserPermissionsBoundaryOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPermissionsBoundarySchema.Schema
-            );
-            this.PutUserPolicyBinding = new SmithyOperationBinding<
-                PutUserPolicyInput,
-                PutUserPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.PutUserPolicySchema.Schema
-            );
-            this.RejectDelegationRequestBinding = new SmithyOperationBinding<
-                RejectDelegationRequestInput,
-                RejectDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RejectDelegationRequestSchema.Schema
-            );
-            this.RemoveClientIDFromOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                RemoveClientIDFromOpenIDConnectProviderInput,
-                RemoveClientIDFromOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .RemoveClientIDFromOpenIDConnectProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .RemoveClientIDFromOpenIDConnectProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .RemoveClientIDFromOpenIDConnectProviderSchema
-                    .Schema
-            );
-            this.RemoveRoleFromInstanceProfileBinding = new SmithyOperationBinding<
-                RemoveRoleFromInstanceProfileInput,
-                RemoveRoleFromInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RemoveRoleFromInstanceProfileSchema.Schema
-            );
-            this.RemoveUserFromGroupBinding = new SmithyOperationBinding<
-                RemoveUserFromGroupInput,
-                RemoveUserFromGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.RemoveUserFromGroupSchema.Schema
-            );
-            this.ResetServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                ResetServiceSpecificCredentialInput,
-                ResetServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ResetServiceSpecificCredentialSchema.Schema
-            );
-            this.ResyncMFADeviceBinding = new SmithyOperationBinding<
-                ResyncMFADeviceInput,
-                ResyncMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.ResyncMFADeviceSchema.Schema
-            );
-            this.SendDelegationTokenBinding = new SmithyOperationBinding<
-                SendDelegationTokenInput,
-                SendDelegationTokenOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SendDelegationTokenSchema.Schema
-            );
-            this.SetDefaultPolicyVersionBinding = new SmithyOperationBinding<
-                SetDefaultPolicyVersionInput,
-                SetDefaultPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SetDefaultPolicyVersionSchema.Schema
-            );
-            this.SetSecurityTokenServicePreferencesBinding = new SmithyOperationBinding<
-                SetSecurityTokenServicePreferencesInput,
-                SetSecurityTokenServicePreferencesOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .SetSecurityTokenServicePreferencesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .SetSecurityTokenServicePreferencesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SetSecurityTokenServicePreferencesSchema.Schema
-            );
-            this.SimulateCustomPolicyBinding = new SmithyOperationBinding<
-                SimulateCustomPolicyInput,
-                SimulateCustomPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SimulateCustomPolicySchema.Schema
-            );
-            this.SimulatePrincipalPolicyBinding = new SmithyOperationBinding<
-                SimulatePrincipalPolicyInput,
-                SimulatePrincipalPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.SimulatePrincipalPolicySchema.Schema
-            );
-            this.TagInstanceProfileBinding = new SmithyOperationBinding<
-                TagInstanceProfileInput,
-                TagInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagInstanceProfileSchema.Schema
-            );
-            this.TagMFADeviceBinding = new SmithyOperationBinding<
-                TagMFADeviceInput,
-                TagMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagMFADeviceSchema.Schema
-            );
-            this.TagOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                TagOpenIDConnectProviderInput,
-                TagOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagOpenIDConnectProviderSchema.Schema
-            );
-            this.TagPolicyBinding = new SmithyOperationBinding<TagPolicyInput, TagPolicyOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagPolicySchema.Schema
-            );
-            this.TagRoleBinding = new SmithyOperationBinding<TagRoleInput, TagRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagRoleSchema.Schema
-            );
-            this.TagSAMLProviderBinding = new SmithyOperationBinding<
-                TagSAMLProviderInput,
-                TagSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagSAMLProviderSchema.Schema
-            );
-            this.TagServerCertificateBinding = new SmithyOperationBinding<
-                TagServerCertificateInput,
-                TagServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagServerCertificateSchema.Schema
-            );
-            this.TagUserBinding = new SmithyOperationBinding<TagUserInput, TagUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.TagUserSchema.Schema
-            );
-            this.UntagInstanceProfileBinding = new SmithyOperationBinding<
-                UntagInstanceProfileInput,
-                UntagInstanceProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagInstanceProfileSchema.Schema
-            );
-            this.UntagMFADeviceBinding = new SmithyOperationBinding<
-                UntagMFADeviceInput,
-                UntagMFADeviceOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagMFADeviceSchema.Schema
-            );
-            this.UntagOpenIDConnectProviderBinding = new SmithyOperationBinding<
-                UntagOpenIDConnectProviderInput,
-                UntagOpenIDConnectProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagOpenIDConnectProviderSchema.Schema
-            );
-            this.UntagPolicyBinding = new SmithyOperationBinding<
-                UntagPolicyInput,
-                UntagPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagPolicySchema.Schema
-            );
-            this.UntagRoleBinding = new SmithyOperationBinding<UntagRoleInput, UntagRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagRoleSchema.Schema
-            );
-            this.UntagSAMLProviderBinding = new SmithyOperationBinding<
-                UntagSAMLProviderInput,
-                UntagSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagSAMLProviderSchema.Schema
-            );
-            this.UntagServerCertificateBinding = new SmithyOperationBinding<
-                UntagServerCertificateInput,
-                UntagServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagServerCertificateSchema.Schema
-            );
-            this.UntagUserBinding = new SmithyOperationBinding<UntagUserInput, UntagUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UntagUserSchema.Schema
-            );
-            this.UpdateAccessKeyBinding = new SmithyOperationBinding<
-                UpdateAccessKeyInput,
-                UpdateAccessKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccessKeySchema.Schema
-            );
-            this.UpdateAccountPasswordPolicyBinding = new SmithyOperationBinding<
-                UpdateAccountPasswordPolicyInput,
-                UpdateAccountPasswordPolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAccountPasswordPolicySchema.Schema
-            );
-            this.UpdateAssumeRolePolicyBinding = new SmithyOperationBinding<
-                UpdateAssumeRolePolicyInput,
-                UpdateAssumeRolePolicyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateAssumeRolePolicySchema.Schema
-            );
-            this.UpdateDelegationRequestBinding = new SmithyOperationBinding<
-                UpdateDelegationRequestInput,
-                UpdateDelegationRequestOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateDelegationRequestSchema.Schema
-            );
-            this.UpdateGroupBinding = new SmithyOperationBinding<
-                UpdateGroupInput,
-                UpdateGroupOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateGroupSchema.Schema
-            );
-            this.UpdateLoginProfileBinding = new SmithyOperationBinding<
-                UpdateLoginProfileInput,
-                UpdateLoginProfileOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateLoginProfileSchema.Schema
-            );
-            this.UpdateOpenIDConnectProviderThumbprintBinding = new SmithyOperationBinding<
-                UpdateOpenIDConnectProviderThumbprintInput,
-                UpdateOpenIDConnectProviderThumbprintOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Iam
-                    .Schemas
-                    .UpdateOpenIDConnectProviderThumbprintSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Iam
-                        .Schemas
-                        .UpdateOpenIDConnectProviderThumbprintSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateOpenIDConnectProviderThumbprintSchema.Schema
-            );
-            this.UpdateRoleBinding = new SmithyOperationBinding<UpdateRoleInput, UpdateRoleOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleSchema.Schema
-            );
-            this.UpdateRoleDescriptionBinding = new SmithyOperationBinding<
-                UpdateRoleDescriptionInput,
-                UpdateRoleDescriptionOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateRoleDescriptionSchema.Schema
-            );
-            this.UpdateSAMLProviderBinding = new SmithyOperationBinding<
-                UpdateSAMLProviderInput,
-                UpdateSAMLProviderOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSAMLProviderSchema.Schema
-            );
-            this.UpdateSSHPublicKeyBinding = new SmithyOperationBinding<
-                UpdateSSHPublicKeyInput,
-                UpdateSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSSHPublicKeySchema.Schema
-            );
-            this.UpdateServerCertificateBinding = new SmithyOperationBinding<
-                UpdateServerCertificateInput,
-                UpdateServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServerCertificateSchema.Schema
-            );
-            this.UpdateServiceSpecificCredentialBinding = new SmithyOperationBinding<
-                UpdateServiceSpecificCredentialInput,
-                UpdateServiceSpecificCredentialOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateServiceSpecificCredentialSchema.Schema
-            );
-            this.UpdateSigningCertificateBinding = new SmithyOperationBinding<
-                UpdateSigningCertificateInput,
-                UpdateSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateSigningCertificateSchema.Schema
-            );
-            this.UpdateUserBinding = new SmithyOperationBinding<UpdateUserInput, UpdateUserOutput>(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UpdateUserSchema.Schema
-            );
-            this.UploadSSHPublicKeyBinding = new SmithyOperationBinding<
-                UploadSSHPublicKeyInput,
-                UploadSSHPublicKeyOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadSSHPublicKeySchema.Schema
-            );
-            this.UploadServerCertificateBinding = new SmithyOperationBinding<
-                UploadServerCertificateInput,
-                UploadServerCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadServerCertificateSchema.Schema
-            );
-            this.UploadSigningCertificateBinding = new SmithyOperationBinding<
-                UploadSigningCertificateInput,
-                UploadSigningCertificateOutput
-            >(
-                global::Com.Amazonaws.Iam.Schemas.AWSIdentityManagementV20100508Schema.Schema.Id,
-                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Iam.Schemas.UploadSigningCertificateSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AWSIdentityManagementV20100508ClientConfig WithEndpoint(
@@ -22319,7 +15706,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
         "aws.auth#sigv4",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -22345,7 +15732,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AcceptDelegationRequestBinding, input, cancellationToken);
+        return AcceptDelegationRequestOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22367,7 +15754,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AcquireRoleBinding, input, cancellationToken);
+        return AcquireRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22398,11 +15785,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            AddClientIDToOpenIDConnectProviderBinding,
-            input,
-            cancellationToken
-        );
+        return AddClientIDToOpenIDConnectProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22458,7 +15841,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddRoleToInstanceProfileBinding, input, cancellationToken);
+        return AddRoleToInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22482,7 +15865,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddUserToGroupBinding, input, cancellationToken);
+        return AddUserToGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22514,7 +15897,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssociateDelegationRequestBinding, input, cancellationToken);
+        return AssociateDelegationRequestOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22555,7 +15938,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AttachGroupPolicyBinding, input, cancellationToken);
+        return AttachGroupPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22602,7 +15985,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AttachRolePolicyBinding, input, cancellationToken);
+        return AttachRolePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22643,7 +16026,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AttachUserPolicyBinding, input, cancellationToken);
+        return AttachUserPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22680,7 +16063,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ChangePasswordBinding, input, cancellationToken);
+        return ChangePasswordOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22727,7 +16110,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateAccessKeyBinding, input, cancellationToken);
+        return CreateAccessKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22755,7 +16138,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateAccountAliasBinding, input, cancellationToken);
+        return CreateAccountAliasOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22775,7 +16158,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateDelegationRequestBinding, input, cancellationToken);
+        return CreateDelegationRequestOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22809,7 +16192,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateGroupBinding, input, cancellationToken);
+        return CreateGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22847,7 +16230,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateInstanceProfileBinding, input, cancellationToken);
+        return CreateInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22889,7 +16272,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateLoginProfileBinding, input, cancellationToken);
+        return CreateLoginProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -22974,7 +16357,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateOpenIDConnectProviderBinding, input, cancellationToken);
+        return CreateOpenIDConnectProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23004,7 +16387,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreatePolicyBinding, input, cancellationToken);
+        return CreatePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23031,7 +16414,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreatePolicyVersionBinding, input, cancellationToken);
+        return CreatePolicyVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23068,7 +16451,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateRoleBinding, input, cancellationToken);
+        return CreateRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23107,7 +16490,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateSAMLProviderBinding, input, cancellationToken);
+        return CreateSAMLProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23132,7 +16515,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateServiceLinkedRoleBinding, input, cancellationToken);
+        return CreateServiceLinkedRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23184,11 +16567,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            CreateServiceSpecificCredentialBinding,
-            input,
-            cancellationToken
-        );
+        return CreateServiceSpecificCredentialOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23222,7 +16601,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateUserBinding, input, cancellationToken);
+        return CreateUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23253,7 +16632,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateVirtualMFADeviceBinding, input, cancellationToken);
+        return CreateVirtualMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23273,7 +16652,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeactivateMFADeviceBinding, input, cancellationToken);
+        return DeactivateMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23305,7 +16684,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteAccessKeyBinding, input, cancellationToken);
+        return DeleteAccessKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23333,7 +16712,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteAccountAliasBinding, input, cancellationToken);
+        return DeleteAccountAliasOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23357,7 +16736,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteAccountPasswordPolicyBinding, input, cancellationToken);
+        return DeleteAccountPasswordPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23369,7 +16748,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteGroupBinding, input, cancellationToken);
+        return DeleteGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23402,7 +16781,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteGroupPolicyBinding, input, cancellationToken);
+        return DeleteGroupPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23438,7 +16817,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteInstanceProfileBinding, input, cancellationToken);
+        return DeleteInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23482,7 +16861,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteLoginProfileBinding, input, cancellationToken);
+        return DeleteLoginProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23505,7 +16884,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteOpenIDConnectProviderBinding, input, cancellationToken);
+        return DeleteOpenIDConnectProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23559,7 +16938,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeletePolicyBinding, input, cancellationToken);
+        return DeletePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23585,7 +16964,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeletePolicyVersionBinding, input, cancellationToken);
+        return DeletePolicyVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23646,7 +17025,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteRoleBinding, input, cancellationToken);
+        return DeleteRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23668,7 +17047,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteRolePermissionsBoundaryBinding, input, cancellationToken);
+        return DeleteRolePermissionsBoundaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23701,7 +17080,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteRolePolicyBinding, input, cancellationToken);
+        return DeleteRolePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23725,7 +17104,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSAMLProviderBinding, input, cancellationToken);
+        return DeleteSAMLProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23746,7 +17125,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSSHPublicKeyBinding, input, cancellationToken);
+        return DeleteSSHPublicKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23776,7 +17155,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteServerCertificateBinding, input, cancellationToken);
+        return DeleteServerCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23809,7 +17188,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteServiceLinkedRoleBinding, input, cancellationToken);
+        return DeleteServiceLinkedRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23821,11 +17200,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteServiceSpecificCredentialBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteServiceSpecificCredentialOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23857,7 +17232,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSigningCertificateBinding, input, cancellationToken);
+        return DeleteSigningCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23944,7 +17319,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteUserBinding, input, cancellationToken);
+        return DeleteUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23962,7 +17337,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteUserPermissionsBoundaryBinding, input, cancellationToken);
+        return DeleteUserPermissionsBoundaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -23995,7 +17370,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteUserPolicyBinding, input, cancellationToken);
+        return DeleteUserPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24026,7 +17401,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteVirtualMFADeviceBinding, input, cancellationToken);
+        return DeleteVirtualMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24047,7 +17422,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DetachGroupPolicyBinding, input, cancellationToken);
+        return DetachGroupPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24068,7 +17443,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DetachRolePolicyBinding, input, cancellationToken);
+        return DetachRolePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24089,7 +17464,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DetachUserPolicyBinding, input, cancellationToken);
+        return DetachUserPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24118,8 +17493,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DisableOrganizationsRootCredentialsManagementBinding,
+        return DisableOrganizationsRootCredentialsManagementOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -24151,11 +17525,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DisableOrganizationsRootSessionsBinding,
-            input,
-            cancellationToken
-        );
+        return DisableOrganizationsRootSessionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24170,11 +17540,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DisableOutboundWebIdentityFederationBinding,
-            input,
-            cancellationToken
-        );
+        return DisableOutboundWebIdentityFederationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24187,7 +17553,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(EnableMFADeviceBinding, input, cancellationToken);
+        return EnableMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24239,8 +17605,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            EnableOrganizationsRootCredentialsManagementBinding,
+        return EnableOrganizationsRootCredentialsManagementOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -24294,11 +17659,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            EnableOrganizationsRootSessionsBinding,
-            input,
-            cancellationToken
-        );
+        return EnableOrganizationsRootSessionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24313,11 +17674,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            EnableOutboundWebIdentityFederationBinding,
-            input,
-            cancellationToken
-        );
+        return EnableOutboundWebIdentityFederationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24332,7 +17689,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GenerateCredentialReportBinding, input, cancellationToken);
+        return GenerateCredentialReportOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24501,11 +17858,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GenerateOrganizationsAccessReportBinding,
-            input,
-            cancellationToken
-        );
+        return GenerateOrganizationsAccessReportOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24603,11 +17956,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GenerateServiceLastAccessedDetailsBinding,
-            input,
-            cancellationToken
-        );
+        return GenerateServiceLastAccessedDetailsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24621,7 +17970,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccessKeyLastUsedBinding, input, cancellationToken);
+        return GetAccessKeyLastUsedOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24648,7 +17997,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccountAuthorizationDetailsBinding, input, cancellationToken);
+        return GetAccountAuthorizationDetailsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24717,7 +18066,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccountPasswordPolicyBinding, input, cancellationToken);
+        return GetAccountPasswordPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24738,7 +18087,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccountPropertiesBinding, input, cancellationToken);
+        return GetAccountPropertiesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24772,7 +18121,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccountSummaryBinding, input, cancellationToken);
+        return GetAccountSummaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24798,7 +18147,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetContextKeysForCustomPolicyBinding, input, cancellationToken);
+        return GetContextKeysForCustomPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24837,11 +18186,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetContextKeysForPrincipalPolicyBinding,
-            input,
-            cancellationToken
-        );
+        return GetContextKeysForPrincipalPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24856,7 +18201,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetCredentialReportBinding, input, cancellationToken);
+        return GetCredentialReportOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24879,7 +18224,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDelegationRequestBinding, input, cancellationToken);
+        return GetDelegationRequestOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24892,7 +18237,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetGroupBinding, input, cancellationToken);
+        return GetGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -24973,7 +18318,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetGroupPolicyBinding, input, cancellationToken);
+        return GetGroupPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25005,7 +18350,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHumanReadableSummaryBinding, input, cancellationToken);
+        return GetHumanReadableSummaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25035,7 +18380,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetInstanceProfileBinding, input, cancellationToken);
+        return GetInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -25121,7 +18466,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLoginProfileBinding, input, cancellationToken);
+        return GetLoginProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25133,7 +18478,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetMFADeviceBinding, input, cancellationToken);
+        return GetMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25145,7 +18490,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetOpenIDConnectProviderBinding, input, cancellationToken);
+        return GetOpenIDConnectProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25198,7 +18543,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetOrganizationsAccessReportBinding, input, cancellationToken);
+        return GetOrganizationsAccessReportOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25213,11 +18558,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetOutboundWebIdentityFederationInfoBinding,
-            input,
-            cancellationToken
-        );
+        return GetOutboundWebIdentityFederationInfoOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25250,7 +18591,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetPolicyBinding, input, cancellationToken);
+        return GetPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -25334,7 +18675,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetPolicyVersionBinding, input, cancellationToken);
+        return GetPolicyVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25373,7 +18714,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetRoleBinding, input, cancellationToken);
+        return GetRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -25452,7 +18793,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetRolePolicyBinding, input, cancellationToken);
+        return GetRolePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25473,7 +18814,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetRoleTemplateVersionBinding, input, cancellationToken);
+        return GetRoleTemplateVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25493,7 +18834,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSAMLProviderBinding, input, cancellationToken);
+        return GetSAMLProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25514,7 +18855,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSSHPublicKeyBinding, input, cancellationToken);
+        return GetSSHPublicKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25534,7 +18875,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetServerCertificateBinding, input, cancellationToken);
+        return GetServerCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25623,7 +18964,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetServiceLastAccessedDetailsBinding, input, cancellationToken);
+        return GetServiceLastAccessedDetailsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25681,8 +19022,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetServiceLastAccessedDetailsWithEntitiesBinding,
+        return GetServiceLastAccessedDetailsWithEntitiesOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -25702,11 +19042,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetServiceLinkedRoleDeletionStatusBinding,
-            input,
-            cancellationToken
-        );
+        return GetServiceLinkedRoleDeletionStatusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25740,7 +19076,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetUserBinding, input, cancellationToken);
+        return GetUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -25814,7 +19150,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetUserPolicyBinding, input, cancellationToken);
+        return GetUserPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25863,7 +19199,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAccessKeysBinding, input, cancellationToken);
+        return ListAccessKeysOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -25982,7 +19318,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAccountAliasesBinding, input, cancellationToken);
+        return ListAccountAliasesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26061,7 +19397,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAttachedGroupPoliciesBinding, input, cancellationToken);
+        return ListAttachedGroupPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26169,7 +19505,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAttachedRolePoliciesBinding, input, cancellationToken);
+        return ListAttachedRolePoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26277,7 +19613,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAttachedUserPoliciesBinding, input, cancellationToken);
+        return ListAttachedUserPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26380,7 +19716,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListDelegationRequestsBinding, input, cancellationToken);
+        return ListDelegationRequestsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26402,7 +19738,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListEntitiesForPolicyBinding, input, cancellationToken);
+        return ListEntitiesForPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26476,7 +19812,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListGroupPoliciesBinding, input, cancellationToken);
+        return ListGroupPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26581,7 +19917,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListGroupsBinding, input, cancellationToken);
+        return ListGroupsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26668,7 +20004,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListGroupsForUserBinding, input, cancellationToken);
+        return ListGroupsForUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26738,7 +20074,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListInstanceProfileTagsBinding, input, cancellationToken);
+        return ListInstanceProfileTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26818,7 +20154,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListInstanceProfilesBinding, input, cancellationToken);
+        return ListInstanceProfilesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26914,7 +20250,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListInstanceProfilesForRoleBinding, input, cancellationToken);
+        return ListInstanceProfilesForRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -26993,7 +20329,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListMFADeviceTagsBinding, input, cancellationToken);
+        return ListMFADeviceTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27064,7 +20400,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListMFADevicesBinding, input, cancellationToken);
+        return ListMFADevicesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27147,7 +20483,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListOpenIDConnectProviderTagsBinding, input, cancellationToken);
+        return ListOpenIDConnectProviderTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27236,7 +20572,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListOpenIDConnectProvidersBinding, input, cancellationToken);
+        return ListOpenIDConnectProvidersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27265,7 +20601,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListOrganizationsFeaturesBinding, input, cancellationToken);
+        return ListOrganizationsFeaturesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27300,7 +20636,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPoliciesBinding, input, cancellationToken);
+        return ListPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27467,11 +20803,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListPoliciesGrantingServiceAccessBinding,
-            input,
-            cancellationToken
-        );
+        return ListPoliciesGrantingServiceAccessOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27486,7 +20818,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPolicyTagsBinding, input, cancellationToken);
+        return ListPolicyTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27557,7 +20889,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPolicyVersionsBinding, input, cancellationToken);
+        return ListPolicyVersionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27644,7 +20976,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListRolePoliciesBinding, input, cancellationToken);
+        return ListRolePoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27747,7 +21079,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListRoleTagsBinding, input, cancellationToken);
+        return ListRoleTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27844,7 +21176,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListRolesBinding, input, cancellationToken);
+        return ListRolesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -27979,7 +21311,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSAMLProviderTagsBinding, input, cancellationToken);
+        return ListSAMLProviderTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28070,7 +21402,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSAMLProvidersBinding, input, cancellationToken);
+        return ListSAMLProvidersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28096,7 +21428,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSSHPublicKeysBinding, input, cancellationToken);
+        return ListSSHPublicKeysOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28193,7 +21525,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListServerCertificateTagsBinding, input, cancellationToken);
+        return ListServerCertificateTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28295,7 +21627,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListServerCertificatesBinding, input, cancellationToken);
+        return ListServerCertificatesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28421,7 +21753,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListServiceSpecificCredentialsBinding, input, cancellationToken);
+        return ListServiceSpecificCredentialsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28462,7 +21794,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSigningCertificatesBinding, input, cancellationToken);
+        return ListSigningCertificatesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28564,7 +21896,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListUserPoliciesBinding, input, cancellationToken);
+        return ListUserPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28667,7 +21999,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListUserTagsBinding, input, cancellationToken);
+        return ListUserTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28773,7 +22105,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListUsersBinding, input, cancellationToken);
+        return ListUsersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -28914,7 +22246,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListVirtualMFADevicesBinding, input, cancellationToken);
+        return ListVirtualMFADevicesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29009,7 +22341,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutAccountPropertiesBinding, input, cancellationToken);
+        return PutAccountPropertiesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29055,7 +22387,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutGroupPolicyBinding, input, cancellationToken);
+        return PutGroupPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29082,7 +22414,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRolePermissionsBoundaryBinding, input, cancellationToken);
+        return PutRolePermissionsBoundaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29138,7 +22470,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRolePolicyBinding, input, cancellationToken);
+        return PutRolePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29162,7 +22494,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutUserPermissionsBoundaryBinding, input, cancellationToken);
+        return PutUserPermissionsBoundaryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29208,7 +22540,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutUserPolicyBinding, input, cancellationToken);
+        return PutUserPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29235,7 +22567,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RejectDelegationRequestBinding, input, cancellationToken);
+        return RejectDelegationRequestOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29254,8 +22586,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            RemoveClientIDFromOpenIDConnectProviderBinding,
+        return RemoveClientIDFromOpenIDConnectProviderOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -29296,7 +22627,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemoveRoleFromInstanceProfileBinding, input, cancellationToken);
+        return RemoveRoleFromInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29320,7 +22651,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemoveUserFromGroupBinding, input, cancellationToken);
+        return RemoveUserFromGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29334,7 +22665,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ResetServiceSpecificCredentialBinding, input, cancellationToken);
+        return ResetServiceSpecificCredentialOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29354,7 +22685,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ResyncMFADeviceBinding, input, cancellationToken);
+        return ResyncMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29383,7 +22714,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SendDelegationTokenBinding, input, cancellationToken);
+        return SendDelegationTokenOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29407,7 +22738,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SetDefaultPolicyVersionBinding, input, cancellationToken);
+        return SetDefaultPolicyVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29458,11 +22789,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            SetSecurityTokenServicePreferencesBinding,
-            input,
-            cancellationToken
-        );
+        return SetSecurityTokenServicePreferencesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29509,7 +22836,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SimulateCustomPolicyBinding, input, cancellationToken);
+        return SimulateCustomPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29691,7 +23018,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SimulatePrincipalPolicyBinding, input, cancellationToken);
+        return SimulatePrincipalPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29899,7 +23226,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagInstanceProfileBinding, input, cancellationToken);
+        return TagInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -29955,7 +23282,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagMFADeviceBinding, input, cancellationToken);
+        return TagMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30014,7 +23341,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagOpenIDConnectProviderBinding, input, cancellationToken);
+        return TagOpenIDConnectProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30070,7 +23397,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagPolicyBinding, input, cancellationToken);
+        return TagPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30150,7 +23477,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagRoleBinding, input, cancellationToken);
+        return TagRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30209,7 +23536,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagSAMLProviderBinding, input, cancellationToken);
+        return TagSAMLProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30278,7 +23605,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagServerCertificateBinding, input, cancellationToken);
+        return TagServerCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30358,7 +23685,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagUserBinding, input, cancellationToken);
+        return TagUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30372,7 +23699,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagInstanceProfileBinding, input, cancellationToken);
+        return UntagInstanceProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30387,7 +23714,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagMFADeviceBinding, input, cancellationToken);
+        return UntagMFADeviceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30404,7 +23731,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagOpenIDConnectProviderBinding, input, cancellationToken);
+        return UntagOpenIDConnectProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30418,7 +23745,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagPolicyBinding, input, cancellationToken);
+        return UntagPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30444,7 +23771,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagRoleBinding, input, cancellationToken);
+        return UntagRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30461,7 +23788,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagSAMLProviderBinding, input, cancellationToken);
+        return UntagSAMLProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30484,7 +23811,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagServerCertificateBinding, input, cancellationToken);
+        return UntagServerCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30510,7 +23837,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagUserBinding, input, cancellationToken);
+        return UntagUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30550,7 +23877,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateAccessKeyBinding, input, cancellationToken);
+        return UpdateAccessKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30588,7 +23915,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateAccountPasswordPolicyBinding, input, cancellationToken);
+        return UpdateAccountPasswordPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30615,7 +23942,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateAssumeRolePolicyBinding, input, cancellationToken);
+        return UpdateAssumeRolePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30636,7 +23963,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateDelegationRequestBinding, input, cancellationToken);
+        return UpdateDelegationRequestOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30676,7 +24003,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateGroupBinding, input, cancellationToken);
+        return UpdateGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30711,7 +24038,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateLoginProfileBinding, input, cancellationToken);
+        return UpdateLoginProfileOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30748,11 +24075,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateOpenIDConnectProviderThumbprintBinding,
-            input,
-            cancellationToken
-        );
+        return UpdateOpenIDConnectProviderThumbprintOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30764,7 +24087,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateRoleBinding, input, cancellationToken);
+        return UpdateRoleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30784,7 +24107,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateRoleDescriptionBinding, input, cancellationToken);
+        return UpdateRoleDescriptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30798,7 +24121,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateSAMLProviderBinding, input, cancellationToken);
+        return UpdateSAMLProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30821,7 +24144,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateSSHPublicKeyBinding, input, cancellationToken);
+        return UpdateSSHPublicKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30856,7 +24179,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateServerCertificateBinding, input, cancellationToken);
+        return UpdateServerCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30871,11 +24194,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateServiceSpecificCredentialBinding,
-            input,
-            cancellationToken
-        );
+        return UpdateServiceSpecificCredentialOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30910,7 +24229,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateSigningCertificateBinding, input, cancellationToken);
+        return UpdateSigningCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30952,7 +24271,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateUserBinding, input, cancellationToken);
+        return UpdateUserOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -30973,7 +24292,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UploadSSHPublicKeyBinding, input, cancellationToken);
+        return UploadSSHPublicKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -31032,7 +24351,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UploadServerCertificateBinding, input, cancellationToken);
+        return UploadServerCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -31085,7 +24404,7 @@ public sealed class AWSIdentityManagementV20100508Client : IAWSIdentityManagemen
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UploadSigningCertificateBinding, input, cancellationToken);
+        return UploadSigningCertificateOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

@@ -5155,1315 +5155,637 @@ public static class AWSDnsV20130401ClientExtensions
 /// </summary>
 public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         ActivateKeySigningKeyInput,
         ActivateKeySigningKeyOutput
-    > ActivateKeySigningKeyBinding;
-    private readonly SmithyOperationBinding<
+    > ActivateKeySigningKeyOperation;
+    private readonly ClientOperation<
         AssociateVPCWithHostedZoneInput,
         AssociateVPCWithHostedZoneOutput
-    > AssociateVPCWithHostedZoneBinding;
-    private readonly SmithyOperationBinding<
+    > AssociateVPCWithHostedZoneOperation;
+    private readonly ClientOperation<
         ChangeCidrCollectionInput,
         ChangeCidrCollectionOutput
-    > ChangeCidrCollectionBinding;
-    private readonly SmithyOperationBinding<
+    > ChangeCidrCollectionOperation;
+    private readonly ClientOperation<
         ChangeResourceRecordSetsInput,
         ChangeResourceRecordSetsOutput
-    > ChangeResourceRecordSetsBinding;
-    private readonly SmithyOperationBinding<
+    > ChangeResourceRecordSetsOperation;
+    private readonly ClientOperation<
         ChangeTagsForResourceInput,
         ChangeTagsForResourceOutput
-    > ChangeTagsForResourceBinding;
-    private readonly SmithyOperationBinding<
+    > ChangeTagsForResourceOperation;
+    private readonly ClientOperation<
         CreateCidrCollectionInput,
         CreateCidrCollectionOutput
-    > CreateCidrCollectionBinding;
-    private readonly SmithyOperationBinding<
+    > CreateCidrCollectionOperation;
+    private readonly ClientOperation<
         CreateHealthCheckInput,
         CreateHealthCheckOutput
-    > CreateHealthCheckBinding;
-    private readonly SmithyOperationBinding<
+    > CreateHealthCheckOperation;
+    private readonly ClientOperation<
         CreateHostedZoneInput,
         CreateHostedZoneOutput
-    > CreateHostedZoneBinding;
-    private readonly SmithyOperationBinding<
+    > CreateHostedZoneOperation;
+    private readonly ClientOperation<
         CreateKeySigningKeyInput,
         CreateKeySigningKeyOutput
-    > CreateKeySigningKeyBinding;
-    private readonly SmithyOperationBinding<
+    > CreateKeySigningKeyOperation;
+    private readonly ClientOperation<
         CreateQueryLoggingConfigInput,
         CreateQueryLoggingConfigOutput
-    > CreateQueryLoggingConfigBinding;
-    private readonly SmithyOperationBinding<
+    > CreateQueryLoggingConfigOperation;
+    private readonly ClientOperation<
         CreateReusableDelegationSetInput,
         CreateReusableDelegationSetOutput
-    > CreateReusableDelegationSetBinding;
-    private readonly SmithyOperationBinding<
+    > CreateReusableDelegationSetOperation;
+    private readonly ClientOperation<
         CreateTrafficPolicyInput,
         CreateTrafficPolicyOutput
-    > CreateTrafficPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > CreateTrafficPolicyOperation;
+    private readonly ClientOperation<
         CreateTrafficPolicyInstanceInput,
         CreateTrafficPolicyInstanceOutput
-    > CreateTrafficPolicyInstanceBinding;
-    private readonly SmithyOperationBinding<
+    > CreateTrafficPolicyInstanceOperation;
+    private readonly ClientOperation<
         CreateTrafficPolicyVersionInput,
         CreateTrafficPolicyVersionOutput
-    > CreateTrafficPolicyVersionBinding;
-    private readonly SmithyOperationBinding<
+    > CreateTrafficPolicyVersionOperation;
+    private readonly ClientOperation<
         CreateVPCAssociationAuthorizationInput,
         CreateVPCAssociationAuthorizationOutput
-    > CreateVPCAssociationAuthorizationBinding;
-    private readonly SmithyOperationBinding<
+    > CreateVPCAssociationAuthorizationOperation;
+    private readonly ClientOperation<
         DeactivateKeySigningKeyInput,
         DeactivateKeySigningKeyOutput
-    > DeactivateKeySigningKeyBinding;
-    private readonly SmithyOperationBinding<
+    > DeactivateKeySigningKeyOperation;
+    private readonly ClientOperation<
         DeleteCidrCollectionInput,
         DeleteCidrCollectionOutput
-    > DeleteCidrCollectionBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteCidrCollectionOperation;
+    private readonly ClientOperation<
         DeleteHealthCheckInput,
         DeleteHealthCheckOutput
-    > DeleteHealthCheckBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteHealthCheckOperation;
+    private readonly ClientOperation<
         DeleteHostedZoneInput,
         DeleteHostedZoneOutput
-    > DeleteHostedZoneBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteHostedZoneOperation;
+    private readonly ClientOperation<
         DeleteKeySigningKeyInput,
         DeleteKeySigningKeyOutput
-    > DeleteKeySigningKeyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteKeySigningKeyOperation;
+    private readonly ClientOperation<
         DeleteQueryLoggingConfigInput,
         DeleteQueryLoggingConfigOutput
-    > DeleteQueryLoggingConfigBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteQueryLoggingConfigOperation;
+    private readonly ClientOperation<
         DeleteReusableDelegationSetInput,
         DeleteReusableDelegationSetOutput
-    > DeleteReusableDelegationSetBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteReusableDelegationSetOperation;
+    private readonly ClientOperation<
         DeleteTrafficPolicyInput,
         DeleteTrafficPolicyOutput
-    > DeleteTrafficPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteTrafficPolicyOperation;
+    private readonly ClientOperation<
         DeleteTrafficPolicyInstanceInput,
         DeleteTrafficPolicyInstanceOutput
-    > DeleteTrafficPolicyInstanceBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteTrafficPolicyInstanceOperation;
+    private readonly ClientOperation<
         DeleteVPCAssociationAuthorizationInput,
         DeleteVPCAssociationAuthorizationOutput
-    > DeleteVPCAssociationAuthorizationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteVPCAssociationAuthorizationOperation;
+    private readonly ClientOperation<
         DisableHostedZoneDNSSECInput,
         DisableHostedZoneDNSSECOutput
-    > DisableHostedZoneDNSSECBinding;
-    private readonly SmithyOperationBinding<
+    > DisableHostedZoneDNSSECOperation;
+    private readonly ClientOperation<
         DisassociateVPCFromHostedZoneInput,
         DisassociateVPCFromHostedZoneOutput
-    > DisassociateVPCFromHostedZoneBinding;
-    private readonly SmithyOperationBinding<
+    > DisassociateVPCFromHostedZoneOperation;
+    private readonly ClientOperation<
         EnableHostedZoneDNSSECInput,
         EnableHostedZoneDNSSECOutput
-    > EnableHostedZoneDNSSECBinding;
-    private readonly SmithyOperationBinding<
+    > EnableHostedZoneDNSSECOperation;
+    private readonly ClientOperation<
         GetAccountLimitInput,
         GetAccountLimitOutput
-    > GetAccountLimitBinding;
-    private readonly SmithyOperationBinding<GetChangeInput, GetChangeOutput> GetChangeBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccountLimitOperation;
+    private readonly ClientOperation<GetChangeInput, GetChangeOutput> GetChangeOperation;
+    private readonly ClientOperation<
         GetCheckerIpRangesInput,
         GetCheckerIpRangesOutput
-    > GetCheckerIpRangesBinding;
-    private readonly SmithyOperationBinding<GetDNSSECInput, GetDNSSECOutput> GetDNSSECBinding;
-    private readonly SmithyOperationBinding<
+    > GetCheckerIpRangesOperation;
+    private readonly ClientOperation<GetDNSSECInput, GetDNSSECOutput> GetDNSSECOperation;
+    private readonly ClientOperation<
         GetGeoLocationInput,
         GetGeoLocationOutput
-    > GetGeoLocationBinding;
-    private readonly SmithyOperationBinding<
+    > GetGeoLocationOperation;
+    private readonly ClientOperation<
         GetHealthCheckInput,
         GetHealthCheckOutput
-    > GetHealthCheckBinding;
-    private readonly SmithyOperationBinding<
+    > GetHealthCheckOperation;
+    private readonly ClientOperation<
         GetHealthCheckCountInput,
         GetHealthCheckCountOutput
-    > GetHealthCheckCountBinding;
-    private readonly SmithyOperationBinding<
+    > GetHealthCheckCountOperation;
+    private readonly ClientOperation<
         GetHealthCheckLastFailureReasonInput,
         GetHealthCheckLastFailureReasonOutput
-    > GetHealthCheckLastFailureReasonBinding;
-    private readonly SmithyOperationBinding<
+    > GetHealthCheckLastFailureReasonOperation;
+    private readonly ClientOperation<
         GetHealthCheckStatusInput,
         GetHealthCheckStatusOutput
-    > GetHealthCheckStatusBinding;
-    private readonly SmithyOperationBinding<
+    > GetHealthCheckStatusOperation;
+    private readonly ClientOperation<
         GetHostedZoneInput,
         GetHostedZoneOutput
-    > GetHostedZoneBinding;
-    private readonly SmithyOperationBinding<
+    > GetHostedZoneOperation;
+    private readonly ClientOperation<
         GetHostedZoneCountInput,
         GetHostedZoneCountOutput
-    > GetHostedZoneCountBinding;
-    private readonly SmithyOperationBinding<
+    > GetHostedZoneCountOperation;
+    private readonly ClientOperation<
         GetHostedZoneLimitInput,
         GetHostedZoneLimitOutput
-    > GetHostedZoneLimitBinding;
-    private readonly SmithyOperationBinding<
+    > GetHostedZoneLimitOperation;
+    private readonly ClientOperation<
         GetQueryLoggingConfigInput,
         GetQueryLoggingConfigOutput
-    > GetQueryLoggingConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetQueryLoggingConfigOperation;
+    private readonly ClientOperation<
         GetReusableDelegationSetInput,
         GetReusableDelegationSetOutput
-    > GetReusableDelegationSetBinding;
-    private readonly SmithyOperationBinding<
+    > GetReusableDelegationSetOperation;
+    private readonly ClientOperation<
         GetReusableDelegationSetLimitInput,
         GetReusableDelegationSetLimitOutput
-    > GetReusableDelegationSetLimitBinding;
-    private readonly SmithyOperationBinding<
+    > GetReusableDelegationSetLimitOperation;
+    private readonly ClientOperation<
         GetTrafficPolicyInput,
         GetTrafficPolicyOutput
-    > GetTrafficPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetTrafficPolicyOperation;
+    private readonly ClientOperation<
         GetTrafficPolicyInstanceInput,
         GetTrafficPolicyInstanceOutput
-    > GetTrafficPolicyInstanceBinding;
-    private readonly SmithyOperationBinding<
+    > GetTrafficPolicyInstanceOperation;
+    private readonly ClientOperation<
         GetTrafficPolicyInstanceCountInput,
         GetTrafficPolicyInstanceCountOutput
-    > GetTrafficPolicyInstanceCountBinding;
-    private readonly SmithyOperationBinding<
+    > GetTrafficPolicyInstanceCountOperation;
+    private readonly ClientOperation<
         ListCidrBlocksInput,
         ListCidrBlocksOutput
-    > ListCidrBlocksBinding;
-    private readonly SmithyOperationBinding<
+    > ListCidrBlocksOperation;
+    private readonly ClientOperation<
         ListCidrCollectionsInput,
         ListCidrCollectionsOutput
-    > ListCidrCollectionsBinding;
-    private readonly SmithyOperationBinding<
+    > ListCidrCollectionsOperation;
+    private readonly ClientOperation<
         ListCidrLocationsInput,
         ListCidrLocationsOutput
-    > ListCidrLocationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListCidrLocationsOperation;
+    private readonly ClientOperation<
         ListGeoLocationsInput,
         ListGeoLocationsOutput
-    > ListGeoLocationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListGeoLocationsOperation;
+    private readonly ClientOperation<
         ListHealthChecksInput,
         ListHealthChecksOutput
-    > ListHealthChecksBinding;
-    private readonly SmithyOperationBinding<
+    > ListHealthChecksOperation;
+    private readonly ClientOperation<
         ListHostedZonesInput,
         ListHostedZonesOutput
-    > ListHostedZonesBinding;
-    private readonly SmithyOperationBinding<
+    > ListHostedZonesOperation;
+    private readonly ClientOperation<
         ListHostedZonesByNameInput,
         ListHostedZonesByNameOutput
-    > ListHostedZonesByNameBinding;
-    private readonly SmithyOperationBinding<
+    > ListHostedZonesByNameOperation;
+    private readonly ClientOperation<
         ListHostedZonesByVPCInput,
         ListHostedZonesByVPCOutput
-    > ListHostedZonesByVPCBinding;
-    private readonly SmithyOperationBinding<
+    > ListHostedZonesByVPCOperation;
+    private readonly ClientOperation<
         ListQueryLoggingConfigsInput,
         ListQueryLoggingConfigsOutput
-    > ListQueryLoggingConfigsBinding;
-    private readonly SmithyOperationBinding<
+    > ListQueryLoggingConfigsOperation;
+    private readonly ClientOperation<
         ListResourceRecordSetsInput,
         ListResourceRecordSetsOutput
-    > ListResourceRecordSetsBinding;
-    private readonly SmithyOperationBinding<
+    > ListResourceRecordSetsOperation;
+    private readonly ClientOperation<
         ListReusableDelegationSetsInput,
         ListReusableDelegationSetsOutput
-    > ListReusableDelegationSetsBinding;
-    private readonly SmithyOperationBinding<
+    > ListReusableDelegationSetsOperation;
+    private readonly ClientOperation<
         ListTagsForResourceInput,
         ListTagsForResourceOutput
-    > ListTagsForResourceBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForResourceOperation;
+    private readonly ClientOperation<
         ListTagsForResourcesInput,
         ListTagsForResourcesOutput
-    > ListTagsForResourcesBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForResourcesOperation;
+    private readonly ClientOperation<
         ListTrafficPoliciesInput,
         ListTrafficPoliciesOutput
-    > ListTrafficPoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > ListTrafficPoliciesOperation;
+    private readonly ClientOperation<
         ListTrafficPolicyInstancesInput,
         ListTrafficPolicyInstancesOutput
-    > ListTrafficPolicyInstancesBinding;
-    private readonly SmithyOperationBinding<
+    > ListTrafficPolicyInstancesOperation;
+    private readonly ClientOperation<
         ListTrafficPolicyInstancesByHostedZoneInput,
         ListTrafficPolicyInstancesByHostedZoneOutput
-    > ListTrafficPolicyInstancesByHostedZoneBinding;
-    private readonly SmithyOperationBinding<
+    > ListTrafficPolicyInstancesByHostedZoneOperation;
+    private readonly ClientOperation<
         ListTrafficPolicyInstancesByPolicyInput,
         ListTrafficPolicyInstancesByPolicyOutput
-    > ListTrafficPolicyInstancesByPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > ListTrafficPolicyInstancesByPolicyOperation;
+    private readonly ClientOperation<
         ListTrafficPolicyVersionsInput,
         ListTrafficPolicyVersionsOutput
-    > ListTrafficPolicyVersionsBinding;
-    private readonly SmithyOperationBinding<
+    > ListTrafficPolicyVersionsOperation;
+    private readonly ClientOperation<
         ListVPCAssociationAuthorizationsInput,
         ListVPCAssociationAuthorizationsOutput
-    > ListVPCAssociationAuthorizationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListVPCAssociationAuthorizationsOperation;
+    private readonly ClientOperation<
         TestDNSAnswerInput,
         TestDNSAnswerOutput
-    > TestDNSAnswerBinding;
-    private readonly SmithyOperationBinding<
+    > TestDNSAnswerOperation;
+    private readonly ClientOperation<
         UpdateHealthCheckInput,
         UpdateHealthCheckOutput
-    > UpdateHealthCheckBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateHealthCheckOperation;
+    private readonly ClientOperation<
         UpdateHostedZoneCommentInput,
         UpdateHostedZoneCommentOutput
-    > UpdateHostedZoneCommentBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateHostedZoneCommentOperation;
+    private readonly ClientOperation<
         UpdateHostedZoneFeaturesInput,
         UpdateHostedZoneFeaturesOutput
-    > UpdateHostedZoneFeaturesBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateHostedZoneFeaturesOperation;
+    private readonly ClientOperation<
         UpdateTrafficPolicyCommentInput,
         UpdateTrafficPolicyCommentOutput
-    > UpdateTrafficPolicyCommentBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateTrafficPolicyCommentOperation;
+    private readonly ClientOperation<
         UpdateTrafficPolicyInstanceInput,
         UpdateTrafficPolicyInstanceOutput
-    > UpdateTrafficPolicyInstanceBinding;
+    > UpdateTrafficPolicyInstanceOperation;
 
     public AWSDnsV20130401Client(Uri endpoint, AWSDnsV20130401ClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public AWSDnsV20130401Client(AWSDnsV20130401ClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema,
-            config,
-            static () => new RestXmlProtocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AWSDnsV20130401EndpointResolver(
-                config,
-                endpoint
+        : this(CreateClientCore(config, null)) { }
+
+    public AWSDnsV20130401Client(HttpClient httpClient, AWSDnsV20130401ClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new AWSDnsV20130401ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
             )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
+        ) { }
+
+    public AWSDnsV20130401Client(
+        SmithyClientRuntime runtime,
+        AWSDnsV20130401ClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema,
+                runtime,
+                config ?? new AWSDnsV20130401ClientConfig(),
+                static () => new RestXmlProtocol()
+            )
+        ) { }
+
+    private AWSDnsV20130401Client(SmithyServiceClient serviceClient)
+    {
+        this.serviceClient = serviceClient;
         try
         {
-            this.ActivateKeySigningKeyBinding = new SmithyOperationBinding<
-                ActivateKeySigningKeyInput,
-                ActivateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema
+            this.ActivateKeySigningKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.AssociateVPCWithHostedZoneBinding = new SmithyOperationBinding<
-                AssociateVPCWithHostedZoneInput,
-                AssociateVPCWithHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema
+            this.AssociateVPCWithHostedZoneOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ChangeCidrCollectionBinding = new SmithyOperationBinding<
-                ChangeCidrCollectionInput,
-                ChangeCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema
+            this.ChangeCidrCollectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ChangeResourceRecordSetsBinding = new SmithyOperationBinding<
-                ChangeResourceRecordSetsInput,
-                ChangeResourceRecordSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema
+            this.ChangeResourceRecordSetsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ChangeTagsForResourceBinding = new SmithyOperationBinding<
-                ChangeTagsForResourceInput,
-                ChangeTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema
+            this.ChangeTagsForResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateCidrCollectionBinding = new SmithyOperationBinding<
-                CreateCidrCollectionInput,
-                CreateCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema
+            this.CreateCidrCollectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateHealthCheckBinding = new SmithyOperationBinding<
-                CreateHealthCheckInput,
-                CreateHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema
+            this.CreateHealthCheckOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateHostedZoneBinding = new SmithyOperationBinding<
-                CreateHostedZoneInput,
-                CreateHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema
+            this.CreateHostedZoneOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateKeySigningKeyBinding = new SmithyOperationBinding<
-                CreateKeySigningKeyInput,
-                CreateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema
+            this.CreateKeySigningKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateQueryLoggingConfigBinding = new SmithyOperationBinding<
-                CreateQueryLoggingConfigInput,
-                CreateQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema
+            this.CreateQueryLoggingConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateReusableDelegationSetBinding = new SmithyOperationBinding<
-                CreateReusableDelegationSetInput,
-                CreateReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema
+            this.CreateReusableDelegationSetOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateTrafficPolicyBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyInput,
-                CreateTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema
+            this.CreateTrafficPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyInstanceInput,
-                CreateTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema
+            this.CreateTrafficPolicyInstanceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateTrafficPolicyVersionBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyVersionInput,
-                CreateTrafficPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema
+            this.CreateTrafficPolicyVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateVPCAssociationAuthorizationBinding = new SmithyOperationBinding<
-                CreateVPCAssociationAuthorizationInput,
-                CreateVPCAssociationAuthorizationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
+            this.CreateVPCAssociationAuthorizationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Route53
                     .Schemas
                     .CreateVPCAssociationAuthorizationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .CreateVPCAssociationAuthorizationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateVPCAssociationAuthorizationSchema.Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeactivateKeySigningKeyBinding = new SmithyOperationBinding<
-                DeactivateKeySigningKeyInput,
-                DeactivateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema
+            this.DeactivateKeySigningKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteCidrCollectionBinding = new SmithyOperationBinding<
-                DeleteCidrCollectionInput,
-                DeleteCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema
+            this.DeleteCidrCollectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteHealthCheckBinding = new SmithyOperationBinding<
-                DeleteHealthCheckInput,
-                DeleteHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema
+            this.DeleteHealthCheckOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteHostedZoneBinding = new SmithyOperationBinding<
-                DeleteHostedZoneInput,
-                DeleteHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema
+            this.DeleteHostedZoneOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteKeySigningKeyBinding = new SmithyOperationBinding<
-                DeleteKeySigningKeyInput,
-                DeleteKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema
+            this.DeleteKeySigningKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteQueryLoggingConfigBinding = new SmithyOperationBinding<
-                DeleteQueryLoggingConfigInput,
-                DeleteQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema
+            this.DeleteQueryLoggingConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteReusableDelegationSetBinding = new SmithyOperationBinding<
-                DeleteReusableDelegationSetInput,
-                DeleteReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema
+            this.DeleteReusableDelegationSetOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteTrafficPolicyBinding = new SmithyOperationBinding<
-                DeleteTrafficPolicyInput,
-                DeleteTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema
+            this.DeleteTrafficPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                DeleteTrafficPolicyInstanceInput,
-                DeleteTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema
+            this.DeleteTrafficPolicyInstanceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteVPCAssociationAuthorizationBinding = new SmithyOperationBinding<
-                DeleteVPCAssociationAuthorizationInput,
-                DeleteVPCAssociationAuthorizationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
+            this.DeleteVPCAssociationAuthorizationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Route53
                     .Schemas
                     .DeleteVPCAssociationAuthorizationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .DeleteVPCAssociationAuthorizationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteVPCAssociationAuthorizationSchema.Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DisableHostedZoneDNSSECBinding = new SmithyOperationBinding<
-                DisableHostedZoneDNSSECInput,
-                DisableHostedZoneDNSSECOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema
+            this.DisableHostedZoneDNSSECOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DisassociateVPCFromHostedZoneBinding = new SmithyOperationBinding<
-                DisassociateVPCFromHostedZoneInput,
-                DisassociateVPCFromHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema
+            this.DisassociateVPCFromHostedZoneOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.EnableHostedZoneDNSSECBinding = new SmithyOperationBinding<
-                EnableHostedZoneDNSSECInput,
-                EnableHostedZoneDNSSECOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema
+            this.EnableHostedZoneDNSSECOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetAccountLimitBinding = new SmithyOperationBinding<
-                GetAccountLimitInput,
-                GetAccountLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema
+            this.GetAccountLimitOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetChangeBinding = new SmithyOperationBinding<GetChangeInput, GetChangeOutput>(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema
+            this.GetChangeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetCheckerIpRangesBinding = new SmithyOperationBinding<
-                GetCheckerIpRangesInput,
-                GetCheckerIpRangesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema
+            this.GetCheckerIpRangesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetDNSSECBinding = new SmithyOperationBinding<GetDNSSECInput, GetDNSSECOutput>(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema
+            this.GetDNSSECOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetGeoLocationBinding = new SmithyOperationBinding<
-                GetGeoLocationInput,
-                GetGeoLocationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema
+            this.GetGeoLocationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHealthCheckBinding = new SmithyOperationBinding<
-                GetHealthCheckInput,
-                GetHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema
+            this.GetHealthCheckOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHealthCheckCountBinding = new SmithyOperationBinding<
-                GetHealthCheckCountInput,
-                GetHealthCheckCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema
+            this.GetHealthCheckCountOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHealthCheckLastFailureReasonBinding = new SmithyOperationBinding<
-                GetHealthCheckLastFailureReasonInput,
-                GetHealthCheckLastFailureReasonOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .GetHealthCheckLastFailureReasonSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .GetHealthCheckLastFailureReasonSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckLastFailureReasonSchema.Schema
+            this.GetHealthCheckLastFailureReasonOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckLastFailureReasonSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHealthCheckStatusBinding = new SmithyOperationBinding<
-                GetHealthCheckStatusInput,
-                GetHealthCheckStatusOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema
+            this.GetHealthCheckStatusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHostedZoneBinding = new SmithyOperationBinding<
-                GetHostedZoneInput,
-                GetHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema
+            this.GetHostedZoneOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHostedZoneCountBinding = new SmithyOperationBinding<
-                GetHostedZoneCountInput,
-                GetHostedZoneCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema
+            this.GetHostedZoneCountOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetHostedZoneLimitBinding = new SmithyOperationBinding<
-                GetHostedZoneLimitInput,
-                GetHostedZoneLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema
+            this.GetHostedZoneLimitOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetQueryLoggingConfigBinding = new SmithyOperationBinding<
-                GetQueryLoggingConfigInput,
-                GetQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema
+            this.GetQueryLoggingConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetReusableDelegationSetBinding = new SmithyOperationBinding<
-                GetReusableDelegationSetInput,
-                GetReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema
+            this.GetReusableDelegationSetOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetReusableDelegationSetLimitBinding = new SmithyOperationBinding<
-                GetReusableDelegationSetLimitInput,
-                GetReusableDelegationSetLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema
+            this.GetReusableDelegationSetLimitOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetTrafficPolicyBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInput,
-                GetTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema
+            this.GetTrafficPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInstanceInput,
-                GetTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema
+            this.GetTrafficPolicyInstanceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetTrafficPolicyInstanceCountBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInstanceCountInput,
-                GetTrafficPolicyInstanceCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema
+            this.GetTrafficPolicyInstanceCountOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListCidrBlocksBinding = new SmithyOperationBinding<
-                ListCidrBlocksInput,
-                ListCidrBlocksOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema
+            this.ListCidrBlocksOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListCidrCollectionsBinding = new SmithyOperationBinding<
-                ListCidrCollectionsInput,
-                ListCidrCollectionsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema
+            this.ListCidrCollectionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListCidrLocationsBinding = new SmithyOperationBinding<
-                ListCidrLocationsInput,
-                ListCidrLocationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema
+            this.ListCidrLocationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListGeoLocationsBinding = new SmithyOperationBinding<
-                ListGeoLocationsInput,
-                ListGeoLocationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema
+            this.ListGeoLocationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListHealthChecksBinding = new SmithyOperationBinding<
-                ListHealthChecksInput,
-                ListHealthChecksOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema
+            this.ListHealthChecksOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListHostedZonesBinding = new SmithyOperationBinding<
-                ListHostedZonesInput,
-                ListHostedZonesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema
+            this.ListHostedZonesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListHostedZonesByNameBinding = new SmithyOperationBinding<
-                ListHostedZonesByNameInput,
-                ListHostedZonesByNameOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema
+            this.ListHostedZonesByNameOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListHostedZonesByVPCBinding = new SmithyOperationBinding<
-                ListHostedZonesByVPCInput,
-                ListHostedZonesByVPCOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema
+            this.ListHostedZonesByVPCOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListQueryLoggingConfigsBinding = new SmithyOperationBinding<
-                ListQueryLoggingConfigsInput,
-                ListQueryLoggingConfigsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema
+            this.ListQueryLoggingConfigsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListResourceRecordSetsBinding = new SmithyOperationBinding<
-                ListResourceRecordSetsInput,
-                ListResourceRecordSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema
+            this.ListResourceRecordSetsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListReusableDelegationSetsBinding = new SmithyOperationBinding<
-                ListReusableDelegationSetsInput,
-                ListReusableDelegationSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema
+            this.ListReusableDelegationSetsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema
+            this.ListTagsForResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsForResourcesBinding = new SmithyOperationBinding<
-                ListTagsForResourcesInput,
-                ListTagsForResourcesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema
+            this.ListTagsForResourcesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTrafficPoliciesBinding = new SmithyOperationBinding<
-                ListTrafficPoliciesInput,
-                ListTrafficPoliciesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema
+            this.ListTrafficPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTrafficPolicyInstancesBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesInput,
-                ListTrafficPolicyInstancesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema
+            this.ListTrafficPolicyInstancesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTrafficPolicyInstancesByHostedZoneBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesByHostedZoneInput,
-                ListTrafficPolicyInstancesByHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
+            this.ListTrafficPolicyInstancesByHostedZoneOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Route53
                     .Schemas
                     .ListTrafficPolicyInstancesByHostedZoneSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListTrafficPolicyInstancesByHostedZoneSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByHostedZoneSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTrafficPolicyInstancesByPolicyBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesByPolicyInput,
-                ListTrafficPolicyInstancesByPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
+            this.ListTrafficPolicyInstancesByPolicyOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Route53
                     .Schemas
                     .ListTrafficPolicyInstancesByPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListTrafficPolicyInstancesByPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByPolicySchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTrafficPolicyVersionsBinding = new SmithyOperationBinding<
-                ListTrafficPolicyVersionsInput,
-                ListTrafficPolicyVersionsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema
+            this.ListTrafficPolicyVersionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListVPCAssociationAuthorizationsBinding = new SmithyOperationBinding<
-                ListVPCAssociationAuthorizationsInput,
-                ListVPCAssociationAuthorizationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListVPCAssociationAuthorizationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListVPCAssociationAuthorizationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListVPCAssociationAuthorizationsSchema.Schema
+            this.ListVPCAssociationAuthorizationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.ListVPCAssociationAuthorizationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TestDNSAnswerBinding = new SmithyOperationBinding<
-                TestDNSAnswerInput,
-                TestDNSAnswerOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema
+            this.TestDNSAnswerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateHealthCheckBinding = new SmithyOperationBinding<
-                UpdateHealthCheckInput,
-                UpdateHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema
+            this.UpdateHealthCheckOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateHostedZoneCommentBinding = new SmithyOperationBinding<
-                UpdateHostedZoneCommentInput,
-                UpdateHostedZoneCommentOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema
+            this.UpdateHostedZoneCommentOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateHostedZoneFeaturesBinding = new SmithyOperationBinding<
-                UpdateHostedZoneFeaturesInput,
-                UpdateHostedZoneFeaturesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema
+            this.UpdateHostedZoneFeaturesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateTrafficPolicyCommentBinding = new SmithyOperationBinding<
-                UpdateTrafficPolicyCommentInput,
-                UpdateTrafficPolicyCommentOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema
+            this.UpdateTrafficPolicyCommentOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                UpdateTrafficPolicyInstanceInput,
-                UpdateTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema
+            this.UpdateTrafficPolicyInstanceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public AWSDnsV20130401Client(HttpClient httpClient, AWSDnsV20130401ClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        AWSDnsV20130401ClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AWSDnsV20130401ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema,
             config,
             static () => new RestXmlProtocol(),
@@ -6475,2026 +5797,6 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.ActivateKeySigningKeyBinding = new SmithyOperationBinding<
-                ActivateKeySigningKeyInput,
-                ActivateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema
-            );
-            this.AssociateVPCWithHostedZoneBinding = new SmithyOperationBinding<
-                AssociateVPCWithHostedZoneInput,
-                AssociateVPCWithHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema
-            );
-            this.ChangeCidrCollectionBinding = new SmithyOperationBinding<
-                ChangeCidrCollectionInput,
-                ChangeCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema
-            );
-            this.ChangeResourceRecordSetsBinding = new SmithyOperationBinding<
-                ChangeResourceRecordSetsInput,
-                ChangeResourceRecordSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema
-            );
-            this.ChangeTagsForResourceBinding = new SmithyOperationBinding<
-                ChangeTagsForResourceInput,
-                ChangeTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema
-            );
-            this.CreateCidrCollectionBinding = new SmithyOperationBinding<
-                CreateCidrCollectionInput,
-                CreateCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema
-            );
-            this.CreateHealthCheckBinding = new SmithyOperationBinding<
-                CreateHealthCheckInput,
-                CreateHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema
-            );
-            this.CreateHostedZoneBinding = new SmithyOperationBinding<
-                CreateHostedZoneInput,
-                CreateHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema
-            );
-            this.CreateKeySigningKeyBinding = new SmithyOperationBinding<
-                CreateKeySigningKeyInput,
-                CreateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema
-            );
-            this.CreateQueryLoggingConfigBinding = new SmithyOperationBinding<
-                CreateQueryLoggingConfigInput,
-                CreateQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema
-            );
-            this.CreateReusableDelegationSetBinding = new SmithyOperationBinding<
-                CreateReusableDelegationSetInput,
-                CreateReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema
-            );
-            this.CreateTrafficPolicyBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyInput,
-                CreateTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema
-            );
-            this.CreateTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyInstanceInput,
-                CreateTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema
-            );
-            this.CreateTrafficPolicyVersionBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyVersionInput,
-                CreateTrafficPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema
-            );
-            this.CreateVPCAssociationAuthorizationBinding = new SmithyOperationBinding<
-                CreateVPCAssociationAuthorizationInput,
-                CreateVPCAssociationAuthorizationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .CreateVPCAssociationAuthorizationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .CreateVPCAssociationAuthorizationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateVPCAssociationAuthorizationSchema.Schema
-            );
-            this.DeactivateKeySigningKeyBinding = new SmithyOperationBinding<
-                DeactivateKeySigningKeyInput,
-                DeactivateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema
-            );
-            this.DeleteCidrCollectionBinding = new SmithyOperationBinding<
-                DeleteCidrCollectionInput,
-                DeleteCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema
-            );
-            this.DeleteHealthCheckBinding = new SmithyOperationBinding<
-                DeleteHealthCheckInput,
-                DeleteHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema
-            );
-            this.DeleteHostedZoneBinding = new SmithyOperationBinding<
-                DeleteHostedZoneInput,
-                DeleteHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema
-            );
-            this.DeleteKeySigningKeyBinding = new SmithyOperationBinding<
-                DeleteKeySigningKeyInput,
-                DeleteKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema
-            );
-            this.DeleteQueryLoggingConfigBinding = new SmithyOperationBinding<
-                DeleteQueryLoggingConfigInput,
-                DeleteQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema
-            );
-            this.DeleteReusableDelegationSetBinding = new SmithyOperationBinding<
-                DeleteReusableDelegationSetInput,
-                DeleteReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema
-            );
-            this.DeleteTrafficPolicyBinding = new SmithyOperationBinding<
-                DeleteTrafficPolicyInput,
-                DeleteTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema
-            );
-            this.DeleteTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                DeleteTrafficPolicyInstanceInput,
-                DeleteTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema
-            );
-            this.DeleteVPCAssociationAuthorizationBinding = new SmithyOperationBinding<
-                DeleteVPCAssociationAuthorizationInput,
-                DeleteVPCAssociationAuthorizationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .DeleteVPCAssociationAuthorizationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .DeleteVPCAssociationAuthorizationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteVPCAssociationAuthorizationSchema.Schema
-            );
-            this.DisableHostedZoneDNSSECBinding = new SmithyOperationBinding<
-                DisableHostedZoneDNSSECInput,
-                DisableHostedZoneDNSSECOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema
-            );
-            this.DisassociateVPCFromHostedZoneBinding = new SmithyOperationBinding<
-                DisassociateVPCFromHostedZoneInput,
-                DisassociateVPCFromHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema
-            );
-            this.EnableHostedZoneDNSSECBinding = new SmithyOperationBinding<
-                EnableHostedZoneDNSSECInput,
-                EnableHostedZoneDNSSECOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema
-            );
-            this.GetAccountLimitBinding = new SmithyOperationBinding<
-                GetAccountLimitInput,
-                GetAccountLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema
-            );
-            this.GetChangeBinding = new SmithyOperationBinding<GetChangeInput, GetChangeOutput>(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema
-            );
-            this.GetCheckerIpRangesBinding = new SmithyOperationBinding<
-                GetCheckerIpRangesInput,
-                GetCheckerIpRangesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema
-            );
-            this.GetDNSSECBinding = new SmithyOperationBinding<GetDNSSECInput, GetDNSSECOutput>(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema
-            );
-            this.GetGeoLocationBinding = new SmithyOperationBinding<
-                GetGeoLocationInput,
-                GetGeoLocationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema
-            );
-            this.GetHealthCheckBinding = new SmithyOperationBinding<
-                GetHealthCheckInput,
-                GetHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema
-            );
-            this.GetHealthCheckCountBinding = new SmithyOperationBinding<
-                GetHealthCheckCountInput,
-                GetHealthCheckCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema
-            );
-            this.GetHealthCheckLastFailureReasonBinding = new SmithyOperationBinding<
-                GetHealthCheckLastFailureReasonInput,
-                GetHealthCheckLastFailureReasonOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .GetHealthCheckLastFailureReasonSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .GetHealthCheckLastFailureReasonSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckLastFailureReasonSchema.Schema
-            );
-            this.GetHealthCheckStatusBinding = new SmithyOperationBinding<
-                GetHealthCheckStatusInput,
-                GetHealthCheckStatusOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema
-            );
-            this.GetHostedZoneBinding = new SmithyOperationBinding<
-                GetHostedZoneInput,
-                GetHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema
-            );
-            this.GetHostedZoneCountBinding = new SmithyOperationBinding<
-                GetHostedZoneCountInput,
-                GetHostedZoneCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema
-            );
-            this.GetHostedZoneLimitBinding = new SmithyOperationBinding<
-                GetHostedZoneLimitInput,
-                GetHostedZoneLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema
-            );
-            this.GetQueryLoggingConfigBinding = new SmithyOperationBinding<
-                GetQueryLoggingConfigInput,
-                GetQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema
-            );
-            this.GetReusableDelegationSetBinding = new SmithyOperationBinding<
-                GetReusableDelegationSetInput,
-                GetReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema
-            );
-            this.GetReusableDelegationSetLimitBinding = new SmithyOperationBinding<
-                GetReusableDelegationSetLimitInput,
-                GetReusableDelegationSetLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema
-            );
-            this.GetTrafficPolicyBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInput,
-                GetTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema
-            );
-            this.GetTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInstanceInput,
-                GetTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema
-            );
-            this.GetTrafficPolicyInstanceCountBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInstanceCountInput,
-                GetTrafficPolicyInstanceCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema
-            );
-            this.ListCidrBlocksBinding = new SmithyOperationBinding<
-                ListCidrBlocksInput,
-                ListCidrBlocksOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema
-            );
-            this.ListCidrCollectionsBinding = new SmithyOperationBinding<
-                ListCidrCollectionsInput,
-                ListCidrCollectionsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema
-            );
-            this.ListCidrLocationsBinding = new SmithyOperationBinding<
-                ListCidrLocationsInput,
-                ListCidrLocationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema
-            );
-            this.ListGeoLocationsBinding = new SmithyOperationBinding<
-                ListGeoLocationsInput,
-                ListGeoLocationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema
-            );
-            this.ListHealthChecksBinding = new SmithyOperationBinding<
-                ListHealthChecksInput,
-                ListHealthChecksOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema
-            );
-            this.ListHostedZonesBinding = new SmithyOperationBinding<
-                ListHostedZonesInput,
-                ListHostedZonesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema
-            );
-            this.ListHostedZonesByNameBinding = new SmithyOperationBinding<
-                ListHostedZonesByNameInput,
-                ListHostedZonesByNameOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema
-            );
-            this.ListHostedZonesByVPCBinding = new SmithyOperationBinding<
-                ListHostedZonesByVPCInput,
-                ListHostedZonesByVPCOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema
-            );
-            this.ListQueryLoggingConfigsBinding = new SmithyOperationBinding<
-                ListQueryLoggingConfigsInput,
-                ListQueryLoggingConfigsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema
-            );
-            this.ListResourceRecordSetsBinding = new SmithyOperationBinding<
-                ListResourceRecordSetsInput,
-                ListResourceRecordSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema
-            );
-            this.ListReusableDelegationSetsBinding = new SmithyOperationBinding<
-                ListReusableDelegationSetsInput,
-                ListReusableDelegationSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTagsForResourcesBinding = new SmithyOperationBinding<
-                ListTagsForResourcesInput,
-                ListTagsForResourcesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema
-            );
-            this.ListTrafficPoliciesBinding = new SmithyOperationBinding<
-                ListTrafficPoliciesInput,
-                ListTrafficPoliciesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema
-            );
-            this.ListTrafficPolicyInstancesBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesInput,
-                ListTrafficPolicyInstancesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema
-            );
-            this.ListTrafficPolicyInstancesByHostedZoneBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesByHostedZoneInput,
-                ListTrafficPolicyInstancesByHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByHostedZoneSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListTrafficPolicyInstancesByHostedZoneSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByHostedZoneSchema
-                    .Schema
-            );
-            this.ListTrafficPolicyInstancesByPolicyBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesByPolicyInput,
-                ListTrafficPolicyInstancesByPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListTrafficPolicyInstancesByPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByPolicySchema
-                    .Schema
-            );
-            this.ListTrafficPolicyVersionsBinding = new SmithyOperationBinding<
-                ListTrafficPolicyVersionsInput,
-                ListTrafficPolicyVersionsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema
-            );
-            this.ListVPCAssociationAuthorizationsBinding = new SmithyOperationBinding<
-                ListVPCAssociationAuthorizationsInput,
-                ListVPCAssociationAuthorizationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListVPCAssociationAuthorizationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListVPCAssociationAuthorizationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListVPCAssociationAuthorizationsSchema.Schema
-            );
-            this.TestDNSAnswerBinding = new SmithyOperationBinding<
-                TestDNSAnswerInput,
-                TestDNSAnswerOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema
-            );
-            this.UpdateHealthCheckBinding = new SmithyOperationBinding<
-                UpdateHealthCheckInput,
-                UpdateHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema
-            );
-            this.UpdateHostedZoneCommentBinding = new SmithyOperationBinding<
-                UpdateHostedZoneCommentInput,
-                UpdateHostedZoneCommentOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema
-            );
-            this.UpdateHostedZoneFeaturesBinding = new SmithyOperationBinding<
-                UpdateHostedZoneFeaturesInput,
-                UpdateHostedZoneFeaturesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema
-            );
-            this.UpdateTrafficPolicyCommentBinding = new SmithyOperationBinding<
-                UpdateTrafficPolicyCommentInput,
-                UpdateTrafficPolicyCommentOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema
-            );
-            this.UpdateTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                UpdateTrafficPolicyInstanceInput,
-                UpdateTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AWSDnsV20130401Client(
-        SmithyClientRuntime runtime,
-        AWSDnsV20130401ClientConfig? config = null
-    )
-    {
-        config ??= new AWSDnsV20130401ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema,
-            runtime,
-            config,
-            static () => new RestXmlProtocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.ActivateKeySigningKeyBinding = new SmithyOperationBinding<
-                ActivateKeySigningKeyInput,
-                ActivateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ActivateKeySigningKeySchema.Schema
-            );
-            this.AssociateVPCWithHostedZoneBinding = new SmithyOperationBinding<
-                AssociateVPCWithHostedZoneInput,
-                AssociateVPCWithHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.AssociateVPCWithHostedZoneSchema.Schema
-            );
-            this.ChangeCidrCollectionBinding = new SmithyOperationBinding<
-                ChangeCidrCollectionInput,
-                ChangeCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeCidrCollectionSchema.Schema
-            );
-            this.ChangeResourceRecordSetsBinding = new SmithyOperationBinding<
-                ChangeResourceRecordSetsInput,
-                ChangeResourceRecordSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeResourceRecordSetsSchema.Schema
-            );
-            this.ChangeTagsForResourceBinding = new SmithyOperationBinding<
-                ChangeTagsForResourceInput,
-                ChangeTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ChangeTagsForResourceSchema.Schema
-            );
-            this.CreateCidrCollectionBinding = new SmithyOperationBinding<
-                CreateCidrCollectionInput,
-                CreateCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateCidrCollectionSchema.Schema
-            );
-            this.CreateHealthCheckBinding = new SmithyOperationBinding<
-                CreateHealthCheckInput,
-                CreateHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateHealthCheckSchema.Schema
-            );
-            this.CreateHostedZoneBinding = new SmithyOperationBinding<
-                CreateHostedZoneInput,
-                CreateHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateHostedZoneSchema.Schema
-            );
-            this.CreateKeySigningKeyBinding = new SmithyOperationBinding<
-                CreateKeySigningKeyInput,
-                CreateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateKeySigningKeySchema.Schema
-            );
-            this.CreateQueryLoggingConfigBinding = new SmithyOperationBinding<
-                CreateQueryLoggingConfigInput,
-                CreateQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateQueryLoggingConfigSchema.Schema
-            );
-            this.CreateReusableDelegationSetBinding = new SmithyOperationBinding<
-                CreateReusableDelegationSetInput,
-                CreateReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateReusableDelegationSetSchema.Schema
-            );
-            this.CreateTrafficPolicyBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyInput,
-                CreateTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicySchema.Schema
-            );
-            this.CreateTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyInstanceInput,
-                CreateTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyInstanceSchema.Schema
-            );
-            this.CreateTrafficPolicyVersionBinding = new SmithyOperationBinding<
-                CreateTrafficPolicyVersionInput,
-                CreateTrafficPolicyVersionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateTrafficPolicyVersionSchema.Schema
-            );
-            this.CreateVPCAssociationAuthorizationBinding = new SmithyOperationBinding<
-                CreateVPCAssociationAuthorizationInput,
-                CreateVPCAssociationAuthorizationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .CreateVPCAssociationAuthorizationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .CreateVPCAssociationAuthorizationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.CreateVPCAssociationAuthorizationSchema.Schema
-            );
-            this.DeactivateKeySigningKeyBinding = new SmithyOperationBinding<
-                DeactivateKeySigningKeyInput,
-                DeactivateKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeactivateKeySigningKeySchema.Schema
-            );
-            this.DeleteCidrCollectionBinding = new SmithyOperationBinding<
-                DeleteCidrCollectionInput,
-                DeleteCidrCollectionOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteCidrCollectionSchema.Schema
-            );
-            this.DeleteHealthCheckBinding = new SmithyOperationBinding<
-                DeleteHealthCheckInput,
-                DeleteHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHealthCheckSchema.Schema
-            );
-            this.DeleteHostedZoneBinding = new SmithyOperationBinding<
-                DeleteHostedZoneInput,
-                DeleteHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteHostedZoneSchema.Schema
-            );
-            this.DeleteKeySigningKeyBinding = new SmithyOperationBinding<
-                DeleteKeySigningKeyInput,
-                DeleteKeySigningKeyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteKeySigningKeySchema.Schema
-            );
-            this.DeleteQueryLoggingConfigBinding = new SmithyOperationBinding<
-                DeleteQueryLoggingConfigInput,
-                DeleteQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteQueryLoggingConfigSchema.Schema
-            );
-            this.DeleteReusableDelegationSetBinding = new SmithyOperationBinding<
-                DeleteReusableDelegationSetInput,
-                DeleteReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteReusableDelegationSetSchema.Schema
-            );
-            this.DeleteTrafficPolicyBinding = new SmithyOperationBinding<
-                DeleteTrafficPolicyInput,
-                DeleteTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicySchema.Schema
-            );
-            this.DeleteTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                DeleteTrafficPolicyInstanceInput,
-                DeleteTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteTrafficPolicyInstanceSchema.Schema
-            );
-            this.DeleteVPCAssociationAuthorizationBinding = new SmithyOperationBinding<
-                DeleteVPCAssociationAuthorizationInput,
-                DeleteVPCAssociationAuthorizationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .DeleteVPCAssociationAuthorizationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .DeleteVPCAssociationAuthorizationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DeleteVPCAssociationAuthorizationSchema.Schema
-            );
-            this.DisableHostedZoneDNSSECBinding = new SmithyOperationBinding<
-                DisableHostedZoneDNSSECInput,
-                DisableHostedZoneDNSSECOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DisableHostedZoneDNSSECSchema.Schema
-            );
-            this.DisassociateVPCFromHostedZoneBinding = new SmithyOperationBinding<
-                DisassociateVPCFromHostedZoneInput,
-                DisassociateVPCFromHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.DisassociateVPCFromHostedZoneSchema.Schema
-            );
-            this.EnableHostedZoneDNSSECBinding = new SmithyOperationBinding<
-                EnableHostedZoneDNSSECInput,
-                EnableHostedZoneDNSSECOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.EnableHostedZoneDNSSECSchema.Schema
-            );
-            this.GetAccountLimitBinding = new SmithyOperationBinding<
-                GetAccountLimitInput,
-                GetAccountLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetAccountLimitSchema.Schema
-            );
-            this.GetChangeBinding = new SmithyOperationBinding<GetChangeInput, GetChangeOutput>(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetChangeSchema.Schema
-            );
-            this.GetCheckerIpRangesBinding = new SmithyOperationBinding<
-                GetCheckerIpRangesInput,
-                GetCheckerIpRangesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetCheckerIpRangesSchema.Schema
-            );
-            this.GetDNSSECBinding = new SmithyOperationBinding<GetDNSSECInput, GetDNSSECOutput>(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetDNSSECSchema.Schema
-            );
-            this.GetGeoLocationBinding = new SmithyOperationBinding<
-                GetGeoLocationInput,
-                GetGeoLocationOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetGeoLocationSchema.Schema
-            );
-            this.GetHealthCheckBinding = new SmithyOperationBinding<
-                GetHealthCheckInput,
-                GetHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckSchema.Schema
-            );
-            this.GetHealthCheckCountBinding = new SmithyOperationBinding<
-                GetHealthCheckCountInput,
-                GetHealthCheckCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckCountSchema.Schema
-            );
-            this.GetHealthCheckLastFailureReasonBinding = new SmithyOperationBinding<
-                GetHealthCheckLastFailureReasonInput,
-                GetHealthCheckLastFailureReasonOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .GetHealthCheckLastFailureReasonSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .GetHealthCheckLastFailureReasonSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckLastFailureReasonSchema.Schema
-            );
-            this.GetHealthCheckStatusBinding = new SmithyOperationBinding<
-                GetHealthCheckStatusInput,
-                GetHealthCheckStatusOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHealthCheckStatusSchema.Schema
-            );
-            this.GetHostedZoneBinding = new SmithyOperationBinding<
-                GetHostedZoneInput,
-                GetHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneSchema.Schema
-            );
-            this.GetHostedZoneCountBinding = new SmithyOperationBinding<
-                GetHostedZoneCountInput,
-                GetHostedZoneCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneCountSchema.Schema
-            );
-            this.GetHostedZoneLimitBinding = new SmithyOperationBinding<
-                GetHostedZoneLimitInput,
-                GetHostedZoneLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetHostedZoneLimitSchema.Schema
-            );
-            this.GetQueryLoggingConfigBinding = new SmithyOperationBinding<
-                GetQueryLoggingConfigInput,
-                GetQueryLoggingConfigOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetQueryLoggingConfigSchema.Schema
-            );
-            this.GetReusableDelegationSetBinding = new SmithyOperationBinding<
-                GetReusableDelegationSetInput,
-                GetReusableDelegationSetOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetSchema.Schema
-            );
-            this.GetReusableDelegationSetLimitBinding = new SmithyOperationBinding<
-                GetReusableDelegationSetLimitInput,
-                GetReusableDelegationSetLimitOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetReusableDelegationSetLimitSchema.Schema
-            );
-            this.GetTrafficPolicyBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInput,
-                GetTrafficPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicySchema.Schema
-            );
-            this.GetTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInstanceInput,
-                GetTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceSchema.Schema
-            );
-            this.GetTrafficPolicyInstanceCountBinding = new SmithyOperationBinding<
-                GetTrafficPolicyInstanceCountInput,
-                GetTrafficPolicyInstanceCountOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.GetTrafficPolicyInstanceCountSchema.Schema
-            );
-            this.ListCidrBlocksBinding = new SmithyOperationBinding<
-                ListCidrBlocksInput,
-                ListCidrBlocksOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrBlocksSchema.Schema
-            );
-            this.ListCidrCollectionsBinding = new SmithyOperationBinding<
-                ListCidrCollectionsInput,
-                ListCidrCollectionsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrCollectionsSchema.Schema
-            );
-            this.ListCidrLocationsBinding = new SmithyOperationBinding<
-                ListCidrLocationsInput,
-                ListCidrLocationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListCidrLocationsSchema.Schema
-            );
-            this.ListGeoLocationsBinding = new SmithyOperationBinding<
-                ListGeoLocationsInput,
-                ListGeoLocationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListGeoLocationsSchema.Schema
-            );
-            this.ListHealthChecksBinding = new SmithyOperationBinding<
-                ListHealthChecksInput,
-                ListHealthChecksOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHealthChecksSchema.Schema
-            );
-            this.ListHostedZonesBinding = new SmithyOperationBinding<
-                ListHostedZonesInput,
-                ListHostedZonesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesSchema.Schema
-            );
-            this.ListHostedZonesByNameBinding = new SmithyOperationBinding<
-                ListHostedZonesByNameInput,
-                ListHostedZonesByNameOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByNameSchema.Schema
-            );
-            this.ListHostedZonesByVPCBinding = new SmithyOperationBinding<
-                ListHostedZonesByVPCInput,
-                ListHostedZonesByVPCOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListHostedZonesByVPCSchema.Schema
-            );
-            this.ListQueryLoggingConfigsBinding = new SmithyOperationBinding<
-                ListQueryLoggingConfigsInput,
-                ListQueryLoggingConfigsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListQueryLoggingConfigsSchema.Schema
-            );
-            this.ListResourceRecordSetsBinding = new SmithyOperationBinding<
-                ListResourceRecordSetsInput,
-                ListResourceRecordSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListResourceRecordSetsSchema.Schema
-            );
-            this.ListReusableDelegationSetsBinding = new SmithyOperationBinding<
-                ListReusableDelegationSetsInput,
-                ListReusableDelegationSetsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListReusableDelegationSetsSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTagsForResourcesBinding = new SmithyOperationBinding<
-                ListTagsForResourcesInput,
-                ListTagsForResourcesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTagsForResourcesSchema.Schema
-            );
-            this.ListTrafficPoliciesBinding = new SmithyOperationBinding<
-                ListTrafficPoliciesInput,
-                ListTrafficPoliciesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPoliciesSchema.Schema
-            );
-            this.ListTrafficPolicyInstancesBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesInput,
-                ListTrafficPolicyInstancesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyInstancesSchema.Schema
-            );
-            this.ListTrafficPolicyInstancesByHostedZoneBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesByHostedZoneInput,
-                ListTrafficPolicyInstancesByHostedZoneOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByHostedZoneSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListTrafficPolicyInstancesByHostedZoneSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByHostedZoneSchema
-                    .Schema
-            );
-            this.ListTrafficPolicyInstancesByPolicyBinding = new SmithyOperationBinding<
-                ListTrafficPolicyInstancesByPolicyInput,
-                ListTrafficPolicyInstancesByPolicyOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListTrafficPolicyInstancesByPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListTrafficPolicyInstancesByPolicySchema
-                    .Schema
-            );
-            this.ListTrafficPolicyVersionsBinding = new SmithyOperationBinding<
-                ListTrafficPolicyVersionsInput,
-                ListTrafficPolicyVersionsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListTrafficPolicyVersionsSchema.Schema
-            );
-            this.ListVPCAssociationAuthorizationsBinding = new SmithyOperationBinding<
-                ListVPCAssociationAuthorizationsInput,
-                ListVPCAssociationAuthorizationsOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Route53
-                    .Schemas
-                    .ListVPCAssociationAuthorizationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Route53
-                        .Schemas
-                        .ListVPCAssociationAuthorizationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.ListVPCAssociationAuthorizationsSchema.Schema
-            );
-            this.TestDNSAnswerBinding = new SmithyOperationBinding<
-                TestDNSAnswerInput,
-                TestDNSAnswerOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.TestDNSAnswerSchema.Schema
-            );
-            this.UpdateHealthCheckBinding = new SmithyOperationBinding<
-                UpdateHealthCheckInput,
-                UpdateHealthCheckOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHealthCheckSchema.Schema
-            );
-            this.UpdateHostedZoneCommentBinding = new SmithyOperationBinding<
-                UpdateHostedZoneCommentInput,
-                UpdateHostedZoneCommentOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneCommentSchema.Schema
-            );
-            this.UpdateHostedZoneFeaturesBinding = new SmithyOperationBinding<
-                UpdateHostedZoneFeaturesInput,
-                UpdateHostedZoneFeaturesOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateHostedZoneFeaturesSchema.Schema
-            );
-            this.UpdateTrafficPolicyCommentBinding = new SmithyOperationBinding<
-                UpdateTrafficPolicyCommentInput,
-                UpdateTrafficPolicyCommentOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyCommentSchema.Schema
-            );
-            this.UpdateTrafficPolicyInstanceBinding = new SmithyOperationBinding<
-                UpdateTrafficPolicyInstanceInput,
-                UpdateTrafficPolicyInstanceOutput
-            >(
-                global::Com.Amazonaws.Route53.Schemas.AWSDnsV20130401Schema.Schema.Id,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Route53.Schemas.UpdateTrafficPolicyInstanceSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AWSDnsV20130401ClientConfig WithEndpoint(
@@ -8515,7 +5817,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
         "aws.auth#sigv4",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// Activates a key-signing key (KSK) so that it can be used for signing by DNSSEC. This operation
@@ -8527,7 +5829,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ActivateKeySigningKeyBinding, input, cancellationToken);
+        return ActivateKeySigningKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8601,7 +5903,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssociateVPCWithHostedZoneBinding, input, cancellationToken);
+        return AssociateVPCWithHostedZoneOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8646,7 +5948,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ChangeCidrCollectionBinding, input, cancellationToken);
+        return ChangeCidrCollectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8917,7 +6219,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ChangeResourceRecordSetsBinding, input, cancellationToken);
+        return ChangeResourceRecordSetsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8954,7 +6256,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ChangeTagsForResourceBinding, input, cancellationToken);
+        return ChangeTagsForResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8966,7 +6268,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateCidrCollectionBinding, input, cancellationToken);
+        return CreateCidrCollectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9030,7 +6332,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateHealthCheckBinding, input, cancellationToken);
+        return CreateHealthCheckOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9133,7 +6435,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateHostedZoneBinding, input, cancellationToken);
+        return CreateHostedZoneOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9146,7 +6448,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateKeySigningKeyBinding, input, cancellationToken);
+        return CreateKeySigningKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9358,7 +6660,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateQueryLoggingConfigBinding, input, cancellationToken);
+        return CreateQueryLoggingConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9450,7 +6752,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateReusableDelegationSetBinding, input, cancellationToken);
+        return CreateReusableDelegationSetOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9466,7 +6768,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateTrafficPolicyBinding, input, cancellationToken);
+        return CreateTrafficPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9495,7 +6797,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateTrafficPolicyInstanceBinding, input, cancellationToken);
+        return CreateTrafficPolicyInstanceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9516,7 +6818,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateTrafficPolicyVersionBinding, input, cancellationToken);
+        return CreateTrafficPolicyVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9544,11 +6846,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            CreateVPCAssociationAuthorizationBinding,
-            input,
-            cancellationToken
-        );
+        return CreateVPCAssociationAuthorizationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9561,7 +6859,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeactivateKeySigningKeyBinding, input, cancellationToken);
+        return DeactivateKeySigningKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9574,7 +6872,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteCidrCollectionBinding, input, cancellationToken);
+        return DeleteCidrCollectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9606,7 +6904,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteHealthCheckBinding, input, cancellationToken);
+        return DeleteHealthCheckOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9677,7 +6975,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteHostedZoneBinding, input, cancellationToken);
+        return DeleteHostedZoneOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9703,7 +7001,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteKeySigningKeyBinding, input, cancellationToken);
+        return DeleteKeySigningKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9723,7 +7021,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteQueryLoggingConfigBinding, input, cancellationToken);
+        return DeleteQueryLoggingConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9749,7 +7047,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteReusableDelegationSetBinding, input, cancellationToken);
+        return DeleteReusableDelegationSetOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9790,7 +7088,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteTrafficPolicyBinding, input, cancellationToken);
+        return DeleteTrafficPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9811,7 +7109,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteTrafficPolicyInstanceBinding, input, cancellationToken);
+        return DeleteTrafficPolicyInstanceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9839,11 +7137,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteVPCAssociationAuthorizationBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteVPCAssociationAuthorizationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9856,7 +7150,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DisableHostedZoneDNSSECBinding, input, cancellationToken);
+        return DisableHostedZoneDNSSECOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9940,7 +7234,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DisassociateVPCFromHostedZoneBinding, input, cancellationToken);
+        return DisassociateVPCFromHostedZoneOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9952,7 +7246,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(EnableHostedZoneDNSSECBinding, input, cancellationToken);
+        return EnableHostedZoneDNSSECOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9983,7 +7277,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccountLimitBinding, input, cancellationToken);
+        return GetAccountLimitOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10014,7 +7308,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetChangeBinding, input, cancellationToken);
+        return GetChangeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -10084,7 +7378,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetCheckerIpRangesBinding, input, cancellationToken);
+        return GetCheckerIpRangesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10097,7 +7391,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDNSSECBinding, input, cancellationToken);
+        return GetDNSSECOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10140,7 +7434,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetGeoLocationBinding, input, cancellationToken);
+        return GetGeoLocationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10155,7 +7449,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHealthCheckBinding, input, cancellationToken);
+        return GetHealthCheckOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10172,7 +7466,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHealthCheckCountBinding, input, cancellationToken);
+        return GetHealthCheckCountOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10187,11 +7481,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetHealthCheckLastFailureReasonBinding,
-            input,
-            cancellationToken
-        );
+        return GetHealthCheckLastFailureReasonOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10212,7 +7502,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHealthCheckStatusBinding, input, cancellationToken);
+        return GetHealthCheckStatusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10251,7 +7541,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHostedZoneBinding, input, cancellationToken);
+        return GetHostedZoneOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10268,7 +7558,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHostedZoneCountBinding, input, cancellationToken);
+        return GetHostedZoneCountOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10293,7 +7583,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetHostedZoneLimitBinding, input, cancellationToken);
+        return GetHostedZoneLimitOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10313,7 +7603,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetQueryLoggingConfigBinding, input, cancellationToken);
+        return GetQueryLoggingConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10329,7 +7619,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetReusableDelegationSetBinding, input, cancellationToken);
+        return GetReusableDelegationSetOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10354,7 +7644,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetReusableDelegationSetLimitBinding, input, cancellationToken);
+        return GetReusableDelegationSetLimitOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10376,7 +7666,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetTrafficPolicyBinding, input, cancellationToken);
+        return GetTrafficPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10401,7 +7691,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetTrafficPolicyInstanceBinding, input, cancellationToken);
+        return GetTrafficPolicyInstanceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10418,7 +7708,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetTrafficPolicyInstanceCountBinding, input, cancellationToken);
+        return GetTrafficPolicyInstanceCountOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10430,7 +7720,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListCidrBlocksBinding, input, cancellationToken);
+        return ListCidrBlocksOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10487,7 +7777,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListCidrCollectionsBinding, input, cancellationToken);
+        return ListCidrCollectionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10546,7 +7836,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListCidrLocationsBinding, input, cancellationToken);
+        return ListCidrLocationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10625,7 +7915,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListGeoLocationsBinding, input, cancellationToken);
+        return ListGeoLocationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10642,7 +7932,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListHealthChecksBinding, input, cancellationToken);
+        return ListHealthChecksOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10720,7 +8010,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListHostedZonesBinding, input, cancellationToken);
+        return ListHostedZonesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10873,7 +8163,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListHostedZonesByNameBinding, input, cancellationToken);
+        return ListHostedZonesByNameOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10946,7 +8236,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListHostedZonesByVPCBinding, input, cancellationToken);
+        return ListHostedZonesByVPCOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10968,7 +8258,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListQueryLoggingConfigsBinding, input, cancellationToken);
+        return ListQueryLoggingConfigsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11140,7 +8430,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListResourceRecordSetsBinding, input, cancellationToken);
+        return ListResourceRecordSetsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11157,7 +8447,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListReusableDelegationSetsBinding, input, cancellationToken);
+        return ListReusableDelegationSetsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11180,7 +8470,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForResourceBinding, input, cancellationToken);
+        return ListTagsForResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11203,7 +8493,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForResourcesBinding, input, cancellationToken);
+        return ListTagsForResourcesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11227,7 +8517,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTrafficPoliciesBinding, input, cancellationToken);
+        return ListTrafficPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11255,7 +8545,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTrafficPolicyInstancesBinding, input, cancellationToken);
+        return ListTrafficPolicyInstancesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11282,8 +8572,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListTrafficPolicyInstancesByHostedZoneBinding,
+        return ListTrafficPolicyInstancesByHostedZoneOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -11315,11 +8604,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListTrafficPolicyInstancesByPolicyBinding,
-            input,
-            cancellationToken
-        );
+        return ListTrafficPolicyInstancesByPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11339,7 +8624,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTrafficPolicyVersionsBinding, input, cancellationToken);
+        return ListTrafficPolicyVersionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11362,11 +8647,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListVPCAssociationAuthorizationsBinding,
-            input,
-            cancellationToken
-        );
+        return ListVPCAssociationAuthorizationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11395,7 +8676,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TestDNSAnswerBinding, input, cancellationToken);
+        return TestDNSAnswerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11417,7 +8698,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateHealthCheckBinding, input, cancellationToken);
+        return UpdateHealthCheckOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11432,7 +8713,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateHostedZoneCommentBinding, input, cancellationToken);
+        return UpdateHostedZoneCommentOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11451,7 +8732,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateHostedZoneFeaturesBinding, input, cancellationToken);
+        return UpdateHostedZoneFeaturesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11467,7 +8748,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateTrafficPolicyCommentBinding, input, cancellationToken);
+        return UpdateTrafficPolicyCommentOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11520,7 +8801,7 @@ public sealed class AWSDnsV20130401Client : IAWSDnsV20130401Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateTrafficPolicyInstanceBinding, input, cancellationToken);
+        return UpdateTrafficPolicyInstanceOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

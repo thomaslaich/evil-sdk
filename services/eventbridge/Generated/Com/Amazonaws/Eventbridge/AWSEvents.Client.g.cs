@@ -2347,989 +2347,474 @@ public static class AWSEventsClientExtensions
 /// </summary>
 public sealed class AWSEventsClient : IAWSEventsClient
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         ActivateEventSourceInput,
         ActivateEventSourceOutput
-    > ActivateEventSourceBinding;
-    private readonly SmithyOperationBinding<
-        CancelReplayInput,
-        CancelReplayOutput
-    > CancelReplayBinding;
-    private readonly SmithyOperationBinding<
+    > ActivateEventSourceOperation;
+    private readonly ClientOperation<CancelReplayInput, CancelReplayOutput> CancelReplayOperation;
+    private readonly ClientOperation<
         CreateApiDestinationInput,
         CreateApiDestinationOutput
-    > CreateApiDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > CreateApiDestinationOperation;
+    private readonly ClientOperation<
         CreateArchiveInput,
         CreateArchiveOutput
-    > CreateArchiveBinding;
-    private readonly SmithyOperationBinding<
+    > CreateArchiveOperation;
+    private readonly ClientOperation<
         CreateConnectionInput,
         CreateConnectionOutput
-    > CreateConnectionBinding;
-    private readonly SmithyOperationBinding<
+    > CreateConnectionOperation;
+    private readonly ClientOperation<
         CreateEndpointInput,
         CreateEndpointOutput
-    > CreateEndpointBinding;
-    private readonly SmithyOperationBinding<
+    > CreateEndpointOperation;
+    private readonly ClientOperation<
         CreateEventBusInput,
         CreateEventBusOutput
-    > CreateEventBusBinding;
-    private readonly SmithyOperationBinding<
+    > CreateEventBusOperation;
+    private readonly ClientOperation<
         CreatePartnerEventSourceInput,
         CreatePartnerEventSourceOutput
-    > CreatePartnerEventSourceBinding;
-    private readonly SmithyOperationBinding<
+    > CreatePartnerEventSourceOperation;
+    private readonly ClientOperation<
         DeactivateEventSourceInput,
         DeactivateEventSourceOutput
-    > DeactivateEventSourceBinding;
-    private readonly SmithyOperationBinding<
+    > DeactivateEventSourceOperation;
+    private readonly ClientOperation<
         DeauthorizeConnectionInput,
         DeauthorizeConnectionOutput
-    > DeauthorizeConnectionBinding;
-    private readonly SmithyOperationBinding<
+    > DeauthorizeConnectionOperation;
+    private readonly ClientOperation<
         DeleteApiDestinationInput,
         DeleteApiDestinationOutput
-    > DeleteApiDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteApiDestinationOperation;
+    private readonly ClientOperation<
         DeleteArchiveInput,
         DeleteArchiveOutput
-    > DeleteArchiveBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteArchiveOperation;
+    private readonly ClientOperation<
         DeleteConnectionInput,
         DeleteConnectionOutput
-    > DeleteConnectionBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteConnectionOperation;
+    private readonly ClientOperation<
         DeleteEndpointInput,
         DeleteEndpointOutput
-    > DeleteEndpointBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteEndpointOperation;
+    private readonly ClientOperation<
         DeleteEventBusInput,
         DeleteEventBusOutput
-    > DeleteEventBusBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteEventBusOperation;
+    private readonly ClientOperation<
         DeletePartnerEventSourceInput,
         DeletePartnerEventSourceOutput
-    > DeletePartnerEventSourceBinding;
-    private readonly SmithyOperationBinding<DeleteRuleInput, DeleteRuleOutput> DeleteRuleBinding;
-    private readonly SmithyOperationBinding<
+    > DeletePartnerEventSourceOperation;
+    private readonly ClientOperation<DeleteRuleInput, DeleteRuleOutput> DeleteRuleOperation;
+    private readonly ClientOperation<
         DescribeApiDestinationInput,
         DescribeApiDestinationOutput
-    > DescribeApiDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeApiDestinationOperation;
+    private readonly ClientOperation<
         DescribeArchiveInput,
         DescribeArchiveOutput
-    > DescribeArchiveBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeArchiveOperation;
+    private readonly ClientOperation<
         DescribeConnectionInput,
         DescribeConnectionOutput
-    > DescribeConnectionBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeConnectionOperation;
+    private readonly ClientOperation<
         DescribeEndpointInput,
         DescribeEndpointOutput
-    > DescribeEndpointBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeEndpointOperation;
+    private readonly ClientOperation<
         DescribeEventBusInput,
         DescribeEventBusOutput
-    > DescribeEventBusBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeEventBusOperation;
+    private readonly ClientOperation<
         DescribeEventSourceInput,
         DescribeEventSourceOutput
-    > DescribeEventSourceBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeEventSourceOperation;
+    private readonly ClientOperation<
         DescribePartnerEventSourceInput,
         DescribePartnerEventSourceOutput
-    > DescribePartnerEventSourceBinding;
-    private readonly SmithyOperationBinding<
+    > DescribePartnerEventSourceOperation;
+    private readonly ClientOperation<
         DescribeReplayInput,
         DescribeReplayOutput
-    > DescribeReplayBinding;
-    private readonly SmithyOperationBinding<
-        DescribeRuleInput,
-        DescribeRuleOutput
-    > DescribeRuleBinding;
-    private readonly SmithyOperationBinding<DisableRuleInput, DisableRuleOutput> DisableRuleBinding;
-    private readonly SmithyOperationBinding<EnableRuleInput, EnableRuleOutput> EnableRuleBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeReplayOperation;
+    private readonly ClientOperation<DescribeRuleInput, DescribeRuleOutput> DescribeRuleOperation;
+    private readonly ClientOperation<DisableRuleInput, DisableRuleOutput> DisableRuleOperation;
+    private readonly ClientOperation<EnableRuleInput, EnableRuleOutput> EnableRuleOperation;
+    private readonly ClientOperation<
         ListApiDestinationsInput,
         ListApiDestinationsOutput
-    > ListApiDestinationsBinding;
-    private readonly SmithyOperationBinding<
-        ListArchivesInput,
-        ListArchivesOutput
-    > ListArchivesBinding;
-    private readonly SmithyOperationBinding<
+    > ListApiDestinationsOperation;
+    private readonly ClientOperation<ListArchivesInput, ListArchivesOutput> ListArchivesOperation;
+    private readonly ClientOperation<
         ListConnectionsInput,
         ListConnectionsOutput
-    > ListConnectionsBinding;
-    private readonly SmithyOperationBinding<
+    > ListConnectionsOperation;
+    private readonly ClientOperation<
         ListEndpointsInput,
         ListEndpointsOutput
-    > ListEndpointsBinding;
-    private readonly SmithyOperationBinding<
+    > ListEndpointsOperation;
+    private readonly ClientOperation<
         ListEventBusesInput,
         ListEventBusesOutput
-    > ListEventBusesBinding;
-    private readonly SmithyOperationBinding<
+    > ListEventBusesOperation;
+    private readonly ClientOperation<
         ListEventSourcesInput,
         ListEventSourcesOutput
-    > ListEventSourcesBinding;
-    private readonly SmithyOperationBinding<
+    > ListEventSourcesOperation;
+    private readonly ClientOperation<
         ListPartnerEventSourceAccountsInput,
         ListPartnerEventSourceAccountsOutput
-    > ListPartnerEventSourceAccountsBinding;
-    private readonly SmithyOperationBinding<
+    > ListPartnerEventSourceAccountsOperation;
+    private readonly ClientOperation<
         ListPartnerEventSourcesInput,
         ListPartnerEventSourcesOutput
-    > ListPartnerEventSourcesBinding;
-    private readonly SmithyOperationBinding<ListReplaysInput, ListReplaysOutput> ListReplaysBinding;
-    private readonly SmithyOperationBinding<
+    > ListPartnerEventSourcesOperation;
+    private readonly ClientOperation<ListReplaysInput, ListReplaysOutput> ListReplaysOperation;
+    private readonly ClientOperation<
         ListRuleNamesByTargetInput,
         ListRuleNamesByTargetOutput
-    > ListRuleNamesByTargetBinding;
-    private readonly SmithyOperationBinding<ListRulesInput, ListRulesOutput> ListRulesBinding;
-    private readonly SmithyOperationBinding<
+    > ListRuleNamesByTargetOperation;
+    private readonly ClientOperation<ListRulesInput, ListRulesOutput> ListRulesOperation;
+    private readonly ClientOperation<
         ListTagsForResourceInput,
         ListTagsForResourceOutput
-    > ListTagsForResourceBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForResourceOperation;
+    private readonly ClientOperation<
         ListTargetsByRuleInput,
         ListTargetsByRuleOutput
-    > ListTargetsByRuleBinding;
-    private readonly SmithyOperationBinding<PutEventsInput, PutEventsOutput> PutEventsBinding;
-    private readonly SmithyOperationBinding<
+    > ListTargetsByRuleOperation;
+    private readonly ClientOperation<PutEventsInput, PutEventsOutput> PutEventsOperation;
+    private readonly ClientOperation<
         PutPartnerEventsInput,
         PutPartnerEventsOutput
-    > PutPartnerEventsBinding;
-    private readonly SmithyOperationBinding<
+    > PutPartnerEventsOperation;
+    private readonly ClientOperation<
         PutPermissionInput,
         PutPermissionOutput
-    > PutPermissionBinding;
-    private readonly SmithyOperationBinding<PutRuleInput, PutRuleOutput> PutRuleBinding;
-    private readonly SmithyOperationBinding<PutTargetsInput, PutTargetsOutput> PutTargetsBinding;
-    private readonly SmithyOperationBinding<
+    > PutPermissionOperation;
+    private readonly ClientOperation<PutRuleInput, PutRuleOutput> PutRuleOperation;
+    private readonly ClientOperation<PutTargetsInput, PutTargetsOutput> PutTargetsOperation;
+    private readonly ClientOperation<
         RemovePermissionInput,
         RemovePermissionOutput
-    > RemovePermissionBinding;
-    private readonly SmithyOperationBinding<
+    > RemovePermissionOperation;
+    private readonly ClientOperation<
         RemoveTargetsInput,
         RemoveTargetsOutput
-    > RemoveTargetsBinding;
-    private readonly SmithyOperationBinding<StartReplayInput, StartReplayOutput> StartReplayBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveTargetsOperation;
+    private readonly ClientOperation<StartReplayInput, StartReplayOutput> StartReplayOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<
         TestEventPatternInput,
         TestEventPatternOutput
-    > TestEventPatternBinding;
-    private readonly SmithyOperationBinding<
+    > TestEventPatternOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<
         UpdateApiDestinationInput,
         UpdateApiDestinationOutput
-    > UpdateApiDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateApiDestinationOperation;
+    private readonly ClientOperation<
         UpdateArchiveInput,
         UpdateArchiveOutput
-    > UpdateArchiveBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateArchiveOperation;
+    private readonly ClientOperation<
         UpdateConnectionInput,
         UpdateConnectionOutput
-    > UpdateConnectionBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateConnectionOperation;
+    private readonly ClientOperation<
         UpdateEndpointInput,
         UpdateEndpointOutput
-    > UpdateEndpointBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateEndpointOperation;
+    private readonly ClientOperation<
         UpdateEventBusInput,
         UpdateEventBusOutput
-    > UpdateEventBusBinding;
+    > UpdateEventBusOperation;
 
     public AWSEventsClient(Uri endpoint, AWSEventsClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public AWSEventsClient(AWSEventsClientConfig config)
+        : this(CreateClientCore(config, null)) { }
+
+    public AWSEventsClient(HttpClient httpClient, AWSEventsClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new AWSEventsClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AWSEventsClient(SmithyClientRuntime runtime, AWSEventsClientConfig? config = null)
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema,
+                runtime,
+                config ?? new AWSEventsClientConfig(),
+                static () => new AwsJson11Protocol()
+            )
+        ) { }
+
+    private AWSEventsClient(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema,
-            config,
-            static () => new AwsJson11Protocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AWSEventsEndpointResolver(config, endpoint)
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
+        this.serviceClient = serviceClient;
         try
         {
-            this.ActivateEventSourceBinding = new SmithyOperationBinding<
-                ActivateEventSourceInput,
-                ActivateEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema
+            this.ActivateEventSourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CancelReplayBinding = new SmithyOperationBinding<
-                CancelReplayInput,
-                CancelReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema
+            this.CancelReplayOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateApiDestinationBinding = new SmithyOperationBinding<
-                CreateApiDestinationInput,
-                CreateApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema
+            this.CreateApiDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateArchiveBinding = new SmithyOperationBinding<
-                CreateArchiveInput,
-                CreateArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema
+            this.CreateArchiveOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateConnectionBinding = new SmithyOperationBinding<
-                CreateConnectionInput,
-                CreateConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema
+            this.CreateConnectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateEndpointBinding = new SmithyOperationBinding<
-                CreateEndpointInput,
-                CreateEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema
+            this.CreateEndpointOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateEventBusBinding = new SmithyOperationBinding<
-                CreateEventBusInput,
-                CreateEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema
+            this.CreateEventBusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreatePartnerEventSourceBinding = new SmithyOperationBinding<
-                CreatePartnerEventSourceInput,
-                CreatePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema
+            this.CreatePartnerEventSourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeactivateEventSourceBinding = new SmithyOperationBinding<
-                DeactivateEventSourceInput,
-                DeactivateEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema
+            this.DeactivateEventSourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeauthorizeConnectionBinding = new SmithyOperationBinding<
-                DeauthorizeConnectionInput,
-                DeauthorizeConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema
+            this.DeauthorizeConnectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteApiDestinationBinding = new SmithyOperationBinding<
-                DeleteApiDestinationInput,
-                DeleteApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema
+            this.DeleteApiDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteArchiveBinding = new SmithyOperationBinding<
-                DeleteArchiveInput,
-                DeleteArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema
+            this.DeleteArchiveOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteConnectionBinding = new SmithyOperationBinding<
-                DeleteConnectionInput,
-                DeleteConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema
+            this.DeleteConnectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteEndpointBinding = new SmithyOperationBinding<
-                DeleteEndpointInput,
-                DeleteEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema
+            this.DeleteEndpointOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteEventBusBinding = new SmithyOperationBinding<
-                DeleteEventBusInput,
-                DeleteEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema
+            this.DeleteEventBusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeletePartnerEventSourceBinding = new SmithyOperationBinding<
-                DeletePartnerEventSourceInput,
-                DeletePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema
+            this.DeletePartnerEventSourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteRuleBinding = new SmithyOperationBinding<DeleteRuleInput, DeleteRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema
+            this.DeleteRuleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeApiDestinationBinding = new SmithyOperationBinding<
-                DescribeApiDestinationInput,
-                DescribeApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema
+            this.DescribeApiDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeArchiveBinding = new SmithyOperationBinding<
-                DescribeArchiveInput,
-                DescribeArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema
+            this.DescribeArchiveOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeConnectionBinding = new SmithyOperationBinding<
-                DescribeConnectionInput,
-                DescribeConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema
+            this.DescribeConnectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeEndpointBinding = new SmithyOperationBinding<
-                DescribeEndpointInput,
-                DescribeEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema
+            this.DescribeEndpointOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeEventBusBinding = new SmithyOperationBinding<
-                DescribeEventBusInput,
-                DescribeEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema
+            this.DescribeEventBusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeEventSourceBinding = new SmithyOperationBinding<
-                DescribeEventSourceInput,
-                DescribeEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema
+            this.DescribeEventSourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribePartnerEventSourceBinding = new SmithyOperationBinding<
-                DescribePartnerEventSourceInput,
-                DescribePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .DescribePartnerEventSourceSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Eventbridge
-                        .Schemas
-                        .DescribePartnerEventSourceSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribePartnerEventSourceSchema.Schema
+            this.DescribePartnerEventSourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribePartnerEventSourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeReplayBinding = new SmithyOperationBinding<
-                DescribeReplayInput,
-                DescribeReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema
+            this.DescribeReplayOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeRuleBinding = new SmithyOperationBinding<
-                DescribeRuleInput,
-                DescribeRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema
+            this.DescribeRuleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DisableRuleBinding = new SmithyOperationBinding<
-                DisableRuleInput,
-                DisableRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema
+            this.DisableRuleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.EnableRuleBinding = new SmithyOperationBinding<EnableRuleInput, EnableRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema
+            this.EnableRuleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListApiDestinationsBinding = new SmithyOperationBinding<
-                ListApiDestinationsInput,
-                ListApiDestinationsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema
+            this.ListApiDestinationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListArchivesBinding = new SmithyOperationBinding<
-                ListArchivesInput,
-                ListArchivesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema
+            this.ListArchivesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListConnectionsBinding = new SmithyOperationBinding<
-                ListConnectionsInput,
-                ListConnectionsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema
+            this.ListConnectionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListEndpointsBinding = new SmithyOperationBinding<
-                ListEndpointsInput,
-                ListEndpointsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema
+            this.ListEndpointsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListEventBusesBinding = new SmithyOperationBinding<
-                ListEventBusesInput,
-                ListEventBusesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema
+            this.ListEventBusesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListEventSourcesBinding = new SmithyOperationBinding<
-                ListEventSourcesInput,
-                ListEventSourcesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema
+            this.ListEventSourcesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListPartnerEventSourceAccountsBinding = new SmithyOperationBinding<
-                ListPartnerEventSourceAccountsInput,
-                ListPartnerEventSourceAccountsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
+            this.ListPartnerEventSourceAccountsOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Eventbridge
                     .Schemas
                     .ListPartnerEventSourceAccountsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Eventbridge
-                        .Schemas
-                        .ListPartnerEventSourceAccountsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .ListPartnerEventSourceAccountsSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListPartnerEventSourcesBinding = new SmithyOperationBinding<
-                ListPartnerEventSourcesInput,
-                ListPartnerEventSourcesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema
+            this.ListPartnerEventSourcesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListReplaysBinding = new SmithyOperationBinding<
-                ListReplaysInput,
-                ListReplaysOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema
+            this.ListReplaysOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListRuleNamesByTargetBinding = new SmithyOperationBinding<
-                ListRuleNamesByTargetInput,
-                ListRuleNamesByTargetOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema
+            this.ListRuleNamesByTargetOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListRulesBinding = new SmithyOperationBinding<ListRulesInput, ListRulesOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema
+            this.ListRulesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema
+            this.ListTagsForResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTargetsByRuleBinding = new SmithyOperationBinding<
-                ListTargetsByRuleInput,
-                ListTargetsByRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema
+            this.ListTargetsByRuleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutEventsBinding = new SmithyOperationBinding<PutEventsInput, PutEventsOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema
+            this.PutEventsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutPartnerEventsBinding = new SmithyOperationBinding<
-                PutPartnerEventsInput,
-                PutPartnerEventsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema
+            this.PutPartnerEventsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutPermissionBinding = new SmithyOperationBinding<
-                PutPermissionInput,
-                PutPermissionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema
+            this.PutPermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutRuleBinding = new SmithyOperationBinding<PutRuleInput, PutRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema
+            this.PutRuleOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutTargetsBinding = new SmithyOperationBinding<PutTargetsInput, PutTargetsOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema
+            this.PutTargetsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema
+            this.RemovePermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RemoveTargetsBinding = new SmithyOperationBinding<
-                RemoveTargetsInput,
-                RemoveTargetsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema
+            this.RemoveTargetsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StartReplayBinding = new SmithyOperationBinding<
-                StartReplayInput,
-                StartReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema
+            this.StartReplayOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TestEventPatternBinding = new SmithyOperationBinding<
-                TestEventPatternInput,
-                TestEventPatternOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema
+            this.TestEventPatternOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateApiDestinationBinding = new SmithyOperationBinding<
-                UpdateApiDestinationInput,
-                UpdateApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema
+            this.UpdateApiDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateArchiveBinding = new SmithyOperationBinding<
-                UpdateArchiveInput,
-                UpdateArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema
+            this.UpdateArchiveOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateConnectionBinding = new SmithyOperationBinding<
-                UpdateConnectionInput,
-                UpdateConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema
+            this.UpdateConnectionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateEndpointBinding = new SmithyOperationBinding<
-                UpdateEndpointInput,
-                UpdateEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema
+            this.UpdateEndpointOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateEventBusBinding = new SmithyOperationBinding<
-                UpdateEventBusInput,
-                UpdateEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema
+            this.UpdateEventBusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public AWSEventsClient(HttpClient httpClient, AWSEventsClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        AWSEventsClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AWSEventsClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema,
             config,
             static () => new AwsJson11Protocol(),
@@ -3338,1537 +2823,6 @@ public sealed class AWSEventsClient : IAWSEventsClient
             httpClient,
             modeledEndpointResolver: endpoint => new AWSEventsEndpointResolver(config, endpoint)
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.ActivateEventSourceBinding = new SmithyOperationBinding<
-                ActivateEventSourceInput,
-                ActivateEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema
-            );
-            this.CancelReplayBinding = new SmithyOperationBinding<
-                CancelReplayInput,
-                CancelReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema
-            );
-            this.CreateApiDestinationBinding = new SmithyOperationBinding<
-                CreateApiDestinationInput,
-                CreateApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema
-            );
-            this.CreateArchiveBinding = new SmithyOperationBinding<
-                CreateArchiveInput,
-                CreateArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema
-            );
-            this.CreateConnectionBinding = new SmithyOperationBinding<
-                CreateConnectionInput,
-                CreateConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema
-            );
-            this.CreateEndpointBinding = new SmithyOperationBinding<
-                CreateEndpointInput,
-                CreateEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema
-            );
-            this.CreateEventBusBinding = new SmithyOperationBinding<
-                CreateEventBusInput,
-                CreateEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema
-            );
-            this.CreatePartnerEventSourceBinding = new SmithyOperationBinding<
-                CreatePartnerEventSourceInput,
-                CreatePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema
-            );
-            this.DeactivateEventSourceBinding = new SmithyOperationBinding<
-                DeactivateEventSourceInput,
-                DeactivateEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema
-            );
-            this.DeauthorizeConnectionBinding = new SmithyOperationBinding<
-                DeauthorizeConnectionInput,
-                DeauthorizeConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema
-            );
-            this.DeleteApiDestinationBinding = new SmithyOperationBinding<
-                DeleteApiDestinationInput,
-                DeleteApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema
-            );
-            this.DeleteArchiveBinding = new SmithyOperationBinding<
-                DeleteArchiveInput,
-                DeleteArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema
-            );
-            this.DeleteConnectionBinding = new SmithyOperationBinding<
-                DeleteConnectionInput,
-                DeleteConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema
-            );
-            this.DeleteEndpointBinding = new SmithyOperationBinding<
-                DeleteEndpointInput,
-                DeleteEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema
-            );
-            this.DeleteEventBusBinding = new SmithyOperationBinding<
-                DeleteEventBusInput,
-                DeleteEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema
-            );
-            this.DeletePartnerEventSourceBinding = new SmithyOperationBinding<
-                DeletePartnerEventSourceInput,
-                DeletePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema
-            );
-            this.DeleteRuleBinding = new SmithyOperationBinding<DeleteRuleInput, DeleteRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema
-            );
-            this.DescribeApiDestinationBinding = new SmithyOperationBinding<
-                DescribeApiDestinationInput,
-                DescribeApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema
-            );
-            this.DescribeArchiveBinding = new SmithyOperationBinding<
-                DescribeArchiveInput,
-                DescribeArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema
-            );
-            this.DescribeConnectionBinding = new SmithyOperationBinding<
-                DescribeConnectionInput,
-                DescribeConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema
-            );
-            this.DescribeEndpointBinding = new SmithyOperationBinding<
-                DescribeEndpointInput,
-                DescribeEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema
-            );
-            this.DescribeEventBusBinding = new SmithyOperationBinding<
-                DescribeEventBusInput,
-                DescribeEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema
-            );
-            this.DescribeEventSourceBinding = new SmithyOperationBinding<
-                DescribeEventSourceInput,
-                DescribeEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema
-            );
-            this.DescribePartnerEventSourceBinding = new SmithyOperationBinding<
-                DescribePartnerEventSourceInput,
-                DescribePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .DescribePartnerEventSourceSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Eventbridge
-                        .Schemas
-                        .DescribePartnerEventSourceSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribePartnerEventSourceSchema.Schema
-            );
-            this.DescribeReplayBinding = new SmithyOperationBinding<
-                DescribeReplayInput,
-                DescribeReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema
-            );
-            this.DescribeRuleBinding = new SmithyOperationBinding<
-                DescribeRuleInput,
-                DescribeRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema
-            );
-            this.DisableRuleBinding = new SmithyOperationBinding<
-                DisableRuleInput,
-                DisableRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema
-            );
-            this.EnableRuleBinding = new SmithyOperationBinding<EnableRuleInput, EnableRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema
-            );
-            this.ListApiDestinationsBinding = new SmithyOperationBinding<
-                ListApiDestinationsInput,
-                ListApiDestinationsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema
-            );
-            this.ListArchivesBinding = new SmithyOperationBinding<
-                ListArchivesInput,
-                ListArchivesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema
-            );
-            this.ListConnectionsBinding = new SmithyOperationBinding<
-                ListConnectionsInput,
-                ListConnectionsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema
-            );
-            this.ListEndpointsBinding = new SmithyOperationBinding<
-                ListEndpointsInput,
-                ListEndpointsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema
-            );
-            this.ListEventBusesBinding = new SmithyOperationBinding<
-                ListEventBusesInput,
-                ListEventBusesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema
-            );
-            this.ListEventSourcesBinding = new SmithyOperationBinding<
-                ListEventSourcesInput,
-                ListEventSourcesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema
-            );
-            this.ListPartnerEventSourceAccountsBinding = new SmithyOperationBinding<
-                ListPartnerEventSourceAccountsInput,
-                ListPartnerEventSourceAccountsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .ListPartnerEventSourceAccountsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Eventbridge
-                        .Schemas
-                        .ListPartnerEventSourceAccountsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .ListPartnerEventSourceAccountsSchema
-                    .Schema
-            );
-            this.ListPartnerEventSourcesBinding = new SmithyOperationBinding<
-                ListPartnerEventSourcesInput,
-                ListPartnerEventSourcesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema
-            );
-            this.ListReplaysBinding = new SmithyOperationBinding<
-                ListReplaysInput,
-                ListReplaysOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema
-            );
-            this.ListRuleNamesByTargetBinding = new SmithyOperationBinding<
-                ListRuleNamesByTargetInput,
-                ListRuleNamesByTargetOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema
-            );
-            this.ListRulesBinding = new SmithyOperationBinding<ListRulesInput, ListRulesOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTargetsByRuleBinding = new SmithyOperationBinding<
-                ListTargetsByRuleInput,
-                ListTargetsByRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema
-            );
-            this.PutEventsBinding = new SmithyOperationBinding<PutEventsInput, PutEventsOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema
-            );
-            this.PutPartnerEventsBinding = new SmithyOperationBinding<
-                PutPartnerEventsInput,
-                PutPartnerEventsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema
-            );
-            this.PutPermissionBinding = new SmithyOperationBinding<
-                PutPermissionInput,
-                PutPermissionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema
-            );
-            this.PutRuleBinding = new SmithyOperationBinding<PutRuleInput, PutRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema
-            );
-            this.PutTargetsBinding = new SmithyOperationBinding<PutTargetsInput, PutTargetsOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema
-            );
-            this.RemoveTargetsBinding = new SmithyOperationBinding<
-                RemoveTargetsInput,
-                RemoveTargetsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema
-            );
-            this.StartReplayBinding = new SmithyOperationBinding<
-                StartReplayInput,
-                StartReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema
-            );
-            this.TestEventPatternBinding = new SmithyOperationBinding<
-                TestEventPatternInput,
-                TestEventPatternOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateApiDestinationBinding = new SmithyOperationBinding<
-                UpdateApiDestinationInput,
-                UpdateApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema
-            );
-            this.UpdateArchiveBinding = new SmithyOperationBinding<
-                UpdateArchiveInput,
-                UpdateArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema
-            );
-            this.UpdateConnectionBinding = new SmithyOperationBinding<
-                UpdateConnectionInput,
-                UpdateConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema
-            );
-            this.UpdateEndpointBinding = new SmithyOperationBinding<
-                UpdateEndpointInput,
-                UpdateEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema
-            );
-            this.UpdateEventBusBinding = new SmithyOperationBinding<
-                UpdateEventBusInput,
-                UpdateEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AWSEventsClient(SmithyClientRuntime runtime, AWSEventsClientConfig? config = null)
-    {
-        config ??= new AWSEventsClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema,
-            runtime,
-            config,
-            static () => new AwsJson11Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.ActivateEventSourceBinding = new SmithyOperationBinding<
-                ActivateEventSourceInput,
-                ActivateEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ActivateEventSourceSchema.Schema
-            );
-            this.CancelReplayBinding = new SmithyOperationBinding<
-                CancelReplayInput,
-                CancelReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CancelReplaySchema.Schema
-            );
-            this.CreateApiDestinationBinding = new SmithyOperationBinding<
-                CreateApiDestinationInput,
-                CreateApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateApiDestinationSchema.Schema
-            );
-            this.CreateArchiveBinding = new SmithyOperationBinding<
-                CreateArchiveInput,
-                CreateArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateArchiveSchema.Schema
-            );
-            this.CreateConnectionBinding = new SmithyOperationBinding<
-                CreateConnectionInput,
-                CreateConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateConnectionSchema.Schema
-            );
-            this.CreateEndpointBinding = new SmithyOperationBinding<
-                CreateEndpointInput,
-                CreateEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEndpointSchema.Schema
-            );
-            this.CreateEventBusBinding = new SmithyOperationBinding<
-                CreateEventBusInput,
-                CreateEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreateEventBusSchema.Schema
-            );
-            this.CreatePartnerEventSourceBinding = new SmithyOperationBinding<
-                CreatePartnerEventSourceInput,
-                CreatePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.CreatePartnerEventSourceSchema.Schema
-            );
-            this.DeactivateEventSourceBinding = new SmithyOperationBinding<
-                DeactivateEventSourceInput,
-                DeactivateEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeactivateEventSourceSchema.Schema
-            );
-            this.DeauthorizeConnectionBinding = new SmithyOperationBinding<
-                DeauthorizeConnectionInput,
-                DeauthorizeConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeauthorizeConnectionSchema.Schema
-            );
-            this.DeleteApiDestinationBinding = new SmithyOperationBinding<
-                DeleteApiDestinationInput,
-                DeleteApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteApiDestinationSchema.Schema
-            );
-            this.DeleteArchiveBinding = new SmithyOperationBinding<
-                DeleteArchiveInput,
-                DeleteArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteArchiveSchema.Schema
-            );
-            this.DeleteConnectionBinding = new SmithyOperationBinding<
-                DeleteConnectionInput,
-                DeleteConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteConnectionSchema.Schema
-            );
-            this.DeleteEndpointBinding = new SmithyOperationBinding<
-                DeleteEndpointInput,
-                DeleteEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEndpointSchema.Schema
-            );
-            this.DeleteEventBusBinding = new SmithyOperationBinding<
-                DeleteEventBusInput,
-                DeleteEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteEventBusSchema.Schema
-            );
-            this.DeletePartnerEventSourceBinding = new SmithyOperationBinding<
-                DeletePartnerEventSourceInput,
-                DeletePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeletePartnerEventSourceSchema.Schema
-            );
-            this.DeleteRuleBinding = new SmithyOperationBinding<DeleteRuleInput, DeleteRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DeleteRuleSchema.Schema
-            );
-            this.DescribeApiDestinationBinding = new SmithyOperationBinding<
-                DescribeApiDestinationInput,
-                DescribeApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeApiDestinationSchema.Schema
-            );
-            this.DescribeArchiveBinding = new SmithyOperationBinding<
-                DescribeArchiveInput,
-                DescribeArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeArchiveSchema.Schema
-            );
-            this.DescribeConnectionBinding = new SmithyOperationBinding<
-                DescribeConnectionInput,
-                DescribeConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeConnectionSchema.Schema
-            );
-            this.DescribeEndpointBinding = new SmithyOperationBinding<
-                DescribeEndpointInput,
-                DescribeEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEndpointSchema.Schema
-            );
-            this.DescribeEventBusBinding = new SmithyOperationBinding<
-                DescribeEventBusInput,
-                DescribeEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventBusSchema.Schema
-            );
-            this.DescribeEventSourceBinding = new SmithyOperationBinding<
-                DescribeEventSourceInput,
-                DescribeEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeEventSourceSchema.Schema
-            );
-            this.DescribePartnerEventSourceBinding = new SmithyOperationBinding<
-                DescribePartnerEventSourceInput,
-                DescribePartnerEventSourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .DescribePartnerEventSourceSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Eventbridge
-                        .Schemas
-                        .DescribePartnerEventSourceSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribePartnerEventSourceSchema.Schema
-            );
-            this.DescribeReplayBinding = new SmithyOperationBinding<
-                DescribeReplayInput,
-                DescribeReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeReplaySchema.Schema
-            );
-            this.DescribeRuleBinding = new SmithyOperationBinding<
-                DescribeRuleInput,
-                DescribeRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DescribeRuleSchema.Schema
-            );
-            this.DisableRuleBinding = new SmithyOperationBinding<
-                DisableRuleInput,
-                DisableRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.DisableRuleSchema.Schema
-            );
-            this.EnableRuleBinding = new SmithyOperationBinding<EnableRuleInput, EnableRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.EnableRuleSchema.Schema
-            );
-            this.ListApiDestinationsBinding = new SmithyOperationBinding<
-                ListApiDestinationsInput,
-                ListApiDestinationsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListApiDestinationsSchema.Schema
-            );
-            this.ListArchivesBinding = new SmithyOperationBinding<
-                ListArchivesInput,
-                ListArchivesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListArchivesSchema.Schema
-            );
-            this.ListConnectionsBinding = new SmithyOperationBinding<
-                ListConnectionsInput,
-                ListConnectionsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListConnectionsSchema.Schema
-            );
-            this.ListEndpointsBinding = new SmithyOperationBinding<
-                ListEndpointsInput,
-                ListEndpointsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEndpointsSchema.Schema
-            );
-            this.ListEventBusesBinding = new SmithyOperationBinding<
-                ListEventBusesInput,
-                ListEventBusesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventBusesSchema.Schema
-            );
-            this.ListEventSourcesBinding = new SmithyOperationBinding<
-                ListEventSourcesInput,
-                ListEventSourcesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListEventSourcesSchema.Schema
-            );
-            this.ListPartnerEventSourceAccountsBinding = new SmithyOperationBinding<
-                ListPartnerEventSourceAccountsInput,
-                ListPartnerEventSourceAccountsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .ListPartnerEventSourceAccountsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Eventbridge
-                        .Schemas
-                        .ListPartnerEventSourceAccountsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Eventbridge
-                    .Schemas
-                    .ListPartnerEventSourceAccountsSchema
-                    .Schema
-            );
-            this.ListPartnerEventSourcesBinding = new SmithyOperationBinding<
-                ListPartnerEventSourcesInput,
-                ListPartnerEventSourcesOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListPartnerEventSourcesSchema.Schema
-            );
-            this.ListReplaysBinding = new SmithyOperationBinding<
-                ListReplaysInput,
-                ListReplaysOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListReplaysSchema.Schema
-            );
-            this.ListRuleNamesByTargetBinding = new SmithyOperationBinding<
-                ListRuleNamesByTargetInput,
-                ListRuleNamesByTargetOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRuleNamesByTargetSchema.Schema
-            );
-            this.ListRulesBinding = new SmithyOperationBinding<ListRulesInput, ListRulesOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListRulesSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTargetsByRuleBinding = new SmithyOperationBinding<
-                ListTargetsByRuleInput,
-                ListTargetsByRuleOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.ListTargetsByRuleSchema.Schema
-            );
-            this.PutEventsBinding = new SmithyOperationBinding<PutEventsInput, PutEventsOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutEventsSchema.Schema
-            );
-            this.PutPartnerEventsBinding = new SmithyOperationBinding<
-                PutPartnerEventsInput,
-                PutPartnerEventsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPartnerEventsSchema.Schema
-            );
-            this.PutPermissionBinding = new SmithyOperationBinding<
-                PutPermissionInput,
-                PutPermissionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutPermissionSchema.Schema
-            );
-            this.PutRuleBinding = new SmithyOperationBinding<PutRuleInput, PutRuleOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutRuleSchema.Schema
-            );
-            this.PutTargetsBinding = new SmithyOperationBinding<PutTargetsInput, PutTargetsOutput>(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.PutTargetsSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemovePermissionSchema.Schema
-            );
-            this.RemoveTargetsBinding = new SmithyOperationBinding<
-                RemoveTargetsInput,
-                RemoveTargetsOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.RemoveTargetsSchema.Schema
-            );
-            this.StartReplayBinding = new SmithyOperationBinding<
-                StartReplayInput,
-                StartReplayOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.StartReplaySchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.TagResourceSchema.Schema
-            );
-            this.TestEventPatternBinding = new SmithyOperationBinding<
-                TestEventPatternInput,
-                TestEventPatternOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.TestEventPatternSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateApiDestinationBinding = new SmithyOperationBinding<
-                UpdateApiDestinationInput,
-                UpdateApiDestinationOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateApiDestinationSchema.Schema
-            );
-            this.UpdateArchiveBinding = new SmithyOperationBinding<
-                UpdateArchiveInput,
-                UpdateArchiveOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateArchiveSchema.Schema
-            );
-            this.UpdateConnectionBinding = new SmithyOperationBinding<
-                UpdateConnectionInput,
-                UpdateConnectionOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateConnectionSchema.Schema
-            );
-            this.UpdateEndpointBinding = new SmithyOperationBinding<
-                UpdateEndpointInput,
-                UpdateEndpointOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEndpointSchema.Schema
-            );
-            this.UpdateEventBusBinding = new SmithyOperationBinding<
-                UpdateEventBusInput,
-                UpdateEventBusOutput
-            >(
-                global::Com.Amazonaws.Eventbridge.Schemas.AWSEventsSchema.Schema.Id,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Eventbridge.Schemas.UpdateEventBusSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AWSEventsClientConfig WithEndpoint(Uri endpoint, AWSEventsClientConfig? config)
@@ -4884,7 +2838,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
         "aws.auth#sigv4",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// Activates a partner event source that has been deactivated. Once activated, your matching event bus
@@ -4896,7 +2850,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ActivateEventSourceBinding, input, cancellationToken);
+        return ActivateEventSourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4908,7 +2862,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CancelReplayBinding, input, cancellationToken);
+        return CancelReplayOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4930,7 +2884,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateApiDestinationBinding, input, cancellationToken);
+        return CreateApiDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4957,7 +2911,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateArchiveBinding, input, cancellationToken);
+        return CreateArchiveOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4977,7 +2931,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateConnectionBinding, input, cancellationToken);
+        return CreateConnectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4993,7 +2947,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateEndpointBinding, input, cancellationToken);
+        return CreateEndpointOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5007,7 +2961,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateEventBusBinding, input, cancellationToken);
+        return CreateEventBusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5073,7 +3027,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreatePartnerEventSourceBinding, input, cancellationToken);
+        return CreatePartnerEventSourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5096,7 +3050,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeactivateEventSourceBinding, input, cancellationToken);
+        return DeactivateEventSourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5109,7 +3063,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeauthorizeConnectionBinding, input, cancellationToken);
+        return DeauthorizeConnectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5121,7 +3075,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteApiDestinationBinding, input, cancellationToken);
+        return DeleteApiDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5133,7 +3087,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteArchiveBinding, input, cancellationToken);
+        return DeleteArchiveOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5145,7 +3099,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteConnectionBinding, input, cancellationToken);
+        return DeleteConnectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5160,7 +3114,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteEndpointBinding, input, cancellationToken);
+        return DeleteEndpointOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5173,7 +3127,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteEventBusBinding, input, cancellationToken);
+        return DeleteEventBusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5192,7 +3146,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeletePartnerEventSourceBinding, input, cancellationToken);
+        return DeletePartnerEventSourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5224,7 +3178,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteRuleBinding, input, cancellationToken);
+        return DeleteRuleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5236,7 +3190,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeApiDestinationBinding, input, cancellationToken);
+        return DescribeApiDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5248,7 +3202,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeArchiveBinding, input, cancellationToken);
+        return DescribeArchiveOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5260,7 +3214,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeConnectionBinding, input, cancellationToken);
+        return DescribeConnectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5276,7 +3230,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeEndpointBinding, input, cancellationToken);
+        return DescribeEndpointOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5301,7 +3255,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeEventBusBinding, input, cancellationToken);
+        return DescribeEventBusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5313,7 +3267,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeEventSourceBinding, input, cancellationToken);
+        return DescribeEventSourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5329,7 +3283,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribePartnerEventSourceBinding, input, cancellationToken);
+        return DescribePartnerEventSourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5348,7 +3302,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeReplayBinding, input, cancellationToken);
+        return DescribeReplayOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5366,7 +3320,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeRuleBinding, input, cancellationToken);
+        return DescribeRuleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5385,7 +3339,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DisableRuleBinding, input, cancellationToken);
+        return DisableRuleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5403,7 +3357,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(EnableRuleBinding, input, cancellationToken);
+        return EnableRuleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5415,7 +3369,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListApiDestinationsBinding, input, cancellationToken);
+        return ListApiDestinationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5428,7 +3382,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListArchivesBinding, input, cancellationToken);
+        return ListArchivesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5440,7 +3394,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListConnectionsBinding, input, cancellationToken);
+        return ListConnectionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5456,7 +3410,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListEndpointsBinding, input, cancellationToken);
+        return ListEndpointsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5469,7 +3423,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListEventBusesBinding, input, cancellationToken);
+        return ListEventBusesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5483,7 +3437,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListEventSourcesBinding, input, cancellationToken);
+        return ListEventSourcesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5497,7 +3451,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPartnerEventSourceAccountsBinding, input, cancellationToken);
+        return ListPartnerEventSourceAccountsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5510,7 +3464,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPartnerEventSourcesBinding, input, cancellationToken);
+        return ListPartnerEventSourcesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5523,7 +3477,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListReplaysBinding, input, cancellationToken);
+        return ListReplaysOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5541,7 +3495,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListRuleNamesByTargetBinding, input, cancellationToken);
+        return ListRuleNamesByTargetOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5563,7 +3517,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListRulesBinding, input, cancellationToken);
+        return ListRulesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5576,7 +3530,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForResourceBinding, input, cancellationToken);
+        return ListTagsForResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5593,7 +3547,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTargetsByRuleBinding, input, cancellationToken);
+        return ListTargetsByRuleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5621,7 +3575,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutEventsBinding, input, cancellationToken);
+        return PutEventsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5641,7 +3595,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutPartnerEventsBinding, input, cancellationToken);
+        return PutPartnerEventsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5679,7 +3633,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutPermissionBinding, input, cancellationToken);
+        return PutPermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5761,7 +3715,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRuleBinding, input, cancellationToken);
+        return PutRuleOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5921,7 +3875,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutTargetsBinding, input, cancellationToken);
+        return PutTargetsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5937,7 +3891,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemovePermissionBinding, input, cancellationToken);
+        return RemovePermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5968,7 +3922,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemoveTargetsBinding, input, cancellationToken);
+        return RemoveTargetsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5987,7 +3941,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StartReplayBinding, input, cancellationToken);
+        return StartReplayOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6017,7 +3971,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6037,7 +3991,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TestEventPatternBinding, input, cancellationToken);
+        return TestEventPatternOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6050,7 +4004,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6062,7 +4016,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateApiDestinationBinding, input, cancellationToken);
+        return UpdateApiDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6074,7 +4028,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateArchiveBinding, input, cancellationToken);
+        return UpdateArchiveOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6086,7 +4040,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateConnectionBinding, input, cancellationToken);
+        return UpdateConnectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6101,7 +4055,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateEndpointBinding, input, cancellationToken);
+        return UpdateEndpointOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6113,7 +4067,7 @@ public sealed class AWSEventsClient : IAWSEventsClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateEventBusBinding, input, cancellationToken);
+        return UpdateEventBusOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

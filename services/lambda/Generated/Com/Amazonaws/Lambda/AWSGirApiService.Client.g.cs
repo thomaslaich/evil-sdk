@@ -5603,1657 +5603,751 @@ public static class AWSGirApiServiceClientExtensions
 /// </summary>
 public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly Func<string> idempotencyTokenProvider;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AddLayerVersionPermissionInput,
         AddLayerVersionPermissionOutput
-    > AddLayerVersionPermissionBinding;
-    private readonly SmithyOperationBinding<
+    > AddLayerVersionPermissionOperation;
+    private readonly ClientOperation<
         AddPermissionInput,
         AddPermissionOutput
-    > AddPermissionBinding;
-    private readonly SmithyOperationBinding<
+    > AddPermissionOperation;
+    private readonly ClientOperation<
         CheckpointDurableExecutionInput,
         CheckpointDurableExecutionOutput
-    > CheckpointDurableExecutionBinding;
-    private readonly SmithyOperationBinding<CreateAliasInput, CreateAliasOutput> CreateAliasBinding;
-    private readonly SmithyOperationBinding<
+    > CheckpointDurableExecutionOperation;
+    private readonly ClientOperation<CreateAliasInput, CreateAliasOutput> CreateAliasOperation;
+    private readonly ClientOperation<
         CreateCapacityProviderInput,
         CreateCapacityProviderOutput
-    > CreateCapacityProviderBinding;
-    private readonly SmithyOperationBinding<
+    > CreateCapacityProviderOperation;
+    private readonly ClientOperation<
         CreateCodeSigningConfigInput,
         CreateCodeSigningConfigOutput
-    > CreateCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > CreateCodeSigningConfigOperation;
+    private readonly ClientOperation<
         CreateEventSourceMappingInput,
         CreateEventSourceMappingOutput
-    > CreateEventSourceMappingBinding;
-    private readonly SmithyOperationBinding<
+    > CreateEventSourceMappingOperation;
+    private readonly ClientOperation<
         CreateFunctionInput,
         CreateFunctionOutput
-    > CreateFunctionBinding;
-    private readonly SmithyOperationBinding<
+    > CreateFunctionOperation;
+    private readonly ClientOperation<
         CreateFunctionUrlConfigInput,
         CreateFunctionUrlConfigOutput
-    > CreateFunctionUrlConfigBinding;
-    private readonly SmithyOperationBinding<DeleteAliasInput, DeleteAliasOutput> DeleteAliasBinding;
-    private readonly SmithyOperationBinding<
+    > CreateFunctionUrlConfigOperation;
+    private readonly ClientOperation<DeleteAliasInput, DeleteAliasOutput> DeleteAliasOperation;
+    private readonly ClientOperation<
         DeleteCapacityProviderInput,
         DeleteCapacityProviderOutput
-    > DeleteCapacityProviderBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteCapacityProviderOperation;
+    private readonly ClientOperation<
         DeleteCodeSigningConfigInput,
         DeleteCodeSigningConfigOutput
-    > DeleteCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteCodeSigningConfigOperation;
+    private readonly ClientOperation<
         DeleteEventSourceMappingInput,
         DeleteEventSourceMappingOutput
-    > DeleteEventSourceMappingBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteEventSourceMappingOperation;
+    private readonly ClientOperation<
         DeleteFunctionInput,
         DeleteFunctionOutput
-    > DeleteFunctionBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteFunctionOperation;
+    private readonly ClientOperation<
         DeleteFunctionCodeSigningConfigInput,
         DeleteFunctionCodeSigningConfigOutput
-    > DeleteFunctionCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteFunctionCodeSigningConfigOperation;
+    private readonly ClientOperation<
         DeleteFunctionConcurrencyInput,
         DeleteFunctionConcurrencyOutput
-    > DeleteFunctionConcurrencyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteFunctionConcurrencyOperation;
+    private readonly ClientOperation<
         DeleteFunctionEventInvokeConfigInput,
         DeleteFunctionEventInvokeConfigOutput
-    > DeleteFunctionEventInvokeConfigBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteFunctionEventInvokeConfigOperation;
+    private readonly ClientOperation<
         DeleteFunctionUrlConfigInput,
         DeleteFunctionUrlConfigOutput
-    > DeleteFunctionUrlConfigBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteFunctionUrlConfigOperation;
+    private readonly ClientOperation<
         DeleteLayerVersionInput,
         DeleteLayerVersionOutput
-    > DeleteLayerVersionBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteLayerVersionOperation;
+    private readonly ClientOperation<
         DeleteProvisionedConcurrencyConfigInput,
         DeleteProvisionedConcurrencyConfigOutput
-    > DeleteProvisionedConcurrencyConfigBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteProvisionedConcurrencyConfigOperation;
+    private readonly ClientOperation<
         DeleteResourcePolicyInput,
         DeleteResourcePolicyOutput
-    > DeleteResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteResourcePolicyOperation;
+    private readonly ClientOperation<
         GetAccountSettingsInput,
         GetAccountSettingsOutput
-    > GetAccountSettingsBinding;
-    private readonly SmithyOperationBinding<GetAliasInput, GetAliasOutput> GetAliasBinding;
-    private readonly SmithyOperationBinding<
+    > GetAccountSettingsOperation;
+    private readonly ClientOperation<GetAliasInput, GetAliasOutput> GetAliasOperation;
+    private readonly ClientOperation<
         GetCapacityProviderInput,
         GetCapacityProviderOutput
-    > GetCapacityProviderBinding;
-    private readonly SmithyOperationBinding<
+    > GetCapacityProviderOperation;
+    private readonly ClientOperation<
         GetCodeSigningConfigInput,
         GetCodeSigningConfigOutput
-    > GetCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetCodeSigningConfigOperation;
+    private readonly ClientOperation<
         GetDurableExecutionInput,
         GetDurableExecutionOutput
-    > GetDurableExecutionBinding;
-    private readonly SmithyOperationBinding<
+    > GetDurableExecutionOperation;
+    private readonly ClientOperation<
         GetDurableExecutionHistoryInput,
         GetDurableExecutionHistoryOutput
-    > GetDurableExecutionHistoryBinding;
-    private readonly SmithyOperationBinding<
+    > GetDurableExecutionHistoryOperation;
+    private readonly ClientOperation<
         GetDurableExecutionStateInput,
         GetDurableExecutionStateOutput
-    > GetDurableExecutionStateBinding;
-    private readonly SmithyOperationBinding<
+    > GetDurableExecutionStateOperation;
+    private readonly ClientOperation<
         GetEventSourceMappingInput,
         GetEventSourceMappingOutput
-    > GetEventSourceMappingBinding;
-    private readonly SmithyOperationBinding<GetFunctionInput, GetFunctionOutput> GetFunctionBinding;
-    private readonly SmithyOperationBinding<
+    > GetEventSourceMappingOperation;
+    private readonly ClientOperation<GetFunctionInput, GetFunctionOutput> GetFunctionOperation;
+    private readonly ClientOperation<
         GetFunctionCodeSigningConfigInput,
         GetFunctionCodeSigningConfigOutput
-    > GetFunctionCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionCodeSigningConfigOperation;
+    private readonly ClientOperation<
         GetFunctionConcurrencyInput,
         GetFunctionConcurrencyOutput
-    > GetFunctionConcurrencyBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionConcurrencyOperation;
+    private readonly ClientOperation<
         GetFunctionConfigurationInput,
         GetFunctionConfigurationOutput
-    > GetFunctionConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionConfigurationOperation;
+    private readonly ClientOperation<
         GetFunctionEventInvokeConfigInput,
         GetFunctionEventInvokeConfigOutput
-    > GetFunctionEventInvokeConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionEventInvokeConfigOperation;
+    private readonly ClientOperation<
         GetFunctionRecursionConfigInput,
         GetFunctionRecursionConfigOutput
-    > GetFunctionRecursionConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionRecursionConfigOperation;
+    private readonly ClientOperation<
         GetFunctionScalingConfigInput,
         GetFunctionScalingConfigOutput
-    > GetFunctionScalingConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionScalingConfigOperation;
+    private readonly ClientOperation<
         GetFunctionUrlConfigInput,
         GetFunctionUrlConfigOutput
-    > GetFunctionUrlConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetFunctionUrlConfigOperation;
+    private readonly ClientOperation<
         GetLayerVersionInput,
         GetLayerVersionOutput
-    > GetLayerVersionBinding;
-    private readonly SmithyOperationBinding<
+    > GetLayerVersionOperation;
+    private readonly ClientOperation<
         GetLayerVersionByArnInput,
         GetLayerVersionByArnOutput
-    > GetLayerVersionByArnBinding;
-    private readonly SmithyOperationBinding<
+    > GetLayerVersionByArnOperation;
+    private readonly ClientOperation<
         GetLayerVersionPolicyInput,
         GetLayerVersionPolicyOutput
-    > GetLayerVersionPolicyBinding;
-    private readonly SmithyOperationBinding<GetPolicyInput, GetPolicyOutput> GetPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetLayerVersionPolicyOperation;
+    private readonly ClientOperation<GetPolicyInput, GetPolicyOutput> GetPolicyOperation;
+    private readonly ClientOperation<
         GetProvisionedConcurrencyConfigInput,
         GetProvisionedConcurrencyConfigOutput
-    > GetProvisionedConcurrencyConfigBinding;
-    private readonly SmithyOperationBinding<
+    > GetProvisionedConcurrencyConfigOperation;
+    private readonly ClientOperation<
         GetResourcePolicyInput,
         GetResourcePolicyOutput
-    > GetResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetResourcePolicyOperation;
+    private readonly ClientOperation<
         GetRuntimeManagementConfigInput,
         GetRuntimeManagementConfigOutput
-    > GetRuntimeManagementConfigBinding;
-    private readonly SmithyOperationBinding<InvokeInput, InvokeOutput> InvokeBinding;
-    private readonly SmithyOperationBinding<InvokeAsyncInput, InvokeAsyncOutput> InvokeAsyncBinding;
-    private readonly SmithyOperationBinding<
+    > GetRuntimeManagementConfigOperation;
+    private readonly ClientOperation<InvokeInput, InvokeOutput> InvokeOperation;
+    private readonly ClientOperation<InvokeAsyncInput, InvokeAsyncOutput> InvokeAsyncOperation;
+    private readonly ClientOperation<
         InvokeWithResponseStreamInput,
         InvokeWithResponseStreamOutput
-    > InvokeWithResponseStreamBinding;
-    private readonly SmithyOperationBinding<ListAliasesInput, ListAliasesOutput> ListAliasesBinding;
-    private readonly SmithyOperationBinding<
+    > InvokeWithResponseStreamOperation;
+    private readonly ClientOperation<ListAliasesInput, ListAliasesOutput> ListAliasesOperation;
+    private readonly ClientOperation<
         ListCapacityProvidersInput,
         ListCapacityProvidersOutput
-    > ListCapacityProvidersBinding;
-    private readonly SmithyOperationBinding<
+    > ListCapacityProvidersOperation;
+    private readonly ClientOperation<
         ListCodeSigningConfigsInput,
         ListCodeSigningConfigsOutput
-    > ListCodeSigningConfigsBinding;
-    private readonly SmithyOperationBinding<
+    > ListCodeSigningConfigsOperation;
+    private readonly ClientOperation<
         ListDurableExecutionsByFunctionInput,
         ListDurableExecutionsByFunctionOutput
-    > ListDurableExecutionsByFunctionBinding;
-    private readonly SmithyOperationBinding<
+    > ListDurableExecutionsByFunctionOperation;
+    private readonly ClientOperation<
         ListEventSourceMappingsInput,
         ListEventSourceMappingsOutput
-    > ListEventSourceMappingsBinding;
-    private readonly SmithyOperationBinding<
+    > ListEventSourceMappingsOperation;
+    private readonly ClientOperation<
         ListFunctionEventInvokeConfigsInput,
         ListFunctionEventInvokeConfigsOutput
-    > ListFunctionEventInvokeConfigsBinding;
-    private readonly SmithyOperationBinding<
+    > ListFunctionEventInvokeConfigsOperation;
+    private readonly ClientOperation<
         ListFunctionUrlConfigsInput,
         ListFunctionUrlConfigsOutput
-    > ListFunctionUrlConfigsBinding;
-    private readonly SmithyOperationBinding<
+    > ListFunctionUrlConfigsOperation;
+    private readonly ClientOperation<
         ListFunctionVersionsByCapacityProviderInput,
         ListFunctionVersionsByCapacityProviderOutput
-    > ListFunctionVersionsByCapacityProviderBinding;
-    private readonly SmithyOperationBinding<
+    > ListFunctionVersionsByCapacityProviderOperation;
+    private readonly ClientOperation<
         ListFunctionsInput,
         ListFunctionsOutput
-    > ListFunctionsBinding;
-    private readonly SmithyOperationBinding<
+    > ListFunctionsOperation;
+    private readonly ClientOperation<
         ListFunctionsByCodeSigningConfigInput,
         ListFunctionsByCodeSigningConfigOutput
-    > ListFunctionsByCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > ListFunctionsByCodeSigningConfigOperation;
+    private readonly ClientOperation<
         ListLayerVersionsInput,
         ListLayerVersionsOutput
-    > ListLayerVersionsBinding;
-    private readonly SmithyOperationBinding<ListLayersInput, ListLayersOutput> ListLayersBinding;
-    private readonly SmithyOperationBinding<
+    > ListLayerVersionsOperation;
+    private readonly ClientOperation<ListLayersInput, ListLayersOutput> ListLayersOperation;
+    private readonly ClientOperation<
         ListProvisionedConcurrencyConfigsInput,
         ListProvisionedConcurrencyConfigsOutput
-    > ListProvisionedConcurrencyConfigsBinding;
-    private readonly SmithyOperationBinding<ListTagsInput, ListTagsOutput> ListTagsBinding;
-    private readonly SmithyOperationBinding<
+    > ListProvisionedConcurrencyConfigsOperation;
+    private readonly ClientOperation<ListTagsInput, ListTagsOutput> ListTagsOperation;
+    private readonly ClientOperation<
         ListVersionsByFunctionInput,
         ListVersionsByFunctionOutput
-    > ListVersionsByFunctionBinding;
-    private readonly SmithyOperationBinding<
+    > ListVersionsByFunctionOperation;
+    private readonly ClientOperation<
         PublishLayerVersionInput,
         PublishLayerVersionOutput
-    > PublishLayerVersionBinding;
-    private readonly SmithyOperationBinding<
+    > PublishLayerVersionOperation;
+    private readonly ClientOperation<
         PublishVersionInput,
         PublishVersionOutput
-    > PublishVersionBinding;
-    private readonly SmithyOperationBinding<
+    > PublishVersionOperation;
+    private readonly ClientOperation<
         PutFunctionCodeSigningConfigInput,
         PutFunctionCodeSigningConfigOutput
-    > PutFunctionCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > PutFunctionCodeSigningConfigOperation;
+    private readonly ClientOperation<
         PutFunctionConcurrencyInput,
         PutFunctionConcurrencyOutput
-    > PutFunctionConcurrencyBinding;
-    private readonly SmithyOperationBinding<
+    > PutFunctionConcurrencyOperation;
+    private readonly ClientOperation<
         PutFunctionEventInvokeConfigInput,
         PutFunctionEventInvokeConfigOutput
-    > PutFunctionEventInvokeConfigBinding;
-    private readonly SmithyOperationBinding<
+    > PutFunctionEventInvokeConfigOperation;
+    private readonly ClientOperation<
         PutFunctionRecursionConfigInput,
         PutFunctionRecursionConfigOutput
-    > PutFunctionRecursionConfigBinding;
-    private readonly SmithyOperationBinding<
+    > PutFunctionRecursionConfigOperation;
+    private readonly ClientOperation<
         PutFunctionScalingConfigInput,
         PutFunctionScalingConfigOutput
-    > PutFunctionScalingConfigBinding;
-    private readonly SmithyOperationBinding<
+    > PutFunctionScalingConfigOperation;
+    private readonly ClientOperation<
         PutProvisionedConcurrencyConfigInput,
         PutProvisionedConcurrencyConfigOutput
-    > PutProvisionedConcurrencyConfigBinding;
-    private readonly SmithyOperationBinding<
+    > PutProvisionedConcurrencyConfigOperation;
+    private readonly ClientOperation<
         PutResourcePolicyInput,
         PutResourcePolicyOutput
-    > PutResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutResourcePolicyOperation;
+    private readonly ClientOperation<
         PutRuntimeManagementConfigInput,
         PutRuntimeManagementConfigOutput
-    > PutRuntimeManagementConfigBinding;
-    private readonly SmithyOperationBinding<
+    > PutRuntimeManagementConfigOperation;
+    private readonly ClientOperation<
         RemoveLayerVersionPermissionInput,
         RemoveLayerVersionPermissionOutput
-    > RemoveLayerVersionPermissionBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveLayerVersionPermissionOperation;
+    private readonly ClientOperation<
         RemovePermissionInput,
         RemovePermissionOutput
-    > RemovePermissionBinding;
-    private readonly SmithyOperationBinding<
+    > RemovePermissionOperation;
+    private readonly ClientOperation<
         SendDurableExecutionCallbackFailureInput,
         SendDurableExecutionCallbackFailureOutput
-    > SendDurableExecutionCallbackFailureBinding;
-    private readonly SmithyOperationBinding<
+    > SendDurableExecutionCallbackFailureOperation;
+    private readonly ClientOperation<
         SendDurableExecutionCallbackHeartbeatInput,
         SendDurableExecutionCallbackHeartbeatOutput
-    > SendDurableExecutionCallbackHeartbeatBinding;
-    private readonly SmithyOperationBinding<
+    > SendDurableExecutionCallbackHeartbeatOperation;
+    private readonly ClientOperation<
         SendDurableExecutionCallbackSuccessInput,
         SendDurableExecutionCallbackSuccessOutput
-    > SendDurableExecutionCallbackSuccessBinding;
-    private readonly SmithyOperationBinding<
+    > SendDurableExecutionCallbackSuccessOperation;
+    private readonly ClientOperation<
         StopDurableExecutionInput,
         StopDurableExecutionOutput
-    > StopDurableExecutionBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > StopDurableExecutionOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<UpdateAliasInput, UpdateAliasOutput> UpdateAliasBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<UpdateAliasInput, UpdateAliasOutput> UpdateAliasOperation;
+    private readonly ClientOperation<
         UpdateCapacityProviderInput,
         UpdateCapacityProviderOutput
-    > UpdateCapacityProviderBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateCapacityProviderOperation;
+    private readonly ClientOperation<
         UpdateCodeSigningConfigInput,
         UpdateCodeSigningConfigOutput
-    > UpdateCodeSigningConfigBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateCodeSigningConfigOperation;
+    private readonly ClientOperation<
         UpdateEventSourceMappingInput,
         UpdateEventSourceMappingOutput
-    > UpdateEventSourceMappingBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateEventSourceMappingOperation;
+    private readonly ClientOperation<
         UpdateFunctionCodeInput,
         UpdateFunctionCodeOutput
-    > UpdateFunctionCodeBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateFunctionCodeOperation;
+    private readonly ClientOperation<
         UpdateFunctionConfigurationInput,
         UpdateFunctionConfigurationOutput
-    > UpdateFunctionConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateFunctionConfigurationOperation;
+    private readonly ClientOperation<
         UpdateFunctionEventInvokeConfigInput,
         UpdateFunctionEventInvokeConfigOutput
-    > UpdateFunctionEventInvokeConfigBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateFunctionEventInvokeConfigOperation;
+    private readonly ClientOperation<
         UpdateFunctionUrlConfigInput,
         UpdateFunctionUrlConfigOutput
-    > UpdateFunctionUrlConfigBinding;
+    > UpdateFunctionUrlConfigOperation;
 
     public AWSGirApiServiceClient(Uri endpoint, AWSGirApiServiceClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public AWSGirApiServiceClient(AWSGirApiServiceClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema,
-            config,
-            static () => new RestJson1Protocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AWSGirApiServiceEndpointResolver(
-                config,
-                endpoint
-            )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AddLayerVersionPermissionBinding = new SmithyOperationBinding<
-                AddLayerVersionPermissionInput,
-                AddLayerVersionPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema
-            );
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema
-            );
-            this.CheckpointDurableExecutionBinding = new SmithyOperationBinding<
-                CheckpointDurableExecutionInput,
-                CheckpointDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema
-            );
-            this.CreateAliasBinding = new SmithyOperationBinding<
-                CreateAliasInput,
-                CreateAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema
-            );
-            this.CreateCapacityProviderBinding = new SmithyOperationBinding<
-                CreateCapacityProviderInput,
-                CreateCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema
-            );
-            this.CreateCodeSigningConfigBinding = new SmithyOperationBinding<
-                CreateCodeSigningConfigInput,
-                CreateCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema
-            );
-            this.CreateEventSourceMappingBinding = new SmithyOperationBinding<
-                CreateEventSourceMappingInput,
-                CreateEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema
-            );
-            this.CreateFunctionBinding = new SmithyOperationBinding<
-                CreateFunctionInput,
-                CreateFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema
-            );
-            this.CreateFunctionUrlConfigBinding = new SmithyOperationBinding<
-                CreateFunctionUrlConfigInput,
-                CreateFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema
-            );
-            this.DeleteAliasBinding = new SmithyOperationBinding<
-                DeleteAliasInput,
-                DeleteAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema
-            );
-            this.DeleteCapacityProviderBinding = new SmithyOperationBinding<
-                DeleteCapacityProviderInput,
-                DeleteCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema
-            );
-            this.DeleteCodeSigningConfigBinding = new SmithyOperationBinding<
-                DeleteCodeSigningConfigInput,
-                DeleteCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema
-            );
-            this.DeleteEventSourceMappingBinding = new SmithyOperationBinding<
-                DeleteEventSourceMappingInput,
-                DeleteEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema
-            );
-            this.DeleteFunctionBinding = new SmithyOperationBinding<
-                DeleteFunctionInput,
-                DeleteFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema
-            );
-            this.DeleteFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionCodeSigningConfigInput,
-                DeleteFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteFunctionCodeSigningConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteFunctionCodeSigningConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionCodeSigningConfigSchema.Schema
-            );
-            this.DeleteFunctionConcurrencyBinding = new SmithyOperationBinding<
-                DeleteFunctionConcurrencyInput,
-                DeleteFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema
-            );
-            this.DeleteFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionEventInvokeConfigInput,
-                DeleteFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteFunctionEventInvokeConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteFunctionEventInvokeConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionEventInvokeConfigSchema.Schema
-            );
-            this.DeleteFunctionUrlConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionUrlConfigInput,
-                DeleteFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema
-            );
-            this.DeleteLayerVersionBinding = new SmithyOperationBinding<
-                DeleteLayerVersionInput,
-                DeleteLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema
-            );
-            this.DeleteProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                DeleteProvisionedConcurrencyConfigInput,
-                DeleteProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.GetAccountSettingsBinding = new SmithyOperationBinding<
-                GetAccountSettingsInput,
-                GetAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema
-            );
-            this.GetAliasBinding = new SmithyOperationBinding<GetAliasInput, GetAliasOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema
-            );
-            this.GetCapacityProviderBinding = new SmithyOperationBinding<
-                GetCapacityProviderInput,
-                GetCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema
-            );
-            this.GetCodeSigningConfigBinding = new SmithyOperationBinding<
-                GetCodeSigningConfigInput,
-                GetCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema
-            );
-            this.GetDurableExecutionBinding = new SmithyOperationBinding<
-                GetDurableExecutionInput,
-                GetDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema
-            );
-            this.GetDurableExecutionHistoryBinding = new SmithyOperationBinding<
-                GetDurableExecutionHistoryInput,
-                GetDurableExecutionHistoryOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema
-            );
-            this.GetDurableExecutionStateBinding = new SmithyOperationBinding<
-                GetDurableExecutionStateInput,
-                GetDurableExecutionStateOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema
-            );
-            this.GetEventSourceMappingBinding = new SmithyOperationBinding<
-                GetEventSourceMappingInput,
-                GetEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema
-            );
-            this.GetFunctionBinding = new SmithyOperationBinding<
-                GetFunctionInput,
-                GetFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema
-            );
-            this.GetFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                GetFunctionCodeSigningConfigInput,
-                GetFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema
-            );
-            this.GetFunctionConcurrencyBinding = new SmithyOperationBinding<
-                GetFunctionConcurrencyInput,
-                GetFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema
-            );
-            this.GetFunctionConfigurationBinding = new SmithyOperationBinding<
-                GetFunctionConfigurationInput,
-                GetFunctionConfigurationOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema
-            );
-            this.GetFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                GetFunctionEventInvokeConfigInput,
-                GetFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema
-            );
-            this.GetFunctionRecursionConfigBinding = new SmithyOperationBinding<
-                GetFunctionRecursionConfigInput,
-                GetFunctionRecursionConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema
-            );
-            this.GetFunctionScalingConfigBinding = new SmithyOperationBinding<
-                GetFunctionScalingConfigInput,
-                GetFunctionScalingConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema
-            );
-            this.GetFunctionUrlConfigBinding = new SmithyOperationBinding<
-                GetFunctionUrlConfigInput,
-                GetFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema
-            );
-            this.GetLayerVersionBinding = new SmithyOperationBinding<
-                GetLayerVersionInput,
-                GetLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema
-            );
-            this.GetLayerVersionByArnBinding = new SmithyOperationBinding<
-                GetLayerVersionByArnInput,
-                GetLayerVersionByArnOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema
-            );
-            this.GetLayerVersionPolicyBinding = new SmithyOperationBinding<
-                GetLayerVersionPolicyInput,
-                GetLayerVersionPolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema
-            );
-            this.GetPolicyBinding = new SmithyOperationBinding<GetPolicyInput, GetPolicyOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema
-            );
-            this.GetProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                GetProvisionedConcurrencyConfigInput,
-                GetProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .GetProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .GetProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetRuntimeManagementConfigBinding = new SmithyOperationBinding<
-                GetRuntimeManagementConfigInput,
-                GetRuntimeManagementConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema
-            );
-            this.InvokeBinding = new SmithyOperationBinding<InvokeInput, InvokeOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema
-            );
-            this.InvokeAsyncBinding = new SmithyOperationBinding<
-                InvokeAsyncInput,
-                InvokeAsyncOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema
-            );
-            this.InvokeWithResponseStreamBinding = new SmithyOperationBinding<
-                InvokeWithResponseStreamInput,
-                InvokeWithResponseStreamOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema
-            );
-            this.ListAliasesBinding = new SmithyOperationBinding<
-                ListAliasesInput,
-                ListAliasesOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema
-            );
-            this.ListCapacityProvidersBinding = new SmithyOperationBinding<
-                ListCapacityProvidersInput,
-                ListCapacityProvidersOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema
-            );
-            this.ListCodeSigningConfigsBinding = new SmithyOperationBinding<
-                ListCodeSigningConfigsInput,
-                ListCodeSigningConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema
-            );
-            this.ListDurableExecutionsByFunctionBinding = new SmithyOperationBinding<
-                ListDurableExecutionsByFunctionInput,
-                ListDurableExecutionsByFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListDurableExecutionsByFunctionSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListDurableExecutionsByFunctionSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListDurableExecutionsByFunctionSchema.Schema
-            );
-            this.ListEventSourceMappingsBinding = new SmithyOperationBinding<
-                ListEventSourceMappingsInput,
-                ListEventSourceMappingsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema
-            );
-            this.ListFunctionEventInvokeConfigsBinding = new SmithyOperationBinding<
-                ListFunctionEventInvokeConfigsInput,
-                ListFunctionEventInvokeConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema
-            );
-            this.ListFunctionUrlConfigsBinding = new SmithyOperationBinding<
-                ListFunctionUrlConfigsInput,
-                ListFunctionUrlConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema
-            );
-            this.ListFunctionVersionsByCapacityProviderBinding = new SmithyOperationBinding<
-                ListFunctionVersionsByCapacityProviderInput,
-                ListFunctionVersionsByCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionVersionsByCapacityProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListFunctionVersionsByCapacityProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionVersionsByCapacityProviderSchema
-                    .Schema
-            );
-            this.ListFunctionsBinding = new SmithyOperationBinding<
-                ListFunctionsInput,
-                ListFunctionsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema
-            );
-            this.ListFunctionsByCodeSigningConfigBinding = new SmithyOperationBinding<
-                ListFunctionsByCodeSigningConfigInput,
-                ListFunctionsByCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionsByCodeSigningConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListFunctionsByCodeSigningConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsByCodeSigningConfigSchema.Schema
-            );
-            this.ListLayerVersionsBinding = new SmithyOperationBinding<
-                ListLayerVersionsInput,
-                ListLayerVersionsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema
-            );
-            this.ListLayersBinding = new SmithyOperationBinding<ListLayersInput, ListLayersOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema
-            );
-            this.ListProvisionedConcurrencyConfigsBinding = new SmithyOperationBinding<
-                ListProvisionedConcurrencyConfigsInput,
-                ListProvisionedConcurrencyConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListProvisionedConcurrencyConfigsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListProvisionedConcurrencyConfigsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListProvisionedConcurrencyConfigsSchema.Schema
-            );
-            this.ListTagsBinding = new SmithyOperationBinding<ListTagsInput, ListTagsOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema
-            );
-            this.ListVersionsByFunctionBinding = new SmithyOperationBinding<
-                ListVersionsByFunctionInput,
-                ListVersionsByFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema
-            );
-            this.PublishLayerVersionBinding = new SmithyOperationBinding<
-                PublishLayerVersionInput,
-                PublishLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema
-            );
-            this.PublishVersionBinding = new SmithyOperationBinding<
-                PublishVersionInput,
-                PublishVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema
-            );
-            this.PutFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                PutFunctionCodeSigningConfigInput,
-                PutFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema
-            );
-            this.PutFunctionConcurrencyBinding = new SmithyOperationBinding<
-                PutFunctionConcurrencyInput,
-                PutFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema
-            );
-            this.PutFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                PutFunctionEventInvokeConfigInput,
-                PutFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema
-            );
-            this.PutFunctionRecursionConfigBinding = new SmithyOperationBinding<
-                PutFunctionRecursionConfigInput,
-                PutFunctionRecursionConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema
-            );
-            this.PutFunctionScalingConfigBinding = new SmithyOperationBinding<
-                PutFunctionScalingConfigInput,
-                PutFunctionScalingConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema
-            );
-            this.PutProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                PutProvisionedConcurrencyConfigInput,
-                PutProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .PutProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .PutProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutRuntimeManagementConfigBinding = new SmithyOperationBinding<
-                PutRuntimeManagementConfigInput,
-                PutRuntimeManagementConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema
-            );
-            this.RemoveLayerVersionPermissionBinding = new SmithyOperationBinding<
-                RemoveLayerVersionPermissionInput,
-                RemoveLayerVersionPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SendDurableExecutionCallbackFailureBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackFailureInput,
-                SendDurableExecutionCallbackFailureOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackFailureSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackFailureSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackFailureSchema
-                    .Schema
-            );
-            this.SendDurableExecutionCallbackHeartbeatBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackHeartbeatInput,
-                SendDurableExecutionCallbackHeartbeatOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackHeartbeatSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackHeartbeatSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackHeartbeatSchema
-                    .Schema
-            );
-            this.SendDurableExecutionCallbackSuccessBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackSuccessInput,
-                SendDurableExecutionCallbackSuccessOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackSuccessSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackSuccessSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackSuccessSchema
-                    .Schema
-            );
-            this.StopDurableExecutionBinding = new SmithyOperationBinding<
-                StopDurableExecutionInput,
-                StopDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAliasBinding = new SmithyOperationBinding<
-                UpdateAliasInput,
-                UpdateAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema
-            );
-            this.UpdateCapacityProviderBinding = new SmithyOperationBinding<
-                UpdateCapacityProviderInput,
-                UpdateCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema
-            );
-            this.UpdateCodeSigningConfigBinding = new SmithyOperationBinding<
-                UpdateCodeSigningConfigInput,
-                UpdateCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema
-            );
-            this.UpdateEventSourceMappingBinding = new SmithyOperationBinding<
-                UpdateEventSourceMappingInput,
-                UpdateEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema
-            );
-            this.UpdateFunctionCodeBinding = new SmithyOperationBinding<
-                UpdateFunctionCodeInput,
-                UpdateFunctionCodeOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema
-            );
-            this.UpdateFunctionConfigurationBinding = new SmithyOperationBinding<
-                UpdateFunctionConfigurationInput,
-                UpdateFunctionConfigurationOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema
-            );
-            this.UpdateFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                UpdateFunctionEventInvokeConfigInput,
-                UpdateFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .UpdateFunctionEventInvokeConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .UpdateFunctionEventInvokeConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionEventInvokeConfigSchema.Schema
-            );
-            this.UpdateFunctionUrlConfigBinding = new SmithyOperationBinding<
-                UpdateFunctionUrlConfigInput,
-                UpdateFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
+        : this(CreateClientCore(config, null)) { }
 
     public AWSGirApiServiceClient(
         HttpClient httpClient,
         AWSGirApiServiceClientConfig? config = null
     )
+        : this(
+            CreateClientCore(
+                config ?? new AWSGirApiServiceClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AWSGirApiServiceClient(
+        SmithyClientRuntime runtime,
+        AWSGirApiServiceClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema,
+                runtime,
+                config ?? new AWSGirApiServiceClientConfig(),
+                static () => new RestJson1Protocol()
+            )
+        ) { }
+
+    private AWSGirApiServiceClient(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AWSGirApiServiceClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        this.serviceClient = serviceClient;
+        try
+        {
+            this.AddLayerVersionPermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.AddPermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CheckpointDurableExecutionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateAliasOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateCapacityProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateEventSourceMappingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateFunctionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateFunctionUrlConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteAliasOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteCapacityProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteEventSourceMappingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteFunctionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteFunctionCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteFunctionConcurrencyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteFunctionEventInvokeConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionEventInvokeConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteFunctionUrlConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteLayerVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteProvisionedConcurrencyConfigOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Lambda
+                    .Schemas
+                    .DeleteProvisionedConcurrencyConfigSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAccountSettingsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetAliasOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetCapacityProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetDurableExecutionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetDurableExecutionHistoryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetDurableExecutionStateOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetEventSourceMappingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionConcurrencyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionEventInvokeConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionRecursionConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionScalingConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetFunctionUrlConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetLayerVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetLayerVersionByArnOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetLayerVersionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetProvisionedConcurrencyConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetProvisionedConcurrencyConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetRuntimeManagementConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.InvokeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.InvokeAsyncOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.InvokeWithResponseStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListAliasesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListCapacityProvidersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListCodeSigningConfigsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListDurableExecutionsByFunctionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListDurableExecutionsByFunctionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListEventSourceMappingsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListFunctionEventInvokeConfigsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListFunctionUrlConfigsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListFunctionVersionsByCapacityProviderOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Lambda
+                    .Schemas
+                    .ListFunctionVersionsByCapacityProviderSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListFunctionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListFunctionsByCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsByCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListLayerVersionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListLayersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListProvisionedConcurrencyConfigsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListProvisionedConcurrencyConfigsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListVersionsByFunctionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PublishLayerVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PublishVersionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutFunctionCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutFunctionConcurrencyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutFunctionEventInvokeConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutFunctionRecursionConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutFunctionScalingConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutProvisionedConcurrencyConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutProvisionedConcurrencyConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutRuntimeManagementConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RemoveLayerVersionPermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RemovePermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SendDurableExecutionCallbackFailureOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Lambda
+                    .Schemas
+                    .SendDurableExecutionCallbackFailureSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SendDurableExecutionCallbackHeartbeatOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Lambda
+                    .Schemas
+                    .SendDurableExecutionCallbackHeartbeatSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SendDurableExecutionCallbackSuccessOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Lambda
+                    .Schemas
+                    .SendDurableExecutionCallbackSuccessSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.StopDurableExecutionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateAliasOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateCapacityProviderOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateCodeSigningConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateEventSourceMappingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateFunctionCodeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateFunctionConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateFunctionEventInvokeConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionEventInvokeConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateFunctionUrlConfigOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+        }
+        catch
+        {
+            serviceClient.Dispose();
+            throw;
+        }
+    }
+
+    private static SmithyServiceClient CreateClientCore(
+        AWSGirApiServiceClientConfig config,
+        HttpClient? httpClient
+    )
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema,
             config,
             static () => new RestJson1Protocol(),
@@ -7265,2626 +6359,6 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AddLayerVersionPermissionBinding = new SmithyOperationBinding<
-                AddLayerVersionPermissionInput,
-                AddLayerVersionPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema
-            );
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema
-            );
-            this.CheckpointDurableExecutionBinding = new SmithyOperationBinding<
-                CheckpointDurableExecutionInput,
-                CheckpointDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema
-            );
-            this.CreateAliasBinding = new SmithyOperationBinding<
-                CreateAliasInput,
-                CreateAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema
-            );
-            this.CreateCapacityProviderBinding = new SmithyOperationBinding<
-                CreateCapacityProviderInput,
-                CreateCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema
-            );
-            this.CreateCodeSigningConfigBinding = new SmithyOperationBinding<
-                CreateCodeSigningConfigInput,
-                CreateCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema
-            );
-            this.CreateEventSourceMappingBinding = new SmithyOperationBinding<
-                CreateEventSourceMappingInput,
-                CreateEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema
-            );
-            this.CreateFunctionBinding = new SmithyOperationBinding<
-                CreateFunctionInput,
-                CreateFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema
-            );
-            this.CreateFunctionUrlConfigBinding = new SmithyOperationBinding<
-                CreateFunctionUrlConfigInput,
-                CreateFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema
-            );
-            this.DeleteAliasBinding = new SmithyOperationBinding<
-                DeleteAliasInput,
-                DeleteAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema
-            );
-            this.DeleteCapacityProviderBinding = new SmithyOperationBinding<
-                DeleteCapacityProviderInput,
-                DeleteCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema
-            );
-            this.DeleteCodeSigningConfigBinding = new SmithyOperationBinding<
-                DeleteCodeSigningConfigInput,
-                DeleteCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema
-            );
-            this.DeleteEventSourceMappingBinding = new SmithyOperationBinding<
-                DeleteEventSourceMappingInput,
-                DeleteEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema
-            );
-            this.DeleteFunctionBinding = new SmithyOperationBinding<
-                DeleteFunctionInput,
-                DeleteFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema
-            );
-            this.DeleteFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionCodeSigningConfigInput,
-                DeleteFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteFunctionCodeSigningConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteFunctionCodeSigningConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionCodeSigningConfigSchema.Schema
-            );
-            this.DeleteFunctionConcurrencyBinding = new SmithyOperationBinding<
-                DeleteFunctionConcurrencyInput,
-                DeleteFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema
-            );
-            this.DeleteFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionEventInvokeConfigInput,
-                DeleteFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteFunctionEventInvokeConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteFunctionEventInvokeConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionEventInvokeConfigSchema.Schema
-            );
-            this.DeleteFunctionUrlConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionUrlConfigInput,
-                DeleteFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema
-            );
-            this.DeleteLayerVersionBinding = new SmithyOperationBinding<
-                DeleteLayerVersionInput,
-                DeleteLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema
-            );
-            this.DeleteProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                DeleteProvisionedConcurrencyConfigInput,
-                DeleteProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.GetAccountSettingsBinding = new SmithyOperationBinding<
-                GetAccountSettingsInput,
-                GetAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema
-            );
-            this.GetAliasBinding = new SmithyOperationBinding<GetAliasInput, GetAliasOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema
-            );
-            this.GetCapacityProviderBinding = new SmithyOperationBinding<
-                GetCapacityProviderInput,
-                GetCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema
-            );
-            this.GetCodeSigningConfigBinding = new SmithyOperationBinding<
-                GetCodeSigningConfigInput,
-                GetCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema
-            );
-            this.GetDurableExecutionBinding = new SmithyOperationBinding<
-                GetDurableExecutionInput,
-                GetDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema
-            );
-            this.GetDurableExecutionHistoryBinding = new SmithyOperationBinding<
-                GetDurableExecutionHistoryInput,
-                GetDurableExecutionHistoryOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema
-            );
-            this.GetDurableExecutionStateBinding = new SmithyOperationBinding<
-                GetDurableExecutionStateInput,
-                GetDurableExecutionStateOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema
-            );
-            this.GetEventSourceMappingBinding = new SmithyOperationBinding<
-                GetEventSourceMappingInput,
-                GetEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema
-            );
-            this.GetFunctionBinding = new SmithyOperationBinding<
-                GetFunctionInput,
-                GetFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema
-            );
-            this.GetFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                GetFunctionCodeSigningConfigInput,
-                GetFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema
-            );
-            this.GetFunctionConcurrencyBinding = new SmithyOperationBinding<
-                GetFunctionConcurrencyInput,
-                GetFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema
-            );
-            this.GetFunctionConfigurationBinding = new SmithyOperationBinding<
-                GetFunctionConfigurationInput,
-                GetFunctionConfigurationOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema
-            );
-            this.GetFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                GetFunctionEventInvokeConfigInput,
-                GetFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema
-            );
-            this.GetFunctionRecursionConfigBinding = new SmithyOperationBinding<
-                GetFunctionRecursionConfigInput,
-                GetFunctionRecursionConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema
-            );
-            this.GetFunctionScalingConfigBinding = new SmithyOperationBinding<
-                GetFunctionScalingConfigInput,
-                GetFunctionScalingConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema
-            );
-            this.GetFunctionUrlConfigBinding = new SmithyOperationBinding<
-                GetFunctionUrlConfigInput,
-                GetFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema
-            );
-            this.GetLayerVersionBinding = new SmithyOperationBinding<
-                GetLayerVersionInput,
-                GetLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema
-            );
-            this.GetLayerVersionByArnBinding = new SmithyOperationBinding<
-                GetLayerVersionByArnInput,
-                GetLayerVersionByArnOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema
-            );
-            this.GetLayerVersionPolicyBinding = new SmithyOperationBinding<
-                GetLayerVersionPolicyInput,
-                GetLayerVersionPolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema
-            );
-            this.GetPolicyBinding = new SmithyOperationBinding<GetPolicyInput, GetPolicyOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema
-            );
-            this.GetProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                GetProvisionedConcurrencyConfigInput,
-                GetProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .GetProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .GetProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetRuntimeManagementConfigBinding = new SmithyOperationBinding<
-                GetRuntimeManagementConfigInput,
-                GetRuntimeManagementConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema
-            );
-            this.InvokeBinding = new SmithyOperationBinding<InvokeInput, InvokeOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema
-            );
-            this.InvokeAsyncBinding = new SmithyOperationBinding<
-                InvokeAsyncInput,
-                InvokeAsyncOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema
-            );
-            this.InvokeWithResponseStreamBinding = new SmithyOperationBinding<
-                InvokeWithResponseStreamInput,
-                InvokeWithResponseStreamOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema
-            );
-            this.ListAliasesBinding = new SmithyOperationBinding<
-                ListAliasesInput,
-                ListAliasesOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema
-            );
-            this.ListCapacityProvidersBinding = new SmithyOperationBinding<
-                ListCapacityProvidersInput,
-                ListCapacityProvidersOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema
-            );
-            this.ListCodeSigningConfigsBinding = new SmithyOperationBinding<
-                ListCodeSigningConfigsInput,
-                ListCodeSigningConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema
-            );
-            this.ListDurableExecutionsByFunctionBinding = new SmithyOperationBinding<
-                ListDurableExecutionsByFunctionInput,
-                ListDurableExecutionsByFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListDurableExecutionsByFunctionSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListDurableExecutionsByFunctionSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListDurableExecutionsByFunctionSchema.Schema
-            );
-            this.ListEventSourceMappingsBinding = new SmithyOperationBinding<
-                ListEventSourceMappingsInput,
-                ListEventSourceMappingsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema
-            );
-            this.ListFunctionEventInvokeConfigsBinding = new SmithyOperationBinding<
-                ListFunctionEventInvokeConfigsInput,
-                ListFunctionEventInvokeConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema
-            );
-            this.ListFunctionUrlConfigsBinding = new SmithyOperationBinding<
-                ListFunctionUrlConfigsInput,
-                ListFunctionUrlConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema
-            );
-            this.ListFunctionVersionsByCapacityProviderBinding = new SmithyOperationBinding<
-                ListFunctionVersionsByCapacityProviderInput,
-                ListFunctionVersionsByCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionVersionsByCapacityProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListFunctionVersionsByCapacityProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionVersionsByCapacityProviderSchema
-                    .Schema
-            );
-            this.ListFunctionsBinding = new SmithyOperationBinding<
-                ListFunctionsInput,
-                ListFunctionsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema
-            );
-            this.ListFunctionsByCodeSigningConfigBinding = new SmithyOperationBinding<
-                ListFunctionsByCodeSigningConfigInput,
-                ListFunctionsByCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionsByCodeSigningConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListFunctionsByCodeSigningConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsByCodeSigningConfigSchema.Schema
-            );
-            this.ListLayerVersionsBinding = new SmithyOperationBinding<
-                ListLayerVersionsInput,
-                ListLayerVersionsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema
-            );
-            this.ListLayersBinding = new SmithyOperationBinding<ListLayersInput, ListLayersOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema
-            );
-            this.ListProvisionedConcurrencyConfigsBinding = new SmithyOperationBinding<
-                ListProvisionedConcurrencyConfigsInput,
-                ListProvisionedConcurrencyConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListProvisionedConcurrencyConfigsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListProvisionedConcurrencyConfigsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListProvisionedConcurrencyConfigsSchema.Schema
-            );
-            this.ListTagsBinding = new SmithyOperationBinding<ListTagsInput, ListTagsOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema
-            );
-            this.ListVersionsByFunctionBinding = new SmithyOperationBinding<
-                ListVersionsByFunctionInput,
-                ListVersionsByFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema
-            );
-            this.PublishLayerVersionBinding = new SmithyOperationBinding<
-                PublishLayerVersionInput,
-                PublishLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema
-            );
-            this.PublishVersionBinding = new SmithyOperationBinding<
-                PublishVersionInput,
-                PublishVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema
-            );
-            this.PutFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                PutFunctionCodeSigningConfigInput,
-                PutFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema
-            );
-            this.PutFunctionConcurrencyBinding = new SmithyOperationBinding<
-                PutFunctionConcurrencyInput,
-                PutFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema
-            );
-            this.PutFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                PutFunctionEventInvokeConfigInput,
-                PutFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema
-            );
-            this.PutFunctionRecursionConfigBinding = new SmithyOperationBinding<
-                PutFunctionRecursionConfigInput,
-                PutFunctionRecursionConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema
-            );
-            this.PutFunctionScalingConfigBinding = new SmithyOperationBinding<
-                PutFunctionScalingConfigInput,
-                PutFunctionScalingConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema
-            );
-            this.PutProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                PutProvisionedConcurrencyConfigInput,
-                PutProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .PutProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .PutProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutRuntimeManagementConfigBinding = new SmithyOperationBinding<
-                PutRuntimeManagementConfigInput,
-                PutRuntimeManagementConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema
-            );
-            this.RemoveLayerVersionPermissionBinding = new SmithyOperationBinding<
-                RemoveLayerVersionPermissionInput,
-                RemoveLayerVersionPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SendDurableExecutionCallbackFailureBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackFailureInput,
-                SendDurableExecutionCallbackFailureOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackFailureSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackFailureSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackFailureSchema
-                    .Schema
-            );
-            this.SendDurableExecutionCallbackHeartbeatBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackHeartbeatInput,
-                SendDurableExecutionCallbackHeartbeatOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackHeartbeatSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackHeartbeatSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackHeartbeatSchema
-                    .Schema
-            );
-            this.SendDurableExecutionCallbackSuccessBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackSuccessInput,
-                SendDurableExecutionCallbackSuccessOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackSuccessSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackSuccessSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackSuccessSchema
-                    .Schema
-            );
-            this.StopDurableExecutionBinding = new SmithyOperationBinding<
-                StopDurableExecutionInput,
-                StopDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAliasBinding = new SmithyOperationBinding<
-                UpdateAliasInput,
-                UpdateAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema
-            );
-            this.UpdateCapacityProviderBinding = new SmithyOperationBinding<
-                UpdateCapacityProviderInput,
-                UpdateCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema
-            );
-            this.UpdateCodeSigningConfigBinding = new SmithyOperationBinding<
-                UpdateCodeSigningConfigInput,
-                UpdateCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema
-            );
-            this.UpdateEventSourceMappingBinding = new SmithyOperationBinding<
-                UpdateEventSourceMappingInput,
-                UpdateEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema
-            );
-            this.UpdateFunctionCodeBinding = new SmithyOperationBinding<
-                UpdateFunctionCodeInput,
-                UpdateFunctionCodeOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema
-            );
-            this.UpdateFunctionConfigurationBinding = new SmithyOperationBinding<
-                UpdateFunctionConfigurationInput,
-                UpdateFunctionConfigurationOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema
-            );
-            this.UpdateFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                UpdateFunctionEventInvokeConfigInput,
-                UpdateFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .UpdateFunctionEventInvokeConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .UpdateFunctionEventInvokeConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionEventInvokeConfigSchema.Schema
-            );
-            this.UpdateFunctionUrlConfigBinding = new SmithyOperationBinding<
-                UpdateFunctionUrlConfigInput,
-                UpdateFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AWSGirApiServiceClient(
-        SmithyClientRuntime runtime,
-        AWSGirApiServiceClientConfig? config = null
-    )
-    {
-        config ??= new AWSGirApiServiceClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema,
-            runtime,
-            config,
-            static () => new RestJson1Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AddLayerVersionPermissionBinding = new SmithyOperationBinding<
-                AddLayerVersionPermissionInput,
-                AddLayerVersionPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.AddLayerVersionPermissionSchema.Schema
-            );
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.AddPermissionSchema.Schema
-            );
-            this.CheckpointDurableExecutionBinding = new SmithyOperationBinding<
-                CheckpointDurableExecutionInput,
-                CheckpointDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CheckpointDurableExecutionSchema.Schema
-            );
-            this.CreateAliasBinding = new SmithyOperationBinding<
-                CreateAliasInput,
-                CreateAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateAliasSchema.Schema
-            );
-            this.CreateCapacityProviderBinding = new SmithyOperationBinding<
-                CreateCapacityProviderInput,
-                CreateCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCapacityProviderSchema.Schema
-            );
-            this.CreateCodeSigningConfigBinding = new SmithyOperationBinding<
-                CreateCodeSigningConfigInput,
-                CreateCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateCodeSigningConfigSchema.Schema
-            );
-            this.CreateEventSourceMappingBinding = new SmithyOperationBinding<
-                CreateEventSourceMappingInput,
-                CreateEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateEventSourceMappingSchema.Schema
-            );
-            this.CreateFunctionBinding = new SmithyOperationBinding<
-                CreateFunctionInput,
-                CreateFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionSchema.Schema
-            );
-            this.CreateFunctionUrlConfigBinding = new SmithyOperationBinding<
-                CreateFunctionUrlConfigInput,
-                CreateFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.CreateFunctionUrlConfigSchema.Schema
-            );
-            this.DeleteAliasBinding = new SmithyOperationBinding<
-                DeleteAliasInput,
-                DeleteAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteAliasSchema.Schema
-            );
-            this.DeleteCapacityProviderBinding = new SmithyOperationBinding<
-                DeleteCapacityProviderInput,
-                DeleteCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCapacityProviderSchema.Schema
-            );
-            this.DeleteCodeSigningConfigBinding = new SmithyOperationBinding<
-                DeleteCodeSigningConfigInput,
-                DeleteCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteCodeSigningConfigSchema.Schema
-            );
-            this.DeleteEventSourceMappingBinding = new SmithyOperationBinding<
-                DeleteEventSourceMappingInput,
-                DeleteEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteEventSourceMappingSchema.Schema
-            );
-            this.DeleteFunctionBinding = new SmithyOperationBinding<
-                DeleteFunctionInput,
-                DeleteFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionSchema.Schema
-            );
-            this.DeleteFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionCodeSigningConfigInput,
-                DeleteFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteFunctionCodeSigningConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteFunctionCodeSigningConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionCodeSigningConfigSchema.Schema
-            );
-            this.DeleteFunctionConcurrencyBinding = new SmithyOperationBinding<
-                DeleteFunctionConcurrencyInput,
-                DeleteFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionConcurrencySchema.Schema
-            );
-            this.DeleteFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionEventInvokeConfigInput,
-                DeleteFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteFunctionEventInvokeConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteFunctionEventInvokeConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionEventInvokeConfigSchema.Schema
-            );
-            this.DeleteFunctionUrlConfigBinding = new SmithyOperationBinding<
-                DeleteFunctionUrlConfigInput,
-                DeleteFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteFunctionUrlConfigSchema.Schema
-            );
-            this.DeleteLayerVersionBinding = new SmithyOperationBinding<
-                DeleteLayerVersionInput,
-                DeleteLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteLayerVersionSchema.Schema
-            );
-            this.DeleteProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                DeleteProvisionedConcurrencyConfigInput,
-                DeleteProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .DeleteProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .DeleteProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.GetAccountSettingsBinding = new SmithyOperationBinding<
-                GetAccountSettingsInput,
-                GetAccountSettingsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetAccountSettingsSchema.Schema
-            );
-            this.GetAliasBinding = new SmithyOperationBinding<GetAliasInput, GetAliasOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetAliasSchema.Schema
-            );
-            this.GetCapacityProviderBinding = new SmithyOperationBinding<
-                GetCapacityProviderInput,
-                GetCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetCapacityProviderSchema.Schema
-            );
-            this.GetCodeSigningConfigBinding = new SmithyOperationBinding<
-                GetCodeSigningConfigInput,
-                GetCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetCodeSigningConfigSchema.Schema
-            );
-            this.GetDurableExecutionBinding = new SmithyOperationBinding<
-                GetDurableExecutionInput,
-                GetDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionSchema.Schema
-            );
-            this.GetDurableExecutionHistoryBinding = new SmithyOperationBinding<
-                GetDurableExecutionHistoryInput,
-                GetDurableExecutionHistoryOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionHistorySchema.Schema
-            );
-            this.GetDurableExecutionStateBinding = new SmithyOperationBinding<
-                GetDurableExecutionStateInput,
-                GetDurableExecutionStateOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetDurableExecutionStateSchema.Schema
-            );
-            this.GetEventSourceMappingBinding = new SmithyOperationBinding<
-                GetEventSourceMappingInput,
-                GetEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetEventSourceMappingSchema.Schema
-            );
-            this.GetFunctionBinding = new SmithyOperationBinding<
-                GetFunctionInput,
-                GetFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionSchema.Schema
-            );
-            this.GetFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                GetFunctionCodeSigningConfigInput,
-                GetFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionCodeSigningConfigSchema.Schema
-            );
-            this.GetFunctionConcurrencyBinding = new SmithyOperationBinding<
-                GetFunctionConcurrencyInput,
-                GetFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConcurrencySchema.Schema
-            );
-            this.GetFunctionConfigurationBinding = new SmithyOperationBinding<
-                GetFunctionConfigurationInput,
-                GetFunctionConfigurationOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionConfigurationSchema.Schema
-            );
-            this.GetFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                GetFunctionEventInvokeConfigInput,
-                GetFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionEventInvokeConfigSchema.Schema
-            );
-            this.GetFunctionRecursionConfigBinding = new SmithyOperationBinding<
-                GetFunctionRecursionConfigInput,
-                GetFunctionRecursionConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionRecursionConfigSchema.Schema
-            );
-            this.GetFunctionScalingConfigBinding = new SmithyOperationBinding<
-                GetFunctionScalingConfigInput,
-                GetFunctionScalingConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionScalingConfigSchema.Schema
-            );
-            this.GetFunctionUrlConfigBinding = new SmithyOperationBinding<
-                GetFunctionUrlConfigInput,
-                GetFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetFunctionUrlConfigSchema.Schema
-            );
-            this.GetLayerVersionBinding = new SmithyOperationBinding<
-                GetLayerVersionInput,
-                GetLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionSchema.Schema
-            );
-            this.GetLayerVersionByArnBinding = new SmithyOperationBinding<
-                GetLayerVersionByArnInput,
-                GetLayerVersionByArnOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionByArnSchema.Schema
-            );
-            this.GetLayerVersionPolicyBinding = new SmithyOperationBinding<
-                GetLayerVersionPolicyInput,
-                GetLayerVersionPolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetLayerVersionPolicySchema.Schema
-            );
-            this.GetPolicyBinding = new SmithyOperationBinding<GetPolicyInput, GetPolicyOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetPolicySchema.Schema
-            );
-            this.GetProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                GetProvisionedConcurrencyConfigInput,
-                GetProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .GetProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .GetProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetRuntimeManagementConfigBinding = new SmithyOperationBinding<
-                GetRuntimeManagementConfigInput,
-                GetRuntimeManagementConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.GetRuntimeManagementConfigSchema.Schema
-            );
-            this.InvokeBinding = new SmithyOperationBinding<InvokeInput, InvokeOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeSchema.Schema
-            );
-            this.InvokeAsyncBinding = new SmithyOperationBinding<
-                InvokeAsyncInput,
-                InvokeAsyncOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeAsyncSchema.Schema
-            );
-            this.InvokeWithResponseStreamBinding = new SmithyOperationBinding<
-                InvokeWithResponseStreamInput,
-                InvokeWithResponseStreamOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.InvokeWithResponseStreamSchema.Schema
-            );
-            this.ListAliasesBinding = new SmithyOperationBinding<
-                ListAliasesInput,
-                ListAliasesOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListAliasesSchema.Schema
-            );
-            this.ListCapacityProvidersBinding = new SmithyOperationBinding<
-                ListCapacityProvidersInput,
-                ListCapacityProvidersOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListCapacityProvidersSchema.Schema
-            );
-            this.ListCodeSigningConfigsBinding = new SmithyOperationBinding<
-                ListCodeSigningConfigsInput,
-                ListCodeSigningConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListCodeSigningConfigsSchema.Schema
-            );
-            this.ListDurableExecutionsByFunctionBinding = new SmithyOperationBinding<
-                ListDurableExecutionsByFunctionInput,
-                ListDurableExecutionsByFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListDurableExecutionsByFunctionSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListDurableExecutionsByFunctionSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListDurableExecutionsByFunctionSchema.Schema
-            );
-            this.ListEventSourceMappingsBinding = new SmithyOperationBinding<
-                ListEventSourceMappingsInput,
-                ListEventSourceMappingsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListEventSourceMappingsSchema.Schema
-            );
-            this.ListFunctionEventInvokeConfigsBinding = new SmithyOperationBinding<
-                ListFunctionEventInvokeConfigsInput,
-                ListFunctionEventInvokeConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionEventInvokeConfigsSchema.Schema
-            );
-            this.ListFunctionUrlConfigsBinding = new SmithyOperationBinding<
-                ListFunctionUrlConfigsInput,
-                ListFunctionUrlConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionUrlConfigsSchema.Schema
-            );
-            this.ListFunctionVersionsByCapacityProviderBinding = new SmithyOperationBinding<
-                ListFunctionVersionsByCapacityProviderInput,
-                ListFunctionVersionsByCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionVersionsByCapacityProviderSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListFunctionVersionsByCapacityProviderSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionVersionsByCapacityProviderSchema
-                    .Schema
-            );
-            this.ListFunctionsBinding = new SmithyOperationBinding<
-                ListFunctionsInput,
-                ListFunctionsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsSchema.Schema
-            );
-            this.ListFunctionsByCodeSigningConfigBinding = new SmithyOperationBinding<
-                ListFunctionsByCodeSigningConfigInput,
-                ListFunctionsByCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListFunctionsByCodeSigningConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListFunctionsByCodeSigningConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListFunctionsByCodeSigningConfigSchema.Schema
-            );
-            this.ListLayerVersionsBinding = new SmithyOperationBinding<
-                ListLayerVersionsInput,
-                ListLayerVersionsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayerVersionsSchema.Schema
-            );
-            this.ListLayersBinding = new SmithyOperationBinding<ListLayersInput, ListLayersOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListLayersSchema.Schema
-            );
-            this.ListProvisionedConcurrencyConfigsBinding = new SmithyOperationBinding<
-                ListProvisionedConcurrencyConfigsInput,
-                ListProvisionedConcurrencyConfigsOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .ListProvisionedConcurrencyConfigsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .ListProvisionedConcurrencyConfigsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListProvisionedConcurrencyConfigsSchema.Schema
-            );
-            this.ListTagsBinding = new SmithyOperationBinding<ListTagsInput, ListTagsOutput>(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListTagsSchema.Schema
-            );
-            this.ListVersionsByFunctionBinding = new SmithyOperationBinding<
-                ListVersionsByFunctionInput,
-                ListVersionsByFunctionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.ListVersionsByFunctionSchema.Schema
-            );
-            this.PublishLayerVersionBinding = new SmithyOperationBinding<
-                PublishLayerVersionInput,
-                PublishLayerVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PublishLayerVersionSchema.Schema
-            );
-            this.PublishVersionBinding = new SmithyOperationBinding<
-                PublishVersionInput,
-                PublishVersionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PublishVersionSchema.Schema
-            );
-            this.PutFunctionCodeSigningConfigBinding = new SmithyOperationBinding<
-                PutFunctionCodeSigningConfigInput,
-                PutFunctionCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionCodeSigningConfigSchema.Schema
-            );
-            this.PutFunctionConcurrencyBinding = new SmithyOperationBinding<
-                PutFunctionConcurrencyInput,
-                PutFunctionConcurrencyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionConcurrencySchema.Schema
-            );
-            this.PutFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                PutFunctionEventInvokeConfigInput,
-                PutFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionEventInvokeConfigSchema.Schema
-            );
-            this.PutFunctionRecursionConfigBinding = new SmithyOperationBinding<
-                PutFunctionRecursionConfigInput,
-                PutFunctionRecursionConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionRecursionConfigSchema.Schema
-            );
-            this.PutFunctionScalingConfigBinding = new SmithyOperationBinding<
-                PutFunctionScalingConfigInput,
-                PutFunctionScalingConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutFunctionScalingConfigSchema.Schema
-            );
-            this.PutProvisionedConcurrencyConfigBinding = new SmithyOperationBinding<
-                PutProvisionedConcurrencyConfigInput,
-                PutProvisionedConcurrencyConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .PutProvisionedConcurrencyConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .PutProvisionedConcurrencyConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutProvisionedConcurrencyConfigSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutRuntimeManagementConfigBinding = new SmithyOperationBinding<
-                PutRuntimeManagementConfigInput,
-                PutRuntimeManagementConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.PutRuntimeManagementConfigSchema.Schema
-            );
-            this.RemoveLayerVersionPermissionBinding = new SmithyOperationBinding<
-                RemoveLayerVersionPermissionInput,
-                RemoveLayerVersionPermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.RemoveLayerVersionPermissionSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SendDurableExecutionCallbackFailureBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackFailureInput,
-                SendDurableExecutionCallbackFailureOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackFailureSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackFailureSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackFailureSchema
-                    .Schema
-            );
-            this.SendDurableExecutionCallbackHeartbeatBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackHeartbeatInput,
-                SendDurableExecutionCallbackHeartbeatOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackHeartbeatSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackHeartbeatSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackHeartbeatSchema
-                    .Schema
-            );
-            this.SendDurableExecutionCallbackSuccessBinding = new SmithyOperationBinding<
-                SendDurableExecutionCallbackSuccessInput,
-                SendDurableExecutionCallbackSuccessOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackSuccessSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .SendDurableExecutionCallbackSuccessSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .SendDurableExecutionCallbackSuccessSchema
-                    .Schema
-            );
-            this.StopDurableExecutionBinding = new SmithyOperationBinding<
-                StopDurableExecutionInput,
-                StopDurableExecutionOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.StopDurableExecutionSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAliasBinding = new SmithyOperationBinding<
-                UpdateAliasInput,
-                UpdateAliasOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateAliasSchema.Schema
-            );
-            this.UpdateCapacityProviderBinding = new SmithyOperationBinding<
-                UpdateCapacityProviderInput,
-                UpdateCapacityProviderOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCapacityProviderSchema.Schema
-            );
-            this.UpdateCodeSigningConfigBinding = new SmithyOperationBinding<
-                UpdateCodeSigningConfigInput,
-                UpdateCodeSigningConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateCodeSigningConfigSchema.Schema
-            );
-            this.UpdateEventSourceMappingBinding = new SmithyOperationBinding<
-                UpdateEventSourceMappingInput,
-                UpdateEventSourceMappingOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateEventSourceMappingSchema.Schema
-            );
-            this.UpdateFunctionCodeBinding = new SmithyOperationBinding<
-                UpdateFunctionCodeInput,
-                UpdateFunctionCodeOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionCodeSchema.Schema
-            );
-            this.UpdateFunctionConfigurationBinding = new SmithyOperationBinding<
-                UpdateFunctionConfigurationInput,
-                UpdateFunctionConfigurationOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionConfigurationSchema.Schema
-            );
-            this.UpdateFunctionEventInvokeConfigBinding = new SmithyOperationBinding<
-                UpdateFunctionEventInvokeConfigInput,
-                UpdateFunctionEventInvokeConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Lambda
-                    .Schemas
-                    .UpdateFunctionEventInvokeConfigSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Lambda
-                        .Schemas
-                        .UpdateFunctionEventInvokeConfigSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionEventInvokeConfigSchema.Schema
-            );
-            this.UpdateFunctionUrlConfigBinding = new SmithyOperationBinding<
-                UpdateFunctionUrlConfigInput,
-                UpdateFunctionUrlConfigOutput
-            >(
-                global::Com.Amazonaws.Lambda.Schemas.AWSGirApiServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Lambda.Schemas.UpdateFunctionUrlConfigSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AWSGirApiServiceClientConfig WithEndpoint(
@@ -9905,9 +6379,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
         "aws.auth#sigv4",
     };
 
-    private static string DefaultIdempotencyToken() => Guid.NewGuid().ToString();
-
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -9943,7 +6415,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddLayerVersionPermissionBinding, input, cancellationToken);
+        return AddLayerVersionPermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10008,7 +6480,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddPermissionBinding, input, cancellationToken);
+        return AddPermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10031,8 +6503,11 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        input = input with { ClientToken = input.ClientToken ?? this.idempotencyTokenProvider() };
-        return runtime.InvokeAsync(CheckpointDurableExecutionBinding, input, cancellationToken);
+        input = input with
+        {
+            ClientToken = input.ClientToken ?? serviceClient.CreateIdempotencyToken(),
+        };
+        return CheckpointDurableExecutionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10069,7 +6544,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateAliasBinding, input, cancellationToken);
+        return CreateAliasOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10081,7 +6556,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateCapacityProviderBinding, input, cancellationToken);
+        return CreateCapacityProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10096,7 +6571,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateCodeSigningConfigBinding, input, cancellationToken);
+        return CreateCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10262,7 +6737,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateEventSourceMappingBinding, input, cancellationToken);
+        return CreateEventSourceMappingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10354,7 +6829,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateFunctionBinding, input, cancellationToken);
+        return CreateFunctionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10367,7 +6842,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateFunctionUrlConfigBinding, input, cancellationToken);
+        return CreateFunctionUrlConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10392,7 +6867,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteAliasBinding, input, cancellationToken);
+        return DeleteAliasOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10405,7 +6880,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteCapacityProviderBinding, input, cancellationToken);
+        return DeleteCapacityProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10418,7 +6893,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteCodeSigningConfigBinding, input, cancellationToken);
+        return DeleteCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10453,7 +6928,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteEventSourceMappingBinding, input, cancellationToken);
+        return DeleteEventSourceMappingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10490,7 +6965,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteFunctionBinding, input, cancellationToken);
+        return DeleteFunctionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10502,11 +6977,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteFunctionCodeSigningConfigBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteFunctionCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10530,7 +7001,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteFunctionConcurrencyBinding, input, cancellationToken);
+        return DeleteFunctionConcurrencyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10559,11 +7030,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteFunctionEventInvokeConfigBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteFunctionEventInvokeConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10576,7 +7043,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteFunctionUrlConfigBinding, input, cancellationToken);
+        return DeleteFunctionUrlConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10603,7 +7070,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteLayerVersionBinding, input, cancellationToken);
+        return DeleteLayerVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10627,11 +7094,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteProvisionedConcurrencyConfigBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteProvisionedConcurrencyConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10645,7 +7108,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteResourcePolicyBinding, input, cancellationToken);
+        return DeleteResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10674,7 +7137,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAccountSettingsBinding, input, cancellationToken);
+        return GetAccountSettingsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10702,7 +7165,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetAliasBinding, input, cancellationToken);
+        return GetAliasOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10715,7 +7178,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetCapacityProviderBinding, input, cancellationToken);
+        return GetCapacityProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10727,7 +7190,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetCodeSigningConfigBinding, input, cancellationToken);
+        return GetCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10742,7 +7205,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDurableExecutionBinding, input, cancellationToken);
+        return GetDurableExecutionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10764,7 +7227,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDurableExecutionHistoryBinding, input, cancellationToken);
+        return GetDurableExecutionHistoryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10854,7 +7317,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDurableExecutionStateBinding, input, cancellationToken);
+        return GetDurableExecutionStateOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10950,7 +7413,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetEventSourceMappingBinding, input, cancellationToken);
+        return GetEventSourceMappingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10979,7 +7442,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionBinding, input, cancellationToken);
+        return GetFunctionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11138,7 +7601,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionCodeSigningConfigBinding, input, cancellationToken);
+        return GetFunctionCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11166,7 +7629,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionConcurrencyBinding, input, cancellationToken);
+        return GetFunctionConcurrencyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11200,7 +7663,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionConfigurationBinding, input, cancellationToken);
+        return GetFunctionConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11389,7 +7852,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionEventInvokeConfigBinding, input, cancellationToken);
+        return GetFunctionEventInvokeConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11403,7 +7866,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionRecursionConfigBinding, input, cancellationToken);
+        return GetFunctionRecursionConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11415,7 +7878,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionScalingConfigBinding, input, cancellationToken);
+        return GetFunctionScalingConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11427,7 +7890,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetFunctionUrlConfigBinding, input, cancellationToken);
+        return GetFunctionUrlConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11456,7 +7919,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLayerVersionBinding, input, cancellationToken);
+        return GetLayerVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11485,7 +7948,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLayerVersionByArnBinding, input, cancellationToken);
+        return GetLayerVersionByArnOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11499,7 +7962,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLayerVersionPolicyBinding, input, cancellationToken);
+        return GetLayerVersionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11528,7 +7991,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetPolicyBinding, input, cancellationToken);
+        return GetPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11570,11 +8033,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetProvisionedConcurrencyConfigBinding,
-            input,
-            cancellationToken
-        );
+        return GetProvisionedConcurrencyConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11588,7 +8047,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetResourcePolicyBinding, input, cancellationToken);
+        return GetResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11604,7 +8063,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetRuntimeManagementConfigBinding, input, cancellationToken);
+        return GetRuntimeManagementConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11702,7 +8161,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(InvokeBinding, input, cancellationToken);
+        return InvokeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11742,7 +8201,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(InvokeAsyncBinding, input, cancellationToken);
+        return InvokeAsyncOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11766,7 +8225,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(InvokeWithResponseStreamBinding, input, cancellationToken);
+        return InvokeWithResponseStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11795,7 +8254,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAliasesBinding, input, cancellationToken);
+        return ListAliasesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11856,7 +8315,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListCapacityProvidersBinding, input, cancellationToken);
+        return ListCapacityProvidersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11919,7 +8378,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListCodeSigningConfigsBinding, input, cancellationToken);
+        return ListCodeSigningConfigsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -11988,11 +8447,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListDurableExecutionsByFunctionBinding,
-            input,
-            cancellationToken
-        );
+        return ListDurableExecutionsByFunctionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12074,7 +8529,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListEventSourceMappingsBinding, input, cancellationToken);
+        return ListEventSourceMappingsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12156,7 +8611,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListFunctionEventInvokeConfigsBinding, input, cancellationToken);
+        return ListFunctionEventInvokeConfigsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12226,7 +8681,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListFunctionUrlConfigsBinding, input, cancellationToken);
+        return ListFunctionUrlConfigsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12286,8 +8741,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListFunctionVersionsByCapacityProviderBinding,
+        return ListFunctionVersionsByCapacityProviderOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -12378,7 +8832,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListFunctionsBinding, input, cancellationToken);
+        return ListFunctionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12462,11 +8916,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListFunctionsByCodeSigningConfigBinding,
-            input,
-            cancellationToken
-        );
+        return ListFunctionsByCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12549,7 +8999,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListLayerVersionsBinding, input, cancellationToken);
+        return ListLayerVersionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12639,7 +9089,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListLayersBinding, input, cancellationToken);
+        return ListLayersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12723,11 +9173,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListProvisionedConcurrencyConfigsBinding,
-            input,
-            cancellationToken
-        );
+        return ListProvisionedConcurrencyConfigsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12804,7 +9250,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsBinding, input, cancellationToken);
+        return ListTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12833,7 +9279,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListVersionsByFunctionBinding, input, cancellationToken);
+        return ListVersionsByFunctionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12919,7 +9365,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PublishLayerVersionBinding, input, cancellationToken);
+        return PublishLayerVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12959,7 +9405,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PublishVersionBinding, input, cancellationToken);
+        return PublishVersionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -12972,7 +9418,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutFunctionCodeSigningConfigBinding, input, cancellationToken);
+        return PutFunctionCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13015,7 +9461,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutFunctionConcurrencyBinding, input, cancellationToken);
+        return PutFunctionConcurrencyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13066,7 +9512,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutFunctionEventInvokeConfigBinding, input, cancellationToken);
+        return PutFunctionEventInvokeConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13094,7 +9540,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutFunctionRecursionConfigBinding, input, cancellationToken);
+        return PutFunctionRecursionConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13108,7 +9554,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutFunctionScalingConfigBinding, input, cancellationToken);
+        return PutFunctionScalingConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13135,11 +9581,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            PutProvisionedConcurrencyConfigBinding,
-            input,
-            cancellationToken
-        );
+        return PutProvisionedConcurrencyConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13167,7 +9609,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutResourcePolicyBinding, input, cancellationToken);
+        return PutResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13180,7 +9622,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRuntimeManagementConfigBinding, input, cancellationToken);
+        return PutRuntimeManagementConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13206,7 +9648,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemoveLayerVersionPermissionBinding, input, cancellationToken);
+        return RemoveLayerVersionPermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13231,7 +9673,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemovePermissionBinding, input, cancellationToken);
+        return RemovePermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13244,11 +9686,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            SendDurableExecutionCallbackFailureBinding,
-            input,
-            cancellationToken
-        );
+        return SendDurableExecutionCallbackFailureOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13261,11 +9699,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            SendDurableExecutionCallbackHeartbeatBinding,
-            input,
-            cancellationToken
-        );
+        return SendDurableExecutionCallbackHeartbeatOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13278,11 +9712,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            SendDurableExecutionCallbackSuccessBinding,
-            input,
-            cancellationToken
-        );
+        return SendDurableExecutionCallbackSuccessOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13297,7 +9727,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StopDurableExecutionBinding, input, cancellationToken);
+        return StopDurableExecutionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13322,7 +9752,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13347,7 +9777,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13375,7 +9805,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateAliasBinding, input, cancellationToken);
+        return UpdateAliasOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13387,7 +9817,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateCapacityProviderBinding, input, cancellationToken);
+        return UpdateCapacityProviderOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13400,7 +9830,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateCodeSigningConfigBinding, input, cancellationToken);
+        return UpdateCodeSigningConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13566,7 +9996,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateEventSourceMappingBinding, input, cancellationToken);
+        return UpdateEventSourceMappingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13623,7 +10053,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateFunctionCodeBinding, input, cancellationToken);
+        return UpdateFunctionCodeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13670,7 +10100,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateFunctionConfigurationBinding, input, cancellationToken);
+        return UpdateFunctionConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13702,11 +10132,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateFunctionEventInvokeConfigBinding,
-            input,
-            cancellationToken
-        );
+        return UpdateFunctionEventInvokeConfigOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -13718,7 +10144,7 @@ public sealed class AWSGirApiServiceClient : IAWSGirApiServiceClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateFunctionUrlConfigBinding, input, cancellationToken);
+        return UpdateFunctionUrlConfigOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

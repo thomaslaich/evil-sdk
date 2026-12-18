@@ -4940,1056 +4940,488 @@ public static class DynamoDB20120810ClientExtensions
 /// </summary>
 public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly Func<string> idempotencyTokenProvider;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         BatchExecuteStatementInput,
         BatchExecuteStatementOutput
-    > BatchExecuteStatementBinding;
-    private readonly SmithyOperationBinding<
-        BatchGetItemInput,
-        BatchGetItemOutput
-    > BatchGetItemBinding;
-    private readonly SmithyOperationBinding<
+    > BatchExecuteStatementOperation;
+    private readonly ClientOperation<BatchGetItemInput, BatchGetItemOutput> BatchGetItemOperation;
+    private readonly ClientOperation<
         BatchWriteItemInput,
         BatchWriteItemOutput
-    > BatchWriteItemBinding;
-    private readonly SmithyOperationBinding<
-        CreateBackupInput,
-        CreateBackupOutput
-    > CreateBackupBinding;
-    private readonly SmithyOperationBinding<
+    > BatchWriteItemOperation;
+    private readonly ClientOperation<CreateBackupInput, CreateBackupOutput> CreateBackupOperation;
+    private readonly ClientOperation<
         CreateGlobalTableInput,
         CreateGlobalTableOutput
-    > CreateGlobalTableBinding;
-    private readonly SmithyOperationBinding<CreateTableInput, CreateTableOutput> CreateTableBinding;
-    private readonly SmithyOperationBinding<
-        DeleteBackupInput,
-        DeleteBackupOutput
-    > DeleteBackupBinding;
-    private readonly SmithyOperationBinding<DeleteItemInput, DeleteItemOutput> DeleteItemBinding;
-    private readonly SmithyOperationBinding<
+    > CreateGlobalTableOperation;
+    private readonly ClientOperation<CreateTableInput, CreateTableOutput> CreateTableOperation;
+    private readonly ClientOperation<DeleteBackupInput, DeleteBackupOutput> DeleteBackupOperation;
+    private readonly ClientOperation<DeleteItemInput, DeleteItemOutput> DeleteItemOperation;
+    private readonly ClientOperation<
         DeleteResourcePolicyInput,
         DeleteResourcePolicyOutput
-    > DeleteResourcePolicyBinding;
-    private readonly SmithyOperationBinding<DeleteTableInput, DeleteTableOutput> DeleteTableBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteResourcePolicyOperation;
+    private readonly ClientOperation<DeleteTableInput, DeleteTableOutput> DeleteTableOperation;
+    private readonly ClientOperation<
         DescribeBackupInput,
         DescribeBackupOutput
-    > DescribeBackupBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeBackupOperation;
+    private readonly ClientOperation<
         DescribeContinuousBackupsInput,
         DescribeContinuousBackupsOutput
-    > DescribeContinuousBackupsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeContinuousBackupsOperation;
+    private readonly ClientOperation<
         DescribeContributorInsightsInput,
         DescribeContributorInsightsOutput
-    > DescribeContributorInsightsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeContributorInsightsOperation;
+    private readonly ClientOperation<
         DescribeEndpointsInput,
         DescribeEndpointsOutput
-    > DescribeEndpointsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeEndpointsOperation;
+    private readonly ClientOperation<
         DescribeExportInput,
         DescribeExportOutput
-    > DescribeExportBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeExportOperation;
+    private readonly ClientOperation<
         DescribeGlobalTableInput,
         DescribeGlobalTableOutput
-    > DescribeGlobalTableBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeGlobalTableOperation;
+    private readonly ClientOperation<
         DescribeGlobalTableSettingsInput,
         DescribeGlobalTableSettingsOutput
-    > DescribeGlobalTableSettingsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeGlobalTableSettingsOperation;
+    private readonly ClientOperation<
         DescribeImportInput,
         DescribeImportOutput
-    > DescribeImportBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeImportOperation;
+    private readonly ClientOperation<
         DescribeKinesisStreamingDestinationInput,
         DescribeKinesisStreamingDestinationOutput
-    > DescribeKinesisStreamingDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeKinesisStreamingDestinationOperation;
+    private readonly ClientOperation<
         DescribeLimitsInput,
         DescribeLimitsOutput
-    > DescribeLimitsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeLimitsOperation;
+    private readonly ClientOperation<
         DescribeTableInput,
         DescribeTableOutput
-    > DescribeTableBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeTableOperation;
+    private readonly ClientOperation<
         DescribeTableReplicaAutoScalingInput,
         DescribeTableReplicaAutoScalingOutput
-    > DescribeTableReplicaAutoScalingBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeTableReplicaAutoScalingOperation;
+    private readonly ClientOperation<
         DescribeTimeToLiveInput,
         DescribeTimeToLiveOutput
-    > DescribeTimeToLiveBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeTimeToLiveOperation;
+    private readonly ClientOperation<
         DisableKinesisStreamingDestinationInput,
         DisableKinesisStreamingDestinationOutput
-    > DisableKinesisStreamingDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > DisableKinesisStreamingDestinationOperation;
+    private readonly ClientOperation<
         EnableKinesisStreamingDestinationInput,
         EnableKinesisStreamingDestinationOutput
-    > EnableKinesisStreamingDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > EnableKinesisStreamingDestinationOperation;
+    private readonly ClientOperation<
         ExecuteStatementInput,
         ExecuteStatementOutput
-    > ExecuteStatementBinding;
-    private readonly SmithyOperationBinding<
+    > ExecuteStatementOperation;
+    private readonly ClientOperation<
         ExecuteTransactionInput,
         ExecuteTransactionOutput
-    > ExecuteTransactionBinding;
-    private readonly SmithyOperationBinding<
+    > ExecuteTransactionOperation;
+    private readonly ClientOperation<
         ExportTableToPointInTimeInput,
         ExportTableToPointInTimeOutput
-    > ExportTableToPointInTimeBinding;
-    private readonly SmithyOperationBinding<GetItemInput, GetItemOutput> GetItemBinding;
-    private readonly SmithyOperationBinding<
+    > ExportTableToPointInTimeOperation;
+    private readonly ClientOperation<GetItemInput, GetItemOutput> GetItemOperation;
+    private readonly ClientOperation<
         GetResourcePolicyInput,
         GetResourcePolicyOutput
-    > GetResourcePolicyBinding;
-    private readonly SmithyOperationBinding<ImportTableInput, ImportTableOutput> ImportTableBinding;
-    private readonly SmithyOperationBinding<ListBackupsInput, ListBackupsOutput> ListBackupsBinding;
-    private readonly SmithyOperationBinding<
+    > GetResourcePolicyOperation;
+    private readonly ClientOperation<ImportTableInput, ImportTableOutput> ImportTableOperation;
+    private readonly ClientOperation<ListBackupsInput, ListBackupsOutput> ListBackupsOperation;
+    private readonly ClientOperation<
         ListContributorInsightsInput,
         ListContributorInsightsOutput
-    > ListContributorInsightsBinding;
-    private readonly SmithyOperationBinding<ListExportsInput, ListExportsOutput> ListExportsBinding;
-    private readonly SmithyOperationBinding<
+    > ListContributorInsightsOperation;
+    private readonly ClientOperation<ListExportsInput, ListExportsOutput> ListExportsOperation;
+    private readonly ClientOperation<
         ListGlobalTablesInput,
         ListGlobalTablesOutput
-    > ListGlobalTablesBinding;
-    private readonly SmithyOperationBinding<ListImportsInput, ListImportsOutput> ListImportsBinding;
-    private readonly SmithyOperationBinding<ListTablesInput, ListTablesOutput> ListTablesBinding;
-    private readonly SmithyOperationBinding<
+    > ListGlobalTablesOperation;
+    private readonly ClientOperation<ListImportsInput, ListImportsOutput> ListImportsOperation;
+    private readonly ClientOperation<ListTablesInput, ListTablesOutput> ListTablesOperation;
+    private readonly ClientOperation<
         ListTagsOfResourceInput,
         ListTagsOfResourceOutput
-    > ListTagsOfResourceBinding;
-    private readonly SmithyOperationBinding<PutItemInput, PutItemOutput> PutItemBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsOfResourceOperation;
+    private readonly ClientOperation<PutItemInput, PutItemOutput> PutItemOperation;
+    private readonly ClientOperation<
         PutResourcePolicyInput,
         PutResourcePolicyOutput
-    > PutResourcePolicyBinding;
-    private readonly SmithyOperationBinding<QueryInput, QueryOutput> QueryBinding;
-    private readonly SmithyOperationBinding<
+    > PutResourcePolicyOperation;
+    private readonly ClientOperation<QueryInput, QueryOutput> QueryOperation;
+    private readonly ClientOperation<
         RestoreTableFromBackupInput,
         RestoreTableFromBackupOutput
-    > RestoreTableFromBackupBinding;
-    private readonly SmithyOperationBinding<
+    > RestoreTableFromBackupOperation;
+    private readonly ClientOperation<
         RestoreTableToPointInTimeInput,
         RestoreTableToPointInTimeOutput
-    > RestoreTableToPointInTimeBinding;
-    private readonly SmithyOperationBinding<ScanInput, ScanOutput> ScanBinding;
-    private readonly SmithyOperationBinding<
+    > RestoreTableToPointInTimeOperation;
+    private readonly ClientOperation<ScanInput, ScanOutput> ScanOperation;
+    private readonly ClientOperation<
         SearchVectorsInput,
         SearchVectorsOutput
-    > SearchVectorsBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > SearchVectorsOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<
         TransactGetItemsInput,
         TransactGetItemsOutput
-    > TransactGetItemsBinding;
-    private readonly SmithyOperationBinding<
+    > TransactGetItemsOperation;
+    private readonly ClientOperation<
         TransactWriteItemsInput,
         TransactWriteItemsOutput
-    > TransactWriteItemsBinding;
-    private readonly SmithyOperationBinding<
+    > TransactWriteItemsOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<
         UpdateContinuousBackupsInput,
         UpdateContinuousBackupsOutput
-    > UpdateContinuousBackupsBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateContinuousBackupsOperation;
+    private readonly ClientOperation<
         UpdateContributorInsightsInput,
         UpdateContributorInsightsOutput
-    > UpdateContributorInsightsBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateContributorInsightsOperation;
+    private readonly ClientOperation<
         UpdateGlobalTableInput,
         UpdateGlobalTableOutput
-    > UpdateGlobalTableBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateGlobalTableOperation;
+    private readonly ClientOperation<
         UpdateGlobalTableSettingsInput,
         UpdateGlobalTableSettingsOutput
-    > UpdateGlobalTableSettingsBinding;
-    private readonly SmithyOperationBinding<UpdateItemInput, UpdateItemOutput> UpdateItemBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateGlobalTableSettingsOperation;
+    private readonly ClientOperation<UpdateItemInput, UpdateItemOutput> UpdateItemOperation;
+    private readonly ClientOperation<
         UpdateKinesisStreamingDestinationInput,
         UpdateKinesisStreamingDestinationOutput
-    > UpdateKinesisStreamingDestinationBinding;
-    private readonly SmithyOperationBinding<UpdateTableInput, UpdateTableOutput> UpdateTableBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateKinesisStreamingDestinationOperation;
+    private readonly ClientOperation<UpdateTableInput, UpdateTableOutput> UpdateTableOperation;
+    private readonly ClientOperation<
         UpdateTableReplicaAutoScalingInput,
         UpdateTableReplicaAutoScalingOutput
-    > UpdateTableReplicaAutoScalingBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateTableReplicaAutoScalingOperation;
+    private readonly ClientOperation<
         UpdateTimeToLiveInput,
         UpdateTimeToLiveOutput
-    > UpdateTimeToLiveBinding;
+    > UpdateTimeToLiveOperation;
 
     public DynamoDB20120810Client(Uri endpoint, DynamoDB20120810ClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public DynamoDB20120810Client(DynamoDB20120810ClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema,
-            config,
-            static () => new AwsJson10Protocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new DynamoDB20120810EndpointResolver(
-                config,
-                endpoint
-            ),
-            serviceInterceptors: ServiceInterceptors(config)
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.BatchExecuteStatementBinding = new SmithyOperationBinding<
-                BatchExecuteStatementInput,
-                BatchExecuteStatementOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema
-            );
-            this.BatchGetItemBinding = new SmithyOperationBinding<
-                BatchGetItemInput,
-                BatchGetItemOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema
-            );
-            this.BatchWriteItemBinding = new SmithyOperationBinding<
-                BatchWriteItemInput,
-                BatchWriteItemOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema
-            );
-            this.CreateBackupBinding = new SmithyOperationBinding<
-                CreateBackupInput,
-                CreateBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema
-            );
-            this.CreateGlobalTableBinding = new SmithyOperationBinding<
-                CreateGlobalTableInput,
-                CreateGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema
-            );
-            this.CreateTableBinding = new SmithyOperationBinding<
-                CreateTableInput,
-                CreateTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema
-            );
-            this.DeleteBackupBinding = new SmithyOperationBinding<
-                DeleteBackupInput,
-                DeleteBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema
-            );
-            this.DeleteItemBinding = new SmithyOperationBinding<DeleteItemInput, DeleteItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteTableBinding = new SmithyOperationBinding<
-                DeleteTableInput,
-                DeleteTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema
-            );
-            this.DescribeBackupBinding = new SmithyOperationBinding<
-                DescribeBackupInput,
-                DescribeBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema
-            );
-            this.DescribeContinuousBackupsBinding = new SmithyOperationBinding<
-                DescribeContinuousBackupsInput,
-                DescribeContinuousBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema
-            );
-            this.DescribeContributorInsightsBinding = new SmithyOperationBinding<
-                DescribeContributorInsightsInput,
-                DescribeContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema
-            );
-            this.DescribeEndpointsBinding = new SmithyOperationBinding<
-                DescribeEndpointsInput,
-                DescribeEndpointsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema
-            );
-            this.DescribeExportBinding = new SmithyOperationBinding<
-                DescribeExportInput,
-                DescribeExportOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema
-            );
-            this.DescribeGlobalTableBinding = new SmithyOperationBinding<
-                DescribeGlobalTableInput,
-                DescribeGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema
-            );
-            this.DescribeGlobalTableSettingsBinding = new SmithyOperationBinding<
-                DescribeGlobalTableSettingsInput,
-                DescribeGlobalTableSettingsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema
-            );
-            this.DescribeImportBinding = new SmithyOperationBinding<
-                DescribeImportInput,
-                DescribeImportOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema
-            );
-            this.DescribeKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                DescribeKinesisStreamingDestinationInput,
-                DescribeKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DescribeKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.DescribeLimitsBinding = new SmithyOperationBinding<
-                DescribeLimitsInput,
-                DescribeLimitsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema
-            );
-            this.DescribeTableBinding = new SmithyOperationBinding<
-                DescribeTableInput,
-                DescribeTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema
-            );
-            this.DescribeTableReplicaAutoScalingBinding = new SmithyOperationBinding<
-                DescribeTableReplicaAutoScalingInput,
-                DescribeTableReplicaAutoScalingOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeTableReplicaAutoScalingSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DescribeTableReplicaAutoScalingSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableReplicaAutoScalingSchema.Schema
-            );
-            this.DescribeTimeToLiveBinding = new SmithyOperationBinding<
-                DescribeTimeToLiveInput,
-                DescribeTimeToLiveOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema
-            );
-            this.DisableKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                DisableKinesisStreamingDestinationInput,
-                DisableKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DisableKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DisableKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DisableKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.EnableKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                EnableKinesisStreamingDestinationInput,
-                EnableKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .EnableKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .EnableKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .EnableKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.ExecuteStatementBinding = new SmithyOperationBinding<
-                ExecuteStatementInput,
-                ExecuteStatementOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema
-            );
-            this.ExecuteTransactionBinding = new SmithyOperationBinding<
-                ExecuteTransactionInput,
-                ExecuteTransactionOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema
-            );
-            this.ExportTableToPointInTimeBinding = new SmithyOperationBinding<
-                ExportTableToPointInTimeInput,
-                ExportTableToPointInTimeOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema
-            );
-            this.GetItemBinding = new SmithyOperationBinding<GetItemInput, GetItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.ImportTableBinding = new SmithyOperationBinding<
-                ImportTableInput,
-                ImportTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema
-            );
-            this.ListBackupsBinding = new SmithyOperationBinding<
-                ListBackupsInput,
-                ListBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema
-            );
-            this.ListContributorInsightsBinding = new SmithyOperationBinding<
-                ListContributorInsightsInput,
-                ListContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema
-            );
-            this.ListExportsBinding = new SmithyOperationBinding<
-                ListExportsInput,
-                ListExportsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema
-            );
-            this.ListGlobalTablesBinding = new SmithyOperationBinding<
-                ListGlobalTablesInput,
-                ListGlobalTablesOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema
-            );
-            this.ListImportsBinding = new SmithyOperationBinding<
-                ListImportsInput,
-                ListImportsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema
-            );
-            this.ListTablesBinding = new SmithyOperationBinding<ListTablesInput, ListTablesOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema
-            );
-            this.ListTagsOfResourceBinding = new SmithyOperationBinding<
-                ListTagsOfResourceInput,
-                ListTagsOfResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema
-            );
-            this.PutItemBinding = new SmithyOperationBinding<PutItemInput, PutItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.QueryBinding = new SmithyOperationBinding<QueryInput, QueryOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema
-            );
-            this.RestoreTableFromBackupBinding = new SmithyOperationBinding<
-                RestoreTableFromBackupInput,
-                RestoreTableFromBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema
-            );
-            this.RestoreTableToPointInTimeBinding = new SmithyOperationBinding<
-                RestoreTableToPointInTimeInput,
-                RestoreTableToPointInTimeOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema
-            );
-            this.ScanBinding = new SmithyOperationBinding<ScanInput, ScanOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema
-            );
-            this.SearchVectorsBinding = new SmithyOperationBinding<
-                SearchVectorsInput,
-                SearchVectorsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema
-            );
-            this.TransactGetItemsBinding = new SmithyOperationBinding<
-                TransactGetItemsInput,
-                TransactGetItemsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema
-            );
-            this.TransactWriteItemsBinding = new SmithyOperationBinding<
-                TransactWriteItemsInput,
-                TransactWriteItemsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateContinuousBackupsBinding = new SmithyOperationBinding<
-                UpdateContinuousBackupsInput,
-                UpdateContinuousBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema
-            );
-            this.UpdateContributorInsightsBinding = new SmithyOperationBinding<
-                UpdateContributorInsightsInput,
-                UpdateContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema
-            );
-            this.UpdateGlobalTableBinding = new SmithyOperationBinding<
-                UpdateGlobalTableInput,
-                UpdateGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema
-            );
-            this.UpdateGlobalTableSettingsBinding = new SmithyOperationBinding<
-                UpdateGlobalTableSettingsInput,
-                UpdateGlobalTableSettingsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema
-            );
-            this.UpdateItemBinding = new SmithyOperationBinding<UpdateItemInput, UpdateItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema
-            );
-            this.UpdateKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                UpdateKinesisStreamingDestinationInput,
-                UpdateKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .UpdateKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.UpdateTableBinding = new SmithyOperationBinding<
-                UpdateTableInput,
-                UpdateTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema
-            );
-            this.UpdateTableReplicaAutoScalingBinding = new SmithyOperationBinding<
-                UpdateTableReplicaAutoScalingInput,
-                UpdateTableReplicaAutoScalingOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateTableReplicaAutoScalingSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .UpdateTableReplicaAutoScalingSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableReplicaAutoScalingSchema.Schema
-            );
-            this.UpdateTimeToLiveBinding = new SmithyOperationBinding<
-                UpdateTimeToLiveInput,
-                UpdateTimeToLiveOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
+        : this(CreateClientCore(config, null)) { }
 
     public DynamoDB20120810Client(
         HttpClient httpClient,
         DynamoDB20120810ClientConfig? config = null
     )
+        : this(
+            CreateClientCore(
+                config ?? new DynamoDB20120810ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public DynamoDB20120810Client(
+        SmithyClientRuntime runtime,
+        DynamoDB20120810ClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema,
+                runtime,
+                config ?? new DynamoDB20120810ClientConfig(),
+                static () => new AwsJson10Protocol()
+            )
+        ) { }
+
+    private DynamoDB20120810Client(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new DynamoDB20120810ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        this.serviceClient = serviceClient;
+        try
+        {
+            this.BatchExecuteStatementOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.BatchGetItemOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.BatchWriteItemOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateBackupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateGlobalTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteBackupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteItemOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeBackupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeContinuousBackupsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeContributorInsightsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeEndpointsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeExportOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeGlobalTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeGlobalTableSettingsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeImportOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeKinesisStreamingDestinationOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Dynamodb
+                    .Schemas
+                    .DescribeKinesisStreamingDestinationSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeLimitsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeTableReplicaAutoScalingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableReplicaAutoScalingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DescribeTimeToLiveOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DisableKinesisStreamingDestinationOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Dynamodb
+                    .Schemas
+                    .DisableKinesisStreamingDestinationSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.EnableKinesisStreamingDestinationOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Dynamodb
+                    .Schemas
+                    .EnableKinesisStreamingDestinationSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ExecuteStatementOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ExecuteTransactionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ExportTableToPointInTimeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetItemOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ImportTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListBackupsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListContributorInsightsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListExportsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListGlobalTablesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListImportsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListTablesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListTagsOfResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutItemOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.QueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RestoreTableFromBackupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RestoreTableToPointInTimeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ScanOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SearchVectorsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TransactGetItemsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TransactWriteItemsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateContinuousBackupsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateContributorInsightsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateGlobalTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateGlobalTableSettingsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateItemOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateKinesisStreamingDestinationOperation = serviceClient.Operation(
+                global::Com
+                    .Amazonaws
+                    .Dynamodb
+                    .Schemas
+                    .UpdateKinesisStreamingDestinationSchema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateTableReplicaAutoScalingOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableReplicaAutoScalingSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UpdateTimeToLiveOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+        }
+        catch
+        {
+            serviceClient.Dispose();
+            throw;
+        }
+    }
+
+    private static SmithyServiceClient CreateClientCore(
+        DynamoDB20120810ClientConfig config,
+        HttpClient? httpClient
+    )
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema,
             config,
             static () => new AwsJson10Protocol(),
@@ -6002,1680 +5434,6 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
             ),
             serviceInterceptors: ServiceInterceptors(config)
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.BatchExecuteStatementBinding = new SmithyOperationBinding<
-                BatchExecuteStatementInput,
-                BatchExecuteStatementOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema
-            );
-            this.BatchGetItemBinding = new SmithyOperationBinding<
-                BatchGetItemInput,
-                BatchGetItemOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema
-            );
-            this.BatchWriteItemBinding = new SmithyOperationBinding<
-                BatchWriteItemInput,
-                BatchWriteItemOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema
-            );
-            this.CreateBackupBinding = new SmithyOperationBinding<
-                CreateBackupInput,
-                CreateBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema
-            );
-            this.CreateGlobalTableBinding = new SmithyOperationBinding<
-                CreateGlobalTableInput,
-                CreateGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema
-            );
-            this.CreateTableBinding = new SmithyOperationBinding<
-                CreateTableInput,
-                CreateTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema
-            );
-            this.DeleteBackupBinding = new SmithyOperationBinding<
-                DeleteBackupInput,
-                DeleteBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema
-            );
-            this.DeleteItemBinding = new SmithyOperationBinding<DeleteItemInput, DeleteItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteTableBinding = new SmithyOperationBinding<
-                DeleteTableInput,
-                DeleteTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema
-            );
-            this.DescribeBackupBinding = new SmithyOperationBinding<
-                DescribeBackupInput,
-                DescribeBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema
-            );
-            this.DescribeContinuousBackupsBinding = new SmithyOperationBinding<
-                DescribeContinuousBackupsInput,
-                DescribeContinuousBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema
-            );
-            this.DescribeContributorInsightsBinding = new SmithyOperationBinding<
-                DescribeContributorInsightsInput,
-                DescribeContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema
-            );
-            this.DescribeEndpointsBinding = new SmithyOperationBinding<
-                DescribeEndpointsInput,
-                DescribeEndpointsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema
-            );
-            this.DescribeExportBinding = new SmithyOperationBinding<
-                DescribeExportInput,
-                DescribeExportOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema
-            );
-            this.DescribeGlobalTableBinding = new SmithyOperationBinding<
-                DescribeGlobalTableInput,
-                DescribeGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema
-            );
-            this.DescribeGlobalTableSettingsBinding = new SmithyOperationBinding<
-                DescribeGlobalTableSettingsInput,
-                DescribeGlobalTableSettingsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema
-            );
-            this.DescribeImportBinding = new SmithyOperationBinding<
-                DescribeImportInput,
-                DescribeImportOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema
-            );
-            this.DescribeKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                DescribeKinesisStreamingDestinationInput,
-                DescribeKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DescribeKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.DescribeLimitsBinding = new SmithyOperationBinding<
-                DescribeLimitsInput,
-                DescribeLimitsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema
-            );
-            this.DescribeTableBinding = new SmithyOperationBinding<
-                DescribeTableInput,
-                DescribeTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema
-            );
-            this.DescribeTableReplicaAutoScalingBinding = new SmithyOperationBinding<
-                DescribeTableReplicaAutoScalingInput,
-                DescribeTableReplicaAutoScalingOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeTableReplicaAutoScalingSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DescribeTableReplicaAutoScalingSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableReplicaAutoScalingSchema.Schema
-            );
-            this.DescribeTimeToLiveBinding = new SmithyOperationBinding<
-                DescribeTimeToLiveInput,
-                DescribeTimeToLiveOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema
-            );
-            this.DisableKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                DisableKinesisStreamingDestinationInput,
-                DisableKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DisableKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DisableKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DisableKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.EnableKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                EnableKinesisStreamingDestinationInput,
-                EnableKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .EnableKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .EnableKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .EnableKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.ExecuteStatementBinding = new SmithyOperationBinding<
-                ExecuteStatementInput,
-                ExecuteStatementOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema
-            );
-            this.ExecuteTransactionBinding = new SmithyOperationBinding<
-                ExecuteTransactionInput,
-                ExecuteTransactionOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema
-            );
-            this.ExportTableToPointInTimeBinding = new SmithyOperationBinding<
-                ExportTableToPointInTimeInput,
-                ExportTableToPointInTimeOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema
-            );
-            this.GetItemBinding = new SmithyOperationBinding<GetItemInput, GetItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.ImportTableBinding = new SmithyOperationBinding<
-                ImportTableInput,
-                ImportTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema
-            );
-            this.ListBackupsBinding = new SmithyOperationBinding<
-                ListBackupsInput,
-                ListBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema
-            );
-            this.ListContributorInsightsBinding = new SmithyOperationBinding<
-                ListContributorInsightsInput,
-                ListContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema
-            );
-            this.ListExportsBinding = new SmithyOperationBinding<
-                ListExportsInput,
-                ListExportsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema
-            );
-            this.ListGlobalTablesBinding = new SmithyOperationBinding<
-                ListGlobalTablesInput,
-                ListGlobalTablesOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema
-            );
-            this.ListImportsBinding = new SmithyOperationBinding<
-                ListImportsInput,
-                ListImportsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema
-            );
-            this.ListTablesBinding = new SmithyOperationBinding<ListTablesInput, ListTablesOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema
-            );
-            this.ListTagsOfResourceBinding = new SmithyOperationBinding<
-                ListTagsOfResourceInput,
-                ListTagsOfResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema
-            );
-            this.PutItemBinding = new SmithyOperationBinding<PutItemInput, PutItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.QueryBinding = new SmithyOperationBinding<QueryInput, QueryOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema
-            );
-            this.RestoreTableFromBackupBinding = new SmithyOperationBinding<
-                RestoreTableFromBackupInput,
-                RestoreTableFromBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema
-            );
-            this.RestoreTableToPointInTimeBinding = new SmithyOperationBinding<
-                RestoreTableToPointInTimeInput,
-                RestoreTableToPointInTimeOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema
-            );
-            this.ScanBinding = new SmithyOperationBinding<ScanInput, ScanOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema
-            );
-            this.SearchVectorsBinding = new SmithyOperationBinding<
-                SearchVectorsInput,
-                SearchVectorsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema
-            );
-            this.TransactGetItemsBinding = new SmithyOperationBinding<
-                TransactGetItemsInput,
-                TransactGetItemsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema
-            );
-            this.TransactWriteItemsBinding = new SmithyOperationBinding<
-                TransactWriteItemsInput,
-                TransactWriteItemsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateContinuousBackupsBinding = new SmithyOperationBinding<
-                UpdateContinuousBackupsInput,
-                UpdateContinuousBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema
-            );
-            this.UpdateContributorInsightsBinding = new SmithyOperationBinding<
-                UpdateContributorInsightsInput,
-                UpdateContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema
-            );
-            this.UpdateGlobalTableBinding = new SmithyOperationBinding<
-                UpdateGlobalTableInput,
-                UpdateGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema
-            );
-            this.UpdateGlobalTableSettingsBinding = new SmithyOperationBinding<
-                UpdateGlobalTableSettingsInput,
-                UpdateGlobalTableSettingsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema
-            );
-            this.UpdateItemBinding = new SmithyOperationBinding<UpdateItemInput, UpdateItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema
-            );
-            this.UpdateKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                UpdateKinesisStreamingDestinationInput,
-                UpdateKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .UpdateKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.UpdateTableBinding = new SmithyOperationBinding<
-                UpdateTableInput,
-                UpdateTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema
-            );
-            this.UpdateTableReplicaAutoScalingBinding = new SmithyOperationBinding<
-                UpdateTableReplicaAutoScalingInput,
-                UpdateTableReplicaAutoScalingOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateTableReplicaAutoScalingSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .UpdateTableReplicaAutoScalingSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableReplicaAutoScalingSchema.Schema
-            );
-            this.UpdateTimeToLiveBinding = new SmithyOperationBinding<
-                UpdateTimeToLiveInput,
-                UpdateTimeToLiveOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public DynamoDB20120810Client(
-        SmithyClientRuntime runtime,
-        DynamoDB20120810ClientConfig? config = null
-    )
-    {
-        config ??= new DynamoDB20120810ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema,
-            runtime,
-            config,
-            static () => new AwsJson10Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.BatchExecuteStatementBinding = new SmithyOperationBinding<
-                BatchExecuteStatementInput,
-                BatchExecuteStatementOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchExecuteStatementSchema.Schema
-            );
-            this.BatchGetItemBinding = new SmithyOperationBinding<
-                BatchGetItemInput,
-                BatchGetItemOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchGetItemSchema.Schema
-            );
-            this.BatchWriteItemBinding = new SmithyOperationBinding<
-                BatchWriteItemInput,
-                BatchWriteItemOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.BatchWriteItemSchema.Schema
-            );
-            this.CreateBackupBinding = new SmithyOperationBinding<
-                CreateBackupInput,
-                CreateBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateBackupSchema.Schema
-            );
-            this.CreateGlobalTableBinding = new SmithyOperationBinding<
-                CreateGlobalTableInput,
-                CreateGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateGlobalTableSchema.Schema
-            );
-            this.CreateTableBinding = new SmithyOperationBinding<
-                CreateTableInput,
-                CreateTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.CreateTableSchema.Schema
-            );
-            this.DeleteBackupBinding = new SmithyOperationBinding<
-                DeleteBackupInput,
-                DeleteBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteBackupSchema.Schema
-            );
-            this.DeleteItemBinding = new SmithyOperationBinding<DeleteItemInput, DeleteItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteItemSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteTableBinding = new SmithyOperationBinding<
-                DeleteTableInput,
-                DeleteTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DeleteTableSchema.Schema
-            );
-            this.DescribeBackupBinding = new SmithyOperationBinding<
-                DescribeBackupInput,
-                DescribeBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeBackupSchema.Schema
-            );
-            this.DescribeContinuousBackupsBinding = new SmithyOperationBinding<
-                DescribeContinuousBackupsInput,
-                DescribeContinuousBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContinuousBackupsSchema.Schema
-            );
-            this.DescribeContributorInsightsBinding = new SmithyOperationBinding<
-                DescribeContributorInsightsInput,
-                DescribeContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeContributorInsightsSchema.Schema
-            );
-            this.DescribeEndpointsBinding = new SmithyOperationBinding<
-                DescribeEndpointsInput,
-                DescribeEndpointsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeEndpointsSchema.Schema
-            );
-            this.DescribeExportBinding = new SmithyOperationBinding<
-                DescribeExportInput,
-                DescribeExportOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeExportSchema.Schema
-            );
-            this.DescribeGlobalTableBinding = new SmithyOperationBinding<
-                DescribeGlobalTableInput,
-                DescribeGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSchema.Schema
-            );
-            this.DescribeGlobalTableSettingsBinding = new SmithyOperationBinding<
-                DescribeGlobalTableSettingsInput,
-                DescribeGlobalTableSettingsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeGlobalTableSettingsSchema.Schema
-            );
-            this.DescribeImportBinding = new SmithyOperationBinding<
-                DescribeImportInput,
-                DescribeImportOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeImportSchema.Schema
-            );
-            this.DescribeKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                DescribeKinesisStreamingDestinationInput,
-                DescribeKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DescribeKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.DescribeLimitsBinding = new SmithyOperationBinding<
-                DescribeLimitsInput,
-                DescribeLimitsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeLimitsSchema.Schema
-            );
-            this.DescribeTableBinding = new SmithyOperationBinding<
-                DescribeTableInput,
-                DescribeTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableSchema.Schema
-            );
-            this.DescribeTableReplicaAutoScalingBinding = new SmithyOperationBinding<
-                DescribeTableReplicaAutoScalingInput,
-                DescribeTableReplicaAutoScalingOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DescribeTableReplicaAutoScalingSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DescribeTableReplicaAutoScalingSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTableReplicaAutoScalingSchema.Schema
-            );
-            this.DescribeTimeToLiveBinding = new SmithyOperationBinding<
-                DescribeTimeToLiveInput,
-                DescribeTimeToLiveOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.DescribeTimeToLiveSchema.Schema
-            );
-            this.DisableKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                DisableKinesisStreamingDestinationInput,
-                DisableKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DisableKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .DisableKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .DisableKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.EnableKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                EnableKinesisStreamingDestinationInput,
-                EnableKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .EnableKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .EnableKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .EnableKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.ExecuteStatementBinding = new SmithyOperationBinding<
-                ExecuteStatementInput,
-                ExecuteStatementOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteStatementSchema.Schema
-            );
-            this.ExecuteTransactionBinding = new SmithyOperationBinding<
-                ExecuteTransactionInput,
-                ExecuteTransactionOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExecuteTransactionSchema.Schema
-            );
-            this.ExportTableToPointInTimeBinding = new SmithyOperationBinding<
-                ExportTableToPointInTimeInput,
-                ExportTableToPointInTimeOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ExportTableToPointInTimeSchema.Schema
-            );
-            this.GetItemBinding = new SmithyOperationBinding<GetItemInput, GetItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetItemSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.ImportTableBinding = new SmithyOperationBinding<
-                ImportTableInput,
-                ImportTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ImportTableSchema.Schema
-            );
-            this.ListBackupsBinding = new SmithyOperationBinding<
-                ListBackupsInput,
-                ListBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListBackupsSchema.Schema
-            );
-            this.ListContributorInsightsBinding = new SmithyOperationBinding<
-                ListContributorInsightsInput,
-                ListContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListContributorInsightsSchema.Schema
-            );
-            this.ListExportsBinding = new SmithyOperationBinding<
-                ListExportsInput,
-                ListExportsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListExportsSchema.Schema
-            );
-            this.ListGlobalTablesBinding = new SmithyOperationBinding<
-                ListGlobalTablesInput,
-                ListGlobalTablesOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListGlobalTablesSchema.Schema
-            );
-            this.ListImportsBinding = new SmithyOperationBinding<
-                ListImportsInput,
-                ListImportsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListImportsSchema.Schema
-            );
-            this.ListTablesBinding = new SmithyOperationBinding<ListTablesInput, ListTablesOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTablesSchema.Schema
-            );
-            this.ListTagsOfResourceBinding = new SmithyOperationBinding<
-                ListTagsOfResourceInput,
-                ListTagsOfResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ListTagsOfResourceSchema.Schema
-            );
-            this.PutItemBinding = new SmithyOperationBinding<PutItemInput, PutItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutItemSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.QueryBinding = new SmithyOperationBinding<QueryInput, QueryOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.QuerySchema.Schema
-            );
-            this.RestoreTableFromBackupBinding = new SmithyOperationBinding<
-                RestoreTableFromBackupInput,
-                RestoreTableFromBackupOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableFromBackupSchema.Schema
-            );
-            this.RestoreTableToPointInTimeBinding = new SmithyOperationBinding<
-                RestoreTableToPointInTimeInput,
-                RestoreTableToPointInTimeOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.RestoreTableToPointInTimeSchema.Schema
-            );
-            this.ScanBinding = new SmithyOperationBinding<ScanInput, ScanOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.ScanSchema.Schema
-            );
-            this.SearchVectorsBinding = new SmithyOperationBinding<
-                SearchVectorsInput,
-                SearchVectorsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.SearchVectorsSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TagResourceSchema.Schema
-            );
-            this.TransactGetItemsBinding = new SmithyOperationBinding<
-                TransactGetItemsInput,
-                TransactGetItemsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactGetItemsSchema.Schema
-            );
-            this.TransactWriteItemsBinding = new SmithyOperationBinding<
-                TransactWriteItemsInput,
-                TransactWriteItemsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.TransactWriteItemsSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateContinuousBackupsBinding = new SmithyOperationBinding<
-                UpdateContinuousBackupsInput,
-                UpdateContinuousBackupsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContinuousBackupsSchema.Schema
-            );
-            this.UpdateContributorInsightsBinding = new SmithyOperationBinding<
-                UpdateContributorInsightsInput,
-                UpdateContributorInsightsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateContributorInsightsSchema.Schema
-            );
-            this.UpdateGlobalTableBinding = new SmithyOperationBinding<
-                UpdateGlobalTableInput,
-                UpdateGlobalTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSchema.Schema
-            );
-            this.UpdateGlobalTableSettingsBinding = new SmithyOperationBinding<
-                UpdateGlobalTableSettingsInput,
-                UpdateGlobalTableSettingsOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateGlobalTableSettingsSchema.Schema
-            );
-            this.UpdateItemBinding = new SmithyOperationBinding<UpdateItemInput, UpdateItemOutput>(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateItemSchema.Schema
-            );
-            this.UpdateKinesisStreamingDestinationBinding = new SmithyOperationBinding<
-                UpdateKinesisStreamingDestinationInput,
-                UpdateKinesisStreamingDestinationOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateKinesisStreamingDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .UpdateKinesisStreamingDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateKinesisStreamingDestinationSchema
-                    .Schema
-            );
-            this.UpdateTableBinding = new SmithyOperationBinding<
-                UpdateTableInput,
-                UpdateTableOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableSchema.Schema
-            );
-            this.UpdateTableReplicaAutoScalingBinding = new SmithyOperationBinding<
-                UpdateTableReplicaAutoScalingInput,
-                UpdateTableReplicaAutoScalingOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Dynamodb
-                    .Schemas
-                    .UpdateTableReplicaAutoScalingSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Dynamodb
-                        .Schemas
-                        .UpdateTableReplicaAutoScalingSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTableReplicaAutoScalingSchema.Schema
-            );
-            this.UpdateTimeToLiveBinding = new SmithyOperationBinding<
-                UpdateTimeToLiveInput,
-                UpdateTimeToLiveOutput
-            >(
-                global::Com.Amazonaws.Dynamodb.Schemas.DynamoDB20120810Schema.Schema.Id,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Dynamodb.Schemas.UpdateTimeToLiveSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static DynamoDB20120810ClientConfig WithEndpoint(
@@ -7708,9 +5466,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         "aws.auth#sigv4",
     };
 
-    private static string DefaultIdempotencyToken() => Guid.NewGuid().ToString();
-
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -7738,7 +5494,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(BatchExecuteStatementBinding, input, cancellationToken);
+        return BatchExecuteStatementOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7831,7 +5587,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(BatchGetItemBinding, input, cancellationToken);
+        return BatchGetItemOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -7972,7 +5728,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(BatchWriteItemBinding, input, cancellationToken);
+        return BatchWriteItemOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8033,7 +5789,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateBackupBinding, input, cancellationToken);
+        return CreateBackupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8130,7 +5886,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateGlobalTableBinding, input, cancellationToken);
+        return CreateGlobalTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8164,7 +5920,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateTableBinding, input, cancellationToken);
+        return CreateTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8181,7 +5937,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteBackupBinding, input, cancellationToken);
+        return DeleteBackupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8226,7 +5982,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteItemBinding, input, cancellationToken);
+        return DeleteItemOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8257,7 +6013,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteResourcePolicyBinding, input, cancellationToken);
+        return DeleteResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8310,7 +6066,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteTableBinding, input, cancellationToken);
+        return DeleteTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8327,7 +6083,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeBackupBinding, input, cancellationToken);
+        return DescribeBackupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8355,7 +6111,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeContinuousBackupsBinding, input, cancellationToken);
+        return DescribeContinuousBackupsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8367,7 +6123,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeContributorInsightsBinding, input, cancellationToken);
+        return DescribeContributorInsightsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -8430,7 +6186,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeEndpointsBinding, input, cancellationToken);
+        return DescribeEndpointsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8442,7 +6198,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeExportBinding, input, cancellationToken);
+        return DescribeExportOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -8516,7 +6272,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeGlobalTableBinding, input, cancellationToken);
+        return DescribeGlobalTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8545,7 +6301,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeGlobalTableSettingsBinding, input, cancellationToken);
+        return DescribeGlobalTableSettingsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8557,7 +6313,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeImportBinding, input, cancellationToken);
+        return DescribeImportOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -8614,11 +6370,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DescribeKinesisStreamingDestinationBinding,
-            input,
-            cancellationToken
-        );
+        return DescribeKinesisStreamingDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -8788,7 +6540,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeLimitsBinding, input, cancellationToken);
+        return DescribeLimitsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8813,7 +6565,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeTableBinding, input, cancellationToken);
+        return DescribeTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <param name="input">
@@ -8910,11 +6662,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DescribeTableReplicaAutoScalingBinding,
-            input,
-            cancellationToken
-        );
+        return DescribeTableReplicaAutoScalingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8926,7 +6674,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeTimeToLiveBinding, input, cancellationToken);
+        return DescribeTimeToLiveOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8939,11 +6687,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DisableKinesisStreamingDestinationBinding,
-            input,
-            cancellationToken
-        );
+        return DisableKinesisStreamingDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8957,11 +6701,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            EnableKinesisStreamingDestinationBinding,
-            input,
-            cancellationToken
-        );
+        return EnableKinesisStreamingDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -8989,7 +6729,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ExecuteStatementBinding, input, cancellationToken);
+        return ExecuteStatementOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9013,9 +6753,9 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         ArgumentNullException.ThrowIfNull(input);
         input = input with
         {
-            ClientRequestToken = input.ClientRequestToken ?? this.idempotencyTokenProvider(),
+            ClientRequestToken = input.ClientRequestToken ?? serviceClient.CreateIdempotencyToken(),
         };
-        return runtime.InvokeAsync(ExecuteTransactionBinding, input, cancellationToken);
+        return ExecuteTransactionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9028,8 +6768,11 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        input = input with { ClientToken = input.ClientToken ?? this.idempotencyTokenProvider() };
-        return runtime.InvokeAsync(ExportTableToPointInTimeBinding, input, cancellationToken);
+        input = input with
+        {
+            ClientToken = input.ClientToken ?? serviceClient.CreateIdempotencyToken(),
+        };
+        return ExportTableToPointInTimeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9069,7 +6812,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetItemBinding, input, cancellationToken);
+        return GetItemOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9123,7 +6866,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetResourcePolicyBinding, input, cancellationToken);
+        return GetResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9135,8 +6878,11 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        input = input with { ClientToken = input.ClientToken ?? this.idempotencyTokenProvider() };
-        return runtime.InvokeAsync(ImportTableBinding, input, cancellationToken);
+        input = input with
+        {
+            ClientToken = input.ClientToken ?? serviceClient.CreateIdempotencyToken(),
+        };
+        return ImportTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9165,7 +6911,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListBackupsBinding, input, cancellationToken);
+        return ListBackupsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9177,7 +6923,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListContributorInsightsBinding, input, cancellationToken);
+        return ListContributorInsightsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9212,7 +6958,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListExportsBinding, input, cancellationToken);
+        return ListExportsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9262,7 +7008,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListGlobalTablesBinding, input, cancellationToken);
+        return ListGlobalTablesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9274,7 +7020,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListImportsBinding, input, cancellationToken);
+        return ListImportsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9326,7 +7072,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTablesBinding, input, cancellationToken);
+        return ListTablesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9399,7 +7145,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsOfResourceBinding, input, cancellationToken);
+        return ListTagsOfResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9462,7 +7208,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutItemBinding, input, cancellationToken);
+        return PutItemOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9493,7 +7239,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutResourcePolicyBinding, input, cancellationToken);
+        return PutResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9577,7 +7323,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(QueryBinding, input, cancellationToken);
+        return QueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9787,7 +7533,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RestoreTableFromBackupBinding, input, cancellationToken);
+        return RestoreTableFromBackupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9880,7 +7626,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RestoreTableToPointInTimeBinding, input, cancellationToken);
+        return RestoreTableToPointInTimeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -9957,7 +7703,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ScanBinding, input, cancellationToken);
+        return ScanOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10154,7 +7900,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SearchVectorsBinding, input, cancellationToken);
+        return SearchVectorsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10193,7 +7939,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10237,7 +7983,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TransactGetItemsBinding, input, cancellationToken);
+        return TransactGetItemsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10334,9 +8080,9 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
         ArgumentNullException.ThrowIfNull(input);
         input = input with
         {
-            ClientRequestToken = input.ClientRequestToken ?? this.idempotencyTokenProvider(),
+            ClientRequestToken = input.ClientRequestToken ?? serviceClient.CreateIdempotencyToken(),
         };
-        return runtime.InvokeAsync(TransactWriteItemsBinding, input, cancellationToken);
+        return TransactWriteItemsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10374,7 +8120,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10401,7 +8147,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateContinuousBackupsBinding, input, cancellationToken);
+        return UpdateContinuousBackupsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10418,7 +8164,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateContributorInsightsBinding, input, cancellationToken);
+        return UpdateContributorInsightsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10482,7 +8228,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateGlobalTableBinding, input, cancellationToken);
+        return UpdateGlobalTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10511,7 +8257,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateGlobalTableSettingsBinding, input, cancellationToken);
+        return UpdateGlobalTableSettingsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10550,7 +8296,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateItemBinding, input, cancellationToken);
+        return UpdateItemOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10562,11 +8308,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            UpdateKinesisStreamingDestinationBinding,
-            input,
-            cancellationToken
-        );
+        return UpdateKinesisStreamingDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10611,7 +8353,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateTableBinding, input, cancellationToken);
+        return UpdateTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10623,7 +8365,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateTableReplicaAutoScalingBinding, input, cancellationToken);
+        return UpdateTableReplicaAutoScalingOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -10671,7 +8413,7 @@ public sealed class DynamoDB20120810Client : IDynamoDB20120810Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateTimeToLiveBinding, input, cancellationToken);
+        return UpdateTimeToLiveOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

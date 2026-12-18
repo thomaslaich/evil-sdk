@@ -2560,480 +2560,226 @@ public static class SecretsmanagerClientExtensions
 /// </summary>
 public sealed class SecretsmanagerClient : ISecretsmanagerClient
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly Func<string> idempotencyTokenProvider;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         BatchGetSecretValueInput,
         BatchGetSecretValueOutput
-    > BatchGetSecretValueBinding;
-    private readonly SmithyOperationBinding<
+    > BatchGetSecretValueOperation;
+    private readonly ClientOperation<
         CancelRotateSecretInput,
         CancelRotateSecretOutput
-    > CancelRotateSecretBinding;
-    private readonly SmithyOperationBinding<
-        CreateSecretInput,
-        CreateSecretOutput
-    > CreateSecretBinding;
-    private readonly SmithyOperationBinding<
+    > CancelRotateSecretOperation;
+    private readonly ClientOperation<CreateSecretInput, CreateSecretOutput> CreateSecretOperation;
+    private readonly ClientOperation<
         DeleteResourcePolicyInput,
         DeleteResourcePolicyOutput
-    > DeleteResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
-        DeleteSecretInput,
-        DeleteSecretOutput
-    > DeleteSecretBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteResourcePolicyOperation;
+    private readonly ClientOperation<DeleteSecretInput, DeleteSecretOutput> DeleteSecretOperation;
+    private readonly ClientOperation<
         DescribeSecretInput,
         DescribeSecretOutput
-    > DescribeSecretBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeSecretOperation;
+    private readonly ClientOperation<
         GetRandomPasswordInput,
         GetRandomPasswordOutput
-    > GetRandomPasswordBinding;
-    private readonly SmithyOperationBinding<
+    > GetRandomPasswordOperation;
+    private readonly ClientOperation<
         GetResourcePolicyInput,
         GetResourcePolicyOutput
-    > GetResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetResourcePolicyOperation;
+    private readonly ClientOperation<
         GetSecretValueInput,
         GetSecretValueOutput
-    > GetSecretValueBinding;
-    private readonly SmithyOperationBinding<
+    > GetSecretValueOperation;
+    private readonly ClientOperation<
         ListSecretVersionIdsInput,
         ListSecretVersionIdsOutput
-    > ListSecretVersionIdsBinding;
-    private readonly SmithyOperationBinding<ListSecretsInput, ListSecretsOutput> ListSecretsBinding;
-    private readonly SmithyOperationBinding<
+    > ListSecretVersionIdsOperation;
+    private readonly ClientOperation<ListSecretsInput, ListSecretsOutput> ListSecretsOperation;
+    private readonly ClientOperation<
         PutResourcePolicyInput,
         PutResourcePolicyOutput
-    > PutResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutResourcePolicyOperation;
+    private readonly ClientOperation<
         PutSecretValueInput,
         PutSecretValueOutput
-    > PutSecretValueBinding;
-    private readonly SmithyOperationBinding<
+    > PutSecretValueOperation;
+    private readonly ClientOperation<
         RemoveRegionsFromReplicationInput,
         RemoveRegionsFromReplicationOutput
-    > RemoveRegionsFromReplicationBinding;
-    private readonly SmithyOperationBinding<
+    > RemoveRegionsFromReplicationOperation;
+    private readonly ClientOperation<
         ReplicateSecretToRegionsInput,
         ReplicateSecretToRegionsOutput
-    > ReplicateSecretToRegionsBinding;
-    private readonly SmithyOperationBinding<
+    > ReplicateSecretToRegionsOperation;
+    private readonly ClientOperation<
         RestoreSecretInput,
         RestoreSecretOutput
-    > RestoreSecretBinding;
-    private readonly SmithyOperationBinding<
-        RotateSecretInput,
-        RotateSecretOutput
-    > RotateSecretBinding;
-    private readonly SmithyOperationBinding<
+    > RestoreSecretOperation;
+    private readonly ClientOperation<RotateSecretInput, RotateSecretOutput> RotateSecretOperation;
+    private readonly ClientOperation<
         StopReplicationToReplicaInput,
         StopReplicationToReplicaOutput
-    > StopReplicationToReplicaBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > StopReplicationToReplicaOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<
-        UpdateSecretInput,
-        UpdateSecretOutput
-    > UpdateSecretBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<UpdateSecretInput, UpdateSecretOutput> UpdateSecretOperation;
+    private readonly ClientOperation<
         UpdateSecretVersionStageInput,
         UpdateSecretVersionStageOutput
-    > UpdateSecretVersionStageBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateSecretVersionStageOperation;
+    private readonly ClientOperation<
         ValidateResourcePolicyInput,
         ValidateResourcePolicyOutput
-    > ValidateResourcePolicyBinding;
+    > ValidateResourcePolicyOperation;
 
     public SecretsmanagerClient(Uri endpoint, SecretsmanagerClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public SecretsmanagerClient(SecretsmanagerClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema,
-            config,
-            static () => new AwsJson11Protocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new SecretsmanagerEndpointResolver(
-                config,
-                endpoint
+        : this(CreateClientCore(config, null)) { }
+
+    public SecretsmanagerClient(HttpClient httpClient, SecretsmanagerClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new SecretsmanagerClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
             )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
+        ) { }
+
+    public SecretsmanagerClient(
+        SmithyClientRuntime runtime,
+        SecretsmanagerClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema,
+                runtime,
+                config ?? new SecretsmanagerClientConfig(),
+                static () => new AwsJson11Protocol()
+            )
+        ) { }
+
+    private SecretsmanagerClient(SmithyServiceClient serviceClient)
+    {
+        this.serviceClient = serviceClient;
         try
         {
-            this.BatchGetSecretValueBinding = new SmithyOperationBinding<
-                BatchGetSecretValueInput,
-                BatchGetSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema
+            this.BatchGetSecretValueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CancelRotateSecretBinding = new SmithyOperationBinding<
-                CancelRotateSecretInput,
-                CancelRotateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema
+            this.CancelRotateSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateSecretBinding = new SmithyOperationBinding<
-                CreateSecretInput,
-                CreateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema
+            this.CreateSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema
+            this.DeleteResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteSecretBinding = new SmithyOperationBinding<
-                DeleteSecretInput,
-                DeleteSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema
+            this.DeleteSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeSecretBinding = new SmithyOperationBinding<
-                DescribeSecretInput,
-                DescribeSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema
+            this.DescribeSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetRandomPasswordBinding = new SmithyOperationBinding<
-                GetRandomPasswordInput,
-                GetRandomPasswordOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema
+            this.GetRandomPasswordOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema
+            this.GetResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetSecretValueBinding = new SmithyOperationBinding<
-                GetSecretValueInput,
-                GetSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema
+            this.GetSecretValueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListSecretVersionIdsBinding = new SmithyOperationBinding<
-                ListSecretVersionIdsInput,
-                ListSecretVersionIdsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema
+            this.ListSecretVersionIdsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListSecretsBinding = new SmithyOperationBinding<
-                ListSecretsInput,
-                ListSecretsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema
+            this.ListSecretsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema
+            this.PutResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutSecretValueBinding = new SmithyOperationBinding<
-                PutSecretValueInput,
-                PutSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema
+            this.PutSecretValueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RemoveRegionsFromReplicationBinding = new SmithyOperationBinding<
-                RemoveRegionsFromReplicationInput,
-                RemoveRegionsFromReplicationOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
+            this.RemoveRegionsFromReplicationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Secretsmanager
                     .Schemas
                     .RemoveRegionsFromReplicationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .RemoveRegionsFromReplicationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .RemoveRegionsFromReplicationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ReplicateSecretToRegionsBinding = new SmithyOperationBinding<
-                ReplicateSecretToRegionsInput,
-                ReplicateSecretToRegionsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .ReplicateSecretToRegionsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .ReplicateSecretToRegionsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ReplicateSecretToRegionsSchema.Schema
+            this.ReplicateSecretToRegionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.ReplicateSecretToRegionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RestoreSecretBinding = new SmithyOperationBinding<
-                RestoreSecretInput,
-                RestoreSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema
+            this.RestoreSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RotateSecretBinding = new SmithyOperationBinding<
-                RotateSecretInput,
-                RotateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema
+            this.RotateSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StopReplicationToReplicaBinding = new SmithyOperationBinding<
-                StopReplicationToReplicaInput,
-                StopReplicationToReplicaOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .StopReplicationToReplicaSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .StopReplicationToReplicaSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.StopReplicationToReplicaSchema.Schema
+            this.StopReplicationToReplicaOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.StopReplicationToReplicaSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateSecretBinding = new SmithyOperationBinding<
-                UpdateSecretInput,
-                UpdateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema
+            this.UpdateSecretOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateSecretVersionStageBinding = new SmithyOperationBinding<
-                UpdateSecretVersionStageInput,
-                UpdateSecretVersionStageOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .UpdateSecretVersionStageSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .UpdateSecretVersionStageSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretVersionStageSchema.Schema
+            this.UpdateSecretVersionStageOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretVersionStageSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ValidateResourcePolicyBinding = new SmithyOperationBinding<
-                ValidateResourcePolicyInput,
-                ValidateResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema
+            this.ValidateResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public SecretsmanagerClient(HttpClient httpClient, SecretsmanagerClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        SecretsmanagerClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new SecretsmanagerClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema,
             config,
             static () => new AwsJson11Protocol(),
@@ -3045,738 +2791,6 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.BatchGetSecretValueBinding = new SmithyOperationBinding<
-                BatchGetSecretValueInput,
-                BatchGetSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema
-            );
-            this.CancelRotateSecretBinding = new SmithyOperationBinding<
-                CancelRotateSecretInput,
-                CancelRotateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema
-            );
-            this.CreateSecretBinding = new SmithyOperationBinding<
-                CreateSecretInput,
-                CreateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteSecretBinding = new SmithyOperationBinding<
-                DeleteSecretInput,
-                DeleteSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema
-            );
-            this.DescribeSecretBinding = new SmithyOperationBinding<
-                DescribeSecretInput,
-                DescribeSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema
-            );
-            this.GetRandomPasswordBinding = new SmithyOperationBinding<
-                GetRandomPasswordInput,
-                GetRandomPasswordOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetSecretValueBinding = new SmithyOperationBinding<
-                GetSecretValueInput,
-                GetSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema
-            );
-            this.ListSecretVersionIdsBinding = new SmithyOperationBinding<
-                ListSecretVersionIdsInput,
-                ListSecretVersionIdsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema
-            );
-            this.ListSecretsBinding = new SmithyOperationBinding<
-                ListSecretsInput,
-                ListSecretsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutSecretValueBinding = new SmithyOperationBinding<
-                PutSecretValueInput,
-                PutSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema
-            );
-            this.RemoveRegionsFromReplicationBinding = new SmithyOperationBinding<
-                RemoveRegionsFromReplicationInput,
-                RemoveRegionsFromReplicationOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .RemoveRegionsFromReplicationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .RemoveRegionsFromReplicationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .RemoveRegionsFromReplicationSchema
-                    .Schema
-            );
-            this.ReplicateSecretToRegionsBinding = new SmithyOperationBinding<
-                ReplicateSecretToRegionsInput,
-                ReplicateSecretToRegionsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .ReplicateSecretToRegionsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .ReplicateSecretToRegionsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ReplicateSecretToRegionsSchema.Schema
-            );
-            this.RestoreSecretBinding = new SmithyOperationBinding<
-                RestoreSecretInput,
-                RestoreSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema
-            );
-            this.RotateSecretBinding = new SmithyOperationBinding<
-                RotateSecretInput,
-                RotateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema
-            );
-            this.StopReplicationToReplicaBinding = new SmithyOperationBinding<
-                StopReplicationToReplicaInput,
-                StopReplicationToReplicaOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .StopReplicationToReplicaSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .StopReplicationToReplicaSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.StopReplicationToReplicaSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateSecretBinding = new SmithyOperationBinding<
-                UpdateSecretInput,
-                UpdateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema
-            );
-            this.UpdateSecretVersionStageBinding = new SmithyOperationBinding<
-                UpdateSecretVersionStageInput,
-                UpdateSecretVersionStageOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .UpdateSecretVersionStageSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .UpdateSecretVersionStageSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretVersionStageSchema.Schema
-            );
-            this.ValidateResourcePolicyBinding = new SmithyOperationBinding<
-                ValidateResourcePolicyInput,
-                ValidateResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public SecretsmanagerClient(
-        SmithyClientRuntime runtime,
-        SecretsmanagerClientConfig? config = null
-    )
-    {
-        config ??= new SecretsmanagerClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema,
-            runtime,
-            config,
-            static () => new AwsJson11Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.BatchGetSecretValueBinding = new SmithyOperationBinding<
-                BatchGetSecretValueInput,
-                BatchGetSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.BatchGetSecretValueSchema.Schema
-            );
-            this.CancelRotateSecretBinding = new SmithyOperationBinding<
-                CancelRotateSecretInput,
-                CancelRotateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CancelRotateSecretSchema.Schema
-            );
-            this.CreateSecretBinding = new SmithyOperationBinding<
-                CreateSecretInput,
-                CreateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.CreateSecretSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteSecretBinding = new SmithyOperationBinding<
-                DeleteSecretInput,
-                DeleteSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DeleteSecretSchema.Schema
-            );
-            this.DescribeSecretBinding = new SmithyOperationBinding<
-                DescribeSecretInput,
-                DescribeSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.DescribeSecretSchema.Schema
-            );
-            this.GetRandomPasswordBinding = new SmithyOperationBinding<
-                GetRandomPasswordInput,
-                GetRandomPasswordOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetRandomPasswordSchema.Schema
-            );
-            this.GetResourcePolicyBinding = new SmithyOperationBinding<
-                GetResourcePolicyInput,
-                GetResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetResourcePolicySchema.Schema
-            );
-            this.GetSecretValueBinding = new SmithyOperationBinding<
-                GetSecretValueInput,
-                GetSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.GetSecretValueSchema.Schema
-            );
-            this.ListSecretVersionIdsBinding = new SmithyOperationBinding<
-                ListSecretVersionIdsInput,
-                ListSecretVersionIdsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretVersionIdsSchema.Schema
-            );
-            this.ListSecretsBinding = new SmithyOperationBinding<
-                ListSecretsInput,
-                ListSecretsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ListSecretsSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutSecretValueBinding = new SmithyOperationBinding<
-                PutSecretValueInput,
-                PutSecretValueOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.PutSecretValueSchema.Schema
-            );
-            this.RemoveRegionsFromReplicationBinding = new SmithyOperationBinding<
-                RemoveRegionsFromReplicationInput,
-                RemoveRegionsFromReplicationOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .RemoveRegionsFromReplicationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .RemoveRegionsFromReplicationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .RemoveRegionsFromReplicationSchema
-                    .Schema
-            );
-            this.ReplicateSecretToRegionsBinding = new SmithyOperationBinding<
-                ReplicateSecretToRegionsInput,
-                ReplicateSecretToRegionsOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .ReplicateSecretToRegionsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .ReplicateSecretToRegionsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ReplicateSecretToRegionsSchema.Schema
-            );
-            this.RestoreSecretBinding = new SmithyOperationBinding<
-                RestoreSecretInput,
-                RestoreSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RestoreSecretSchema.Schema
-            );
-            this.RotateSecretBinding = new SmithyOperationBinding<
-                RotateSecretInput,
-                RotateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.RotateSecretSchema.Schema
-            );
-            this.StopReplicationToReplicaBinding = new SmithyOperationBinding<
-                StopReplicationToReplicaInput,
-                StopReplicationToReplicaOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .StopReplicationToReplicaSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .StopReplicationToReplicaSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.StopReplicationToReplicaSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.TagResourceSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateSecretBinding = new SmithyOperationBinding<
-                UpdateSecretInput,
-                UpdateSecretOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretSchema.Schema
-            );
-            this.UpdateSecretVersionStageBinding = new SmithyOperationBinding<
-                UpdateSecretVersionStageInput,
-                UpdateSecretVersionStageOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Secretsmanager
-                    .Schemas
-                    .UpdateSecretVersionStageSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Secretsmanager
-                        .Schemas
-                        .UpdateSecretVersionStageSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.UpdateSecretVersionStageSchema.Schema
-            );
-            this.ValidateResourcePolicyBinding = new SmithyOperationBinding<
-                ValidateResourcePolicyInput,
-                ValidateResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Secretsmanager.Schemas.SecretsmanagerSchema.Schema.Id,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Secretsmanager.Schemas.ValidateResourcePolicySchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static SecretsmanagerClientConfig WithEndpoint(
@@ -3797,9 +2811,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         "aws.auth#sigv4",
     };
 
-    private static string DefaultIdempotencyToken() => Guid.NewGuid().ToString();
-
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -3851,7 +2863,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(BatchGetSecretValueBinding, input, cancellationToken);
+        return BatchGetSecretValueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3953,7 +2965,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CancelRotateSecretBinding, input, cancellationToken);
+        return CancelRotateSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4050,9 +3062,9 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         ArgumentNullException.ThrowIfNull(input);
         input = input with
         {
-            ClientRequestToken = input.ClientRequestToken ?? this.idempotencyTokenProvider(),
+            ClientRequestToken = input.ClientRequestToken ?? serviceClient.CreateIdempotencyToken(),
         };
-        return runtime.InvokeAsync(CreateSecretBinding, input, cancellationToken);
+        return CreateSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4095,7 +3107,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteResourcePolicyBinding, input, cancellationToken);
+        return DeleteResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4155,7 +3167,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSecretBinding, input, cancellationToken);
+        return DeleteSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4183,7 +3195,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeSecretBinding, input, cancellationToken);
+        return DescribeSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4225,7 +3237,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetRandomPasswordBinding, input, cancellationToken);
+        return GetRandomPasswordOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4270,7 +3282,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetResourcePolicyBinding, input, cancellationToken);
+        return GetResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4329,7 +3341,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSecretValueBinding, input, cancellationToken);
+        return GetSecretValueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4377,7 +3389,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSecretVersionIdsBinding, input, cancellationToken);
+        return ListSecretVersionIdsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4481,7 +3493,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSecretsBinding, input, cancellationToken);
+        return ListSecretsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4585,7 +3597,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutResourcePolicyBinding, input, cancellationToken);
+        return PutResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4660,9 +3672,9 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         ArgumentNullException.ThrowIfNull(input);
         input = input with
         {
-            ClientRequestToken = input.ClientRequestToken ?? this.idempotencyTokenProvider(),
+            ClientRequestToken = input.ClientRequestToken ?? serviceClient.CreateIdempotencyToken(),
         };
-        return runtime.InvokeAsync(PutSecretValueBinding, input, cancellationToken);
+        return PutSecretValueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4691,7 +3703,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemoveRegionsFromReplicationBinding, input, cancellationToken);
+        return RemoveRegionsFromReplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4739,7 +3751,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ReplicateSecretToRegionsBinding, input, cancellationToken);
+        return ReplicateSecretToRegionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4782,7 +3794,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RestoreSecretBinding, input, cancellationToken);
+        return RestoreSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4861,9 +3873,9 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         ArgumentNullException.ThrowIfNull(input);
         input = input with
         {
-            ClientRequestToken = input.ClientRequestToken ?? this.idempotencyTokenProvider(),
+            ClientRequestToken = input.ClientRequestToken ?? serviceClient.CreateIdempotencyToken(),
         };
-        return runtime.InvokeAsync(RotateSecretBinding, input, cancellationToken);
+        return RotateSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4896,7 +3908,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StopReplicationToReplicaBinding, input, cancellationToken);
+        return StopReplicationToReplicaOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4947,7 +3959,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4995,7 +4007,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5111,9 +4123,9 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
         ArgumentNullException.ThrowIfNull(input);
         input = input with
         {
-            ClientRequestToken = input.ClientRequestToken ?? this.idempotencyTokenProvider(),
+            ClientRequestToken = input.ClientRequestToken ?? serviceClient.CreateIdempotencyToken(),
         };
-        return runtime.InvokeAsync(UpdateSecretBinding, input, cancellationToken);
+        return UpdateSecretOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5207,7 +4219,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateSecretVersionStageBinding, input, cancellationToken);
+        return UpdateSecretVersionStageOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5274,7 +4286,7 @@ public sealed class SecretsmanagerClient : ISecretsmanagerClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ValidateResourcePolicyBinding, input, cancellationToken);
+        return ValidateResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

@@ -2166,396 +2166,212 @@ public static class AmazonSQSClientExtensions
 /// </summary>
 public sealed class AmazonSQSClient : IAmazonSQSClient
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AddPermissionInput,
         AddPermissionOutput
-    > AddPermissionBinding;
-    private readonly SmithyOperationBinding<
+    > AddPermissionOperation;
+    private readonly ClientOperation<
         CancelMessageMoveTaskInput,
         CancelMessageMoveTaskOutput
-    > CancelMessageMoveTaskBinding;
-    private readonly SmithyOperationBinding<
+    > CancelMessageMoveTaskOperation;
+    private readonly ClientOperation<
         ChangeMessageVisibilityInput,
         ChangeMessageVisibilityOutput
-    > ChangeMessageVisibilityBinding;
-    private readonly SmithyOperationBinding<
+    > ChangeMessageVisibilityOperation;
+    private readonly ClientOperation<
         ChangeMessageVisibilityBatchInput,
         ChangeMessageVisibilityBatchOutput
-    > ChangeMessageVisibilityBatchBinding;
-    private readonly SmithyOperationBinding<CreateQueueInput, CreateQueueOutput> CreateQueueBinding;
-    private readonly SmithyOperationBinding<
+    > ChangeMessageVisibilityBatchOperation;
+    private readonly ClientOperation<CreateQueueInput, CreateQueueOutput> CreateQueueOperation;
+    private readonly ClientOperation<
         DeleteMessageInput,
         DeleteMessageOutput
-    > DeleteMessageBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteMessageOperation;
+    private readonly ClientOperation<
         DeleteMessageBatchInput,
         DeleteMessageBatchOutput
-    > DeleteMessageBatchBinding;
-    private readonly SmithyOperationBinding<DeleteQueueInput, DeleteQueueOutput> DeleteQueueBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteMessageBatchOperation;
+    private readonly ClientOperation<DeleteQueueInput, DeleteQueueOutput> DeleteQueueOperation;
+    private readonly ClientOperation<
         GetQueueAttributesInput,
         GetQueueAttributesOutput
-    > GetQueueAttributesBinding;
-    private readonly SmithyOperationBinding<GetQueueUrlInput, GetQueueUrlOutput> GetQueueUrlBinding;
-    private readonly SmithyOperationBinding<
+    > GetQueueAttributesOperation;
+    private readonly ClientOperation<GetQueueUrlInput, GetQueueUrlOutput> GetQueueUrlOperation;
+    private readonly ClientOperation<
         ListDeadLetterSourceQueuesInput,
         ListDeadLetterSourceQueuesOutput
-    > ListDeadLetterSourceQueuesBinding;
-    private readonly SmithyOperationBinding<
+    > ListDeadLetterSourceQueuesOperation;
+    private readonly ClientOperation<
         ListMessageMoveTasksInput,
         ListMessageMoveTasksOutput
-    > ListMessageMoveTasksBinding;
-    private readonly SmithyOperationBinding<
+    > ListMessageMoveTasksOperation;
+    private readonly ClientOperation<
         ListQueueTagsInput,
         ListQueueTagsOutput
-    > ListQueueTagsBinding;
-    private readonly SmithyOperationBinding<ListQueuesInput, ListQueuesOutput> ListQueuesBinding;
-    private readonly SmithyOperationBinding<PurgeQueueInput, PurgeQueueOutput> PurgeQueueBinding;
-    private readonly SmithyOperationBinding<
+    > ListQueueTagsOperation;
+    private readonly ClientOperation<ListQueuesInput, ListQueuesOutput> ListQueuesOperation;
+    private readonly ClientOperation<PurgeQueueInput, PurgeQueueOutput> PurgeQueueOperation;
+    private readonly ClientOperation<
         ReceiveMessageInput,
         ReceiveMessageOutput
-    > ReceiveMessageBinding;
-    private readonly SmithyOperationBinding<
+    > ReceiveMessageOperation;
+    private readonly ClientOperation<
         RemovePermissionInput,
         RemovePermissionOutput
-    > RemovePermissionBinding;
-    private readonly SmithyOperationBinding<SendMessageInput, SendMessageOutput> SendMessageBinding;
-    private readonly SmithyOperationBinding<
+    > RemovePermissionOperation;
+    private readonly ClientOperation<SendMessageInput, SendMessageOutput> SendMessageOperation;
+    private readonly ClientOperation<
         SendMessageBatchInput,
         SendMessageBatchOutput
-    > SendMessageBatchBinding;
-    private readonly SmithyOperationBinding<
+    > SendMessageBatchOperation;
+    private readonly ClientOperation<
         SetQueueAttributesInput,
         SetQueueAttributesOutput
-    > SetQueueAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > SetQueueAttributesOperation;
+    private readonly ClientOperation<
         StartMessageMoveTaskInput,
         StartMessageMoveTaskOutput
-    > StartMessageMoveTaskBinding;
-    private readonly SmithyOperationBinding<TagQueueInput, TagQueueOutput> TagQueueBinding;
-    private readonly SmithyOperationBinding<UntagQueueInput, UntagQueueOutput> UntagQueueBinding;
+    > StartMessageMoveTaskOperation;
+    private readonly ClientOperation<TagQueueInput, TagQueueOutput> TagQueueOperation;
+    private readonly ClientOperation<UntagQueueInput, UntagQueueOutput> UntagQueueOperation;
 
     public AmazonSQSClient(Uri endpoint, AmazonSQSClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public AmazonSQSClient(AmazonSQSClientConfig config)
+        : this(CreateClientCore(config, null)) { }
+
+    public AmazonSQSClient(HttpClient httpClient, AmazonSQSClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new AmazonSQSClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AmazonSQSClient(SmithyClientRuntime runtime, AmazonSQSClientConfig? config = null)
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema,
+                runtime,
+                config ?? new AmazonSQSClientConfig(),
+                static () => new AwsJson10Protocol()
+            )
+        ) { }
+
+    private AmazonSQSClient(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema,
-            config,
-            static () => new AwsJson10Protocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AmazonSQSEndpointResolver(config, endpoint)
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
+        this.serviceClient = serviceClient;
         try
         {
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema
+            this.AddPermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CancelMessageMoveTaskBinding = new SmithyOperationBinding<
-                CancelMessageMoveTaskInput,
-                CancelMessageMoveTaskOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema
+            this.CancelMessageMoveTaskOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ChangeMessageVisibilityBinding = new SmithyOperationBinding<
-                ChangeMessageVisibilityInput,
-                ChangeMessageVisibilityOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema
+            this.ChangeMessageVisibilityOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ChangeMessageVisibilityBatchBinding = new SmithyOperationBinding<
-                ChangeMessageVisibilityBatchInput,
-                ChangeMessageVisibilityBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema
+            this.ChangeMessageVisibilityBatchOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateQueueBinding = new SmithyOperationBinding<
-                CreateQueueInput,
-                CreateQueueOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema
+            this.CreateQueueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteMessageBinding = new SmithyOperationBinding<
-                DeleteMessageInput,
-                DeleteMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema
+            this.DeleteMessageOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteMessageBatchBinding = new SmithyOperationBinding<
-                DeleteMessageBatchInput,
-                DeleteMessageBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema
+            this.DeleteMessageBatchOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteQueueBinding = new SmithyOperationBinding<
-                DeleteQueueInput,
-                DeleteQueueOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema
+            this.DeleteQueueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetQueueAttributesBinding = new SmithyOperationBinding<
-                GetQueueAttributesInput,
-                GetQueueAttributesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema
+            this.GetQueueAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetQueueUrlBinding = new SmithyOperationBinding<
-                GetQueueUrlInput,
-                GetQueueUrlOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema
+            this.GetQueueUrlOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListDeadLetterSourceQueuesBinding = new SmithyOperationBinding<
-                ListDeadLetterSourceQueuesInput,
-                ListDeadLetterSourceQueuesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema
+            this.ListDeadLetterSourceQueuesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListMessageMoveTasksBinding = new SmithyOperationBinding<
-                ListMessageMoveTasksInput,
-                ListMessageMoveTasksOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema
+            this.ListMessageMoveTasksOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListQueueTagsBinding = new SmithyOperationBinding<
-                ListQueueTagsInput,
-                ListQueueTagsOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema
+            this.ListQueueTagsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListQueuesBinding = new SmithyOperationBinding<ListQueuesInput, ListQueuesOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema
+            this.ListQueuesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PurgeQueueBinding = new SmithyOperationBinding<PurgeQueueInput, PurgeQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema
+            this.PurgeQueueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ReceiveMessageBinding = new SmithyOperationBinding<
-                ReceiveMessageInput,
-                ReceiveMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema
+            this.ReceiveMessageOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema
+            this.RemovePermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.SendMessageBinding = new SmithyOperationBinding<
-                SendMessageInput,
-                SendMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema
+            this.SendMessageOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.SendMessageBatchBinding = new SmithyOperationBinding<
-                SendMessageBatchInput,
-                SendMessageBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema
+            this.SendMessageBatchOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.SetQueueAttributesBinding = new SmithyOperationBinding<
-                SetQueueAttributesInput,
-                SetQueueAttributesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema
+            this.SetQueueAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StartMessageMoveTaskBinding = new SmithyOperationBinding<
-                StartMessageMoveTaskInput,
-                StartMessageMoveTaskOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema
+            this.StartMessageMoveTaskOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TagQueueBinding = new SmithyOperationBinding<TagQueueInput, TagQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema
+            this.TagQueueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UntagQueueBinding = new SmithyOperationBinding<UntagQueueInput, UntagQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema
+            this.UntagQueueOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public AmazonSQSClient(HttpClient httpClient, AmazonSQSClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        AmazonSQSClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AmazonSQSClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema,
             config,
             static () => new AwsJson10Protocol(),
@@ -2564,611 +2380,6 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
             httpClient,
             modeledEndpointResolver: endpoint => new AmazonSQSEndpointResolver(config, endpoint)
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema
-            );
-            this.CancelMessageMoveTaskBinding = new SmithyOperationBinding<
-                CancelMessageMoveTaskInput,
-                CancelMessageMoveTaskOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema
-            );
-            this.ChangeMessageVisibilityBinding = new SmithyOperationBinding<
-                ChangeMessageVisibilityInput,
-                ChangeMessageVisibilityOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema
-            );
-            this.ChangeMessageVisibilityBatchBinding = new SmithyOperationBinding<
-                ChangeMessageVisibilityBatchInput,
-                ChangeMessageVisibilityBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema
-            );
-            this.CreateQueueBinding = new SmithyOperationBinding<
-                CreateQueueInput,
-                CreateQueueOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema
-            );
-            this.DeleteMessageBinding = new SmithyOperationBinding<
-                DeleteMessageInput,
-                DeleteMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema
-            );
-            this.DeleteMessageBatchBinding = new SmithyOperationBinding<
-                DeleteMessageBatchInput,
-                DeleteMessageBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema
-            );
-            this.DeleteQueueBinding = new SmithyOperationBinding<
-                DeleteQueueInput,
-                DeleteQueueOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema
-            );
-            this.GetQueueAttributesBinding = new SmithyOperationBinding<
-                GetQueueAttributesInput,
-                GetQueueAttributesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema
-            );
-            this.GetQueueUrlBinding = new SmithyOperationBinding<
-                GetQueueUrlInput,
-                GetQueueUrlOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema
-            );
-            this.ListDeadLetterSourceQueuesBinding = new SmithyOperationBinding<
-                ListDeadLetterSourceQueuesInput,
-                ListDeadLetterSourceQueuesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema
-            );
-            this.ListMessageMoveTasksBinding = new SmithyOperationBinding<
-                ListMessageMoveTasksInput,
-                ListMessageMoveTasksOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema
-            );
-            this.ListQueueTagsBinding = new SmithyOperationBinding<
-                ListQueueTagsInput,
-                ListQueueTagsOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema
-            );
-            this.ListQueuesBinding = new SmithyOperationBinding<ListQueuesInput, ListQueuesOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema
-            );
-            this.PurgeQueueBinding = new SmithyOperationBinding<PurgeQueueInput, PurgeQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema
-            );
-            this.ReceiveMessageBinding = new SmithyOperationBinding<
-                ReceiveMessageInput,
-                ReceiveMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SendMessageBinding = new SmithyOperationBinding<
-                SendMessageInput,
-                SendMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema
-            );
-            this.SendMessageBatchBinding = new SmithyOperationBinding<
-                SendMessageBatchInput,
-                SendMessageBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema
-            );
-            this.SetQueueAttributesBinding = new SmithyOperationBinding<
-                SetQueueAttributesInput,
-                SetQueueAttributesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema
-            );
-            this.StartMessageMoveTaskBinding = new SmithyOperationBinding<
-                StartMessageMoveTaskInput,
-                StartMessageMoveTaskOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema
-            );
-            this.TagQueueBinding = new SmithyOperationBinding<TagQueueInput, TagQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema
-            );
-            this.UntagQueueBinding = new SmithyOperationBinding<UntagQueueInput, UntagQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AmazonSQSClient(SmithyClientRuntime runtime, AmazonSQSClientConfig? config = null)
-    {
-        config ??= new AmazonSQSClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema,
-            runtime,
-            config,
-            static () => new AwsJson10Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.AddPermissionSchema.Schema
-            );
-            this.CancelMessageMoveTaskBinding = new SmithyOperationBinding<
-                CancelMessageMoveTaskInput,
-                CancelMessageMoveTaskOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.CancelMessageMoveTaskSchema.Schema
-            );
-            this.ChangeMessageVisibilityBinding = new SmithyOperationBinding<
-                ChangeMessageVisibilityInput,
-                ChangeMessageVisibilityOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilitySchema.Schema
-            );
-            this.ChangeMessageVisibilityBatchBinding = new SmithyOperationBinding<
-                ChangeMessageVisibilityBatchInput,
-                ChangeMessageVisibilityBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ChangeMessageVisibilityBatchSchema.Schema
-            );
-            this.CreateQueueBinding = new SmithyOperationBinding<
-                CreateQueueInput,
-                CreateQueueOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.CreateQueueSchema.Schema
-            );
-            this.DeleteMessageBinding = new SmithyOperationBinding<
-                DeleteMessageInput,
-                DeleteMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageSchema.Schema
-            );
-            this.DeleteMessageBatchBinding = new SmithyOperationBinding<
-                DeleteMessageBatchInput,
-                DeleteMessageBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteMessageBatchSchema.Schema
-            );
-            this.DeleteQueueBinding = new SmithyOperationBinding<
-                DeleteQueueInput,
-                DeleteQueueOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.DeleteQueueSchema.Schema
-            );
-            this.GetQueueAttributesBinding = new SmithyOperationBinding<
-                GetQueueAttributesInput,
-                GetQueueAttributesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueAttributesSchema.Schema
-            );
-            this.GetQueueUrlBinding = new SmithyOperationBinding<
-                GetQueueUrlInput,
-                GetQueueUrlOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.GetQueueUrlSchema.Schema
-            );
-            this.ListDeadLetterSourceQueuesBinding = new SmithyOperationBinding<
-                ListDeadLetterSourceQueuesInput,
-                ListDeadLetterSourceQueuesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListDeadLetterSourceQueuesSchema.Schema
-            );
-            this.ListMessageMoveTasksBinding = new SmithyOperationBinding<
-                ListMessageMoveTasksInput,
-                ListMessageMoveTasksOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListMessageMoveTasksSchema.Schema
-            );
-            this.ListQueueTagsBinding = new SmithyOperationBinding<
-                ListQueueTagsInput,
-                ListQueueTagsOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueueTagsSchema.Schema
-            );
-            this.ListQueuesBinding = new SmithyOperationBinding<ListQueuesInput, ListQueuesOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ListQueuesSchema.Schema
-            );
-            this.PurgeQueueBinding = new SmithyOperationBinding<PurgeQueueInput, PurgeQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.PurgeQueueSchema.Schema
-            );
-            this.ReceiveMessageBinding = new SmithyOperationBinding<
-                ReceiveMessageInput,
-                ReceiveMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.ReceiveMessageSchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SendMessageBinding = new SmithyOperationBinding<
-                SendMessageInput,
-                SendMessageOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageSchema.Schema
-            );
-            this.SendMessageBatchBinding = new SmithyOperationBinding<
-                SendMessageBatchInput,
-                SendMessageBatchOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SendMessageBatchSchema.Schema
-            );
-            this.SetQueueAttributesBinding = new SmithyOperationBinding<
-                SetQueueAttributesInput,
-                SetQueueAttributesOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.SetQueueAttributesSchema.Schema
-            );
-            this.StartMessageMoveTaskBinding = new SmithyOperationBinding<
-                StartMessageMoveTaskInput,
-                StartMessageMoveTaskOutput
-            >(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.StartMessageMoveTaskSchema.Schema
-            );
-            this.TagQueueBinding = new SmithyOperationBinding<TagQueueInput, TagQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.TagQueueSchema.Schema
-            );
-            this.UntagQueueBinding = new SmithyOperationBinding<UntagQueueInput, UntagQueueOutput>(
-                global::Com.Amazonaws.Sqs.Schemas.AmazonSQSSchema.Schema.Id,
-                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sqs.Schemas.UntagQueueSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AmazonSQSClientConfig WithEndpoint(Uri endpoint, AmazonSQSClientConfig? config)
@@ -3184,7 +2395,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
         "aws.auth#sigv4",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -3242,7 +2453,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddPermissionBinding, input, cancellationToken);
+        return AddPermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3275,7 +2486,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CancelMessageMoveTaskBinding, input, cancellationToken);
+        return CancelMessageMoveTaskOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3358,7 +2569,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ChangeMessageVisibilityBinding, input, cancellationToken);
+        return ChangeMessageVisibilityOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3382,7 +2593,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ChangeMessageVisibilityBatchBinding, input, cancellationToken);
+        return ChangeMessageVisibilityBatchOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3467,7 +2678,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateQueueBinding, input, cancellationToken);
+        return CreateQueueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3502,7 +2713,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteMessageBinding, input, cancellationToken);
+        return DeleteMessageOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3525,7 +2736,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteMessageBatchBinding, input, cancellationToken);
+        return DeleteMessageBatchOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3562,7 +2773,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteQueueBinding, input, cancellationToken);
+        return DeleteQueueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3583,7 +2794,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetQueueAttributesBinding, input, cancellationToken);
+        return GetQueueAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3610,7 +2821,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetQueueUrlBinding, input, cancellationToken);
+        return GetQueueUrlOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3640,7 +2851,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListDeadLetterSourceQueuesBinding, input, cancellationToken);
+        return ListDeadLetterSourceQueuesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3755,7 +2966,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListMessageMoveTasksBinding, input, cancellationToken);
+        return ListMessageMoveTasksOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3776,7 +2987,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListQueueTagsBinding, input, cancellationToken);
+        return ListQueueTagsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3807,7 +3018,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListQueuesBinding, input, cancellationToken);
+        return ListQueuesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -3923,7 +3134,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PurgeQueueBinding, input, cancellationToken);
+        return PurgeQueueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4003,7 +3214,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ReceiveMessageBinding, input, cancellationToken);
+        return ReceiveMessageOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4041,7 +3252,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemovePermissionBinding, input, cancellationToken);
+        return RemovePermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4071,7 +3282,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SendMessageBinding, input, cancellationToken);
+        return SendMessageOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4117,7 +3328,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SendMessageBatchBinding, input, cancellationToken);
+        return SendMessageBatchOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4160,7 +3371,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SetQueueAttributesBinding, input, cancellationToken);
+        return SetQueueAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4198,7 +3409,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StartMessageMoveTaskBinding, input, cancellationToken);
+        return StartMessageMoveTaskOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4249,7 +3460,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagQueueBinding, input, cancellationToken);
+        return TagQueueOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4270,7 +3481,7 @@ public sealed class AmazonSQSClient : IAmazonSQSClient
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagQueueBinding, input, cancellationToken);
+        return UntagQueueOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

@@ -2624,155 +2624,151 @@ public static class AmazonSimpleNotificationServiceClientExtensions
 /// </summary>
 public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotificationServiceClient
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AddPermissionInput,
         AddPermissionOutput
-    > AddPermissionBinding;
-    private readonly SmithyOperationBinding<
+    > AddPermissionOperation;
+    private readonly ClientOperation<
         CheckIfPhoneNumberIsOptedOutInput,
         CheckIfPhoneNumberIsOptedOutOutput
-    > CheckIfPhoneNumberIsOptedOutBinding;
-    private readonly SmithyOperationBinding<
+    > CheckIfPhoneNumberIsOptedOutOperation;
+    private readonly ClientOperation<
         ConfirmSubscriptionInput,
         ConfirmSubscriptionOutput
-    > ConfirmSubscriptionBinding;
-    private readonly SmithyOperationBinding<
+    > ConfirmSubscriptionOperation;
+    private readonly ClientOperation<
         CreatePlatformApplicationInput,
         CreatePlatformApplicationOutput
-    > CreatePlatformApplicationBinding;
-    private readonly SmithyOperationBinding<
+    > CreatePlatformApplicationOperation;
+    private readonly ClientOperation<
         CreatePlatformEndpointInput,
         CreatePlatformEndpointOutput
-    > CreatePlatformEndpointBinding;
-    private readonly SmithyOperationBinding<
+    > CreatePlatformEndpointOperation;
+    private readonly ClientOperation<
         CreateSMSSandboxPhoneNumberInput,
         CreateSMSSandboxPhoneNumberOutput
-    > CreateSMSSandboxPhoneNumberBinding;
-    private readonly SmithyOperationBinding<CreateTopicInput, CreateTopicOutput> CreateTopicBinding;
-    private readonly SmithyOperationBinding<
+    > CreateSMSSandboxPhoneNumberOperation;
+    private readonly ClientOperation<CreateTopicInput, CreateTopicOutput> CreateTopicOperation;
+    private readonly ClientOperation<
         DeleteEndpointInput,
         DeleteEndpointOutput
-    > DeleteEndpointBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteEndpointOperation;
+    private readonly ClientOperation<
         DeletePlatformApplicationInput,
         DeletePlatformApplicationOutput
-    > DeletePlatformApplicationBinding;
-    private readonly SmithyOperationBinding<
+    > DeletePlatformApplicationOperation;
+    private readonly ClientOperation<
         DeleteSMSSandboxPhoneNumberInput,
         DeleteSMSSandboxPhoneNumberOutput
-    > DeleteSMSSandboxPhoneNumberBinding;
-    private readonly SmithyOperationBinding<DeleteTopicInput, DeleteTopicOutput> DeleteTopicBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteSMSSandboxPhoneNumberOperation;
+    private readonly ClientOperation<DeleteTopicInput, DeleteTopicOutput> DeleteTopicOperation;
+    private readonly ClientOperation<
         GetDataProtectionPolicyInput,
         GetDataProtectionPolicyOutput
-    > GetDataProtectionPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetDataProtectionPolicyOperation;
+    private readonly ClientOperation<
         GetEndpointAttributesInput,
         GetEndpointAttributesOutput
-    > GetEndpointAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > GetEndpointAttributesOperation;
+    private readonly ClientOperation<
         GetPlatformApplicationAttributesInput,
         GetPlatformApplicationAttributesOutput
-    > GetPlatformApplicationAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > GetPlatformApplicationAttributesOperation;
+    private readonly ClientOperation<
         GetSMSAttributesInput,
         GetSMSAttributesOutput
-    > GetSMSAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > GetSMSAttributesOperation;
+    private readonly ClientOperation<
         GetSMSSandboxAccountStatusInput,
         GetSMSSandboxAccountStatusOutput
-    > GetSMSSandboxAccountStatusBinding;
-    private readonly SmithyOperationBinding<
+    > GetSMSSandboxAccountStatusOperation;
+    private readonly ClientOperation<
         GetSubscriptionAttributesInput,
         GetSubscriptionAttributesOutput
-    > GetSubscriptionAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > GetSubscriptionAttributesOperation;
+    private readonly ClientOperation<
         GetTopicAttributesInput,
         GetTopicAttributesOutput
-    > GetTopicAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > GetTopicAttributesOperation;
+    private readonly ClientOperation<
         ListEndpointsByPlatformApplicationInput,
         ListEndpointsByPlatformApplicationOutput
-    > ListEndpointsByPlatformApplicationBinding;
-    private readonly SmithyOperationBinding<
+    > ListEndpointsByPlatformApplicationOperation;
+    private readonly ClientOperation<
         ListOriginationNumbersInput,
         ListOriginationNumbersOutput
-    > ListOriginationNumbersBinding;
-    private readonly SmithyOperationBinding<
+    > ListOriginationNumbersOperation;
+    private readonly ClientOperation<
         ListPhoneNumbersOptedOutInput,
         ListPhoneNumbersOptedOutOutput
-    > ListPhoneNumbersOptedOutBinding;
-    private readonly SmithyOperationBinding<
+    > ListPhoneNumbersOptedOutOperation;
+    private readonly ClientOperation<
         ListPlatformApplicationsInput,
         ListPlatformApplicationsOutput
-    > ListPlatformApplicationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListPlatformApplicationsOperation;
+    private readonly ClientOperation<
         ListSMSSandboxPhoneNumbersInput,
         ListSMSSandboxPhoneNumbersOutput
-    > ListSMSSandboxPhoneNumbersBinding;
-    private readonly SmithyOperationBinding<
+    > ListSMSSandboxPhoneNumbersOperation;
+    private readonly ClientOperation<
         ListSubscriptionsInput,
         ListSubscriptionsOutput
-    > ListSubscriptionsBinding;
-    private readonly SmithyOperationBinding<
+    > ListSubscriptionsOperation;
+    private readonly ClientOperation<
         ListSubscriptionsByTopicInput,
         ListSubscriptionsByTopicOutput
-    > ListSubscriptionsByTopicBinding;
-    private readonly SmithyOperationBinding<
+    > ListSubscriptionsByTopicOperation;
+    private readonly ClientOperation<
         ListTagsForResourceInput,
         ListTagsForResourceOutput
-    > ListTagsForResourceBinding;
-    private readonly SmithyOperationBinding<ListTopicsInput, ListTopicsOutput> ListTopicsBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForResourceOperation;
+    private readonly ClientOperation<ListTopicsInput, ListTopicsOutput> ListTopicsOperation;
+    private readonly ClientOperation<
         OptInPhoneNumberInput,
         OptInPhoneNumberOutput
-    > OptInPhoneNumberBinding;
-    private readonly SmithyOperationBinding<PublishInput, PublishOutput> PublishBinding;
-    private readonly SmithyOperationBinding<
-        PublishBatchInput,
-        PublishBatchOutput
-    > PublishBatchBinding;
-    private readonly SmithyOperationBinding<
+    > OptInPhoneNumberOperation;
+    private readonly ClientOperation<PublishInput, PublishOutput> PublishOperation;
+    private readonly ClientOperation<PublishBatchInput, PublishBatchOutput> PublishBatchOperation;
+    private readonly ClientOperation<
         PutDataProtectionPolicyInput,
         PutDataProtectionPolicyOutput
-    > PutDataProtectionPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutDataProtectionPolicyOperation;
+    private readonly ClientOperation<
         RemovePermissionInput,
         RemovePermissionOutput
-    > RemovePermissionBinding;
-    private readonly SmithyOperationBinding<
+    > RemovePermissionOperation;
+    private readonly ClientOperation<
         SetEndpointAttributesInput,
         SetEndpointAttributesOutput
-    > SetEndpointAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > SetEndpointAttributesOperation;
+    private readonly ClientOperation<
         SetPlatformApplicationAttributesInput,
         SetPlatformApplicationAttributesOutput
-    > SetPlatformApplicationAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > SetPlatformApplicationAttributesOperation;
+    private readonly ClientOperation<
         SetSMSAttributesInput,
         SetSMSAttributesOutput
-    > SetSMSAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > SetSMSAttributesOperation;
+    private readonly ClientOperation<
         SetSubscriptionAttributesInput,
         SetSubscriptionAttributesOutput
-    > SetSubscriptionAttributesBinding;
-    private readonly SmithyOperationBinding<
+    > SetSubscriptionAttributesOperation;
+    private readonly ClientOperation<
         SetTopicAttributesInput,
         SetTopicAttributesOutput
-    > SetTopicAttributesBinding;
-    private readonly SmithyOperationBinding<SubscribeInput, SubscribeOutput> SubscribeBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<UnsubscribeInput, UnsubscribeOutput> UnsubscribeBinding;
-    private readonly SmithyOperationBinding<
+    > SetTopicAttributesOperation;
+    private readonly ClientOperation<SubscribeInput, SubscribeOutput> SubscribeOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<UnsubscribeInput, UnsubscribeOutput> UnsubscribeOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<
         VerifySMSSandboxPhoneNumberInput,
         VerifySMSSandboxPhoneNumberOutput
-    > VerifySMSSandboxPhoneNumberBinding;
+    > VerifySMSSandboxPhoneNumberOperation;
 
     public AmazonSimpleNotificationServiceClient(
         Uri endpoint,
@@ -2781,588 +2777,220 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
         : this(WithEndpoint(endpoint, config)) { }
 
     public AmazonSimpleNotificationServiceClient(AmazonSimpleNotificationServiceClientConfig config)
-    {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema,
-            config,
-            static () => new AwsQueryProtocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new AmazonSimpleNotificationServiceEndpointResolver(
-                config,
-                endpoint
-            )
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema
-            );
-            this.CheckIfPhoneNumberIsOptedOutBinding = new SmithyOperationBinding<
-                CheckIfPhoneNumberIsOptedOutInput,
-                CheckIfPhoneNumberIsOptedOutOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema
-            );
-            this.ConfirmSubscriptionBinding = new SmithyOperationBinding<
-                ConfirmSubscriptionInput,
-                ConfirmSubscriptionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema
-            );
-            this.CreatePlatformApplicationBinding = new SmithyOperationBinding<
-                CreatePlatformApplicationInput,
-                CreatePlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema
-            );
-            this.CreatePlatformEndpointBinding = new SmithyOperationBinding<
-                CreatePlatformEndpointInput,
-                CreatePlatformEndpointOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema
-            );
-            this.CreateSMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                CreateSMSSandboxPhoneNumberInput,
-                CreateSMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema
-            );
-            this.CreateTopicBinding = new SmithyOperationBinding<
-                CreateTopicInput,
-                CreateTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema
-            );
-            this.DeleteEndpointBinding = new SmithyOperationBinding<
-                DeleteEndpointInput,
-                DeleteEndpointOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema
-            );
-            this.DeletePlatformApplicationBinding = new SmithyOperationBinding<
-                DeletePlatformApplicationInput,
-                DeletePlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema
-            );
-            this.DeleteSMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                DeleteSMSSandboxPhoneNumberInput,
-                DeleteSMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema
-            );
-            this.DeleteTopicBinding = new SmithyOperationBinding<
-                DeleteTopicInput,
-                DeleteTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema
-            );
-            this.GetDataProtectionPolicyBinding = new SmithyOperationBinding<
-                GetDataProtectionPolicyInput,
-                GetDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema
-            );
-            this.GetEndpointAttributesBinding = new SmithyOperationBinding<
-                GetEndpointAttributesInput,
-                GetEndpointAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema
-            );
-            this.GetPlatformApplicationAttributesBinding = new SmithyOperationBinding<
-                GetPlatformApplicationAttributesInput,
-                GetPlatformApplicationAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema
-            );
-            this.GetSMSAttributesBinding = new SmithyOperationBinding<
-                GetSMSAttributesInput,
-                GetSMSAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema
-            );
-            this.GetSMSSandboxAccountStatusBinding = new SmithyOperationBinding<
-                GetSMSSandboxAccountStatusInput,
-                GetSMSSandboxAccountStatusOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema
-            );
-            this.GetSubscriptionAttributesBinding = new SmithyOperationBinding<
-                GetSubscriptionAttributesInput,
-                GetSubscriptionAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema
-            );
-            this.GetTopicAttributesBinding = new SmithyOperationBinding<
-                GetTopicAttributesInput,
-                GetTopicAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema
-            );
-            this.ListEndpointsByPlatformApplicationBinding = new SmithyOperationBinding<
-                ListEndpointsByPlatformApplicationInput,
-                ListEndpointsByPlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Sns
-                    .Schemas
-                    .ListEndpointsByPlatformApplicationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Sns
-                        .Schemas
-                        .ListEndpointsByPlatformApplicationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListEndpointsByPlatformApplicationSchema.Schema
-            );
-            this.ListOriginationNumbersBinding = new SmithyOperationBinding<
-                ListOriginationNumbersInput,
-                ListOriginationNumbersOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema
-            );
-            this.ListPhoneNumbersOptedOutBinding = new SmithyOperationBinding<
-                ListPhoneNumbersOptedOutInput,
-                ListPhoneNumbersOptedOutOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema
-            );
-            this.ListPlatformApplicationsBinding = new SmithyOperationBinding<
-                ListPlatformApplicationsInput,
-                ListPlatformApplicationsOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema
-            );
-            this.ListSMSSandboxPhoneNumbersBinding = new SmithyOperationBinding<
-                ListSMSSandboxPhoneNumbersInput,
-                ListSMSSandboxPhoneNumbersOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema
-            );
-            this.ListSubscriptionsBinding = new SmithyOperationBinding<
-                ListSubscriptionsInput,
-                ListSubscriptionsOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema
-            );
-            this.ListSubscriptionsByTopicBinding = new SmithyOperationBinding<
-                ListSubscriptionsByTopicInput,
-                ListSubscriptionsByTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTopicsBinding = new SmithyOperationBinding<ListTopicsInput, ListTopicsOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema
-            );
-            this.OptInPhoneNumberBinding = new SmithyOperationBinding<
-                OptInPhoneNumberInput,
-                OptInPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema
-            );
-            this.PublishBinding = new SmithyOperationBinding<PublishInput, PublishOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema
-            );
-            this.PublishBatchBinding = new SmithyOperationBinding<
-                PublishBatchInput,
-                PublishBatchOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema
-            );
-            this.PutDataProtectionPolicyBinding = new SmithyOperationBinding<
-                PutDataProtectionPolicyInput,
-                PutDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SetEndpointAttributesBinding = new SmithyOperationBinding<
-                SetEndpointAttributesInput,
-                SetEndpointAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema
-            );
-            this.SetPlatformApplicationAttributesBinding = new SmithyOperationBinding<
-                SetPlatformApplicationAttributesInput,
-                SetPlatformApplicationAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema
-            );
-            this.SetSMSAttributesBinding = new SmithyOperationBinding<
-                SetSMSAttributesInput,
-                SetSMSAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema
-            );
-            this.SetSubscriptionAttributesBinding = new SmithyOperationBinding<
-                SetSubscriptionAttributesInput,
-                SetSubscriptionAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema
-            );
-            this.SetTopicAttributesBinding = new SmithyOperationBinding<
-                SetTopicAttributesInput,
-                SetTopicAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema
-            );
-            this.SubscribeBinding = new SmithyOperationBinding<SubscribeInput, SubscribeOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema
-            );
-            this.UnsubscribeBinding = new SmithyOperationBinding<
-                UnsubscribeInput,
-                UnsubscribeOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema
-            );
-            this.VerifySMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                VerifySMSSandboxPhoneNumberInput,
-                VerifySMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
+        : this(CreateClientCore(config, null)) { }
 
     public AmazonSimpleNotificationServiceClient(
         HttpClient httpClient,
         AmazonSimpleNotificationServiceClientConfig? config = null
     )
+        : this(
+            CreateClientCore(
+                config ?? new AmazonSimpleNotificationServiceClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public AmazonSimpleNotificationServiceClient(
+        SmithyClientRuntime runtime,
+        AmazonSimpleNotificationServiceClientConfig? config = null
+    )
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema,
+                runtime,
+                config ?? new AmazonSimpleNotificationServiceClientConfig(),
+                static () => new AwsQueryProtocol()
+            )
+        ) { }
+
+    private AmazonSimpleNotificationServiceClient(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new AmazonSimpleNotificationServiceClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        this.serviceClient = serviceClient;
+        try
+        {
+            this.AddPermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CheckIfPhoneNumberIsOptedOutOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ConfirmSubscriptionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreatePlatformApplicationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreatePlatformEndpointOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateSMSSandboxPhoneNumberOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.CreateTopicOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteEndpointOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeletePlatformApplicationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteSMSSandboxPhoneNumberOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.DeleteTopicOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetDataProtectionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetEndpointAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetPlatformApplicationAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetSMSAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetSMSSandboxAccountStatusOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetSubscriptionAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.GetTopicAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListEndpointsByPlatformApplicationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListEndpointsByPlatformApplicationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListOriginationNumbersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListPhoneNumbersOptedOutOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListPlatformApplicationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSMSSandboxPhoneNumbersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSubscriptionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListSubscriptionsByTopicOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListTagsForResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.ListTopicsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.OptInPhoneNumberOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PublishOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PublishBatchOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.PutDataProtectionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.RemovePermissionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetEndpointAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetPlatformApplicationAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetSMSAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetSubscriptionAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SetTopicAttributesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.SubscribeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UnsubscribeOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+            this.VerifySMSSandboxPhoneNumberOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
+            );
+        }
+        catch
+        {
+            serviceClient.Dispose();
+            throw;
+        }
+    }
+
+    private static SmithyServiceClient CreateClientCore(
+        AmazonSimpleNotificationServiceClientConfig config,
+        HttpClient? httpClient
+    )
+    {
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema,
             config,
             static () => new AwsQueryProtocol(),
@@ -3374,1136 +3002,6 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
                 endpoint
             )
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema
-            );
-            this.CheckIfPhoneNumberIsOptedOutBinding = new SmithyOperationBinding<
-                CheckIfPhoneNumberIsOptedOutInput,
-                CheckIfPhoneNumberIsOptedOutOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema
-            );
-            this.ConfirmSubscriptionBinding = new SmithyOperationBinding<
-                ConfirmSubscriptionInput,
-                ConfirmSubscriptionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema
-            );
-            this.CreatePlatformApplicationBinding = new SmithyOperationBinding<
-                CreatePlatformApplicationInput,
-                CreatePlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema
-            );
-            this.CreatePlatformEndpointBinding = new SmithyOperationBinding<
-                CreatePlatformEndpointInput,
-                CreatePlatformEndpointOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema
-            );
-            this.CreateSMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                CreateSMSSandboxPhoneNumberInput,
-                CreateSMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema
-            );
-            this.CreateTopicBinding = new SmithyOperationBinding<
-                CreateTopicInput,
-                CreateTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema
-            );
-            this.DeleteEndpointBinding = new SmithyOperationBinding<
-                DeleteEndpointInput,
-                DeleteEndpointOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema
-            );
-            this.DeletePlatformApplicationBinding = new SmithyOperationBinding<
-                DeletePlatformApplicationInput,
-                DeletePlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema
-            );
-            this.DeleteSMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                DeleteSMSSandboxPhoneNumberInput,
-                DeleteSMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema
-            );
-            this.DeleteTopicBinding = new SmithyOperationBinding<
-                DeleteTopicInput,
-                DeleteTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema
-            );
-            this.GetDataProtectionPolicyBinding = new SmithyOperationBinding<
-                GetDataProtectionPolicyInput,
-                GetDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema
-            );
-            this.GetEndpointAttributesBinding = new SmithyOperationBinding<
-                GetEndpointAttributesInput,
-                GetEndpointAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema
-            );
-            this.GetPlatformApplicationAttributesBinding = new SmithyOperationBinding<
-                GetPlatformApplicationAttributesInput,
-                GetPlatformApplicationAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema
-            );
-            this.GetSMSAttributesBinding = new SmithyOperationBinding<
-                GetSMSAttributesInput,
-                GetSMSAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema
-            );
-            this.GetSMSSandboxAccountStatusBinding = new SmithyOperationBinding<
-                GetSMSSandboxAccountStatusInput,
-                GetSMSSandboxAccountStatusOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema
-            );
-            this.GetSubscriptionAttributesBinding = new SmithyOperationBinding<
-                GetSubscriptionAttributesInput,
-                GetSubscriptionAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema
-            );
-            this.GetTopicAttributesBinding = new SmithyOperationBinding<
-                GetTopicAttributesInput,
-                GetTopicAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema
-            );
-            this.ListEndpointsByPlatformApplicationBinding = new SmithyOperationBinding<
-                ListEndpointsByPlatformApplicationInput,
-                ListEndpointsByPlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Sns
-                    .Schemas
-                    .ListEndpointsByPlatformApplicationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Sns
-                        .Schemas
-                        .ListEndpointsByPlatformApplicationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListEndpointsByPlatformApplicationSchema.Schema
-            );
-            this.ListOriginationNumbersBinding = new SmithyOperationBinding<
-                ListOriginationNumbersInput,
-                ListOriginationNumbersOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema
-            );
-            this.ListPhoneNumbersOptedOutBinding = new SmithyOperationBinding<
-                ListPhoneNumbersOptedOutInput,
-                ListPhoneNumbersOptedOutOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema
-            );
-            this.ListPlatformApplicationsBinding = new SmithyOperationBinding<
-                ListPlatformApplicationsInput,
-                ListPlatformApplicationsOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema
-            );
-            this.ListSMSSandboxPhoneNumbersBinding = new SmithyOperationBinding<
-                ListSMSSandboxPhoneNumbersInput,
-                ListSMSSandboxPhoneNumbersOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema
-            );
-            this.ListSubscriptionsBinding = new SmithyOperationBinding<
-                ListSubscriptionsInput,
-                ListSubscriptionsOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema
-            );
-            this.ListSubscriptionsByTopicBinding = new SmithyOperationBinding<
-                ListSubscriptionsByTopicInput,
-                ListSubscriptionsByTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTopicsBinding = new SmithyOperationBinding<ListTopicsInput, ListTopicsOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema
-            );
-            this.OptInPhoneNumberBinding = new SmithyOperationBinding<
-                OptInPhoneNumberInput,
-                OptInPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema
-            );
-            this.PublishBinding = new SmithyOperationBinding<PublishInput, PublishOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema
-            );
-            this.PublishBatchBinding = new SmithyOperationBinding<
-                PublishBatchInput,
-                PublishBatchOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema
-            );
-            this.PutDataProtectionPolicyBinding = new SmithyOperationBinding<
-                PutDataProtectionPolicyInput,
-                PutDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SetEndpointAttributesBinding = new SmithyOperationBinding<
-                SetEndpointAttributesInput,
-                SetEndpointAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema
-            );
-            this.SetPlatformApplicationAttributesBinding = new SmithyOperationBinding<
-                SetPlatformApplicationAttributesInput,
-                SetPlatformApplicationAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema
-            );
-            this.SetSMSAttributesBinding = new SmithyOperationBinding<
-                SetSMSAttributesInput,
-                SetSMSAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema
-            );
-            this.SetSubscriptionAttributesBinding = new SmithyOperationBinding<
-                SetSubscriptionAttributesInput,
-                SetSubscriptionAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema
-            );
-            this.SetTopicAttributesBinding = new SmithyOperationBinding<
-                SetTopicAttributesInput,
-                SetTopicAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema
-            );
-            this.SubscribeBinding = new SmithyOperationBinding<SubscribeInput, SubscribeOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema
-            );
-            this.UnsubscribeBinding = new SmithyOperationBinding<
-                UnsubscribeInput,
-                UnsubscribeOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema
-            );
-            this.VerifySMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                VerifySMSSandboxPhoneNumberInput,
-                VerifySMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public AmazonSimpleNotificationServiceClient(
-        SmithyClientRuntime runtime,
-        AmazonSimpleNotificationServiceClientConfig? config = null
-    )
-    {
-        config ??= new AmazonSimpleNotificationServiceClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema,
-            runtime,
-            config,
-            static () => new AwsQueryProtocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        try
-        {
-            this.AddPermissionBinding = new SmithyOperationBinding<
-                AddPermissionInput,
-                AddPermissionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.AddPermissionSchema.Schema
-            );
-            this.CheckIfPhoneNumberIsOptedOutBinding = new SmithyOperationBinding<
-                CheckIfPhoneNumberIsOptedOutInput,
-                CheckIfPhoneNumberIsOptedOutOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CheckIfPhoneNumberIsOptedOutSchema.Schema
-            );
-            this.ConfirmSubscriptionBinding = new SmithyOperationBinding<
-                ConfirmSubscriptionInput,
-                ConfirmSubscriptionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ConfirmSubscriptionSchema.Schema
-            );
-            this.CreatePlatformApplicationBinding = new SmithyOperationBinding<
-                CreatePlatformApplicationInput,
-                CreatePlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformApplicationSchema.Schema
-            );
-            this.CreatePlatformEndpointBinding = new SmithyOperationBinding<
-                CreatePlatformEndpointInput,
-                CreatePlatformEndpointOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreatePlatformEndpointSchema.Schema
-            );
-            this.CreateSMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                CreateSMSSandboxPhoneNumberInput,
-                CreateSMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreateSMSSandboxPhoneNumberSchema.Schema
-            );
-            this.CreateTopicBinding = new SmithyOperationBinding<
-                CreateTopicInput,
-                CreateTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.CreateTopicSchema.Schema
-            );
-            this.DeleteEndpointBinding = new SmithyOperationBinding<
-                DeleteEndpointInput,
-                DeleteEndpointOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteEndpointSchema.Schema
-            );
-            this.DeletePlatformApplicationBinding = new SmithyOperationBinding<
-                DeletePlatformApplicationInput,
-                DeletePlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeletePlatformApplicationSchema.Schema
-            );
-            this.DeleteSMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                DeleteSMSSandboxPhoneNumberInput,
-                DeleteSMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteSMSSandboxPhoneNumberSchema.Schema
-            );
-            this.DeleteTopicBinding = new SmithyOperationBinding<
-                DeleteTopicInput,
-                DeleteTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.DeleteTopicSchema.Schema
-            );
-            this.GetDataProtectionPolicyBinding = new SmithyOperationBinding<
-                GetDataProtectionPolicyInput,
-                GetDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetDataProtectionPolicySchema.Schema
-            );
-            this.GetEndpointAttributesBinding = new SmithyOperationBinding<
-                GetEndpointAttributesInput,
-                GetEndpointAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetEndpointAttributesSchema.Schema
-            );
-            this.GetPlatformApplicationAttributesBinding = new SmithyOperationBinding<
-                GetPlatformApplicationAttributesInput,
-                GetPlatformApplicationAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetPlatformApplicationAttributesSchema.Schema
-            );
-            this.GetSMSAttributesBinding = new SmithyOperationBinding<
-                GetSMSAttributesInput,
-                GetSMSAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSAttributesSchema.Schema
-            );
-            this.GetSMSSandboxAccountStatusBinding = new SmithyOperationBinding<
-                GetSMSSandboxAccountStatusInput,
-                GetSMSSandboxAccountStatusOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSMSSandboxAccountStatusSchema.Schema
-            );
-            this.GetSubscriptionAttributesBinding = new SmithyOperationBinding<
-                GetSubscriptionAttributesInput,
-                GetSubscriptionAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetSubscriptionAttributesSchema.Schema
-            );
-            this.GetTopicAttributesBinding = new SmithyOperationBinding<
-                GetTopicAttributesInput,
-                GetTopicAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.GetTopicAttributesSchema.Schema
-            );
-            this.ListEndpointsByPlatformApplicationBinding = new SmithyOperationBinding<
-                ListEndpointsByPlatformApplicationInput,
-                ListEndpointsByPlatformApplicationOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Sns
-                    .Schemas
-                    .ListEndpointsByPlatformApplicationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Sns
-                        .Schemas
-                        .ListEndpointsByPlatformApplicationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListEndpointsByPlatformApplicationSchema.Schema
-            );
-            this.ListOriginationNumbersBinding = new SmithyOperationBinding<
-                ListOriginationNumbersInput,
-                ListOriginationNumbersOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListOriginationNumbersSchema.Schema
-            );
-            this.ListPhoneNumbersOptedOutBinding = new SmithyOperationBinding<
-                ListPhoneNumbersOptedOutInput,
-                ListPhoneNumbersOptedOutOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListPhoneNumbersOptedOutSchema.Schema
-            );
-            this.ListPlatformApplicationsBinding = new SmithyOperationBinding<
-                ListPlatformApplicationsInput,
-                ListPlatformApplicationsOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListPlatformApplicationsSchema.Schema
-            );
-            this.ListSMSSandboxPhoneNumbersBinding = new SmithyOperationBinding<
-                ListSMSSandboxPhoneNumbersInput,
-                ListSMSSandboxPhoneNumbersOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSMSSandboxPhoneNumbersSchema.Schema
-            );
-            this.ListSubscriptionsBinding = new SmithyOperationBinding<
-                ListSubscriptionsInput,
-                ListSubscriptionsOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsSchema.Schema
-            );
-            this.ListSubscriptionsByTopicBinding = new SmithyOperationBinding<
-                ListSubscriptionsByTopicInput,
-                ListSubscriptionsByTopicOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListSubscriptionsByTopicSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTopicsBinding = new SmithyOperationBinding<ListTopicsInput, ListTopicsOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.ListTopicsSchema.Schema
-            );
-            this.OptInPhoneNumberBinding = new SmithyOperationBinding<
-                OptInPhoneNumberInput,
-                OptInPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.OptInPhoneNumberSchema.Schema
-            );
-            this.PublishBinding = new SmithyOperationBinding<PublishInput, PublishOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PublishSchema.Schema
-            );
-            this.PublishBatchBinding = new SmithyOperationBinding<
-                PublishBatchInput,
-                PublishBatchOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PublishBatchSchema.Schema
-            );
-            this.PutDataProtectionPolicyBinding = new SmithyOperationBinding<
-                PutDataProtectionPolicyInput,
-                PutDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.PutDataProtectionPolicySchema.Schema
-            );
-            this.RemovePermissionBinding = new SmithyOperationBinding<
-                RemovePermissionInput,
-                RemovePermissionOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.RemovePermissionSchema.Schema
-            );
-            this.SetEndpointAttributesBinding = new SmithyOperationBinding<
-                SetEndpointAttributesInput,
-                SetEndpointAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetEndpointAttributesSchema.Schema
-            );
-            this.SetPlatformApplicationAttributesBinding = new SmithyOperationBinding<
-                SetPlatformApplicationAttributesInput,
-                SetPlatformApplicationAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetPlatformApplicationAttributesSchema.Schema
-            );
-            this.SetSMSAttributesBinding = new SmithyOperationBinding<
-                SetSMSAttributesInput,
-                SetSMSAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetSMSAttributesSchema.Schema
-            );
-            this.SetSubscriptionAttributesBinding = new SmithyOperationBinding<
-                SetSubscriptionAttributesInput,
-                SetSubscriptionAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetSubscriptionAttributesSchema.Schema
-            );
-            this.SetTopicAttributesBinding = new SmithyOperationBinding<
-                SetTopicAttributesInput,
-                SetTopicAttributesOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SetTopicAttributesSchema.Schema
-            );
-            this.SubscribeBinding = new SmithyOperationBinding<SubscribeInput, SubscribeOutput>(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.SubscribeSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.TagResourceSchema.Schema
-            );
-            this.UnsubscribeBinding = new SmithyOperationBinding<
-                UnsubscribeInput,
-                UnsubscribeOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.UnsubscribeSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.UntagResourceSchema.Schema
-            );
-            this.VerifySMSSandboxPhoneNumberBinding = new SmithyOperationBinding<
-                VerifySMSSandboxPhoneNumberInput,
-                VerifySMSSandboxPhoneNumberOutput
-            >(
-                global::Com.Amazonaws.Sns.Schemas.AmazonSimpleNotificationServiceSchema.Schema.Id,
-                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Sns.Schemas.VerifySMSSandboxPhoneNumberSchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static AmazonSimpleNotificationServiceClientConfig WithEndpoint(
@@ -4524,7 +3022,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
         "aws.auth#sigv4",
     };
 
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -4543,7 +3041,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AddPermissionBinding, input, cancellationToken);
+        return AddPermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4565,7 +3063,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CheckIfPhoneNumberIsOptedOutBinding, input, cancellationToken);
+        return CheckIfPhoneNumberIsOptedOutOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4583,7 +3081,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ConfirmSubscriptionBinding, input, cancellationToken);
+        return ConfirmSubscriptionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4663,7 +3161,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreatePlatformApplicationBinding, input, cancellationToken);
+        return CreatePlatformApplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4694,7 +3192,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreatePlatformEndpointBinding, input, cancellationToken);
+        return CreatePlatformEndpointOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4719,7 +3217,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateSMSSandboxPhoneNumberBinding, input, cancellationToken);
+        return CreateSMSSandboxPhoneNumberOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4739,7 +3237,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateTopicBinding, input, cancellationToken);
+        return CreateTopicOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4762,7 +3260,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteEndpointBinding, input, cancellationToken);
+        return DeleteEndpointOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4780,7 +3278,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeletePlatformApplicationBinding, input, cancellationToken);
+        return DeletePlatformApplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4804,7 +3302,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSMSSandboxPhoneNumberBinding, input, cancellationToken);
+        return DeleteSMSSandboxPhoneNumberOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4818,7 +3316,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteTopicBinding, input, cancellationToken);
+        return DeleteTopicOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4839,7 +3337,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDataProtectionPolicyBinding, input, cancellationToken);
+        return GetDataProtectionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4857,7 +3355,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetEndpointAttributesBinding, input, cancellationToken);
+        return GetEndpointAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4875,11 +3373,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            GetPlatformApplicationAttributesBinding,
-            input,
-            cancellationToken
-        );
+        return GetPlatformApplicationAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4899,7 +3393,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSMSAttributesBinding, input, cancellationToken);
+        return GetSMSAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4924,7 +3418,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSMSSandboxAccountStatusBinding, input, cancellationToken);
+        return GetSMSSandboxAccountStatusOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4939,7 +3433,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetSubscriptionAttributesBinding, input, cancellationToken);
+        return GetSubscriptionAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4955,7 +3449,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetTopicAttributesBinding, input, cancellationToken);
+        return GetTopicAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -4983,11 +3477,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListEndpointsByPlatformApplicationBinding,
-            input,
-            cancellationToken
-        );
+        return ListEndpointsByPlatformApplicationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5082,7 +3572,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListOriginationNumbersBinding, input, cancellationToken);
+        return ListOriginationNumbersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5160,7 +3650,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPhoneNumbersOptedOutBinding, input, cancellationToken);
+        return ListPhoneNumbersOptedOutOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5259,7 +3749,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListPlatformApplicationsBinding, input, cancellationToken);
+        return ListPlatformApplicationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5362,7 +3852,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSMSSandboxPhoneNumbersBinding, input, cancellationToken);
+        return ListSMSSandboxPhoneNumbersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5458,7 +3948,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSubscriptionsBinding, input, cancellationToken);
+        return ListSubscriptionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5545,7 +4035,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSubscriptionsByTopicBinding, input, cancellationToken);
+        return ListSubscriptionsByTopicOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5627,7 +4117,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForResourceBinding, input, cancellationToken);
+        return ListTagsForResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5646,7 +4136,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTopicsBinding, input, cancellationToken);
+        return ListTopicsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5726,7 +4216,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(OptInPhoneNumberBinding, input, cancellationToken);
+        return OptInPhoneNumberOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5767,7 +4257,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PublishBinding, input, cancellationToken);
+        return PublishOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5830,7 +4320,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PublishBatchBinding, input, cancellationToken);
+        return PublishBatchOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5850,7 +4340,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDataProtectionPolicyBinding, input, cancellationToken);
+        return PutDataProtectionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5872,7 +4362,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(RemovePermissionBinding, input, cancellationToken);
+        return RemovePermissionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5890,7 +4380,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SetEndpointAttributesBinding, input, cancellationToken);
+        return SetEndpointAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5910,11 +4400,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            SetPlatformApplicationAttributesBinding,
-            input,
-            cancellationToken
-        );
+        return SetPlatformApplicationAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5942,7 +4428,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SetSMSAttributesBinding, input, cancellationToken);
+        return SetSMSAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5957,7 +4443,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SetSubscriptionAttributesBinding, input, cancellationToken);
+        return SetSubscriptionAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -5979,7 +4465,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SetTopicAttributesBinding, input, cancellationToken);
+        return SetTopicAttributesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6005,7 +4491,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(SubscribeBinding, input, cancellationToken);
+        return SubscribeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6054,7 +4540,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6078,7 +4564,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UnsubscribeBinding, input, cancellationToken);
+        return UnsubscribeOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6092,7 +4578,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -6117,7 +4603,7 @@ public sealed class AmazonSimpleNotificationServiceClient : IAmazonSimpleNotific
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(VerifySMSSandboxPhoneNumberBinding, input, cancellationToken);
+        return VerifySMSSandboxPhoneNumberOperation.InvokeAsync(input, cancellationToken);
     }
 }
 

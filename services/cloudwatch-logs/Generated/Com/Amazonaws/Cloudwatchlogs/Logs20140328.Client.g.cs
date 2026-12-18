@@ -8758,2389 +8758,1023 @@ public static class Logs20140328ClientExtensions
 /// </summary>
 public sealed class Logs20140328Client : ILogs20140328Client
 {
-    private readonly SmithyClientRuntime runtime;
-    private readonly SmithyHttpClientEnvironment environment;
-    private readonly Func<string> idempotencyTokenProvider;
-    private readonly SmithyOperationBinding<
+    private readonly SmithyServiceClient serviceClient;
+    private readonly ClientOperation<
         AssociateKmsKeyInput,
         AssociateKmsKeyOutput
-    > AssociateKmsKeyBinding;
-    private readonly SmithyOperationBinding<
+    > AssociateKmsKeyOperation;
+    private readonly ClientOperation<
         AssociateSourceToS3TableIntegrationInput,
         AssociateSourceToS3TableIntegrationOutput
-    > AssociateSourceToS3TableIntegrationBinding;
-    private readonly SmithyOperationBinding<
+    > AssociateSourceToS3TableIntegrationOperation;
+    private readonly ClientOperation<
         CancelExportTaskInput,
         CancelExportTaskOutput
-    > CancelExportTaskBinding;
-    private readonly SmithyOperationBinding<
+    > CancelExportTaskOperation;
+    private readonly ClientOperation<
         CancelImportTaskInput,
         CancelImportTaskOutput
-    > CancelImportTaskBinding;
-    private readonly SmithyOperationBinding<
+    > CancelImportTaskOperation;
+    private readonly ClientOperation<
         CreateDeliveryInput,
         CreateDeliveryOutput
-    > CreateDeliveryBinding;
-    private readonly SmithyOperationBinding<
+    > CreateDeliveryOperation;
+    private readonly ClientOperation<
         CreateExportTaskInput,
         CreateExportTaskOutput
-    > CreateExportTaskBinding;
-    private readonly SmithyOperationBinding<
+    > CreateExportTaskOperation;
+    private readonly ClientOperation<
         CreateImportTaskInput,
         CreateImportTaskOutput
-    > CreateImportTaskBinding;
-    private readonly SmithyOperationBinding<
+    > CreateImportTaskOperation;
+    private readonly ClientOperation<
         CreateLogAnomalyDetectorInput,
         CreateLogAnomalyDetectorOutput
-    > CreateLogAnomalyDetectorBinding;
-    private readonly SmithyOperationBinding<
+    > CreateLogAnomalyDetectorOperation;
+    private readonly ClientOperation<
         CreateLogGroupInput,
         CreateLogGroupOutput
-    > CreateLogGroupBinding;
-    private readonly SmithyOperationBinding<
+    > CreateLogGroupOperation;
+    private readonly ClientOperation<
         CreateLogStreamInput,
         CreateLogStreamOutput
-    > CreateLogStreamBinding;
-    private readonly SmithyOperationBinding<
+    > CreateLogStreamOperation;
+    private readonly ClientOperation<
         CreateLookupTableInput,
         CreateLookupTableOutput
-    > CreateLookupTableBinding;
-    private readonly SmithyOperationBinding<
+    > CreateLookupTableOperation;
+    private readonly ClientOperation<
         CreateScheduledQueryInput,
         CreateScheduledQueryOutput
-    > CreateScheduledQueryBinding;
-    private readonly SmithyOperationBinding<
+    > CreateScheduledQueryOperation;
+    private readonly ClientOperation<
         DeleteAccountPolicyInput,
         DeleteAccountPolicyOutput
-    > DeleteAccountPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteAccountPolicyOperation;
+    private readonly ClientOperation<
         DeleteDataProtectionPolicyInput,
         DeleteDataProtectionPolicyOutput
-    > DeleteDataProtectionPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteDataProtectionPolicyOperation;
+    private readonly ClientOperation<
         DeleteDeliveryInput,
         DeleteDeliveryOutput
-    > DeleteDeliveryBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteDeliveryOperation;
+    private readonly ClientOperation<
         DeleteDeliveryDestinationInput,
         DeleteDeliveryDestinationOutput
-    > DeleteDeliveryDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteDeliveryDestinationOperation;
+    private readonly ClientOperation<
         DeleteDeliveryDestinationPolicyInput,
         DeleteDeliveryDestinationPolicyOutput
-    > DeleteDeliveryDestinationPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteDeliveryDestinationPolicyOperation;
+    private readonly ClientOperation<
         DeleteDeliverySourceInput,
         DeleteDeliverySourceOutput
-    > DeleteDeliverySourceBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteDeliverySourceOperation;
+    private readonly ClientOperation<
         DeleteDestinationInput,
         DeleteDestinationOutput
-    > DeleteDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteDestinationOperation;
+    private readonly ClientOperation<
         DeleteIndexPolicyInput,
         DeleteIndexPolicyOutput
-    > DeleteIndexPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteIndexPolicyOperation;
+    private readonly ClientOperation<
         DeleteIntegrationInput,
         DeleteIntegrationOutput
-    > DeleteIntegrationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteIntegrationOperation;
+    private readonly ClientOperation<
         DeleteLogAnomalyDetectorInput,
         DeleteLogAnomalyDetectorOutput
-    > DeleteLogAnomalyDetectorBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteLogAnomalyDetectorOperation;
+    private readonly ClientOperation<
         DeleteLogGroupInput,
         DeleteLogGroupOutput
-    > DeleteLogGroupBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteLogGroupOperation;
+    private readonly ClientOperation<
         DeleteLogStreamInput,
         DeleteLogStreamOutput
-    > DeleteLogStreamBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteLogStreamOperation;
+    private readonly ClientOperation<
         DeleteLookupTableInput,
         DeleteLookupTableOutput
-    > DeleteLookupTableBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteLookupTableOperation;
+    private readonly ClientOperation<
         DeleteMetricFilterInput,
         DeleteMetricFilterOutput
-    > DeleteMetricFilterBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteMetricFilterOperation;
+    private readonly ClientOperation<
         DeleteQueryDefinitionInput,
         DeleteQueryDefinitionOutput
-    > DeleteQueryDefinitionBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteQueryDefinitionOperation;
+    private readonly ClientOperation<
         DeleteResourcePolicyInput,
         DeleteResourcePolicyOutput
-    > DeleteResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteResourcePolicyOperation;
+    private readonly ClientOperation<
         DeleteRetentionPolicyInput,
         DeleteRetentionPolicyOutput
-    > DeleteRetentionPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteRetentionPolicyOperation;
+    private readonly ClientOperation<
         DeleteScheduledQueryInput,
         DeleteScheduledQueryOutput
-    > DeleteScheduledQueryBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteScheduledQueryOperation;
+    private readonly ClientOperation<
         DeleteSubscriptionFilterInput,
         DeleteSubscriptionFilterOutput
-    > DeleteSubscriptionFilterBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteSubscriptionFilterOperation;
+    private readonly ClientOperation<
         DeleteSyslogConfigurationInput,
         DeleteSyslogConfigurationOutput
-    > DeleteSyslogConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteSyslogConfigurationOperation;
+    private readonly ClientOperation<
         DeleteTransformerInput,
         DeleteTransformerOutput
-    > DeleteTransformerBinding;
-    private readonly SmithyOperationBinding<
+    > DeleteTransformerOperation;
+    private readonly ClientOperation<
         DescribeAccountPoliciesInput,
         DescribeAccountPoliciesOutput
-    > DescribeAccountPoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeAccountPoliciesOperation;
+    private readonly ClientOperation<
         DescribeConfigurationTemplatesInput,
         DescribeConfigurationTemplatesOutput
-    > DescribeConfigurationTemplatesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeConfigurationTemplatesOperation;
+    private readonly ClientOperation<
         DescribeDeliveriesInput,
         DescribeDeliveriesOutput
-    > DescribeDeliveriesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeDeliveriesOperation;
+    private readonly ClientOperation<
         DescribeDeliveryDestinationsInput,
         DescribeDeliveryDestinationsOutput
-    > DescribeDeliveryDestinationsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeDeliveryDestinationsOperation;
+    private readonly ClientOperation<
         DescribeDeliverySourcesInput,
         DescribeDeliverySourcesOutput
-    > DescribeDeliverySourcesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeDeliverySourcesOperation;
+    private readonly ClientOperation<
         DescribeDestinationsInput,
         DescribeDestinationsOutput
-    > DescribeDestinationsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeDestinationsOperation;
+    private readonly ClientOperation<
         DescribeExportTasksInput,
         DescribeExportTasksOutput
-    > DescribeExportTasksBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeExportTasksOperation;
+    private readonly ClientOperation<
         DescribeFieldIndexesInput,
         DescribeFieldIndexesOutput
-    > DescribeFieldIndexesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeFieldIndexesOperation;
+    private readonly ClientOperation<
         DescribeImportTaskBatchesInput,
         DescribeImportTaskBatchesOutput
-    > DescribeImportTaskBatchesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeImportTaskBatchesOperation;
+    private readonly ClientOperation<
         DescribeImportTasksInput,
         DescribeImportTasksOutput
-    > DescribeImportTasksBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeImportTasksOperation;
+    private readonly ClientOperation<
         DescribeIndexPoliciesInput,
         DescribeIndexPoliciesOutput
-    > DescribeIndexPoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeIndexPoliciesOperation;
+    private readonly ClientOperation<
         DescribeLogGroupsInput,
         DescribeLogGroupsOutput
-    > DescribeLogGroupsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeLogGroupsOperation;
+    private readonly ClientOperation<
         DescribeLogStreamsInput,
         DescribeLogStreamsOutput
-    > DescribeLogStreamsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeLogStreamsOperation;
+    private readonly ClientOperation<
         DescribeLookupTablesInput,
         DescribeLookupTablesOutput
-    > DescribeLookupTablesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeLookupTablesOperation;
+    private readonly ClientOperation<
         DescribeMetricFiltersInput,
         DescribeMetricFiltersOutput
-    > DescribeMetricFiltersBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeMetricFiltersOperation;
+    private readonly ClientOperation<
         DescribeQueriesInput,
         DescribeQueriesOutput
-    > DescribeQueriesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeQueriesOperation;
+    private readonly ClientOperation<
         DescribeQueryDefinitionsInput,
         DescribeQueryDefinitionsOutput
-    > DescribeQueryDefinitionsBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeQueryDefinitionsOperation;
+    private readonly ClientOperation<
         DescribeResourcePoliciesInput,
         DescribeResourcePoliciesOutput
-    > DescribeResourcePoliciesBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeResourcePoliciesOperation;
+    private readonly ClientOperation<
         DescribeSubscriptionFiltersInput,
         DescribeSubscriptionFiltersOutput
-    > DescribeSubscriptionFiltersBinding;
-    private readonly SmithyOperationBinding<
+    > DescribeSubscriptionFiltersOperation;
+    private readonly ClientOperation<
         DisassociateKmsKeyInput,
         DisassociateKmsKeyOutput
-    > DisassociateKmsKeyBinding;
-    private readonly SmithyOperationBinding<
+    > DisassociateKmsKeyOperation;
+    private readonly ClientOperation<
         DisassociateSourceFromS3TableIntegrationInput,
         DisassociateSourceFromS3TableIntegrationOutput
-    > DisassociateSourceFromS3TableIntegrationBinding;
-    private readonly SmithyOperationBinding<
+    > DisassociateSourceFromS3TableIntegrationOperation;
+    private readonly ClientOperation<
         FilterLogEventsInput,
         FilterLogEventsOutput
-    > FilterLogEventsBinding;
-    private readonly SmithyOperationBinding<
+    > FilterLogEventsOperation;
+    private readonly ClientOperation<
         GetDataProtectionPolicyInput,
         GetDataProtectionPolicyOutput
-    > GetDataProtectionPolicyBinding;
-    private readonly SmithyOperationBinding<GetDeliveryInput, GetDeliveryOutput> GetDeliveryBinding;
-    private readonly SmithyOperationBinding<
+    > GetDataProtectionPolicyOperation;
+    private readonly ClientOperation<GetDeliveryInput, GetDeliveryOutput> GetDeliveryOperation;
+    private readonly ClientOperation<
         GetDeliveryDestinationInput,
         GetDeliveryDestinationOutput
-    > GetDeliveryDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > GetDeliveryDestinationOperation;
+    private readonly ClientOperation<
         GetDeliveryDestinationPolicyInput,
         GetDeliveryDestinationPolicyOutput
-    > GetDeliveryDestinationPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetDeliveryDestinationPolicyOperation;
+    private readonly ClientOperation<
         GetDeliverySourceInput,
         GetDeliverySourceOutput
-    > GetDeliverySourceBinding;
-    private readonly SmithyOperationBinding<
+    > GetDeliverySourceOperation;
+    private readonly ClientOperation<
         GetIntegrationInput,
         GetIntegrationOutput
-    > GetIntegrationBinding;
-    private readonly SmithyOperationBinding<
+    > GetIntegrationOperation;
+    private readonly ClientOperation<
         GetLogAnomalyDetectorInput,
         GetLogAnomalyDetectorOutput
-    > GetLogAnomalyDetectorBinding;
-    private readonly SmithyOperationBinding<
-        GetLogEventsInput,
-        GetLogEventsOutput
-    > GetLogEventsBinding;
-    private readonly SmithyOperationBinding<
-        GetLogFieldsInput,
-        GetLogFieldsOutput
-    > GetLogFieldsBinding;
-    private readonly SmithyOperationBinding<
+    > GetLogAnomalyDetectorOperation;
+    private readonly ClientOperation<GetLogEventsInput, GetLogEventsOutput> GetLogEventsOperation;
+    private readonly ClientOperation<GetLogFieldsInput, GetLogFieldsOutput> GetLogFieldsOperation;
+    private readonly ClientOperation<
         GetLogGroupFieldsInput,
         GetLogGroupFieldsOutput
-    > GetLogGroupFieldsBinding;
-    private readonly SmithyOperationBinding<
-        GetLogRecordInput,
-        GetLogRecordOutput
-    > GetLogRecordBinding;
-    private readonly SmithyOperationBinding<
+    > GetLogGroupFieldsOperation;
+    private readonly ClientOperation<GetLogRecordInput, GetLogRecordOutput> GetLogRecordOperation;
+    private readonly ClientOperation<
         GetLookupTableInput,
         GetLookupTableOutput
-    > GetLookupTableBinding;
-    private readonly SmithyOperationBinding<
+    > GetLookupTableOperation;
+    private readonly ClientOperation<
         GetQueryResultsInput,
         GetQueryResultsOutput
-    > GetQueryResultsBinding;
-    private readonly SmithyOperationBinding<
+    > GetQueryResultsOperation;
+    private readonly ClientOperation<
         GetScheduledQueryInput,
         GetScheduledQueryOutput
-    > GetScheduledQueryBinding;
-    private readonly SmithyOperationBinding<
+    > GetScheduledQueryOperation;
+    private readonly ClientOperation<
         GetScheduledQueryHistoryInput,
         GetScheduledQueryHistoryOutput
-    > GetScheduledQueryHistoryBinding;
-    private readonly SmithyOperationBinding<
+    > GetScheduledQueryHistoryOperation;
+    private readonly ClientOperation<
         GetStorageTierPolicyInput,
         GetStorageTierPolicyOutput
-    > GetStorageTierPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > GetStorageTierPolicyOperation;
+    private readonly ClientOperation<
         GetTransformerInput,
         GetTransformerOutput
-    > GetTransformerBinding;
-    private readonly SmithyOperationBinding<
+    > GetTransformerOperation;
+    private readonly ClientOperation<
         ListAggregateLogGroupSummariesInput,
         ListAggregateLogGroupSummariesOutput
-    > ListAggregateLogGroupSummariesBinding;
-    private readonly SmithyOperationBinding<
+    > ListAggregateLogGroupSummariesOperation;
+    private readonly ClientOperation<
         ListAnomaliesInput,
         ListAnomaliesOutput
-    > ListAnomaliesBinding;
-    private readonly SmithyOperationBinding<
+    > ListAnomaliesOperation;
+    private readonly ClientOperation<
         ListIntegrationsInput,
         ListIntegrationsOutput
-    > ListIntegrationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListIntegrationsOperation;
+    private readonly ClientOperation<
         ListLogAnomalyDetectorsInput,
         ListLogAnomalyDetectorsOutput
-    > ListLogAnomalyDetectorsBinding;
-    private readonly SmithyOperationBinding<
+    > ListLogAnomalyDetectorsOperation;
+    private readonly ClientOperation<
         ListLogGroupsInput,
         ListLogGroupsOutput
-    > ListLogGroupsBinding;
-    private readonly SmithyOperationBinding<
+    > ListLogGroupsOperation;
+    private readonly ClientOperation<
         ListLogGroupsForQueryInput,
         ListLogGroupsForQueryOutput
-    > ListLogGroupsForQueryBinding;
-    private readonly SmithyOperationBinding<
+    > ListLogGroupsForQueryOperation;
+    private readonly ClientOperation<
         ListScheduledQueriesInput,
         ListScheduledQueriesOutput
-    > ListScheduledQueriesBinding;
-    private readonly SmithyOperationBinding<
+    > ListScheduledQueriesOperation;
+    private readonly ClientOperation<
         ListSourcesForS3TableIntegrationInput,
         ListSourcesForS3TableIntegrationOutput
-    > ListSourcesForS3TableIntegrationBinding;
-    private readonly SmithyOperationBinding<
+    > ListSourcesForS3TableIntegrationOperation;
+    private readonly ClientOperation<
         ListSyslogConfigurationsInput,
         ListSyslogConfigurationsOutput
-    > ListSyslogConfigurationsBinding;
-    private readonly SmithyOperationBinding<
+    > ListSyslogConfigurationsOperation;
+    private readonly ClientOperation<
         ListTagsForResourceInput,
         ListTagsForResourceOutput
-    > ListTagsForResourceBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsForResourceOperation;
+    private readonly ClientOperation<
         ListTagsLogGroupInput,
         ListTagsLogGroupOutput
-    > ListTagsLogGroupBinding;
-    private readonly SmithyOperationBinding<
+    > ListTagsLogGroupOperation;
+    private readonly ClientOperation<
         PutAccountPolicyInput,
         PutAccountPolicyOutput
-    > PutAccountPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutAccountPolicyOperation;
+    private readonly ClientOperation<
         PutBearerTokenAuthenticationInput,
         PutBearerTokenAuthenticationOutput
-    > PutBearerTokenAuthenticationBinding;
-    private readonly SmithyOperationBinding<
+    > PutBearerTokenAuthenticationOperation;
+    private readonly ClientOperation<
         PutDataProtectionPolicyInput,
         PutDataProtectionPolicyOutput
-    > PutDataProtectionPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutDataProtectionPolicyOperation;
+    private readonly ClientOperation<
         PutDeliveryDestinationInput,
         PutDeliveryDestinationOutput
-    > PutDeliveryDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > PutDeliveryDestinationOperation;
+    private readonly ClientOperation<
         PutDeliveryDestinationPolicyInput,
         PutDeliveryDestinationPolicyOutput
-    > PutDeliveryDestinationPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutDeliveryDestinationPolicyOperation;
+    private readonly ClientOperation<
         PutDeliverySourceInput,
         PutDeliverySourceOutput
-    > PutDeliverySourceBinding;
-    private readonly SmithyOperationBinding<
+    > PutDeliverySourceOperation;
+    private readonly ClientOperation<
         PutDestinationInput,
         PutDestinationOutput
-    > PutDestinationBinding;
-    private readonly SmithyOperationBinding<
+    > PutDestinationOperation;
+    private readonly ClientOperation<
         PutDestinationPolicyInput,
         PutDestinationPolicyOutput
-    > PutDestinationPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutDestinationPolicyOperation;
+    private readonly ClientOperation<
         PutIndexPolicyInput,
         PutIndexPolicyOutput
-    > PutIndexPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutIndexPolicyOperation;
+    private readonly ClientOperation<
         PutIntegrationInput,
         PutIntegrationOutput
-    > PutIntegrationBinding;
-    private readonly SmithyOperationBinding<
-        PutLogEventsInput,
-        PutLogEventsOutput
-    > PutLogEventsBinding;
-    private readonly SmithyOperationBinding<
+    > PutIntegrationOperation;
+    private readonly ClientOperation<PutLogEventsInput, PutLogEventsOutput> PutLogEventsOperation;
+    private readonly ClientOperation<
         PutLogGroupDeletionProtectionInput,
         PutLogGroupDeletionProtectionOutput
-    > PutLogGroupDeletionProtectionBinding;
-    private readonly SmithyOperationBinding<
+    > PutLogGroupDeletionProtectionOperation;
+    private readonly ClientOperation<
         PutMetricFilterInput,
         PutMetricFilterOutput
-    > PutMetricFilterBinding;
-    private readonly SmithyOperationBinding<
+    > PutMetricFilterOperation;
+    private readonly ClientOperation<
         PutQueryDefinitionInput,
         PutQueryDefinitionOutput
-    > PutQueryDefinitionBinding;
-    private readonly SmithyOperationBinding<
+    > PutQueryDefinitionOperation;
+    private readonly ClientOperation<
         PutResourcePolicyInput,
         PutResourcePolicyOutput
-    > PutResourcePolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutResourcePolicyOperation;
+    private readonly ClientOperation<
         PutRetentionPolicyInput,
         PutRetentionPolicyOutput
-    > PutRetentionPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutRetentionPolicyOperation;
+    private readonly ClientOperation<
         PutStorageTierPolicyInput,
         PutStorageTierPolicyOutput
-    > PutStorageTierPolicyBinding;
-    private readonly SmithyOperationBinding<
+    > PutStorageTierPolicyOperation;
+    private readonly ClientOperation<
         PutSubscriptionFilterInput,
         PutSubscriptionFilterOutput
-    > PutSubscriptionFilterBinding;
-    private readonly SmithyOperationBinding<
+    > PutSubscriptionFilterOperation;
+    private readonly ClientOperation<
         PutSyslogConfigurationInput,
         PutSyslogConfigurationOutput
-    > PutSyslogConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > PutSyslogConfigurationOperation;
+    private readonly ClientOperation<
         PutTransformerInput,
         PutTransformerOutput
-    > PutTransformerBinding;
-    private readonly SmithyOperationBinding<StartQueryInput, StartQueryOutput> StartQueryBinding;
-    private readonly SmithyOperationBinding<StopQueryInput, StopQueryOutput> StopQueryBinding;
-    private readonly SmithyOperationBinding<TagLogGroupInput, TagLogGroupOutput> TagLogGroupBinding;
-    private readonly SmithyOperationBinding<TagResourceInput, TagResourceOutput> TagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > PutTransformerOperation;
+    private readonly ClientOperation<StartQueryInput, StartQueryOutput> StartQueryOperation;
+    private readonly ClientOperation<StopQueryInput, StopQueryOutput> StopQueryOperation;
+    private readonly ClientOperation<TagLogGroupInput, TagLogGroupOutput> TagLogGroupOperation;
+    private readonly ClientOperation<TagResourceInput, TagResourceOutput> TagResourceOperation;
+    private readonly ClientOperation<
         TestMetricFilterInput,
         TestMetricFilterOutput
-    > TestMetricFilterBinding;
-    private readonly SmithyOperationBinding<
+    > TestMetricFilterOperation;
+    private readonly ClientOperation<
         TestTransformerInput,
         TestTransformerOutput
-    > TestTransformerBinding;
-    private readonly SmithyOperationBinding<
+    > TestTransformerOperation;
+    private readonly ClientOperation<
         UntagLogGroupInput,
         UntagLogGroupOutput
-    > UntagLogGroupBinding;
-    private readonly SmithyOperationBinding<
+    > UntagLogGroupOperation;
+    private readonly ClientOperation<
         UntagResourceInput,
         UntagResourceOutput
-    > UntagResourceBinding;
-    private readonly SmithyOperationBinding<
+    > UntagResourceOperation;
+    private readonly ClientOperation<
         UpdateAnomalyInput,
         UpdateAnomalyOutput
-    > UpdateAnomalyBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateAnomalyOperation;
+    private readonly ClientOperation<
         UpdateDeliveryConfigurationInput,
         UpdateDeliveryConfigurationOutput
-    > UpdateDeliveryConfigurationBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateDeliveryConfigurationOperation;
+    private readonly ClientOperation<
         UpdateLogAnomalyDetectorInput,
         UpdateLogAnomalyDetectorOutput
-    > UpdateLogAnomalyDetectorBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateLogAnomalyDetectorOperation;
+    private readonly ClientOperation<
         UpdateLookupTableInput,
         UpdateLookupTableOutput
-    > UpdateLookupTableBinding;
-    private readonly SmithyOperationBinding<
+    > UpdateLookupTableOperation;
+    private readonly ClientOperation<
         UpdateScheduledQueryInput,
         UpdateScheduledQueryOutput
-    > UpdateScheduledQueryBinding;
+    > UpdateScheduledQueryOperation;
 
     public Logs20140328Client(Uri endpoint, Logs20140328ClientConfig? config = null)
         : this(WithEndpoint(endpoint, config)) { }
 
     public Logs20140328Client(Logs20140328ClientConfig config)
+        : this(CreateClientCore(config, null)) { }
+
+    public Logs20140328Client(HttpClient httpClient, Logs20140328ClientConfig? config = null)
+        : this(
+            CreateClientCore(
+                config ?? new Logs20140328ClientConfig(),
+                httpClient ?? throw new ArgumentNullException(nameof(httpClient))
+            )
+        ) { }
+
+    public Logs20140328Client(SmithyClientRuntime runtime, Logs20140328ClientConfig? config = null)
+        : this(
+            SmithyServiceClient.FromRuntime(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema,
+                runtime,
+                config ?? new Logs20140328ClientConfig(),
+                static () => new AwsJson11Protocol()
+            )
+        ) { }
+
+    private Logs20140328Client(SmithyServiceClient serviceClient)
     {
-        ArgumentNullException.ThrowIfNull(config);
-        this.environment = SmithyHttpClientEnvironment.Create(
-            global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema,
-            config,
-            static () => new AwsJson11Protocol(),
-            ModeledAuthSchemes,
-            null,
-            null,
-            modeledEndpointResolver: endpoint => new Logs20140328EndpointResolver(config, endpoint)
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
+        this.serviceClient = serviceClient;
         try
         {
-            this.AssociateKmsKeyBinding = new SmithyOperationBinding<
-                AssociateKmsKeyInput,
-                AssociateKmsKeyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema
+            this.AssociateKmsKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.AssociateSourceToS3TableIntegrationBinding = new SmithyOperationBinding<
-                AssociateSourceToS3TableIntegrationInput,
-                AssociateSourceToS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.AssociateSourceToS3TableIntegrationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .AssociateSourceToS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .AssociateSourceToS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .AssociateSourceToS3TableIntegrationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CancelExportTaskBinding = new SmithyOperationBinding<
-                CancelExportTaskInput,
-                CancelExportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema
+            this.CancelExportTaskOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CancelImportTaskBinding = new SmithyOperationBinding<
-                CancelImportTaskInput,
-                CancelImportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema
+            this.CancelImportTaskOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateDeliveryBinding = new SmithyOperationBinding<
-                CreateDeliveryInput,
-                CreateDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema
+            this.CreateDeliveryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateExportTaskBinding = new SmithyOperationBinding<
-                CreateExportTaskInput,
-                CreateExportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema
+            this.CreateExportTaskOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateImportTaskBinding = new SmithyOperationBinding<
-                CreateImportTaskInput,
-                CreateImportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema
+            this.CreateImportTaskOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                CreateLogAnomalyDetectorInput,
-                CreateLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .CreateLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .CreateLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogAnomalyDetectorSchema.Schema
+            this.CreateLogAnomalyDetectorOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogAnomalyDetectorSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateLogGroupBinding = new SmithyOperationBinding<
-                CreateLogGroupInput,
-                CreateLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema
+            this.CreateLogGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateLogStreamBinding = new SmithyOperationBinding<
-                CreateLogStreamInput,
-                CreateLogStreamOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema
+            this.CreateLogStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateLookupTableBinding = new SmithyOperationBinding<
-                CreateLookupTableInput,
-                CreateLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema
+            this.CreateLookupTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.CreateScheduledQueryBinding = new SmithyOperationBinding<
-                CreateScheduledQueryInput,
-                CreateScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema
+            this.CreateScheduledQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteAccountPolicyBinding = new SmithyOperationBinding<
-                DeleteAccountPolicyInput,
-                DeleteAccountPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema
+            this.DeleteAccountPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteDataProtectionPolicyBinding = new SmithyOperationBinding<
-                DeleteDataProtectionPolicyInput,
-                DeleteDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.DeleteDataProtectionPolicyOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .DeleteDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDataProtectionPolicySchema.Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteDeliveryBinding = new SmithyOperationBinding<
-                DeleteDeliveryInput,
-                DeleteDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema
+            this.DeleteDeliveryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteDeliveryDestinationBinding = new SmithyOperationBinding<
-                DeleteDeliveryDestinationInput,
-                DeleteDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDeliveryDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliveryDestinationSchema.Schema
+            this.DeleteDeliveryDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliveryDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                DeleteDeliveryDestinationPolicyInput,
-                DeleteDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.DeleteDeliveryDestinationPolicyOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .DeleteDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationPolicySchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteDeliverySourceBinding = new SmithyOperationBinding<
-                DeleteDeliverySourceInput,
-                DeleteDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema
+            this.DeleteDeliverySourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteDestinationBinding = new SmithyOperationBinding<
-                DeleteDestinationInput,
-                DeleteDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema
+            this.DeleteDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteIndexPolicyBinding = new SmithyOperationBinding<
-                DeleteIndexPolicyInput,
-                DeleteIndexPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema
+            this.DeleteIndexPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteIntegrationBinding = new SmithyOperationBinding<
-                DeleteIntegrationInput,
-                DeleteIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema
+            this.DeleteIntegrationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                DeleteLogAnomalyDetectorInput,
-                DeleteLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogAnomalyDetectorSchema.Schema
+            this.DeleteLogAnomalyDetectorOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogAnomalyDetectorSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteLogGroupBinding = new SmithyOperationBinding<
-                DeleteLogGroupInput,
-                DeleteLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema
+            this.DeleteLogGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteLogStreamBinding = new SmithyOperationBinding<
-                DeleteLogStreamInput,
-                DeleteLogStreamOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema
+            this.DeleteLogStreamOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteLookupTableBinding = new SmithyOperationBinding<
-                DeleteLookupTableInput,
-                DeleteLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema
+            this.DeleteLookupTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteMetricFilterBinding = new SmithyOperationBinding<
-                DeleteMetricFilterInput,
-                DeleteMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema
+            this.DeleteMetricFilterOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteQueryDefinitionBinding = new SmithyOperationBinding<
-                DeleteQueryDefinitionInput,
-                DeleteQueryDefinitionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema
+            this.DeleteQueryDefinitionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema
+            this.DeleteResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteRetentionPolicyBinding = new SmithyOperationBinding<
-                DeleteRetentionPolicyInput,
-                DeleteRetentionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema
+            this.DeleteRetentionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteScheduledQueryBinding = new SmithyOperationBinding<
-                DeleteScheduledQueryInput,
-                DeleteScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema
+            this.DeleteScheduledQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteSubscriptionFilterBinding = new SmithyOperationBinding<
-                DeleteSubscriptionFilterInput,
-                DeleteSubscriptionFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteSubscriptionFilterSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteSubscriptionFilterSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSubscriptionFilterSchema.Schema
+            this.DeleteSubscriptionFilterOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSubscriptionFilterSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteSyslogConfigurationBinding = new SmithyOperationBinding<
-                DeleteSyslogConfigurationInput,
-                DeleteSyslogConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteSyslogConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteSyslogConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSyslogConfigurationSchema.Schema
+            this.DeleteSyslogConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSyslogConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DeleteTransformerBinding = new SmithyOperationBinding<
-                DeleteTransformerInput,
-                DeleteTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema
+            this.DeleteTransformerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeAccountPoliciesBinding = new SmithyOperationBinding<
-                DescribeAccountPoliciesInput,
-                DescribeAccountPoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeAccountPoliciesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeAccountPoliciesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeAccountPoliciesSchema.Schema
+            this.DescribeAccountPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeAccountPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeConfigurationTemplatesBinding = new SmithyOperationBinding<
-                DescribeConfigurationTemplatesInput,
-                DescribeConfigurationTemplatesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.DescribeConfigurationTemplatesOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .DescribeConfigurationTemplatesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeConfigurationTemplatesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeConfigurationTemplatesSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeDeliveriesBinding = new SmithyOperationBinding<
-                DescribeDeliveriesInput,
-                DescribeDeliveriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema
+            this.DescribeDeliveriesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeDeliveryDestinationsBinding = new SmithyOperationBinding<
-                DescribeDeliveryDestinationsInput,
-                DescribeDeliveryDestinationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.DescribeDeliveryDestinationsOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .DescribeDeliveryDestinationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeDeliveryDestinationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliveryDestinationsSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeDeliverySourcesBinding = new SmithyOperationBinding<
-                DescribeDeliverySourcesInput,
-                DescribeDeliverySourcesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliverySourcesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeDeliverySourcesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliverySourcesSchema.Schema
+            this.DescribeDeliverySourcesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliverySourcesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeDestinationsBinding = new SmithyOperationBinding<
-                DescribeDestinationsInput,
-                DescribeDestinationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema
+            this.DescribeDestinationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeExportTasksBinding = new SmithyOperationBinding<
-                DescribeExportTasksInput,
-                DescribeExportTasksOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema
+            this.DescribeExportTasksOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeFieldIndexesBinding = new SmithyOperationBinding<
-                DescribeFieldIndexesInput,
-                DescribeFieldIndexesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema
+            this.DescribeFieldIndexesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeImportTaskBatchesBinding = new SmithyOperationBinding<
-                DescribeImportTaskBatchesInput,
-                DescribeImportTaskBatchesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeImportTaskBatchesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeImportTaskBatchesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTaskBatchesSchema.Schema
+            this.DescribeImportTaskBatchesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTaskBatchesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeImportTasksBinding = new SmithyOperationBinding<
-                DescribeImportTasksInput,
-                DescribeImportTasksOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema
+            this.DescribeImportTasksOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeIndexPoliciesBinding = new SmithyOperationBinding<
-                DescribeIndexPoliciesInput,
-                DescribeIndexPoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema
+            this.DescribeIndexPoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeLogGroupsBinding = new SmithyOperationBinding<
-                DescribeLogGroupsInput,
-                DescribeLogGroupsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema
+            this.DescribeLogGroupsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeLogStreamsBinding = new SmithyOperationBinding<
-                DescribeLogStreamsInput,
-                DescribeLogStreamsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema
+            this.DescribeLogStreamsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeLookupTablesBinding = new SmithyOperationBinding<
-                DescribeLookupTablesInput,
-                DescribeLookupTablesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema
+            this.DescribeLookupTablesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeMetricFiltersBinding = new SmithyOperationBinding<
-                DescribeMetricFiltersInput,
-                DescribeMetricFiltersOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema
+            this.DescribeMetricFiltersOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeQueriesBinding = new SmithyOperationBinding<
-                DescribeQueriesInput,
-                DescribeQueriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema
+            this.DescribeQueriesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeQueryDefinitionsBinding = new SmithyOperationBinding<
-                DescribeQueryDefinitionsInput,
-                DescribeQueryDefinitionsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeQueryDefinitionsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeQueryDefinitionsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueryDefinitionsSchema.Schema
+            this.DescribeQueryDefinitionsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueryDefinitionsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeResourcePoliciesBinding = new SmithyOperationBinding<
-                DescribeResourcePoliciesInput,
-                DescribeResourcePoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeResourcePoliciesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeResourcePoliciesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeResourcePoliciesSchema.Schema
+            this.DescribeResourcePoliciesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeResourcePoliciesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DescribeSubscriptionFiltersBinding = new SmithyOperationBinding<
-                DescribeSubscriptionFiltersInput,
-                DescribeSubscriptionFiltersOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.DescribeSubscriptionFiltersOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .DescribeSubscriptionFiltersSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeSubscriptionFiltersSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeSubscriptionFiltersSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DisassociateKmsKeyBinding = new SmithyOperationBinding<
-                DisassociateKmsKeyInput,
-                DisassociateKmsKeyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema
+            this.DisassociateKmsKeyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.DisassociateSourceFromS3TableIntegrationBinding = new SmithyOperationBinding<
-                DisassociateSourceFromS3TableIntegrationInput,
-                DisassociateSourceFromS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.DisassociateSourceFromS3TableIntegrationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .DisassociateSourceFromS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DisassociateSourceFromS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DisassociateSourceFromS3TableIntegrationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.FilterLogEventsBinding = new SmithyOperationBinding<
-                FilterLogEventsInput,
-                FilterLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema
+            this.FilterLogEventsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetDataProtectionPolicyBinding = new SmithyOperationBinding<
-                GetDataProtectionPolicyInput,
-                GetDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDataProtectionPolicySchema.Schema
+            this.GetDataProtectionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDataProtectionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetDeliveryBinding = new SmithyOperationBinding<
-                GetDeliveryInput,
-                GetDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema
+            this.GetDeliveryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetDeliveryDestinationBinding = new SmithyOperationBinding<
-                GetDeliveryDestinationInput,
-                GetDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema
+            this.GetDeliveryDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                GetDeliveryDestinationPolicyInput,
-                GetDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.GetDeliveryDestinationPolicyOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .GetDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDeliveryDestinationPolicySchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetDeliverySourceBinding = new SmithyOperationBinding<
-                GetDeliverySourceInput,
-                GetDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema
+            this.GetDeliverySourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetIntegrationBinding = new SmithyOperationBinding<
-                GetIntegrationInput,
-                GetIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema
+            this.GetIntegrationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                GetLogAnomalyDetectorInput,
-                GetLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema
+            this.GetLogAnomalyDetectorOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetLogEventsBinding = new SmithyOperationBinding<
-                GetLogEventsInput,
-                GetLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema
+            this.GetLogEventsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetLogFieldsBinding = new SmithyOperationBinding<
-                GetLogFieldsInput,
-                GetLogFieldsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema
+            this.GetLogFieldsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetLogGroupFieldsBinding = new SmithyOperationBinding<
-                GetLogGroupFieldsInput,
-                GetLogGroupFieldsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema
+            this.GetLogGroupFieldsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetLogRecordBinding = new SmithyOperationBinding<
-                GetLogRecordInput,
-                GetLogRecordOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema
+            this.GetLogRecordOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetLookupTableBinding = new SmithyOperationBinding<
-                GetLookupTableInput,
-                GetLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema
+            this.GetLookupTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetQueryResultsBinding = new SmithyOperationBinding<
-                GetQueryResultsInput,
-                GetQueryResultsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema
+            this.GetQueryResultsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetScheduledQueryBinding = new SmithyOperationBinding<
-                GetScheduledQueryInput,
-                GetScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema
+            this.GetScheduledQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetScheduledQueryHistoryBinding = new SmithyOperationBinding<
-                GetScheduledQueryHistoryInput,
-                GetScheduledQueryHistoryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetScheduledQueryHistorySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetScheduledQueryHistorySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQueryHistorySchema.Schema
+            this.GetScheduledQueryHistoryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQueryHistorySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetStorageTierPolicyBinding = new SmithyOperationBinding<
-                GetStorageTierPolicyInput,
-                GetStorageTierPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema
+            this.GetStorageTierPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.GetTransformerBinding = new SmithyOperationBinding<
-                GetTransformerInput,
-                GetTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema
+            this.GetTransformerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListAggregateLogGroupSummariesBinding = new SmithyOperationBinding<
-                ListAggregateLogGroupSummariesInput,
-                ListAggregateLogGroupSummariesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.ListAggregateLogGroupSummariesOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .ListAggregateLogGroupSummariesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListAggregateLogGroupSummariesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListAggregateLogGroupSummariesSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListAnomaliesBinding = new SmithyOperationBinding<
-                ListAnomaliesInput,
-                ListAnomaliesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema
+            this.ListAnomaliesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListIntegrationsBinding = new SmithyOperationBinding<
-                ListIntegrationsInput,
-                ListIntegrationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema
+            this.ListIntegrationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListLogAnomalyDetectorsBinding = new SmithyOperationBinding<
-                ListLogAnomalyDetectorsInput,
-                ListLogAnomalyDetectorsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListLogAnomalyDetectorsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListLogAnomalyDetectorsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogAnomalyDetectorsSchema.Schema
+            this.ListLogAnomalyDetectorsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogAnomalyDetectorsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListLogGroupsBinding = new SmithyOperationBinding<
-                ListLogGroupsInput,
-                ListLogGroupsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema
+            this.ListLogGroupsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListLogGroupsForQueryBinding = new SmithyOperationBinding<
-                ListLogGroupsForQueryInput,
-                ListLogGroupsForQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema
+            this.ListLogGroupsForQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListScheduledQueriesBinding = new SmithyOperationBinding<
-                ListScheduledQueriesInput,
-                ListScheduledQueriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema
+            this.ListScheduledQueriesOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListSourcesForS3TableIntegrationBinding = new SmithyOperationBinding<
-                ListSourcesForS3TableIntegrationInput,
-                ListSourcesForS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.ListSourcesForS3TableIntegrationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .ListSourcesForS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListSourcesForS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSourcesForS3TableIntegrationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListSyslogConfigurationsBinding = new SmithyOperationBinding<
-                ListSyslogConfigurationsInput,
-                ListSyslogConfigurationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSyslogConfigurationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListSyslogConfigurationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListSyslogConfigurationsSchema.Schema
+            this.ListSyslogConfigurationsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListSyslogConfigurationsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema
+            this.ListTagsForResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.ListTagsLogGroupBinding = new SmithyOperationBinding<
-                ListTagsLogGroupInput,
-                ListTagsLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema
+            this.ListTagsLogGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutAccountPolicyBinding = new SmithyOperationBinding<
-                PutAccountPolicyInput,
-                PutAccountPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema
+            this.PutAccountPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutBearerTokenAuthenticationBinding = new SmithyOperationBinding<
-                PutBearerTokenAuthenticationInput,
-                PutBearerTokenAuthenticationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.PutBearerTokenAuthenticationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .PutBearerTokenAuthenticationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutBearerTokenAuthenticationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutBearerTokenAuthenticationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutDataProtectionPolicyBinding = new SmithyOperationBinding<
-                PutDataProtectionPolicyInput,
-                PutDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDataProtectionPolicySchema.Schema
+            this.PutDataProtectionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDataProtectionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutDeliveryDestinationBinding = new SmithyOperationBinding<
-                PutDeliveryDestinationInput,
-                PutDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema
+            this.PutDeliveryDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                PutDeliveryDestinationPolicyInput,
-                PutDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.PutDeliveryDestinationPolicyOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .PutDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDeliveryDestinationPolicySchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutDeliverySourceBinding = new SmithyOperationBinding<
-                PutDeliverySourceInput,
-                PutDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema
+            this.PutDeliverySourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutDestinationBinding = new SmithyOperationBinding<
-                PutDestinationInput,
-                PutDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema
+            this.PutDestinationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutDestinationPolicyBinding = new SmithyOperationBinding<
-                PutDestinationPolicyInput,
-                PutDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema
+            this.PutDestinationPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutIndexPolicyBinding = new SmithyOperationBinding<
-                PutIndexPolicyInput,
-                PutIndexPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema
+            this.PutIndexPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutIntegrationBinding = new SmithyOperationBinding<
-                PutIntegrationInput,
-                PutIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema
+            this.PutIntegrationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutLogEventsBinding = new SmithyOperationBinding<
-                PutLogEventsInput,
-                PutLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema
+            this.PutLogEventsOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutLogGroupDeletionProtectionBinding = new SmithyOperationBinding<
-                PutLogGroupDeletionProtectionInput,
-                PutLogGroupDeletionProtectionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.PutLogGroupDeletionProtectionOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .PutLogGroupDeletionProtectionSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutLogGroupDeletionProtectionSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutLogGroupDeletionProtectionSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutMetricFilterBinding = new SmithyOperationBinding<
-                PutMetricFilterInput,
-                PutMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema
+            this.PutMetricFilterOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutQueryDefinitionBinding = new SmithyOperationBinding<
-                PutQueryDefinitionInput,
-                PutQueryDefinitionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema
+            this.PutQueryDefinitionOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema
+            this.PutResourcePolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutRetentionPolicyBinding = new SmithyOperationBinding<
-                PutRetentionPolicyInput,
-                PutRetentionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema
+            this.PutRetentionPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutStorageTierPolicyBinding = new SmithyOperationBinding<
-                PutStorageTierPolicyInput,
-                PutStorageTierPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema
+            this.PutStorageTierPolicyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutSubscriptionFilterBinding = new SmithyOperationBinding<
-                PutSubscriptionFilterInput,
-                PutSubscriptionFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema
+            this.PutSubscriptionFilterOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutSyslogConfigurationBinding = new SmithyOperationBinding<
-                PutSyslogConfigurationInput,
-                PutSyslogConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema
+            this.PutSyslogConfigurationOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.PutTransformerBinding = new SmithyOperationBinding<
-                PutTransformerInput,
-                PutTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema
+            this.PutTransformerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StartQueryBinding = new SmithyOperationBinding<StartQueryInput, StartQueryOutput>(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema
+            this.StartQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.StopQueryBinding = new SmithyOperationBinding<StopQueryInput, StopQueryOutput>(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema
+            this.StopQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TagLogGroupBinding = new SmithyOperationBinding<
-                TagLogGroupInput,
-                TagLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema
+            this.TagLogGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema
+            this.TagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TestMetricFilterBinding = new SmithyOperationBinding<
-                TestMetricFilterInput,
-                TestMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema
+            this.TestMetricFilterOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.TestTransformerBinding = new SmithyOperationBinding<
-                TestTransformerInput,
-                TestTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema
+            this.TestTransformerOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UntagLogGroupBinding = new SmithyOperationBinding<
-                UntagLogGroupInput,
-                UntagLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema
+            this.UntagLogGroupOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema
+            this.UntagResourceOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateAnomalyBinding = new SmithyOperationBinding<
-                UpdateAnomalyInput,
-                UpdateAnomalyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema
+            this.UpdateAnomalyOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateDeliveryConfigurationBinding = new SmithyOperationBinding<
-                UpdateDeliveryConfigurationInput,
-                UpdateDeliveryConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
+            this.UpdateDeliveryConfigurationOperation = serviceClient.Operation(
                 global::Com
                     .Amazonaws
                     .Cloudwatchlogs
                     .Schemas
                     .UpdateDeliveryConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .UpdateDeliveryConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateDeliveryConfigurationSchema
-                    .Schema
+                    .Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                UpdateLogAnomalyDetectorInput,
-                UpdateLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .UpdateLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLogAnomalyDetectorSchema.Schema
+            this.UpdateLogAnomalyDetectorOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLogAnomalyDetectorSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateLookupTableBinding = new SmithyOperationBinding<
-                UpdateLookupTableInput,
-                UpdateLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema
+            this.UpdateLookupTableOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
-            this.UpdateScheduledQueryBinding = new SmithyOperationBinding<
-                UpdateScheduledQueryInput,
-                UpdateScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema
+            this.UpdateScheduledQueryOperation = serviceClient.Operation(
+                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema,
+                new string[] { "aws.auth#sigv4" }
             );
         }
         catch
         {
-            environment.Dispose();
+            serviceClient.Dispose();
             throw;
         }
     }
 
-    public Logs20140328Client(HttpClient httpClient, Logs20140328ClientConfig? config = null)
+    private static SmithyServiceClient CreateClientCore(
+        Logs20140328ClientConfig config,
+        HttpClient? httpClient
+    )
     {
-        ArgumentNullException.ThrowIfNull(httpClient);
-        config ??= new Logs20140328ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.Create(
+        ArgumentNullException.ThrowIfNull(config);
+        return SmithyServiceClient.Create(
             global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema,
             config,
             static () => new AwsJson11Protocol(),
@@ -11149,3833 +9783,6 @@ public sealed class Logs20140328Client : ILogs20140328Client
             httpClient,
             modeledEndpointResolver: endpoint => new Logs20140328EndpointResolver(config, endpoint)
         );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AssociateKmsKeyBinding = new SmithyOperationBinding<
-                AssociateKmsKeyInput,
-                AssociateKmsKeyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema
-            );
-            this.AssociateSourceToS3TableIntegrationBinding = new SmithyOperationBinding<
-                AssociateSourceToS3TableIntegrationInput,
-                AssociateSourceToS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .AssociateSourceToS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .AssociateSourceToS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .AssociateSourceToS3TableIntegrationSchema
-                    .Schema
-            );
-            this.CancelExportTaskBinding = new SmithyOperationBinding<
-                CancelExportTaskInput,
-                CancelExportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema
-            );
-            this.CancelImportTaskBinding = new SmithyOperationBinding<
-                CancelImportTaskInput,
-                CancelImportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema
-            );
-            this.CreateDeliveryBinding = new SmithyOperationBinding<
-                CreateDeliveryInput,
-                CreateDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema
-            );
-            this.CreateExportTaskBinding = new SmithyOperationBinding<
-                CreateExportTaskInput,
-                CreateExportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema
-            );
-            this.CreateImportTaskBinding = new SmithyOperationBinding<
-                CreateImportTaskInput,
-                CreateImportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema
-            );
-            this.CreateLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                CreateLogAnomalyDetectorInput,
-                CreateLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .CreateLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .CreateLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogAnomalyDetectorSchema.Schema
-            );
-            this.CreateLogGroupBinding = new SmithyOperationBinding<
-                CreateLogGroupInput,
-                CreateLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema
-            );
-            this.CreateLogStreamBinding = new SmithyOperationBinding<
-                CreateLogStreamInput,
-                CreateLogStreamOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema
-            );
-            this.CreateLookupTableBinding = new SmithyOperationBinding<
-                CreateLookupTableInput,
-                CreateLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema
-            );
-            this.CreateScheduledQueryBinding = new SmithyOperationBinding<
-                CreateScheduledQueryInput,
-                CreateScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema
-            );
-            this.DeleteAccountPolicyBinding = new SmithyOperationBinding<
-                DeleteAccountPolicyInput,
-                DeleteAccountPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema
-            );
-            this.DeleteDataProtectionPolicyBinding = new SmithyOperationBinding<
-                DeleteDataProtectionPolicyInput,
-                DeleteDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDataProtectionPolicySchema.Schema
-            );
-            this.DeleteDeliveryBinding = new SmithyOperationBinding<
-                DeleteDeliveryInput,
-                DeleteDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema
-            );
-            this.DeleteDeliveryDestinationBinding = new SmithyOperationBinding<
-                DeleteDeliveryDestinationInput,
-                DeleteDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDeliveryDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliveryDestinationSchema.Schema
-            );
-            this.DeleteDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                DeleteDeliveryDestinationPolicyInput,
-                DeleteDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationPolicySchema
-                    .Schema
-            );
-            this.DeleteDeliverySourceBinding = new SmithyOperationBinding<
-                DeleteDeliverySourceInput,
-                DeleteDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema
-            );
-            this.DeleteDestinationBinding = new SmithyOperationBinding<
-                DeleteDestinationInput,
-                DeleteDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema
-            );
-            this.DeleteIndexPolicyBinding = new SmithyOperationBinding<
-                DeleteIndexPolicyInput,
-                DeleteIndexPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema
-            );
-            this.DeleteIntegrationBinding = new SmithyOperationBinding<
-                DeleteIntegrationInput,
-                DeleteIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema
-            );
-            this.DeleteLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                DeleteLogAnomalyDetectorInput,
-                DeleteLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogAnomalyDetectorSchema.Schema
-            );
-            this.DeleteLogGroupBinding = new SmithyOperationBinding<
-                DeleteLogGroupInput,
-                DeleteLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema
-            );
-            this.DeleteLogStreamBinding = new SmithyOperationBinding<
-                DeleteLogStreamInput,
-                DeleteLogStreamOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema
-            );
-            this.DeleteLookupTableBinding = new SmithyOperationBinding<
-                DeleteLookupTableInput,
-                DeleteLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema
-            );
-            this.DeleteMetricFilterBinding = new SmithyOperationBinding<
-                DeleteMetricFilterInput,
-                DeleteMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema
-            );
-            this.DeleteQueryDefinitionBinding = new SmithyOperationBinding<
-                DeleteQueryDefinitionInput,
-                DeleteQueryDefinitionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteRetentionPolicyBinding = new SmithyOperationBinding<
-                DeleteRetentionPolicyInput,
-                DeleteRetentionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema
-            );
-            this.DeleteScheduledQueryBinding = new SmithyOperationBinding<
-                DeleteScheduledQueryInput,
-                DeleteScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema
-            );
-            this.DeleteSubscriptionFilterBinding = new SmithyOperationBinding<
-                DeleteSubscriptionFilterInput,
-                DeleteSubscriptionFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteSubscriptionFilterSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteSubscriptionFilterSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSubscriptionFilterSchema.Schema
-            );
-            this.DeleteSyslogConfigurationBinding = new SmithyOperationBinding<
-                DeleteSyslogConfigurationInput,
-                DeleteSyslogConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteSyslogConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteSyslogConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSyslogConfigurationSchema.Schema
-            );
-            this.DeleteTransformerBinding = new SmithyOperationBinding<
-                DeleteTransformerInput,
-                DeleteTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema
-            );
-            this.DescribeAccountPoliciesBinding = new SmithyOperationBinding<
-                DescribeAccountPoliciesInput,
-                DescribeAccountPoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeAccountPoliciesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeAccountPoliciesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeAccountPoliciesSchema.Schema
-            );
-            this.DescribeConfigurationTemplatesBinding = new SmithyOperationBinding<
-                DescribeConfigurationTemplatesInput,
-                DescribeConfigurationTemplatesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeConfigurationTemplatesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeConfigurationTemplatesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeConfigurationTemplatesSchema
-                    .Schema
-            );
-            this.DescribeDeliveriesBinding = new SmithyOperationBinding<
-                DescribeDeliveriesInput,
-                DescribeDeliveriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema
-            );
-            this.DescribeDeliveryDestinationsBinding = new SmithyOperationBinding<
-                DescribeDeliveryDestinationsInput,
-                DescribeDeliveryDestinationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliveryDestinationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeDeliveryDestinationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliveryDestinationsSchema
-                    .Schema
-            );
-            this.DescribeDeliverySourcesBinding = new SmithyOperationBinding<
-                DescribeDeliverySourcesInput,
-                DescribeDeliverySourcesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliverySourcesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeDeliverySourcesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliverySourcesSchema.Schema
-            );
-            this.DescribeDestinationsBinding = new SmithyOperationBinding<
-                DescribeDestinationsInput,
-                DescribeDestinationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema
-            );
-            this.DescribeExportTasksBinding = new SmithyOperationBinding<
-                DescribeExportTasksInput,
-                DescribeExportTasksOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema
-            );
-            this.DescribeFieldIndexesBinding = new SmithyOperationBinding<
-                DescribeFieldIndexesInput,
-                DescribeFieldIndexesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema
-            );
-            this.DescribeImportTaskBatchesBinding = new SmithyOperationBinding<
-                DescribeImportTaskBatchesInput,
-                DescribeImportTaskBatchesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeImportTaskBatchesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeImportTaskBatchesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTaskBatchesSchema.Schema
-            );
-            this.DescribeImportTasksBinding = new SmithyOperationBinding<
-                DescribeImportTasksInput,
-                DescribeImportTasksOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema
-            );
-            this.DescribeIndexPoliciesBinding = new SmithyOperationBinding<
-                DescribeIndexPoliciesInput,
-                DescribeIndexPoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema
-            );
-            this.DescribeLogGroupsBinding = new SmithyOperationBinding<
-                DescribeLogGroupsInput,
-                DescribeLogGroupsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema
-            );
-            this.DescribeLogStreamsBinding = new SmithyOperationBinding<
-                DescribeLogStreamsInput,
-                DescribeLogStreamsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema
-            );
-            this.DescribeLookupTablesBinding = new SmithyOperationBinding<
-                DescribeLookupTablesInput,
-                DescribeLookupTablesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema
-            );
-            this.DescribeMetricFiltersBinding = new SmithyOperationBinding<
-                DescribeMetricFiltersInput,
-                DescribeMetricFiltersOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema
-            );
-            this.DescribeQueriesBinding = new SmithyOperationBinding<
-                DescribeQueriesInput,
-                DescribeQueriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema
-            );
-            this.DescribeQueryDefinitionsBinding = new SmithyOperationBinding<
-                DescribeQueryDefinitionsInput,
-                DescribeQueryDefinitionsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeQueryDefinitionsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeQueryDefinitionsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueryDefinitionsSchema.Schema
-            );
-            this.DescribeResourcePoliciesBinding = new SmithyOperationBinding<
-                DescribeResourcePoliciesInput,
-                DescribeResourcePoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeResourcePoliciesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeResourcePoliciesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeResourcePoliciesSchema.Schema
-            );
-            this.DescribeSubscriptionFiltersBinding = new SmithyOperationBinding<
-                DescribeSubscriptionFiltersInput,
-                DescribeSubscriptionFiltersOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeSubscriptionFiltersSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeSubscriptionFiltersSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeSubscriptionFiltersSchema
-                    .Schema
-            );
-            this.DisassociateKmsKeyBinding = new SmithyOperationBinding<
-                DisassociateKmsKeyInput,
-                DisassociateKmsKeyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema
-            );
-            this.DisassociateSourceFromS3TableIntegrationBinding = new SmithyOperationBinding<
-                DisassociateSourceFromS3TableIntegrationInput,
-                DisassociateSourceFromS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DisassociateSourceFromS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DisassociateSourceFromS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DisassociateSourceFromS3TableIntegrationSchema
-                    .Schema
-            );
-            this.FilterLogEventsBinding = new SmithyOperationBinding<
-                FilterLogEventsInput,
-                FilterLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema
-            );
-            this.GetDataProtectionPolicyBinding = new SmithyOperationBinding<
-                GetDataProtectionPolicyInput,
-                GetDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDataProtectionPolicySchema.Schema
-            );
-            this.GetDeliveryBinding = new SmithyOperationBinding<
-                GetDeliveryInput,
-                GetDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema
-            );
-            this.GetDeliveryDestinationBinding = new SmithyOperationBinding<
-                GetDeliveryDestinationInput,
-                GetDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema
-            );
-            this.GetDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                GetDeliveryDestinationPolicyInput,
-                GetDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDeliveryDestinationPolicySchema
-                    .Schema
-            );
-            this.GetDeliverySourceBinding = new SmithyOperationBinding<
-                GetDeliverySourceInput,
-                GetDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema
-            );
-            this.GetIntegrationBinding = new SmithyOperationBinding<
-                GetIntegrationInput,
-                GetIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema
-            );
-            this.GetLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                GetLogAnomalyDetectorInput,
-                GetLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema
-            );
-            this.GetLogEventsBinding = new SmithyOperationBinding<
-                GetLogEventsInput,
-                GetLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema
-            );
-            this.GetLogFieldsBinding = new SmithyOperationBinding<
-                GetLogFieldsInput,
-                GetLogFieldsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema
-            );
-            this.GetLogGroupFieldsBinding = new SmithyOperationBinding<
-                GetLogGroupFieldsInput,
-                GetLogGroupFieldsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema
-            );
-            this.GetLogRecordBinding = new SmithyOperationBinding<
-                GetLogRecordInput,
-                GetLogRecordOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema
-            );
-            this.GetLookupTableBinding = new SmithyOperationBinding<
-                GetLookupTableInput,
-                GetLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema
-            );
-            this.GetQueryResultsBinding = new SmithyOperationBinding<
-                GetQueryResultsInput,
-                GetQueryResultsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema
-            );
-            this.GetScheduledQueryBinding = new SmithyOperationBinding<
-                GetScheduledQueryInput,
-                GetScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema
-            );
-            this.GetScheduledQueryHistoryBinding = new SmithyOperationBinding<
-                GetScheduledQueryHistoryInput,
-                GetScheduledQueryHistoryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetScheduledQueryHistorySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetScheduledQueryHistorySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQueryHistorySchema.Schema
-            );
-            this.GetStorageTierPolicyBinding = new SmithyOperationBinding<
-                GetStorageTierPolicyInput,
-                GetStorageTierPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema
-            );
-            this.GetTransformerBinding = new SmithyOperationBinding<
-                GetTransformerInput,
-                GetTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema
-            );
-            this.ListAggregateLogGroupSummariesBinding = new SmithyOperationBinding<
-                ListAggregateLogGroupSummariesInput,
-                ListAggregateLogGroupSummariesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListAggregateLogGroupSummariesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListAggregateLogGroupSummariesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListAggregateLogGroupSummariesSchema
-                    .Schema
-            );
-            this.ListAnomaliesBinding = new SmithyOperationBinding<
-                ListAnomaliesInput,
-                ListAnomaliesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema
-            );
-            this.ListIntegrationsBinding = new SmithyOperationBinding<
-                ListIntegrationsInput,
-                ListIntegrationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema
-            );
-            this.ListLogAnomalyDetectorsBinding = new SmithyOperationBinding<
-                ListLogAnomalyDetectorsInput,
-                ListLogAnomalyDetectorsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListLogAnomalyDetectorsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListLogAnomalyDetectorsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogAnomalyDetectorsSchema.Schema
-            );
-            this.ListLogGroupsBinding = new SmithyOperationBinding<
-                ListLogGroupsInput,
-                ListLogGroupsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema
-            );
-            this.ListLogGroupsForQueryBinding = new SmithyOperationBinding<
-                ListLogGroupsForQueryInput,
-                ListLogGroupsForQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema
-            );
-            this.ListScheduledQueriesBinding = new SmithyOperationBinding<
-                ListScheduledQueriesInput,
-                ListScheduledQueriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema
-            );
-            this.ListSourcesForS3TableIntegrationBinding = new SmithyOperationBinding<
-                ListSourcesForS3TableIntegrationInput,
-                ListSourcesForS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSourcesForS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListSourcesForS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSourcesForS3TableIntegrationSchema
-                    .Schema
-            );
-            this.ListSyslogConfigurationsBinding = new SmithyOperationBinding<
-                ListSyslogConfigurationsInput,
-                ListSyslogConfigurationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSyslogConfigurationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListSyslogConfigurationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListSyslogConfigurationsSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTagsLogGroupBinding = new SmithyOperationBinding<
-                ListTagsLogGroupInput,
-                ListTagsLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema
-            );
-            this.PutAccountPolicyBinding = new SmithyOperationBinding<
-                PutAccountPolicyInput,
-                PutAccountPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema
-            );
-            this.PutBearerTokenAuthenticationBinding = new SmithyOperationBinding<
-                PutBearerTokenAuthenticationInput,
-                PutBearerTokenAuthenticationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutBearerTokenAuthenticationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutBearerTokenAuthenticationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutBearerTokenAuthenticationSchema
-                    .Schema
-            );
-            this.PutDataProtectionPolicyBinding = new SmithyOperationBinding<
-                PutDataProtectionPolicyInput,
-                PutDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDataProtectionPolicySchema.Schema
-            );
-            this.PutDeliveryDestinationBinding = new SmithyOperationBinding<
-                PutDeliveryDestinationInput,
-                PutDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema
-            );
-            this.PutDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                PutDeliveryDestinationPolicyInput,
-                PutDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDeliveryDestinationPolicySchema
-                    .Schema
-            );
-            this.PutDeliverySourceBinding = new SmithyOperationBinding<
-                PutDeliverySourceInput,
-                PutDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema
-            );
-            this.PutDestinationBinding = new SmithyOperationBinding<
-                PutDestinationInput,
-                PutDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema
-            );
-            this.PutDestinationPolicyBinding = new SmithyOperationBinding<
-                PutDestinationPolicyInput,
-                PutDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema
-            );
-            this.PutIndexPolicyBinding = new SmithyOperationBinding<
-                PutIndexPolicyInput,
-                PutIndexPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema
-            );
-            this.PutIntegrationBinding = new SmithyOperationBinding<
-                PutIntegrationInput,
-                PutIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema
-            );
-            this.PutLogEventsBinding = new SmithyOperationBinding<
-                PutLogEventsInput,
-                PutLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema
-            );
-            this.PutLogGroupDeletionProtectionBinding = new SmithyOperationBinding<
-                PutLogGroupDeletionProtectionInput,
-                PutLogGroupDeletionProtectionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutLogGroupDeletionProtectionSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutLogGroupDeletionProtectionSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutLogGroupDeletionProtectionSchema
-                    .Schema
-            );
-            this.PutMetricFilterBinding = new SmithyOperationBinding<
-                PutMetricFilterInput,
-                PutMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema
-            );
-            this.PutQueryDefinitionBinding = new SmithyOperationBinding<
-                PutQueryDefinitionInput,
-                PutQueryDefinitionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutRetentionPolicyBinding = new SmithyOperationBinding<
-                PutRetentionPolicyInput,
-                PutRetentionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema
-            );
-            this.PutStorageTierPolicyBinding = new SmithyOperationBinding<
-                PutStorageTierPolicyInput,
-                PutStorageTierPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema
-            );
-            this.PutSubscriptionFilterBinding = new SmithyOperationBinding<
-                PutSubscriptionFilterInput,
-                PutSubscriptionFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema
-            );
-            this.PutSyslogConfigurationBinding = new SmithyOperationBinding<
-                PutSyslogConfigurationInput,
-                PutSyslogConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema
-            );
-            this.PutTransformerBinding = new SmithyOperationBinding<
-                PutTransformerInput,
-                PutTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema
-            );
-            this.StartQueryBinding = new SmithyOperationBinding<StartQueryInput, StartQueryOutput>(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema
-            );
-            this.StopQueryBinding = new SmithyOperationBinding<StopQueryInput, StopQueryOutput>(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema
-            );
-            this.TagLogGroupBinding = new SmithyOperationBinding<
-                TagLogGroupInput,
-                TagLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema
-            );
-            this.TestMetricFilterBinding = new SmithyOperationBinding<
-                TestMetricFilterInput,
-                TestMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema
-            );
-            this.TestTransformerBinding = new SmithyOperationBinding<
-                TestTransformerInput,
-                TestTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema
-            );
-            this.UntagLogGroupBinding = new SmithyOperationBinding<
-                UntagLogGroupInput,
-                UntagLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAnomalyBinding = new SmithyOperationBinding<
-                UpdateAnomalyInput,
-                UpdateAnomalyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema
-            );
-            this.UpdateDeliveryConfigurationBinding = new SmithyOperationBinding<
-                UpdateDeliveryConfigurationInput,
-                UpdateDeliveryConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateDeliveryConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .UpdateDeliveryConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateDeliveryConfigurationSchema
-                    .Schema
-            );
-            this.UpdateLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                UpdateLogAnomalyDetectorInput,
-                UpdateLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .UpdateLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLogAnomalyDetectorSchema.Schema
-            );
-            this.UpdateLookupTableBinding = new SmithyOperationBinding<
-                UpdateLookupTableInput,
-                UpdateLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema
-            );
-            this.UpdateScheduledQueryBinding = new SmithyOperationBinding<
-                UpdateScheduledQueryInput,
-                UpdateScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
-    }
-
-    public Logs20140328Client(SmithyClientRuntime runtime, Logs20140328ClientConfig? config = null)
-    {
-        config ??= new Logs20140328ClientConfig();
-        this.environment = SmithyHttpClientEnvironment.FromRuntime(
-            global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema,
-            runtime,
-            config,
-            static () => new AwsJson11Protocol()
-        );
-        this.runtime = environment.Runtime;
-        var serviceProtocol = environment.ServiceProtocol;
-        this.idempotencyTokenProvider = config.IdempotencyTokenProvider ?? DefaultIdempotencyToken;
-        try
-        {
-            this.AssociateKmsKeyBinding = new SmithyOperationBinding<
-                AssociateKmsKeyInput,
-                AssociateKmsKeyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.AssociateKmsKeySchema.Schema
-            );
-            this.AssociateSourceToS3TableIntegrationBinding = new SmithyOperationBinding<
-                AssociateSourceToS3TableIntegrationInput,
-                AssociateSourceToS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .AssociateSourceToS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .AssociateSourceToS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .AssociateSourceToS3TableIntegrationSchema
-                    .Schema
-            );
-            this.CancelExportTaskBinding = new SmithyOperationBinding<
-                CancelExportTaskInput,
-                CancelExportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelExportTaskSchema.Schema
-            );
-            this.CancelImportTaskBinding = new SmithyOperationBinding<
-                CancelImportTaskInput,
-                CancelImportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CancelImportTaskSchema.Schema
-            );
-            this.CreateDeliveryBinding = new SmithyOperationBinding<
-                CreateDeliveryInput,
-                CreateDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateDeliverySchema.Schema
-            );
-            this.CreateExportTaskBinding = new SmithyOperationBinding<
-                CreateExportTaskInput,
-                CreateExportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateExportTaskSchema.Schema
-            );
-            this.CreateImportTaskBinding = new SmithyOperationBinding<
-                CreateImportTaskInput,
-                CreateImportTaskOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateImportTaskSchema.Schema
-            );
-            this.CreateLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                CreateLogAnomalyDetectorInput,
-                CreateLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .CreateLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .CreateLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogAnomalyDetectorSchema.Schema
-            );
-            this.CreateLogGroupBinding = new SmithyOperationBinding<
-                CreateLogGroupInput,
-                CreateLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogGroupSchema.Schema
-            );
-            this.CreateLogStreamBinding = new SmithyOperationBinding<
-                CreateLogStreamInput,
-                CreateLogStreamOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLogStreamSchema.Schema
-            );
-            this.CreateLookupTableBinding = new SmithyOperationBinding<
-                CreateLookupTableInput,
-                CreateLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateLookupTableSchema.Schema
-            );
-            this.CreateScheduledQueryBinding = new SmithyOperationBinding<
-                CreateScheduledQueryInput,
-                CreateScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.CreateScheduledQuerySchema.Schema
-            );
-            this.DeleteAccountPolicyBinding = new SmithyOperationBinding<
-                DeleteAccountPolicyInput,
-                DeleteAccountPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteAccountPolicySchema.Schema
-            );
-            this.DeleteDataProtectionPolicyBinding = new SmithyOperationBinding<
-                DeleteDataProtectionPolicyInput,
-                DeleteDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDataProtectionPolicySchema.Schema
-            );
-            this.DeleteDeliveryBinding = new SmithyOperationBinding<
-                DeleteDeliveryInput,
-                DeleteDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySchema.Schema
-            );
-            this.DeleteDeliveryDestinationBinding = new SmithyOperationBinding<
-                DeleteDeliveryDestinationInput,
-                DeleteDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDeliveryDestinationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliveryDestinationSchema.Schema
-            );
-            this.DeleteDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                DeleteDeliveryDestinationPolicyInput,
-                DeleteDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteDeliveryDestinationPolicySchema
-                    .Schema
-            );
-            this.DeleteDeliverySourceBinding = new SmithyOperationBinding<
-                DeleteDeliverySourceInput,
-                DeleteDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDeliverySourceSchema.Schema
-            );
-            this.DeleteDestinationBinding = new SmithyOperationBinding<
-                DeleteDestinationInput,
-                DeleteDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteDestinationSchema.Schema
-            );
-            this.DeleteIndexPolicyBinding = new SmithyOperationBinding<
-                DeleteIndexPolicyInput,
-                DeleteIndexPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIndexPolicySchema.Schema
-            );
-            this.DeleteIntegrationBinding = new SmithyOperationBinding<
-                DeleteIntegrationInput,
-                DeleteIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteIntegrationSchema.Schema
-            );
-            this.DeleteLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                DeleteLogAnomalyDetectorInput,
-                DeleteLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogAnomalyDetectorSchema.Schema
-            );
-            this.DeleteLogGroupBinding = new SmithyOperationBinding<
-                DeleteLogGroupInput,
-                DeleteLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogGroupSchema.Schema
-            );
-            this.DeleteLogStreamBinding = new SmithyOperationBinding<
-                DeleteLogStreamInput,
-                DeleteLogStreamOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLogStreamSchema.Schema
-            );
-            this.DeleteLookupTableBinding = new SmithyOperationBinding<
-                DeleteLookupTableInput,
-                DeleteLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteLookupTableSchema.Schema
-            );
-            this.DeleteMetricFilterBinding = new SmithyOperationBinding<
-                DeleteMetricFilterInput,
-                DeleteMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteMetricFilterSchema.Schema
-            );
-            this.DeleteQueryDefinitionBinding = new SmithyOperationBinding<
-                DeleteQueryDefinitionInput,
-                DeleteQueryDefinitionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteQueryDefinitionSchema.Schema
-            );
-            this.DeleteResourcePolicyBinding = new SmithyOperationBinding<
-                DeleteResourcePolicyInput,
-                DeleteResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteResourcePolicySchema.Schema
-            );
-            this.DeleteRetentionPolicyBinding = new SmithyOperationBinding<
-                DeleteRetentionPolicyInput,
-                DeleteRetentionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteRetentionPolicySchema.Schema
-            );
-            this.DeleteScheduledQueryBinding = new SmithyOperationBinding<
-                DeleteScheduledQueryInput,
-                DeleteScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteScheduledQuerySchema.Schema
-            );
-            this.DeleteSubscriptionFilterBinding = new SmithyOperationBinding<
-                DeleteSubscriptionFilterInput,
-                DeleteSubscriptionFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteSubscriptionFilterSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteSubscriptionFilterSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSubscriptionFilterSchema.Schema
-            );
-            this.DeleteSyslogConfigurationBinding = new SmithyOperationBinding<
-                DeleteSyslogConfigurationInput,
-                DeleteSyslogConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DeleteSyslogConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DeleteSyslogConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteSyslogConfigurationSchema.Schema
-            );
-            this.DeleteTransformerBinding = new SmithyOperationBinding<
-                DeleteTransformerInput,
-                DeleteTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DeleteTransformerSchema.Schema
-            );
-            this.DescribeAccountPoliciesBinding = new SmithyOperationBinding<
-                DescribeAccountPoliciesInput,
-                DescribeAccountPoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeAccountPoliciesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeAccountPoliciesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeAccountPoliciesSchema.Schema
-            );
-            this.DescribeConfigurationTemplatesBinding = new SmithyOperationBinding<
-                DescribeConfigurationTemplatesInput,
-                DescribeConfigurationTemplatesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeConfigurationTemplatesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeConfigurationTemplatesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeConfigurationTemplatesSchema
-                    .Schema
-            );
-            this.DescribeDeliveriesBinding = new SmithyOperationBinding<
-                DescribeDeliveriesInput,
-                DescribeDeliveriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliveriesSchema.Schema
-            );
-            this.DescribeDeliveryDestinationsBinding = new SmithyOperationBinding<
-                DescribeDeliveryDestinationsInput,
-                DescribeDeliveryDestinationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliveryDestinationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeDeliveryDestinationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliveryDestinationsSchema
-                    .Schema
-            );
-            this.DescribeDeliverySourcesBinding = new SmithyOperationBinding<
-                DescribeDeliverySourcesInput,
-                DescribeDeliverySourcesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeDeliverySourcesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeDeliverySourcesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDeliverySourcesSchema.Schema
-            );
-            this.DescribeDestinationsBinding = new SmithyOperationBinding<
-                DescribeDestinationsInput,
-                DescribeDestinationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeDestinationsSchema.Schema
-            );
-            this.DescribeExportTasksBinding = new SmithyOperationBinding<
-                DescribeExportTasksInput,
-                DescribeExportTasksOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeExportTasksSchema.Schema
-            );
-            this.DescribeFieldIndexesBinding = new SmithyOperationBinding<
-                DescribeFieldIndexesInput,
-                DescribeFieldIndexesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeFieldIndexesSchema.Schema
-            );
-            this.DescribeImportTaskBatchesBinding = new SmithyOperationBinding<
-                DescribeImportTaskBatchesInput,
-                DescribeImportTaskBatchesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeImportTaskBatchesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeImportTaskBatchesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTaskBatchesSchema.Schema
-            );
-            this.DescribeImportTasksBinding = new SmithyOperationBinding<
-                DescribeImportTasksInput,
-                DescribeImportTasksOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeImportTasksSchema.Schema
-            );
-            this.DescribeIndexPoliciesBinding = new SmithyOperationBinding<
-                DescribeIndexPoliciesInput,
-                DescribeIndexPoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeIndexPoliciesSchema.Schema
-            );
-            this.DescribeLogGroupsBinding = new SmithyOperationBinding<
-                DescribeLogGroupsInput,
-                DescribeLogGroupsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogGroupsSchema.Schema
-            );
-            this.DescribeLogStreamsBinding = new SmithyOperationBinding<
-                DescribeLogStreamsInput,
-                DescribeLogStreamsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLogStreamsSchema.Schema
-            );
-            this.DescribeLookupTablesBinding = new SmithyOperationBinding<
-                DescribeLookupTablesInput,
-                DescribeLookupTablesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeLookupTablesSchema.Schema
-            );
-            this.DescribeMetricFiltersBinding = new SmithyOperationBinding<
-                DescribeMetricFiltersInput,
-                DescribeMetricFiltersOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeMetricFiltersSchema.Schema
-            );
-            this.DescribeQueriesBinding = new SmithyOperationBinding<
-                DescribeQueriesInput,
-                DescribeQueriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueriesSchema.Schema
-            );
-            this.DescribeQueryDefinitionsBinding = new SmithyOperationBinding<
-                DescribeQueryDefinitionsInput,
-                DescribeQueryDefinitionsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeQueryDefinitionsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeQueryDefinitionsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeQueryDefinitionsSchema.Schema
-            );
-            this.DescribeResourcePoliciesBinding = new SmithyOperationBinding<
-                DescribeResourcePoliciesInput,
-                DescribeResourcePoliciesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeResourcePoliciesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeResourcePoliciesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DescribeResourcePoliciesSchema.Schema
-            );
-            this.DescribeSubscriptionFiltersBinding = new SmithyOperationBinding<
-                DescribeSubscriptionFiltersInput,
-                DescribeSubscriptionFiltersOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeSubscriptionFiltersSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DescribeSubscriptionFiltersSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DescribeSubscriptionFiltersSchema
-                    .Schema
-            );
-            this.DisassociateKmsKeyBinding = new SmithyOperationBinding<
-                DisassociateKmsKeyInput,
-                DisassociateKmsKeyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.DisassociateKmsKeySchema.Schema
-            );
-            this.DisassociateSourceFromS3TableIntegrationBinding = new SmithyOperationBinding<
-                DisassociateSourceFromS3TableIntegrationInput,
-                DisassociateSourceFromS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DisassociateSourceFromS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .DisassociateSourceFromS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .DisassociateSourceFromS3TableIntegrationSchema
-                    .Schema
-            );
-            this.FilterLogEventsBinding = new SmithyOperationBinding<
-                FilterLogEventsInput,
-                FilterLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.FilterLogEventsSchema.Schema
-            );
-            this.GetDataProtectionPolicyBinding = new SmithyOperationBinding<
-                GetDataProtectionPolicyInput,
-                GetDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDataProtectionPolicySchema.Schema
-            );
-            this.GetDeliveryBinding = new SmithyOperationBinding<
-                GetDeliveryInput,
-                GetDeliveryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySchema.Schema
-            );
-            this.GetDeliveryDestinationBinding = new SmithyOperationBinding<
-                GetDeliveryDestinationInput,
-                GetDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliveryDestinationSchema.Schema
-            );
-            this.GetDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                GetDeliveryDestinationPolicyInput,
-                GetDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetDeliveryDestinationPolicySchema
-                    .Schema
-            );
-            this.GetDeliverySourceBinding = new SmithyOperationBinding<
-                GetDeliverySourceInput,
-                GetDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetDeliverySourceSchema.Schema
-            );
-            this.GetIntegrationBinding = new SmithyOperationBinding<
-                GetIntegrationInput,
-                GetIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetIntegrationSchema.Schema
-            );
-            this.GetLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                GetLogAnomalyDetectorInput,
-                GetLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogAnomalyDetectorSchema.Schema
-            );
-            this.GetLogEventsBinding = new SmithyOperationBinding<
-                GetLogEventsInput,
-                GetLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogEventsSchema.Schema
-            );
-            this.GetLogFieldsBinding = new SmithyOperationBinding<
-                GetLogFieldsInput,
-                GetLogFieldsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogFieldsSchema.Schema
-            );
-            this.GetLogGroupFieldsBinding = new SmithyOperationBinding<
-                GetLogGroupFieldsInput,
-                GetLogGroupFieldsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogGroupFieldsSchema.Schema
-            );
-            this.GetLogRecordBinding = new SmithyOperationBinding<
-                GetLogRecordInput,
-                GetLogRecordOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLogRecordSchema.Schema
-            );
-            this.GetLookupTableBinding = new SmithyOperationBinding<
-                GetLookupTableInput,
-                GetLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetLookupTableSchema.Schema
-            );
-            this.GetQueryResultsBinding = new SmithyOperationBinding<
-                GetQueryResultsInput,
-                GetQueryResultsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetQueryResultsSchema.Schema
-            );
-            this.GetScheduledQueryBinding = new SmithyOperationBinding<
-                GetScheduledQueryInput,
-                GetScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQuerySchema.Schema
-            );
-            this.GetScheduledQueryHistoryBinding = new SmithyOperationBinding<
-                GetScheduledQueryHistoryInput,
-                GetScheduledQueryHistoryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .GetScheduledQueryHistorySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .GetScheduledQueryHistorySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetScheduledQueryHistorySchema.Schema
-            );
-            this.GetStorageTierPolicyBinding = new SmithyOperationBinding<
-                GetStorageTierPolicyInput,
-                GetStorageTierPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetStorageTierPolicySchema.Schema
-            );
-            this.GetTransformerBinding = new SmithyOperationBinding<
-                GetTransformerInput,
-                GetTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.GetTransformerSchema.Schema
-            );
-            this.ListAggregateLogGroupSummariesBinding = new SmithyOperationBinding<
-                ListAggregateLogGroupSummariesInput,
-                ListAggregateLogGroupSummariesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListAggregateLogGroupSummariesSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListAggregateLogGroupSummariesSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListAggregateLogGroupSummariesSchema
-                    .Schema
-            );
-            this.ListAnomaliesBinding = new SmithyOperationBinding<
-                ListAnomaliesInput,
-                ListAnomaliesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListAnomaliesSchema.Schema
-            );
-            this.ListIntegrationsBinding = new SmithyOperationBinding<
-                ListIntegrationsInput,
-                ListIntegrationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListIntegrationsSchema.Schema
-            );
-            this.ListLogAnomalyDetectorsBinding = new SmithyOperationBinding<
-                ListLogAnomalyDetectorsInput,
-                ListLogAnomalyDetectorsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListLogAnomalyDetectorsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListLogAnomalyDetectorsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogAnomalyDetectorsSchema.Schema
-            );
-            this.ListLogGroupsBinding = new SmithyOperationBinding<
-                ListLogGroupsInput,
-                ListLogGroupsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsSchema.Schema
-            );
-            this.ListLogGroupsForQueryBinding = new SmithyOperationBinding<
-                ListLogGroupsForQueryInput,
-                ListLogGroupsForQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListLogGroupsForQuerySchema.Schema
-            );
-            this.ListScheduledQueriesBinding = new SmithyOperationBinding<
-                ListScheduledQueriesInput,
-                ListScheduledQueriesOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListScheduledQueriesSchema.Schema
-            );
-            this.ListSourcesForS3TableIntegrationBinding = new SmithyOperationBinding<
-                ListSourcesForS3TableIntegrationInput,
-                ListSourcesForS3TableIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSourcesForS3TableIntegrationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListSourcesForS3TableIntegrationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSourcesForS3TableIntegrationSchema
-                    .Schema
-            );
-            this.ListSyslogConfigurationsBinding = new SmithyOperationBinding<
-                ListSyslogConfigurationsInput,
-                ListSyslogConfigurationsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .ListSyslogConfigurationsSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .ListSyslogConfigurationsSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListSyslogConfigurationsSchema.Schema
-            );
-            this.ListTagsForResourceBinding = new SmithyOperationBinding<
-                ListTagsForResourceInput,
-                ListTagsForResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsForResourceSchema.Schema
-            );
-            this.ListTagsLogGroupBinding = new SmithyOperationBinding<
-                ListTagsLogGroupInput,
-                ListTagsLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.ListTagsLogGroupSchema.Schema
-            );
-            this.PutAccountPolicyBinding = new SmithyOperationBinding<
-                PutAccountPolicyInput,
-                PutAccountPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutAccountPolicySchema.Schema
-            );
-            this.PutBearerTokenAuthenticationBinding = new SmithyOperationBinding<
-                PutBearerTokenAuthenticationInput,
-                PutBearerTokenAuthenticationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutBearerTokenAuthenticationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutBearerTokenAuthenticationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutBearerTokenAuthenticationSchema
-                    .Schema
-            );
-            this.PutDataProtectionPolicyBinding = new SmithyOperationBinding<
-                PutDataProtectionPolicyInput,
-                PutDataProtectionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDataProtectionPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutDataProtectionPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDataProtectionPolicySchema.Schema
-            );
-            this.PutDeliveryDestinationBinding = new SmithyOperationBinding<
-                PutDeliveryDestinationInput,
-                PutDeliveryDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliveryDestinationSchema.Schema
-            );
-            this.PutDeliveryDestinationPolicyBinding = new SmithyOperationBinding<
-                PutDeliveryDestinationPolicyInput,
-                PutDeliveryDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDeliveryDestinationPolicySchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutDeliveryDestinationPolicySchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutDeliveryDestinationPolicySchema
-                    .Schema
-            );
-            this.PutDeliverySourceBinding = new SmithyOperationBinding<
-                PutDeliverySourceInput,
-                PutDeliverySourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDeliverySourceSchema.Schema
-            );
-            this.PutDestinationBinding = new SmithyOperationBinding<
-                PutDestinationInput,
-                PutDestinationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationSchema.Schema
-            );
-            this.PutDestinationPolicyBinding = new SmithyOperationBinding<
-                PutDestinationPolicyInput,
-                PutDestinationPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutDestinationPolicySchema.Schema
-            );
-            this.PutIndexPolicyBinding = new SmithyOperationBinding<
-                PutIndexPolicyInput,
-                PutIndexPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIndexPolicySchema.Schema
-            );
-            this.PutIntegrationBinding = new SmithyOperationBinding<
-                PutIntegrationInput,
-                PutIntegrationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutIntegrationSchema.Schema
-            );
-            this.PutLogEventsBinding = new SmithyOperationBinding<
-                PutLogEventsInput,
-                PutLogEventsOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutLogEventsSchema.Schema
-            );
-            this.PutLogGroupDeletionProtectionBinding = new SmithyOperationBinding<
-                PutLogGroupDeletionProtectionInput,
-                PutLogGroupDeletionProtectionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutLogGroupDeletionProtectionSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .PutLogGroupDeletionProtectionSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .PutLogGroupDeletionProtectionSchema
-                    .Schema
-            );
-            this.PutMetricFilterBinding = new SmithyOperationBinding<
-                PutMetricFilterInput,
-                PutMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutMetricFilterSchema.Schema
-            );
-            this.PutQueryDefinitionBinding = new SmithyOperationBinding<
-                PutQueryDefinitionInput,
-                PutQueryDefinitionOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutQueryDefinitionSchema.Schema
-            );
-            this.PutResourcePolicyBinding = new SmithyOperationBinding<
-                PutResourcePolicyInput,
-                PutResourcePolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutResourcePolicySchema.Schema
-            );
-            this.PutRetentionPolicyBinding = new SmithyOperationBinding<
-                PutRetentionPolicyInput,
-                PutRetentionPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutRetentionPolicySchema.Schema
-            );
-            this.PutStorageTierPolicyBinding = new SmithyOperationBinding<
-                PutStorageTierPolicyInput,
-                PutStorageTierPolicyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutStorageTierPolicySchema.Schema
-            );
-            this.PutSubscriptionFilterBinding = new SmithyOperationBinding<
-                PutSubscriptionFilterInput,
-                PutSubscriptionFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSubscriptionFilterSchema.Schema
-            );
-            this.PutSyslogConfigurationBinding = new SmithyOperationBinding<
-                PutSyslogConfigurationInput,
-                PutSyslogConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutSyslogConfigurationSchema.Schema
-            );
-            this.PutTransformerBinding = new SmithyOperationBinding<
-                PutTransformerInput,
-                PutTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.PutTransformerSchema.Schema
-            );
-            this.StartQueryBinding = new SmithyOperationBinding<StartQueryInput, StartQueryOutput>(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StartQuerySchema.Schema
-            );
-            this.StopQueryBinding = new SmithyOperationBinding<StopQueryInput, StopQueryOutput>(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.StopQuerySchema.Schema
-            );
-            this.TagLogGroupBinding = new SmithyOperationBinding<
-                TagLogGroupInput,
-                TagLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagLogGroupSchema.Schema
-            );
-            this.TagResourceBinding = new SmithyOperationBinding<
-                TagResourceInput,
-                TagResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TagResourceSchema.Schema
-            );
-            this.TestMetricFilterBinding = new SmithyOperationBinding<
-                TestMetricFilterInput,
-                TestMetricFilterOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestMetricFilterSchema.Schema
-            );
-            this.TestTransformerBinding = new SmithyOperationBinding<
-                TestTransformerInput,
-                TestTransformerOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.TestTransformerSchema.Schema
-            );
-            this.UntagLogGroupBinding = new SmithyOperationBinding<
-                UntagLogGroupInput,
-                UntagLogGroupOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagLogGroupSchema.Schema
-            );
-            this.UntagResourceBinding = new SmithyOperationBinding<
-                UntagResourceInput,
-                UntagResourceOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UntagResourceSchema.Schema
-            );
-            this.UpdateAnomalyBinding = new SmithyOperationBinding<
-                UpdateAnomalyInput,
-                UpdateAnomalyOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateAnomalySchema.Schema
-            );
-            this.UpdateDeliveryConfigurationBinding = new SmithyOperationBinding<
-                UpdateDeliveryConfigurationInput,
-                UpdateDeliveryConfigurationOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateDeliveryConfigurationSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .UpdateDeliveryConfigurationSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateDeliveryConfigurationSchema
-                    .Schema
-            );
-            this.UpdateLogAnomalyDetectorBinding = new SmithyOperationBinding<
-                UpdateLogAnomalyDetectorInput,
-                UpdateLogAnomalyDetectorOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com
-                    .Amazonaws
-                    .Cloudwatchlogs
-                    .Schemas
-                    .UpdateLogAnomalyDetectorSchema
-                    .Schema
-                    .Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com
-                        .Amazonaws
-                        .Cloudwatchlogs
-                        .Schemas
-                        .UpdateLogAnomalyDetectorSchema
-                        .Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLogAnomalyDetectorSchema.Schema
-            );
-            this.UpdateLookupTableBinding = new SmithyOperationBinding<
-                UpdateLookupTableInput,
-                UpdateLookupTableOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateLookupTableSchema.Schema
-            );
-            this.UpdateScheduledQueryBinding = new SmithyOperationBinding<
-                UpdateScheduledQueryInput,
-                UpdateScheduledQueryOutput
-            >(
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.Logs20140328Schema.Schema.Id,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema.Id,
-                serviceProtocol.ForClientOperation(
-                    global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema
-                ),
-                new string[] { "aws.auth#sigv4" },
-                null,
-                global::Com.Amazonaws.Cloudwatchlogs.Schemas.UpdateScheduledQuerySchema.Schema
-            );
-        }
-        catch
-        {
-            environment.Dispose();
-            throw;
-        }
     }
 
     private static Logs20140328ClientConfig WithEndpoint(
@@ -14996,9 +9803,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
         "aws.auth#sigv4",
     };
 
-    private static string DefaultIdempotencyToken() => Guid.NewGuid().ToString();
-
-    public void Dispose() => environment.Dispose();
+    public void Dispose() => serviceClient.Dispose();
 
     /// <summary>
     /// <para>
@@ -15079,7 +9884,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(AssociateKmsKeyBinding, input, cancellationToken);
+        return AssociateKmsKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15093,11 +9898,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            AssociateSourceToS3TableIntegrationBinding,
-            input,
-            cancellationToken
-        );
+        return AssociateSourceToS3TableIntegrationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15114,7 +9915,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CancelExportTaskBinding, input, cancellationToken);
+        return CancelExportTaskOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15126,7 +9927,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CancelImportTaskBinding, input, cancellationToken);
+        return CancelImportTaskOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15194,7 +9995,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateDeliveryBinding, input, cancellationToken);
+        return CreateDeliveryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15241,7 +10042,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateExportTaskBinding, input, cancellationToken);
+        return CreateExportTaskOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15351,7 +10152,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateImportTaskBinding, input, cancellationToken);
+        return CreateImportTaskOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15400,7 +10201,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateLogAnomalyDetectorBinding, input, cancellationToken);
+        return CreateLogAnomalyDetectorOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15461,7 +10262,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateLogGroupBinding, input, cancellationToken);
+        return CreateLogGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15501,7 +10302,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateLogStreamBinding, input, cancellationToken);
+        return CreateLogStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15522,7 +10323,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateLookupTableBinding, input, cancellationToken);
+        return CreateLookupTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15537,7 +10338,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(CreateScheduledQueryBinding, input, cancellationToken);
+        return CreateScheduledQueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15596,7 +10397,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteAccountPolicyBinding, input, cancellationToken);
+        return DeleteAccountPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15614,7 +10415,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteDataProtectionPolicyBinding, input, cancellationToken);
+        return DeleteDataProtectionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15629,7 +10430,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteDeliveryBinding, input, cancellationToken);
+        return DeleteDeliveryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15650,7 +10451,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteDeliveryDestinationBinding, input, cancellationToken);
+        return DeleteDeliveryDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15663,11 +10464,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DeleteDeliveryDestinationPolicyBinding,
-            input,
-            cancellationToken
-        );
+        return DeleteDeliveryDestinationPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15688,7 +10485,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteDeliverySourceBinding, input, cancellationToken);
+        return DeleteDeliverySourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15701,7 +10498,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteDestinationBinding, input, cancellationToken);
+        return DeleteDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15732,7 +10529,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteIndexPolicyBinding, input, cancellationToken);
+        return DeleteIndexPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15748,7 +10545,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteIntegrationBinding, input, cancellationToken);
+        return DeleteIntegrationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15760,7 +10557,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteLogAnomalyDetectorBinding, input, cancellationToken);
+        return DeleteLogAnomalyDetectorOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15773,7 +10570,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteLogGroupBinding, input, cancellationToken);
+        return DeleteLogGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15786,7 +10583,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteLogStreamBinding, input, cancellationToken);
+        return DeleteLogStreamOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15804,7 +10601,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteLookupTableBinding, input, cancellationToken);
+        return DeleteLookupTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15816,7 +10613,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteMetricFilterBinding, input, cancellationToken);
+        return DeleteMetricFilterOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15837,7 +10634,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteQueryDefinitionBinding, input, cancellationToken);
+        return DeleteQueryDefinitionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15850,7 +10647,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteResourcePolicyBinding, input, cancellationToken);
+        return DeleteResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15867,7 +10664,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteRetentionPolicyBinding, input, cancellationToken);
+        return DeleteRetentionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15880,7 +10677,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteScheduledQueryBinding, input, cancellationToken);
+        return DeleteScheduledQueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15892,7 +10689,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSubscriptionFilterBinding, input, cancellationToken);
+        return DeleteSubscriptionFilterOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15905,7 +10702,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteSyslogConfigurationBinding, input, cancellationToken);
+        return DeleteSyslogConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15926,7 +10723,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DeleteTransformerBinding, input, cancellationToken);
+        return DeleteTransformerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15970,7 +10767,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeAccountPoliciesBinding, input, cancellationToken);
+        return DescribeAccountPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -15984,7 +10781,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeConfigurationTemplatesBinding, input, cancellationToken);
+        return DescribeConfigurationTemplatesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16064,7 +10861,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeDeliveriesBinding, input, cancellationToken);
+        return DescribeDeliveriesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16153,7 +10950,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeDeliveryDestinationsBinding, input, cancellationToken);
+        return DescribeDeliveryDestinationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16213,7 +11010,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeDeliverySourcesBinding, input, cancellationToken);
+        return DescribeDeliverySourcesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16273,7 +11070,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeDestinationsBinding, input, cancellationToken);
+        return DescribeDestinationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16334,7 +11131,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeExportTasksBinding, input, cancellationToken);
+        return DescribeExportTasksOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16354,7 +11151,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeFieldIndexesBinding, input, cancellationToken);
+        return DescribeFieldIndexesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16368,7 +11165,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeImportTaskBatchesBinding, input, cancellationToken);
+        return DescribeImportTaskBatchesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16380,7 +11177,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeImportTasksBinding, input, cancellationToken);
+        return DescribeImportTasksOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16409,7 +11206,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeIndexPoliciesBinding, input, cancellationToken);
+        return DescribeIndexPoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16439,7 +11236,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeLogGroupsBinding, input, cancellationToken);
+        return DescribeLogGroupsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16548,7 +11345,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeLogStreamsBinding, input, cancellationToken);
+        return DescribeLogStreamsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16638,7 +11435,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeLookupTablesBinding, input, cancellationToken);
+        return DescribeLookupTablesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16651,7 +11448,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeMetricFiltersBinding, input, cancellationToken);
+        return DescribeMetricFiltersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16722,7 +11519,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeQueriesBinding, input, cancellationToken);
+        return DescribeQueriesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16742,7 +11539,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeQueryDefinitionsBinding, input, cancellationToken);
+        return DescribeQueryDefinitionsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16754,7 +11551,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeResourcePoliciesBinding, input, cancellationToken);
+        return DescribeResourcePoliciesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16767,7 +11564,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DescribeSubscriptionFiltersBinding, input, cancellationToken);
+        return DescribeSubscriptionFiltersOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16862,7 +11659,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(DisassociateKmsKeyBinding, input, cancellationToken);
+        return DisassociateKmsKeyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -16875,8 +11672,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            DisassociateSourceFromS3TableIntegrationBinding,
+        return DisassociateSourceFromS3TableIntegrationOperation.InvokeAsync(
             input,
             cancellationToken
         );
@@ -16955,7 +11751,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(FilterLogEventsBinding, input, cancellationToken);
+        return FilterLogEventsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17052,7 +11848,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDataProtectionPolicyBinding, input, cancellationToken);
+        return GetDataProtectionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17083,7 +11879,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDeliveryBinding, input, cancellationToken);
+        return GetDeliveryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17095,7 +11891,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDeliveryDestinationBinding, input, cancellationToken);
+        return GetDeliveryDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17109,7 +11905,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDeliveryDestinationPolicyBinding, input, cancellationToken);
+        return GetDeliveryDestinationPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17121,7 +11917,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetDeliverySourceBinding, input, cancellationToken);
+        return GetDeliverySourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17133,7 +11929,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetIntegrationBinding, input, cancellationToken);
+        return GetIntegrationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17146,7 +11942,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLogAnomalyDetectorBinding, input, cancellationToken);
+        return GetLogAnomalyDetectorOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17200,7 +11996,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLogEventsBinding, input, cancellationToken);
+        return GetLogEventsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17342,7 +12138,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLogFieldsBinding, input, cancellationToken);
+        return GetLogFieldsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17382,7 +12178,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLogGroupFieldsBinding, input, cancellationToken);
+        return GetLogGroupFieldsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17437,7 +12233,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLogRecordBinding, input, cancellationToken);
+        return GetLogRecordOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17449,7 +12245,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetLookupTableBinding, input, cancellationToken);
+        return GetLookupTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17498,7 +12294,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetQueryResultsBinding, input, cancellationToken);
+        return GetQueryResultsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17511,7 +12307,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetScheduledQueryBinding, input, cancellationToken);
+        return GetScheduledQueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17524,7 +12320,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetScheduledQueryHistoryBinding, input, cancellationToken);
+        return GetScheduledQueryHistoryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17586,7 +12382,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetStorageTierPolicyBinding, input, cancellationToken);
+        return GetStorageTierPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17605,7 +12401,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(GetTransformerBinding, input, cancellationToken);
+        return GetTransformerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17630,7 +12426,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAggregateLogGroupSummariesBinding, input, cancellationToken);
+        return ListAggregateLogGroupSummariesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17717,7 +12513,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListAnomaliesBinding, input, cancellationToken);
+        return ListAnomaliesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17778,7 +12574,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListIntegrationsBinding, input, cancellationToken);
+        return ListIntegrationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17790,7 +12586,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListLogAnomalyDetectorsBinding, input, cancellationToken);
+        return ListLogAnomalyDetectorsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17866,7 +12662,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListLogGroupsBinding, input, cancellationToken);
+        return ListLogGroupsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17887,7 +12683,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListLogGroupsForQueryBinding, input, cancellationToken);
+        return ListLogGroupsForQueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -17966,7 +12762,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListScheduledQueriesBinding, input, cancellationToken);
+        return ListScheduledQueriesOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18029,11 +12825,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(
-            ListSourcesForS3TableIntegrationBinding,
-            input,
-            cancellationToken
-        );
+        return ListSourcesForS3TableIntegrationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18096,7 +12888,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListSyslogConfigurationsBinding, input, cancellationToken);
+        return ListSyslogConfigurationsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18109,7 +12901,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsForResourceBinding, input, cancellationToken);
+        return ListTagsForResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18129,7 +12921,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(ListTagsLogGroupBinding, input, cancellationToken);
+        return ListTagsLogGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18691,7 +13483,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutAccountPolicyBinding, input, cancellationToken);
+        return PutAccountPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18711,7 +13503,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutBearerTokenAuthenticationBinding, input, cancellationToken);
+        return PutBearerTokenAuthenticationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18756,7 +13548,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDataProtectionPolicyBinding, input, cancellationToken);
+        return PutDataProtectionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18823,7 +13615,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDeliveryDestinationBinding, input, cancellationToken);
+        return PutDeliveryDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18879,7 +13671,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDeliveryDestinationPolicyBinding, input, cancellationToken);
+        return PutDeliveryDestinationPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18944,7 +13736,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDeliverySourceBinding, input, cancellationToken);
+        return PutDeliverySourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18977,7 +13769,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDestinationBinding, input, cancellationToken);
+        return PutDestinationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -18992,7 +13784,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutDestinationPolicyBinding, input, cancellationToken);
+        return PutDestinationPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19102,7 +13894,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutIndexPolicyBinding, input, cancellationToken);
+        return PutIndexPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19128,7 +13920,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutIntegrationBinding, input, cancellationToken);
+        return PutIntegrationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19210,7 +14002,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutLogEventsBinding, input, cancellationToken);
+        return PutLogEventsOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19230,7 +14022,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutLogGroupDeletionProtectionBinding, input, cancellationToken);
+        return PutLogGroupDeletionProtectionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19277,7 +14069,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutMetricFilterBinding, input, cancellationToken);
+        return PutMetricFilterOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19304,8 +14096,11 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        input = input with { ClientToken = input.ClientToken ?? this.idempotencyTokenProvider() };
-        return runtime.InvokeAsync(PutQueryDefinitionBinding, input, cancellationToken);
+        input = input with
+        {
+            ClientToken = input.ClientToken ?? serviceClient.CreateIdempotencyToken(),
+        };
+        return PutQueryDefinitionOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19345,7 +14140,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutResourcePolicyBinding, input, cancellationToken);
+        return PutResourcePolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19379,7 +14174,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutRetentionPolicyBinding, input, cancellationToken);
+        return PutRetentionPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19393,7 +14188,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutStorageTierPolicyBinding, input, cancellationToken);
+        return PutStorageTierPolicyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19458,7 +14253,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutSubscriptionFilterBinding, input, cancellationToken);
+        return PutSubscriptionFilterOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19471,7 +14266,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutSyslogConfigurationBinding, input, cancellationToken);
+        return PutSyslogConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19522,7 +14317,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(PutTransformerBinding, input, cancellationToken);
+        return PutTransformerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19692,7 +14487,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StartQueryBinding, input, cancellationToken);
+        return StartQueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19712,7 +14507,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(StopQueryBinding, input, cancellationToken);
+        return StopQueryOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19749,7 +14544,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagLogGroupBinding, input, cancellationToken);
+        return TagLogGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19782,7 +14577,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TagResourceBinding, input, cancellationToken);
+        return TagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19795,7 +14590,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TestMetricFilterBinding, input, cancellationToken);
+        return TestMetricFilterOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19809,7 +14604,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(TestTransformerBinding, input, cancellationToken);
+        return TestTransformerOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19840,7 +14635,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagLogGroupBinding, input, cancellationToken);
+        return UntagLogGroupOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19852,7 +14647,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UntagResourceBinding, input, cancellationToken);
+        return UntagResourceOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19879,7 +14674,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateAnomalyBinding, input, cancellationToken);
+        return UpdateAnomalyOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19894,7 +14689,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateDeliveryConfigurationBinding, input, cancellationToken);
+        return UpdateDeliveryConfigurationOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19906,7 +14701,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateLogAnomalyDetectorBinding, input, cancellationToken);
+        return UpdateLogAnomalyDetectorOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19925,7 +14720,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateLookupTableBinding, input, cancellationToken);
+        return UpdateLookupTableOperation.InvokeAsync(input, cancellationToken);
     }
 
     /// <summary>
@@ -19938,7 +14733,7 @@ public sealed class Logs20140328Client : ILogs20140328Client
     )
     {
         ArgumentNullException.ThrowIfNull(input);
-        return runtime.InvokeAsync(UpdateScheduledQueryBinding, input, cancellationToken);
+        return UpdateScheduledQueryOperation.InvokeAsync(input, cancellationToken);
     }
 }
 
